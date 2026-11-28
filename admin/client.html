@@ -12,17 +12,18 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
     :root {
-        --primary: #00b88a;
-        --bg: #f3f5f8;
+        --primary: #0f172a;
+        --accent: #059669;
+        --bg: #f8f9fa;
         --surface: #ffffff;
-        --text: #111827;
-        --muted: #6b7280;
-        --border: #dfe4ec;
+        --text: #18181b;
+        --muted: #71717a;
+        --border: #e4e4e7;
         --header-h: 50px;
-        --footer-h: 70px;
+        --footer-h: 68px;
         --strip-h: 90px;
     }
     body {
@@ -50,20 +51,21 @@
     
     .header-left { display: flex; flex-direction: column; max-width: 70%; }
     .album-title {
-        font-weight: 900;
-        font-size: 0.8rem;
-        color: var(--primary);
+        font-weight: 800;
+        font-size: 0.78rem;
+        color: var(--text);
+        letter-spacing: 0.3px;
         text-transform: uppercase;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
     #displayFileName {
-        font-size: 0.55rem;
+        font-size: 0.56rem;
         color: var(--muted);
-        font-weight: 700;
+        font-weight: 600;
         text-transform: uppercase;
-        margin-top: -2px;
+        margin-top: 1px;
     }
 
     .content-area {
@@ -108,15 +110,15 @@
         .grid-col { gap: 8px; }
     }
 
-    /* Giao diện UI phẳng, sáng, giữ đúng tỷ lệ gốc: ảnh ngang ra ngang, ảnh đứng ra đứng */
+    /* Giao diện UI phẳng, tinh giản, không màu mè, giữ đúng tỷ lệ gốc ảnh đứng/ngang */
     .grid-item {
         position: relative;
         border-radius: 0;
         overflow: hidden;
-        background: var(--surface);
+        background: #eceef2;
         border: 1px solid var(--border);
         box-shadow: none;
-        transition: border-color 0.2s, opacity 0.2s;
+        transition: border-color 0.15s, opacity 0.15s;
         display: block;
         width: 100%;
     }
@@ -125,37 +127,37 @@
         height: auto;
         object-fit: contain;
         display: block;
-        transition: opacity 0.25s;
+        transition: opacity 0.2s;
         opacity: 0.98;
     }
-    .grid-item:hover { border-color: #9ca3af; }
+    .grid-item:hover { border-color: #a1a1aa; }
     .grid-item:hover img { opacity: 1; }
-    .grid-item.focused { border-color: #111827; border-width: 2px; box-shadow: none; }
-    .grid-item.selected { border-color: var(--primary); border-width: 2px; }
+    .grid-item.focused { border-color: #18181b; border-width: 2px; box-shadow: none; }
+    .grid-item.selected { border-color: var(--accent); border-width: 2px; }
     
     .vip-dot {
         position: absolute;
         top: 8px;
         right: 8px;
-        width: 22px;
-        height: 22px;
-        background: var(--primary);
+        width: 20px;
+        height: 20px;
+        background: var(--accent);
         color: #fff;
         border-radius: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 900;
-        font-size: 11px;
+        font-weight: 700;
+        font-size: 10px;
         z-index: 10;
-        border: 1px solid var(--surface);
+        border: 1px solid #fff;
         box-shadow: none;
     }
 
     #photoViewer {
         position: absolute;
         inset: 0;
-        background: #eef1f5;
+        background: #f1f3f6;
         z-index: 4000;
         display: none;
         flex-direction: column;
@@ -175,19 +177,19 @@
         position: relative; 
         width: 100%; 
         height: 100%;
-        background: #eef1f5;
+        background: #f1f3f6;
     }
 
     #photoInfoBadge { 
         position: absolute !important; 
         top: 12px !important; 
         right: 15px !important; 
-        background: rgba(255, 255, 255, 0.94) !important; 
-        color: #111827 !important; 
-        padding: 4px 12px !important; 
+        background: rgba(255, 255, 255, 0.92) !important; 
+        color: #18181b !important; 
+        padding: 4px 10px !important; 
         border-radius: 0 !important; 
-        font-weight: 800 !important; 
-        font-size: 0.75rem !important; 
+        font-weight: 700 !important; 
+        font-size: 0.72rem !important; 
         border: 1px solid var(--border) !important; 
         box-shadow: none !important;
         z-index: 6000 !important; 
@@ -217,18 +219,18 @@
 
     #viewerHeartBtn {
         position: absolute !important;
-        top: 52px !important; 
+        top: 50px !important; 
         right: 15px !important;
-        width: 40px !important;
-        height: 40px !important;
-        background: rgba(255, 255, 255, 0.94) !important;
-        border: 1px solid #cbd5e1 !important;
+        width: 38px !important;
+        height: 38px !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid #d4d4d8 !important;
         border-radius: 0 !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        color: #111827 !important;
-        font-size: 16px !important;
+        color: #18181b !important;
+        font-size: 15px !important;
         cursor: pointer !important;
         z-index: 5900 !important;
         box-shadow: none !important;
@@ -236,9 +238,9 @@
     }
 
     #viewerHeartBtn.selected {
-        background: var(--primary) !important;
+        background: var(--accent) !important;
         color: #fff !important;
-        border-color: var(--primary) !important;
+        border-color: var(--accent) !important;
     }
 
     .watermark-overlay {
@@ -262,28 +264,28 @@
 
     .heart-btn {
         position: absolute;
-        top: 8px;
-        right: 8px;
-        width: 34px;
-        height: 34px;
-        background: rgba(255, 255, 255, 0.9);
-        border: 1px solid #cbd5e1;
+        top: 6px;
+        right: 6px;
+        width: 30px;
+        height: 30px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(24, 24, 27, 0.16);
         border-radius: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #111827;
-        font-size: 14px;
+        color: #3f3f46;
+        font-size: 13px;
         cursor: pointer;
         z-index: 20;
         box-shadow: none;
-        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        transition: background-color 0.15s, color 0.15s, border-color 0.15s;
         -webkit-tap-highlight-color: transparent;
     }
     .heart-btn.selected {
-        background: var(--primary);
+        background: var(--accent);
         color: #fff;
-        border-color: var(--primary);
+        border-color: var(--accent);
     }
 
     .strip-luxury {
@@ -292,35 +294,35 @@
         border-top: 1px solid var(--border);
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 0 15px;
+        gap: 8px;
+        padding: 0 12px;
         overflow-x: auto;
         scrollbar-width: none;
         flex-shrink: 0;
     }
     .th-vip {
-        height: 65px;
-        width: 65px;
+        height: 64px;
+        width: 64px;
         border-radius: 0;
         flex-shrink: 0;
         overflow: hidden;
         border: 1px solid var(--border);
-        opacity: 0.75;
-        transition: border-color 0.2s, opacity 0.2s;
+        opacity: 0.72;
+        transition: border-color 0.15s, opacity 0.15s;
         position: relative;
         cursor: pointer;
         box-shadow: none;
         background: var(--bg);
     }
     .th-vip img { width: 100%; height: 100%; object-fit: cover; }
-    .th-vip.act { opacity: 1; border-color: #111827; border-width: 2px; }
-    .th-vip.sel { border-color: var(--primary); opacity: 1; }
+    .th-vip.act { opacity: 1; border-color: #18181b; border-width: 2px; }
+    .th-vip.sel { border-color: var(--accent); opacity: 1; }
 
     .bottom-bar {
         height: var(--footer-h);
         background: var(--surface);
         border-top: 1px solid var(--border);
-        padding: 0 15px;
+        padding: 0 14px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -330,24 +332,30 @@
     .bottom-bar .d-flex { gap: 6px !important; }
     
     .btn-action {
-        height: 42px;
+        height: 40px;
         border-radius: 0;
-        font-weight: 900;
+        font-weight: 700;
         border: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: opacity 0.2s, background-color 0.2s;
-        font-size: 0.75rem;
+        transition: opacity 0.15s, background-color 0.15s;
+        font-size: 0.72rem;
         box-shadow: none;
     }
-    .btn-sq { width: 42px; font-size: 1.1rem; }
-    .btn-text { padding: 0 20px; text-transform: uppercase; gap: 8px; }
+    .btn-sq { width: 40px; font-size: 1rem; }
+    .btn-text {
+        padding: 0 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        gap: 6px;
+        white-space: nowrap;
+    }
     
-    .bg-gray { background: #f3f4f6; color: #111827; border: 1px solid var(--border); }
-    .bg-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
-    .bg-danger-vip { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
-    .bg-gradient-vip { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .bg-gray { background: #ffffff; color: #27272a; border: 1px solid var(--border); }
+    .bg-primary { background: #18181b; color: #ffffff; border: 1px solid #18181b; }
+    .bg-danger-vip { background: #ffffff; color: #dc2626; border: 1px solid #e4e4e7; }
+    .bg-gradient-vip { background: #18181b; color: #ffffff; border: 1px solid #18181b; }
 
     #loadOverlay {
         position: fixed;
@@ -362,42 +370,42 @@
     
     .note-badge {
         position: absolute;
-        bottom: 8px;
-        left: 8px;
-        background: #2563eb; 
+        bottom: 6px;
+        left: 6px;
+        background: #18181b; 
         color: #fff;
         border-radius: 0;
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 11px;
+        font-size: 10px;
         z-index: 10;
-        border: 1px solid var(--surface);
+        border: 1px solid #fff;
         box-shadow: none;
     }
 </style>
 </head>
 <body>
 
-    <div id="loadOverlay"><div class="spinner-border text-success mb-2"></div><div style="font-weight: 900; color: var(--primary); font-size: 0.7rem; letter-spacing: 2px;">Chonanhnhanh.vn</div></div>
-    <div id="errorNotificationBox" style="display: none; position: fixed; inset: 0; background: #f3f5f8; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
+    <div id="loadOverlay"><div class="spinner-border text-dark mb-2"></div><div style="font-weight: 800; color: var(--text); font-size: 0.7rem; letter-spacing: 2px;">Chonanhnhanh.vn</div></div>
+    <div id="errorNotificationBox" style="display: none; position: fixed; inset: 0; background: #f8f9fa; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
         <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
         <h3 class="fw-bold text-dark mb-2">ĐÃ CÓ LỖI XẢY RA</h3>
         <p id="errorMessageText" class="text-secondary small mb-4" style="max-width: 400px; line-height: 1.6;">
             Không thể tải dữ liệu album. Vui lòng kiểm tra lại đường dẫn hoặc thử tải lại trang.
         </p>
-        <button class="btn fw-900 px-4 py-2 text-white text-uppercase" style="background: var(--primary); border: none; border-radius: 0; box-shadow: none;" onclick="location.reload()">Tải Lại Trang</button>
+        <button class="btn fw-bold px-4 py-2 text-white text-uppercase" style="background: #18181b; border: none; border-radius: 0; box-shadow: none; font-size: 0.75rem; letter-spacing: 0.6px;" onclick="location.reload()">Tải Lại Trang</button>
     </div>
     <nav class="navbar">
         <div class="header-left">
             <div id="displayFileName">FILENAME.JPG</div>
             <div class="album-title" id="albumTitle">VIP ALBUM</div>
         </div>
-        <div class="d-flex gap-2">
-            <button id="btnGrid" style="background:transparent; border:none; color:var(--primary); font-weight:900; font-size:0.75rem;" onclick="setView('grid')">LƯỚI</button>
-            <button id="btnViewer" style="background:transparent; border:none; color:#9ca3af; font-weight:900; font-size:0.75rem;" onclick="setView('viewer')">CHI TIẾT</button>
+        <div class="d-flex gap-3">
+            <button id="btnGrid" style="background:transparent; border:none; color:#18181b; font-weight:800; font-size:0.72rem; letter-spacing:0.5px;" onclick="setView('grid')">LƯỚI</button>
+            <button id="btnViewer" style="background:transparent; border:none; color:#a1a1aa; font-weight:800; font-size:0.72rem; letter-spacing:0.5px;" onclick="setView('viewer')">CHI TIẾT</button>
         </div>
     </nav>
 
@@ -417,7 +425,7 @@
             <div class="strip-luxury" id="strip"></div>
         </div>
     </div>
-    <div id="commentBoxContainer" style="background: #ffffff; padding: 8px 15px; border-top: 1px solid #dfe4ec; display: none; z-index: 4800;">
+    <div id="commentBoxContainer" style="background: #ffffff; padding: 8px 15px; border-top: 1px solid #e4e4e7; display: none; z-index: 4800;">
         <div class="input-group input-group-sm">
             <input type="text" id="photoCommentInput" class="form-control bg-light text-dark border-secondary" style="border-radius: 0;" placeholder="Nhập ghi chú cho ảnh này...">
             <button class="btn btn-dark fw-bold" style="border-radius: 0;" type="button" onclick="saveCurrentComment()">Lưu ghi chú</button>
@@ -470,8 +478,8 @@
             gridEl.style.display = 'none';
             viewerEl.style.display = 'none';
 
-            document.getElementById('btnGrid').style.color = (v === 'grid') ? 'var(--primary)' : '#9ca3af';
-            document.getElementById('btnViewer').style.color = (v === 'viewer') ? 'var(--primary)' : '#9ca3af';
+            document.getElementById('btnGrid').style.color = (v === 'grid') ? '#18181b' : '#a1a1aa';
+            document.getElementById('btnViewer').style.color = (v === 'viewer') ? '#18181b' : '#a1a1aa';
 
             if(v === 'grid') {
                 gridEl.style.display = 'flex';
@@ -590,7 +598,7 @@
             };
             th.appendChild(thumbImg);
             if(isSelThumb) {
-                th.insertAdjacentHTML('beforeend', `<div class="vip-dot" style="width:16px; height:16px; font-size:8px; top:2px; right:2px; background:var(--primary); color:#fff;"><i class="fas fa-heart" style="font-size:7px;"></i></div>`);
+                th.insertAdjacentHTML('beforeend', `<div class="vip-dot" style="width:16px; height:16px; font-size:8px; top:2px; right:2px; background:var(--accent); color:#fff;"><i class="fas fa-heart" style="font-size:7px;"></i></div>`);
             }
             
             if(hasNote) {
@@ -773,7 +781,7 @@
             if (!t) {
                 t = document.createElement('div');
                 t.id = 'toastNotice';
-                t.style.cssText = 'position:fixed; top:110px; right:30px; background:var(--primary); color:#fff; padding:10px 25px; border-radius:0; z-index:10000; font-weight:900; display:none; border:1px solid #fff;';
+                t.style.cssText = 'position:fixed; top:64px; right:16px; background:#18181b; color:#fff; padding:9px 18px; border-radius:0; z-index:10000; font-weight:700; font-size:0.75rem; display:none; border:1px solid #27272a;';
                 document.body.appendChild(t);
             }
             t.innerText = msg;
@@ -990,14 +998,14 @@ init();
     </script>
     <div class="modal fade" id="viewNoteModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="background: #ffffff; border: 1px solid var(--primary); border-radius: 0; box-shadow: none;">
+            <div class="modal-content" style="background: #ffffff; border: 1px solid #18181b; border-radius: 0; box-shadow: none;">
                 <div class="modal-header border-0">
-                    <h5 class="modal-title text-primary fw-900" style="font-size: 0.95rem;">GHI CHÚ CỦA ẢNH</h5>
+                    <h5 class="modal-title text-dark fw-bold" style="font-size: 0.9rem;">GHI CHÚ CỦA ẢNH</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4 text-center">
-                    <img id="modalNoteImg" src="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 0; border: 1px solid var(--primary); margin-bottom: 15px;">
-                    <div id="modalNoteContent" style="background: #f3f5f8; padding: 15px; border-radius: 0; color: #111827; font-size: 0.9rem; min-height: 60px; text-align: left; border-left: 3px solid var(--primary); word-break: break-word;">
+                    <img id="modalNoteImg" src="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 0; border: 1px solid #e4e4e7; margin-bottom: 15px;">
+                    <div id="modalNoteContent" style="background: #f8f9fa; padding: 15px; border-radius: 0; color: #18181b; font-size: 0.88rem; min-height: 60px; text-align: left; border-left: 3px solid #18181b; word-break: break-word;">
                         Đang tải...
                     </div>
                 </div>
@@ -1005,18 +1013,18 @@ init();
         </div>
     </div>
     <!-- MÀN HÌNH CHÀO MỪNG LẤY TỪ ẢNH DRIVE -->
-<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: #f3f5f8; display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
+<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: #f8f9fa; display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
     <!-- Ảnh nền mờ sáng phía sau -->
-    <div id="coverBgBlur" style="position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(25px) brightness(1.05); opacity: 0.35; transform: scale(1.1); z-index: 1;"></div>
+    <div id="coverBgBlur" style="position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(25px) brightness(1.06); opacity: 0.28; transform: scale(1.1); z-index: 1;"></div>
     
     <!-- Nội dung chính ở giữa -->
     <div style="position: relative; z-index: 2; text-align: center; max-width: 600px; padding: 20px; display: flex; flex-direction: column; align-items: center;">
-        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 0; border: 1px solid #dfe4ec; object-fit: contain; margin-bottom: 25px; background: #ffffff;">
-        <h2 id="coverAlbumTitle" style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.8rem; color: #111827; text-transform: uppercase; margin-bottom: 25px;">Tên Album</h2>
-        <button onclick="dismissWelcomeCover()" style="background: #00b88a; color: #ffffff; border: none; padding: 14px 40px; border-radius: 0; font-weight: 900; font-size: 1rem; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
+        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 0; border: 1px solid #e4e4e7; object-fit: contain; margin-bottom: 24px; background: #ffffff;">
+        <h2 id="coverAlbumTitle" style="font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.65rem; color: #18181b; text-transform: uppercase; margin-bottom: 22px;">Tên Album</h2>
+        <button onclick="dismissWelcomeCover()" style="background: #18181b; color: #ffffff; border: none; padding: 12px 34px; border-radius: 0; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
             Xem album
         </button>
-        <div id="coverStudioName" style="margin-top: 20px; font-size: 0.8rem; color: #4b5563; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">STUDIO NAME</div>
+        <div id="coverStudioName" style="margin-top: 18px; font-size: 0.75rem; color: #71717a; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">STUDIO NAME</div>
     </div>
 </div>
 </body>
