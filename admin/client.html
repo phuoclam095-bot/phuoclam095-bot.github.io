@@ -23,40 +23,43 @@
     .album-title { font-weight: 900; font-size: 0.8rem; color: var(--primary); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     #displayFileName { font-size: 0.55rem; color: #aaa; font-weight: 700; text-transform: uppercase; margin-top: -2px; }
 
-    .content-area { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .content-area { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; }
     
-    /* Kéo xuống dọc (vertical scroll), 2 cột to trên điện thoại, tự xếp masonry ảnh ngang ra ngang / đứng ra đứng */
+    /* Kéo xuống dọc mượt trên điện thoại: 2 cột lớn, tự bố trí theo tỷ lệ gốc ảnh ngang/đứng */
     #photoGrid {
-        height: 100%;
+        flex: 1;
+        min-height: 0;
         width: 100%;
         overflow-y: auto;
         overflow-x: hidden;
         padding: 4px;
-        column-count: 2;
-        column-gap: 4px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: max-content;
+        gap: 4px;
+        align-items: start;
+        align-content: start;
         padding-bottom: 100px;
         -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
     }
     @media (min-width: 768px) {
         #photoGrid {
-            column-count: 4;
-            column-gap: 8px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
             padding: 8px;
             padding-bottom: 100px;
         }
     }
     @media (min-width: 1200px) {
         #photoGrid {
-            column-count: 5;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
         }
     }
 
     /* Giao diện UI phẳng, giữ đúng tỷ lệ gốc: ảnh ngang ra ngang, ảnh đứng ra đứng */
     .grid-item {
         position: relative;
-        break-inside: avoid;
-        -webkit-column-break-inside: avoid;
-        margin-bottom: 4px;
         border-radius: 0;
         overflow: hidden;
         background: #0b1324;
@@ -65,9 +68,6 @@
         transition: border-color 0.2s, opacity 0.2s;
         display: block;
         width: 100%;
-    }
-    @media (min-width: 768px) {
-        .grid-item { margin-bottom: 8px; }
     }
     .grid-item img {
         width: 100%;
@@ -341,7 +341,7 @@
             document.getElementById('btnViewer').style.color = (v === 'viewer') ? 'var(--primary)' : '#666';
 
             if(v === 'grid') {
-                gridEl.style.display = 'block';
+                gridEl.style.display = 'grid';
                 syncGridUI();
             } else if(v === 'viewer') {
                 viewerEl.style.display = 'flex';
@@ -465,7 +465,7 @@
                 const isSel = selectedIds.includes(p.id);
                 
                 item.innerHTML = `
-                    <img src="${getLink(p.id, 's400')}" loading="lazy">
+                    <img src="${getLink(p.id, 's400')}">
                     <div class="heart-btn ${isSel ? 'selected' : ''}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
                         <i class="fas fa-heart"></i>
                     </div>
