@@ -14,18 +14,69 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-    :root { --primary: #00ebb0; --bg: #050a14; --header-h: 50px; --footer-h: 70px; --strip-h: 90px; }
-    body { background-color: var(--bg); color: #fff; font-family: 'Montserrat', sans-serif; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; margin: 0; }
+    :root {
+        --primary: #00b88a;
+        --bg: #f3f5f8;
+        --surface: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #dfe4ec;
+        --header-h: 50px;
+        --footer-h: 70px;
+        --strip-h: 90px;
+    }
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Montserrat', sans-serif;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        margin: 0;
+    }
     
-    .navbar { height: var(--header-h); background: #000; border-bottom: 1px solid #222; padding: 0 15px; z-index: 5000; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; }
+    .navbar {
+        height: var(--header-h);
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 0 15px;
+        z-index: 5000;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
     
     .header-left { display: flex; flex-direction: column; max-width: 70%; }
-    .album-title { font-weight: 900; font-size: 0.8rem; color: var(--primary); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #displayFileName { font-size: 0.55rem; color: #aaa; font-weight: 700; text-transform: uppercase; margin-top: -2px; }
+    .album-title {
+        font-weight: 900;
+        font-size: 0.8rem;
+        color: var(--primary);
+        text-transform: uppercase;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #displayFileName {
+        font-size: 0.55rem;
+        color: var(--muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-top: -2px;
+    }
 
-    .content-area { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .content-area {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+    }
     
-    /* Kéo xuống dọc mượt trên điện thoại: 2 cột lớn, tự bố trí theo tỷ lệ gốc ảnh ngang/đứng */
+    /* Lưới 2 cột cân bằng chiều cao (JS tự phân bổ ảnh đứng/ngang vào 2 cột để khít nhau, kéo xuống mượt) */
     #photoGrid {
         flex: 1;
         min-height: 0;
@@ -33,37 +84,37 @@
         overflow-y: auto;
         overflow-x: hidden;
         padding: 4px;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: max-content;
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
         gap: 4px;
-        align-items: start;
-        align-content: start;
         padding-bottom: 100px;
         -webkit-overflow-scrolling: touch;
         touch-action: pan-y;
     }
+    .grid-col {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
     @media (min-width: 768px) {
         #photoGrid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
             padding: 8px;
             padding-bottom: 100px;
         }
-    }
-    @media (min-width: 1200px) {
-        #photoGrid {
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-        }
+        .grid-col { gap: 8px; }
     }
 
-    /* Giao diện UI phẳng, giữ đúng tỷ lệ gốc: ảnh ngang ra ngang, ảnh đứng ra đứng */
+    /* Giao diện UI phẳng, sáng, giữ đúng tỷ lệ gốc: ảnh ngang ra ngang, ảnh đứng ra đứng */
     .grid-item {
         position: relative;
         border-radius: 0;
         overflow: hidden;
-        background: #0b1324;
-        border: 1px solid #1e293b;
+        background: var(--surface);
+        border: 1px solid var(--border);
         box-shadow: none;
         transition: border-color 0.2s, opacity 0.2s;
         display: block;
@@ -75,16 +126,43 @@
         object-fit: contain;
         display: block;
         transition: opacity 0.25s;
-        opacity: 0.95;
+        opacity: 0.98;
     }
-    .grid-item:hover { border-color: rgba(255,255,255,0.55); }
+    .grid-item:hover { border-color: #9ca3af; }
     .grid-item:hover img { opacity: 1; }
-    .grid-item.focused { border-color: #fff; border-width: 2px; box-shadow: none; }
+    .grid-item.focused { border-color: #111827; border-width: 2px; box-shadow: none; }
     .grid-item.selected { border-color: var(--primary); border-width: 2px; }
     
-    .vip-dot { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; background: var(--primary); color: #000; border-radius: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; z-index: 10; border: 1px solid #000; box-shadow: none; }
+    .vip-dot {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 22px;
+        height: 22px;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 11px;
+        z-index: 10;
+        border: 1px solid var(--surface);
+        box-shadow: none;
+    }
 
-    #photoViewer { position: absolute; inset: 0; background: #000; z-index: 4000; display: none; flex-direction: column; width: 100%; height: 100%; overflow: hidden; }
+    #photoViewer {
+        position: absolute;
+        inset: 0;
+        background: #eef1f5;
+        z-index: 4000;
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
     
     .stage { 
         flex: 1; 
@@ -97,19 +175,20 @@
         position: relative; 
         width: 100%; 
         height: 100%;
+        background: #eef1f5;
     }
 
     #photoInfoBadge { 
         position: absolute !important; 
         top: 12px !important; 
         right: 15px !important; 
-        background: #000 !important; 
-        color: #fff !important; 
+        background: rgba(255, 255, 255, 0.94) !important; 
+        color: #111827 !important; 
         padding: 4px 12px !important; 
         border-radius: 0 !important; 
         font-weight: 800 !important; 
         font-size: 0.75rem !important; 
-        border: 1px solid #333 !important; 
+        border: 1px solid var(--border) !important; 
         box-shadow: none !important;
         z-index: 6000 !important; 
     }
@@ -142,13 +221,13 @@
         right: 15px !important;
         width: 40px !important;
         height: 40px !important;
-        background: #000 !important;
-        border: 1px solid rgba(255, 255, 255, 0.5) !important;
+        background: rgba(255, 255, 255, 0.94) !important;
+        border: 1px solid #cbd5e1 !important;
         border-radius: 0 !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        color: #fff !important;
+        color: #111827 !important;
         font-size: 16px !important;
         cursor: pointer !important;
         z-index: 5900 !important;
@@ -158,7 +237,7 @@
 
     #viewerHeartBtn.selected {
         background: var(--primary) !important;
-        color: #000 !important;
+        color: #fff !important;
         border-color: var(--primary) !important;
     }
 
@@ -187,13 +266,13 @@
         right: 8px;
         width: 34px;
         height: 34px;
-        background: rgba(0, 0, 0, 0.72);
-        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #cbd5e1;
         border-radius: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #fff;
+        color: #111827;
         font-size: 14px;
         cursor: pointer;
         z-index: 20;
@@ -203,35 +282,89 @@
     }
     .heart-btn.selected {
         background: var(--primary);
-        color: #000;
+        color: #fff;
         border-color: var(--primary);
     }
 
-    .strip-luxury { height: var(--strip-h); background: #080808; border-top: 1px solid #222; display: flex; align-items: center; gap: 10px; padding: 0 15px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
-    .th-vip { height: 65px; width: 65px; border-radius: 0; flex-shrink: 0; overflow: hidden; border: 1px solid #333; opacity: 0.7; transition: border-color 0.2s, opacity 0.2s; position: relative; cursor: pointer; box-shadow: none; }
+    .strip-luxury {
+        height: var(--strip-h);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 15px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        flex-shrink: 0;
+    }
+    .th-vip {
+        height: 65px;
+        width: 65px;
+        border-radius: 0;
+        flex-shrink: 0;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        opacity: 0.75;
+        transition: border-color 0.2s, opacity 0.2s;
+        position: relative;
+        cursor: pointer;
+        box-shadow: none;
+        background: var(--bg);
+    }
     .th-vip img { width: 100%; height: 100%; object-fit: cover; }
-    .th-vip.act { opacity: 1; border-color: #fff; border-width: 2px; }
+    .th-vip.act { opacity: 1; border-color: #111827; border-width: 2px; }
     .th-vip.sel { border-color: var(--primary); opacity: 1; }
 
-    .bottom-bar { height: var(--footer-h); background: #000; border-top: 1px solid #222; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; z-index: 5000; flex-shrink: 0; }
+    .bottom-bar {
+        height: var(--footer-h);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 0 15px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 5000;
+        flex-shrink: 0;
+    }
     .bottom-bar .d-flex { gap: 6px !important; }
     
-    .btn-action { height: 42px; border-radius: 0; font-weight: 900; border: none; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s, background-color 0.2s; font-size: 0.75rem; box-shadow: none; }
+    .btn-action {
+        height: 42px;
+        border-radius: 0;
+        font-weight: 900;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s, background-color 0.2s;
+        font-size: 0.75rem;
+        box-shadow: none;
+    }
     .btn-sq { width: 42px; font-size: 1.1rem; }
     .btn-text { padding: 0 20px; text-transform: uppercase; gap: 8px; }
     
-    .bg-gray { background: #222; color: #fff; border: 1px solid #333; }
-    .bg-primary { background: var(--primary); color: #000; border: 1px solid var(--primary); }
-    .bg-danger-vip { background: rgba(255, 71, 87, 0.15); color: #ff4757; border: 1px solid #ff4757; }
-    .bg-gradient-vip { background: var(--primary); color: #000; border: 1px solid var(--primary); }
+    .bg-gray { background: #f3f4f6; color: #111827; border: 1px solid var(--border); }
+    .bg-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .bg-danger-vip { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .bg-gradient-vip { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
 
-    #loadOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #loadOverlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
     
     .note-badge {
         position: absolute;
         bottom: 8px;
         left: 8px;
-        background: #3b82f6; 
+        background: #2563eb; 
         color: #fff;
         border-radius: 0;
         width: 24px;
@@ -241,7 +374,7 @@
         justify-content: center;
         font-size: 11px;
         z-index: 10;
-        border: 1px solid #000;
+        border: 1px solid var(--surface);
         box-shadow: none;
     }
 </style>
@@ -249,13 +382,13 @@
 <body>
 
     <div id="loadOverlay"><div class="spinner-border text-success mb-2"></div><div style="font-weight: 900; color: var(--primary); font-size: 0.7rem; letter-spacing: 2px;">Chonanhnhanh.vn</div></div>
-    <div id="errorNotificationBox" style="display: none; position: fixed; inset: 0; background: #050a14; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
+    <div id="errorNotificationBox" style="display: none; position: fixed; inset: 0; background: #f3f5f8; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
         <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
-        <h3 class="fw-bold text-white mb-2">ĐÃ CÓ LỖI XẢY RA</h3>
+        <h3 class="fw-bold text-dark mb-2">ĐÃ CÓ LỖI XẢY RA</h3>
         <p id="errorMessageText" class="text-secondary small mb-4" style="max-width: 400px; line-height: 1.6;">
             Không thể tải dữ liệu album. Vui lòng kiểm tra lại đường dẫn hoặc thử tải lại trang.
         </p>
-        <button class="btn fw-900 px-4 py-2 text-black text-uppercase" style="background: var(--primary); border: none; border-radius: 0; box-shadow: none;" onclick="location.reload()">Tải Lại Trang</button>
+        <button class="btn fw-900 px-4 py-2 text-white text-uppercase" style="background: var(--primary); border: none; border-radius: 0; box-shadow: none;" onclick="location.reload()">Tải Lại Trang</button>
     </div>
     <nav class="navbar">
         <div class="header-left">
@@ -264,7 +397,7 @@
         </div>
         <div class="d-flex gap-2">
             <button id="btnGrid" style="background:transparent; border:none; color:var(--primary); font-weight:900; font-size:0.75rem;" onclick="setView('grid')">LƯỚI</button>
-            <button id="btnViewer" style="background:transparent; border:none; color:#666; font-weight:900; font-size:0.75rem;" onclick="setView('viewer')">CHI TIẾT</button>
+            <button id="btnViewer" style="background:transparent; border:none; color:#9ca3af; font-weight:900; font-size:0.75rem;" onclick="setView('viewer')">CHI TIẾT</button>
         </div>
     </nav>
 
@@ -284,10 +417,10 @@
             <div class="strip-luxury" id="strip"></div>
         </div>
     </div>
-    <div id="commentBoxContainer" style="background: #050a14; padding: 8px 15px; border-top: 1px solid #222; display: none; z-index: 4800;">
+    <div id="commentBoxContainer" style="background: #ffffff; padding: 8px 15px; border-top: 1px solid #dfe4ec; display: none; z-index: 4800;">
         <div class="input-group input-group-sm">
-            <input type="text" id="photoCommentInput" class="form-control bg-dark text-white border-secondary" style="border-radius: 0;" placeholder="Nhập ghi chú cho ảnh này...">
-            <button class="btn btn-outline-light fw-bold" style="border-radius: 0;" type="button" onclick="saveCurrentComment()">Lưu ghi chú</button>
+            <input type="text" id="photoCommentInput" class="form-control bg-light text-dark border-secondary" style="border-radius: 0;" placeholder="Nhập ghi chú cho ảnh này...">
+            <button class="btn btn-dark fw-bold" style="border-radius: 0;" type="button" onclick="saveCurrentComment()">Lưu ghi chú</button>
         </div>
     </div>
     <div class="bottom-bar">
@@ -337,11 +470,11 @@
             gridEl.style.display = 'none';
             viewerEl.style.display = 'none';
 
-            document.getElementById('btnGrid').style.color = (v === 'grid') ? 'var(--primary)' : '#666';
-            document.getElementById('btnViewer').style.color = (v === 'viewer') ? 'var(--primary)' : '#666';
+            document.getElementById('btnGrid').style.color = (v === 'grid') ? 'var(--primary)' : '#9ca3af';
+            document.getElementById('btnViewer').style.color = (v === 'viewer') ? 'var(--primary)' : '#9ca3af';
 
             if(v === 'grid') {
-                gridEl.style.display = 'grid';
+                gridEl.style.display = 'flex';
                 syncGridUI();
             } else if(v === 'viewer') {
                 viewerEl.style.display = 'flex';
@@ -354,6 +487,11 @@
         const pCurrent = photos[cur];
         if(pCurrent) document.getElementById('displayFileName').innerText = pCurrent.name || "UNNAMED";
         
+        const colHeights = [];
+        const gridEl = document.getElementById('photoGrid');
+        const cols = gridEl ? Array.from(gridEl.querySelectorAll('.grid-col')) : [];
+        cols.forEach((_, idx) => { colHeights[idx] = 0; });
+
         photos.forEach((p, i) => {
             const el = document.getElementById(`item-${i}`); if(!el) return;
             const isSel = selectedIds.includes(p.id);
@@ -372,7 +510,22 @@
             } else if(noteIcon) {
                 noteIcon.remove();
             }
-            el.style.display = (isFiltering && !isSel) ? 'none' : 'block';
+
+            const shouldShow = !(isFiltering && !isSel);
+            el.style.display = shouldShow ? 'block' : 'none';
+
+            if (shouldShow && cols.length > 0) {
+                let minIdx = 0;
+                for (let c = 1; c < colHeights.length; c++) {
+                    if (colHeights[c] < colHeights[minIdx]) minIdx = c;
+                }
+                cols[minIdx].appendChild(el);
+                const imgEl = el.querySelector('img');
+                const ratio = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight)
+                    ? (imgEl.naturalHeight / imgEl.naturalWidth)
+                    : 1.15;
+                colHeights[minIdx] += ratio + 0.04;
+            }
         });
         updateInfo();
     }
@@ -437,7 +590,7 @@
             };
             th.appendChild(thumbImg);
             if(isSelThumb) {
-                th.insertAdjacentHTML('beforeend', `<div class="vip-dot" style="width:16px; height:16px; font-size:8px; top:2px; right:2px; background:var(--primary); color:#000;"><i class="fas fa-heart" style="font-size:7px;"></i></div>`);
+                th.insertAdjacentHTML('beforeend', `<div class="vip-dot" style="width:16px; height:16px; font-size:8px; top:2px; right:2px; background:var(--primary); color:#fff;"><i class="fas fa-heart" style="font-size:7px;"></i></div>`);
             }
             
             if(hasNote) {
@@ -452,10 +605,25 @@
         if(activeTh) setTimeout(() => activeTh.scrollIntoView({behavior:'smooth', inline:'center'}), 50);
         updateInfo();
     }
+        function getGridColCount() {
+            if (window.innerWidth >= 1200) return 5;
+            if (window.innerWidth >= 768) return 4;
+            return 2;
+        }
+
         function initGrid() {
             const grid = document.getElementById('photoGrid'); 
             if (!grid) return;
             grid.innerHTML = '';
+
+            const colCount = getGridColCount();
+            const cols = [];
+            for (let c = 0; c < colCount; c++) {
+                const colDiv = document.createElement('div');
+                colDiv.className = 'grid-col';
+                cols.push(colDiv);
+                grid.appendChild(colDiv);
+            }
             
             photos.forEach((p, i) => {
                 const item = document.createElement('div');
@@ -470,13 +638,27 @@
                         <i class="fas fa-heart"></i>
                     </div>
                 `;
+
+                const imgEl = item.querySelector('img');
+                if (imgEl) {
+                    imgEl.addEventListener('load', () => {
+                        clearTimeout(window._rebalanceTimer);
+                        window._rebalanceTimer = setTimeout(() => syncGridUI(), 80);
+                    }, { once: true });
+                }
                 
                 item.onclick = () => { cur = i; syncGridUI(); };
                 item.ondblclick = () => { cur = i; setView('viewer'); };
-                grid.appendChild(item);
+                cols[i % colCount].appendChild(item);
             });
             syncGridUI();
         }
+
+        window.addEventListener('resize', () => {
+            if (currentView === 'grid' && photos.length > 0) {
+                initGrid();
+            }
+        });
         
         function quickToggleSel(photoId) {
             const p = photos.find(x => x.id === photoId);
@@ -591,7 +773,7 @@
             if (!t) {
                 t = document.createElement('div');
                 t.id = 'toastNotice';
-                t.style.cssText = 'position:fixed; top:110px; right:30px; background:var(--primary); color:#000; padding:10px 25px; border-radius:0; z-index:10000; font-weight:900; display:none; border:1px solid #000;';
+                t.style.cssText = 'position:fixed; top:110px; right:30px; background:var(--primary); color:#fff; padding:10px 25px; border-radius:0; z-index:10000; font-weight:900; display:none; border:1px solid #fff;';
                 document.body.appendChild(t);
             }
             t.innerText = msg;
@@ -808,14 +990,14 @@ init();
     </script>
     <div class="modal fade" id="viewNoteModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="background: #0a0f1e; border: 1px solid var(--primary); border-radius: 0; box-shadow: none;">
+            <div class="modal-content" style="background: #ffffff; border: 1px solid var(--primary); border-radius: 0; box-shadow: none;">
                 <div class="modal-header border-0">
                     <h5 class="modal-title text-primary fw-900" style="font-size: 0.95rem;">GHI CHÚ CỦA ẢNH</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4 text-center">
                     <img id="modalNoteImg" src="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 0; border: 1px solid var(--primary); margin-bottom: 15px;">
-                    <div id="modalNoteContent" style="background: #050a14; padding: 15px; border-radius: 0; color: #fff; font-size: 0.9rem; min-height: 60px; text-align: left; border-left: 3px solid var(--primary); word-break: break-word;">
+                    <div id="modalNoteContent" style="background: #f3f5f8; padding: 15px; border-radius: 0; color: #111827; font-size: 0.9rem; min-height: 60px; text-align: left; border-left: 3px solid var(--primary); word-break: break-word;">
                         Đang tải...
                     </div>
                 </div>
@@ -823,18 +1005,18 @@ init();
         </div>
     </div>
     <!-- MÀN HÌNH CHÀO MỪNG LẤY TỪ ẢNH DRIVE -->
-<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: #050a14; display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
-    <!-- Ảnh nền mờ phía sau -->
-    <div id="coverBgBlur" style="position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(25px) brightness(0.4); transform: scale(1.1); z-index: 1;"></div>
+<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: #f3f5f8; display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
+    <!-- Ảnh nền mờ sáng phía sau -->
+    <div id="coverBgBlur" style="position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(25px) brightness(1.05); opacity: 0.35; transform: scale(1.1); z-index: 1;"></div>
     
     <!-- Nội dung chính ở giữa -->
     <div style="position: relative; z-index: 2; text-align: center; max-width: 600px; padding: 20px; display: flex; flex-direction: column; align-items: center;">
-        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 0; border: 1px solid rgba(255,255,255,0.2); object-fit: contain; margin-bottom: 25px;">
-        <h2 id="coverAlbumTitle" style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.8rem; color: #fff; text-transform: uppercase; margin-bottom: 25px;">Tên Album</h2>
-        <button onclick="dismissWelcomeCover()" style="background: #fff; color: #000; border: none; padding: 14px 40px; border-radius: 0; font-weight: 900; font-size: 1rem; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
+        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 0; border: 1px solid #dfe4ec; object-fit: contain; margin-bottom: 25px; background: #ffffff;">
+        <h2 id="coverAlbumTitle" style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.8rem; color: #111827; text-transform: uppercase; margin-bottom: 25px;">Tên Album</h2>
+        <button onclick="dismissWelcomeCover()" style="background: #00b88a; color: #ffffff; border: none; padding: 14px 40px; border-radius: 0; font-weight: 900; font-size: 1rem; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
             Xem album
         </button>
-        <div id="coverStudioName" style="margin-top: 20px; font-size: 0.8rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">STUDIO NAME</div>
+        <div id="coverStudioName" style="margin-top: 20px; font-size: 0.8rem; color: #4b5563; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">STUDIO NAME</div>
     </div>
 </div>
 </body>
