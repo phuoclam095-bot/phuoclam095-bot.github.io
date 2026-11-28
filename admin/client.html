@@ -25,50 +25,50 @@
 
     .content-area { flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; }
     
-    /* Bố cục lưới tự cân đối (Masonry/Columns), 2 cột to rộng trên điện thoại, ảnh đứng ra đứng, ngang ra ngang */
+    /* Dạng lưới cuộn ngang (2 hàng lớn trên điện thoại), ảnh đứng ra đứng, ngang ra ngang */
     #photoGrid {
         height: 100%;
-        overflow-y: auto;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
         padding: 12px;
-        column-count: 2;
-        column-gap: 12px;
-        padding-bottom: 100px;
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        grid-auto-columns: minmax(175px, 46vw);
+        gap: 12px;
+        align-items: center;
+        align-content: center;
         -webkit-overflow-scrolling: touch;
     }
     @media (min-width: 768px) {
         #photoGrid {
-            column-count: 4;
-            column-gap: 16px;
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            grid-auto-columns: minmax(240px, 24vw);
+            gap: 16px;
             padding: 16px;
-            padding-bottom: 100px;
-        }
-    }
-    @media (min-width: 1200px) {
-        #photoGrid {
-            column-count: 5;
         }
     }
 
-    /* Giao diện UI phẳng, ảnh lớn, tự bố trí theo tỷ lệ gốc từng ảnh */
+    /* Giao diện UI phẳng, ảnh lớn, giữ tỷ lệ gốc của từng ảnh (đứng ra đứng, ngang ra ngang) */
     .grid-item {
         position: relative;
-        break-inside: avoid;
-        -webkit-column-break-inside: avoid;
-        margin-bottom: 12px;
         border-radius: 0;
         overflow: hidden;
         background: #0b1324;
         border: 1px solid #1e293b;
         box-shadow: none;
         transition: border-color 0.2s, opacity 0.2s;
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
-    }
-    @media (min-width: 768px) {
-        .grid-item { margin-bottom: 16px; }
+        height: 100%;
     }
     .grid-item img {
-        width: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
         height: auto;
         object-fit: contain;
         display: block;
@@ -339,7 +339,7 @@
             document.getElementById('btnViewer').style.color = (v === 'viewer') ? 'var(--primary)' : '#666';
 
             if(v === 'grid') {
-                gridEl.style.display = 'block';
+                gridEl.style.display = 'grid';
                 syncGridUI();
             } else if(v === 'viewer') {
                 viewerEl.style.display = 'flex';
@@ -370,7 +370,7 @@
             } else if(noteIcon) {
                 noteIcon.remove();
             }
-            el.style.display = (isFiltering && !isSel) ? 'none' : 'block';
+            el.style.display = (isFiltering && !isSel) ? 'none' : 'flex';
         });
         updateInfo();
     }
