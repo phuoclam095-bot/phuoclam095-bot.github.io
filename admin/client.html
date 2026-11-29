@@ -229,7 +229,14 @@
         object-fit: contain;
         display: block; 
         margin: auto; 
+        transform-origin: center center;
+        transition: transform 0.2s ease;
+        cursor: zoom-in;
         -webkit-touch-callout: none; 
+    }
+    #mainImg.zoomed {
+        transform: scale(1.85);
+        cursor: zoom-out;
     }
 
     #viewerHeartBtn {
@@ -438,7 +445,7 @@
                 <div id="viewerHeartBtn" onclick="togSel()"><i class="fas fa-heart"></i></div>
                 
                 <div class="stage-inner">
-                    <img id="mainImg" src="">
+                    <img id="mainImg" src="" ondblclick="toggleMainZoom(event)">
                     <div id="clientWatermarkContainer"></div>
                 </div>
             </div>
@@ -488,9 +495,21 @@
             
             return `https://lh3.googleusercontent.com/d/${cleanId}=s1200`;
         }
+
+        function toggleMainZoom(e) {
+            const img = document.getElementById('mainImg');
+            if (!img) return;
+            if (e) {
+                const rect = img.getBoundingClientRect();
+                const ox = ((e.clientX - rect.left) / rect.width) * 100;
+                const oy = ((e.clientY - rect.top) / rect.height) * 100;
+                img.style.transformOrigin = `${ox}% ${oy}%`;
+            }
+            img.classList.toggle('zoomed');
+        }
         
 
-        function setView(v) {
+        function setView(v, autoZoom = false) {
             currentView = v;
             const gridEl = document.getElementById('photoGrid');
             const viewerEl = document.getElementById('photoViewer');
@@ -506,7 +525,7 @@
                 syncGridUI();
             } else if(v === 'viewer') {
                 viewerEl.style.display = 'flex';
-                showViewer();
+                showViewer(autoZoom);
             }
         }
         
@@ -557,7 +576,7 @@
         });
         updateInfo();
     }
-      function showViewer() {
+      function showViewer(autoZoom = false) {
         const p = photos[cur]; 
         if(!p) return;
         
@@ -577,6 +596,8 @@
     
         const mainImg = document.getElementById('mainImg');
         if(mainImg) {
+            mainImg.classList.remove('zoomed');
+            mainImg.style.transformOrigin = 'center center';
             const targetUrl = getLink(p.id, 's800');
             if (imageCache[targetUrl]) {
                 mainImg.src = targetUrl;
@@ -589,6 +610,9 @@
             mainImg.onerror = function() {
                 this.src = `https://lh3.googleusercontent.com/d/${p.id}=s400`;
             };
+            if (autoZoom) {
+                setTimeout(() => mainImg.classList.add('zoomed'), 60);
+            }
         }
         [cur + 1, cur + 2, cur - 1].forEach(index => {
             if (photos[index]) {
@@ -675,8 +699,19 @@
                     }, { once: true });
                 }
                 
-                item.onclick = () => { cur = i; syncGridUI(); };
-                item.ondblclick = () => { cur = i; setView('viewer'); };
+                let lastTapTime = 0;
+                item.onclick = (e) => {
+                    const now = Date.now();
+                    cur = i;
+                    syncGridUI();
+                    if (now - lastTapTime < 320) {
+                        lastTapTime = 0;
+                        setView('viewer', true);
+                    } else {
+                        lastTapTime = now;
+                    }
+                };
+                item.ondblclick = () => { cur = i; setView('viewer', true); };
                 cols[i % colCount].appendChild(item);
             });
             syncGridUI();
@@ -1047,7 +1082,7 @@ init();
     
     <!-- Nội dung chính ở giữa -->
     <div style="position: relative; z-index: 2; text-align: center; max-width: 600px; padding: 20px; display: flex; flex-direction: column; align-items: center;">
-        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 28px; border: 2px solid #b08d57; object-fit: contain; margin-bottom: 24px; background: #ffffff; box-shadow: 0 12px 30px rgba(28, 25, 23, 0.16);">
+        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 32px; border: 4px solid #b08d57; object-fit: contain; margin-bottom: 24px; background: #ffffff; box-shadow: 0 12px 30px rgba(28, 25, 23, 0.16);">
         <h2 id="coverAlbumTitle" style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 2rem; letter-spacing: 1px; color: #1c1917; text-transform: uppercase; margin-bottom: 22px; text-shadow: 0 1px 12px rgba(255,255,255,0.85);">Tên Album</h2>
         <button onclick="dismissWelcomeCover()" style="background: #1c1917; color: #f5efe6; border: 1px solid #b08d57; padding: 12px 36px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
             Xem album
