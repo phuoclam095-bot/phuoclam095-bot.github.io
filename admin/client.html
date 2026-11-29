@@ -372,8 +372,8 @@
     .bg-primary { background: #1c1917; color: #ffffff; border: 1px solid #1c1917; }
     .bg-danger-vip { background: #ffffff; color: #b91c1c; border: 1px solid var(--border); }
     .bg-gradient-vip {
-        background: #1c1917;
-        color: #f5efe6;
+        background: #efe6d5;
+        color: #1c1917;
         border: 1px solid #b08d57;
     }
 
@@ -1031,18 +1031,18 @@ init();
         </div>
     </div>
     <!-- MÀN HÌNH CHÀO MỪNG LẤY TỪ ẢNH DRIVE -->
-<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: rgba(250, 248, 245, 0.85); display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
-    <!-- Ảnh nền blur mờ rõ nét phía sau -->
-    <div id="coverBgBlur" style="position: absolute; inset: -28px; background-size: cover; background-position: center; filter: blur(28px) saturate(1.15) brightness(0.95); opacity: 0.72; transform: scale(1.12); z-index: 1;"></div>
+<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: rgba(250, 248, 245, 0.72); display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
+    <!-- Ảnh nền blur ảnh bìa phía sau -->
+    <div id="coverBgBlur" style="position: absolute; inset: -32px; background-size: cover; background-position: center; filter: blur(32px) saturate(1.22) brightness(0.92); opacity: 0.88; transform: scale(1.14); z-index: 1;"></div>
     
     <!-- Nội dung chính ở giữa -->
     <div style="position: relative; z-index: 2; text-align: center; max-width: 600px; padding: 20px; display: flex; flex-direction: column; align-items: center;">
-        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 28px; border: 2px solid #b08d57; object-fit: contain; margin-bottom: 24px; background: #ffffff; box-shadow: 0 12px 30px rgba(28, 25, 23, 0.14);">
+        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 28px; border: 2px solid #b08d57; object-fit: contain; margin-bottom: 24px; background: #ffffff; box-shadow: 0 12px 30px rgba(28, 25, 23, 0.16);">
         <h2 id="coverAlbumTitle" style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 2rem; letter-spacing: 1px; color: #1c1917; text-transform: uppercase; margin-bottom: 22px;">Tên Album</h2>
         <button onclick="dismissWelcomeCover()" style="background: #1c1917; color: #f5efe6; border: 1px solid #b08d57; padding: 12px 36px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
             Xem album
         </button>
-        <div id="coverStudioName" style="margin-top: 18px; font-size: 0.72rem; color: #57534e; font-weight: 700; text-transform: uppercase; letter-spacing: 2.2px;">STUDIO NAME</div>
+        <div id="coverStudioName" style="margin-top: 18px; font-size: 0.72rem; color: #44403c; font-weight: 700; text-transform: uppercase; letter-spacing: 2.2px;">STUDIO NAME</div>
     </div>
 </div>
 </body>
