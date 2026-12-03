@@ -6,7 +6,7 @@
   <title>Timemark Watermark Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-app: #090d16;
@@ -29,7 +29,7 @@
     }
 
     body {
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Be Vietnam Pro', 'Noto Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-app);
       color: var(--text);
       min-height: 100vh;
@@ -117,7 +117,7 @@
 
     .main-layout {
       display: grid;
-      grid-template-columns: 1fr 380px;
+      grid-template-columns: 1fr 390px;
       flex: 1;
       min-height: calc(100vh - 57px);
     }
@@ -148,16 +148,17 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 4px;
-      overflow: hidden;
+      overflow: auto;
       background: #000000;
     }
 
     canvas {
       display: block;
-      max-width: 100%;
-      max-height: calc(100vh - 135px);
+      max-width: none;
+      max-height: none;
       width: auto;
       height: auto;
+      touch-action: none;
     }
 
     .stage-meta {
@@ -370,6 +371,8 @@
       <button type="button" class="btn-primary" id="btnUpload">Thêm ảnh</button>
       <button type="button" class="btn-ghost" id="btnNow">Giờ hiện tại</button>
       <button type="button" class="btn-ghost" id="btnSaveLocal">Lưu thông số</button>
+      <button type="button" class="btn-ghost" id="btnExportConfig">Xuất cấu hình</button>
+      <button type="button" class="btn-ghost" id="btnImportConfig">Nhập cấu hình</button>
       <button type="button" class="btn-ghost" id="btnClearLocal">Xóa lưu</button>
       <button type="button" class="btn-accent" id="btnDownload">Tải ảnh về</button>
     </div>
@@ -382,42 +385,43 @@
       </div>
       <div class="stage-meta">
         <span class="resolution-pill" id="resolutionBadge">1920 × 2560 px</span>
-        <span>Kéo thả ảnh vào khung hoặc bấm "Thêm ảnh" (tự đổi mã định danh khi thêm ảnh mới)</span>
+        <div style="display: inline-flex; align-items: center; gap: 6px;">
+          <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 12px;" id="btnZoomOut" title="Thu nhỏ">−</button>
+          <span class="resolution-pill" id="zoomBadge">100%</span>
+          <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 12px;" id="btnZoomIn" title="Phóng to">+</button>
+          <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 12px;" id="btnZoomReset" title="Đặt lại zoom">100%</button>
+        </div>
+        <span>Kéo thả ảnh hoặc nắm kéo trực tiếp trên layer (4 góc, trái/phải, trên/dưới, tâm)</span>
       </div>
     </section>
 
     <aside class="controls-sidebar">
       <div class="card">
-        <div class="card-header">1. Thời gian & Ngày tháng</div>
+        <div class="card-header">1. Thời gian &amp; Địa điểm</div>
         <div class="row-2">
           <div class="field">
-            <label for="timeInput">Giờ hiển thị</label>
-            <input type="text" id="timeInput" value="12:37" maxlength="10" />
+            <label for="timeInput">Giờ (HH:MM)</label>
+            <input type="text" id="timeInput" value="12:37" />
           </div>
           <div class="field">
             <label for="dateInput">Ngày tháng</label>
             <input type="text" id="dateInput" value="03/12/2026" />
           </div>
         </div>
+
         <div class="field">
-          <label for="calendarInput">Chọn nhanh từ lịch (dd/mm/yyyy)</label>
+          <label for="calendarInput">Chọn nhanh trên lịch</label>
           <input type="date" id="calendarInput" value="2026-12-03" />
         </div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <span>2. Địa điểm</span>
-          <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 11px;" id="btnGPS">GPS</button>
-        </div>
         <div class="field">
-          <label for="locationInput">Địa chỉ hiển thị</label>
+          <label for="locationInput">Địa chỉ / Vị trí</label>
           <input type="text" id="locationInput" value="Trần Thanh Viết, P. Bạc Liêu, Cà Mau" />
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">3. Mã ảnh & Thương hiệu</div>
+        <div class="card-header">3. Mã ảnh &amp; Thương hiệu</div>
         <div class="row-2">
           <div class="field">
             <label for="codeLabelInput">Nhãn mã</label>
@@ -447,111 +451,154 @@
           <label for="sideLabelInput">Chữ dọc cạnh phải</label>
           <input type="text" id="sideLabelInput" value="Timemark Verified" />
         </div>
-
-        <div class="switch-row">
-          <span>Hiện dòng Mã ảnh góc trái</span>
-          <input type="checkbox" id="toggleCode" checked />
-        </div>
-        <div class="switch-row">
-          <span>Hiện logo góc dưới phải</span>
-          <input type="checkbox" id="toggleBrand" checked />
-        </div>
-        <div class="switch-row">
-          <span>Hiện chữ dọc cạnh phải</span>
-          <input type="checkbox" id="toggleSide" checked />
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">4. Dấu gạch ngang (Layer riêng)</div>
-        <div class="switch-row">
-          <span>Hiện dấu gạch ngang trên mã ảnh</span>
-          <input type="checkbox" id="toggleDivider" checked />
-        </div>
-        <div class="field">
-          <label for="dividerLengthSlider">Chiều dài gạch ngang: <strong id="dividerLengthVal">100%</strong></label>
-          <input type="range" id="dividerLengthSlider" min="40" max="180" value="100" />
-        </div>
-        <div class="field">
-          <label for="dividerThicknessSlider">Độ dày gạch ngang: <strong id="dividerThicknessVal">100%</strong></label>
-          <input type="range" id="dividerThicknessSlider" min="50" max="300" value="100" />
-        </div>
-        <div class="field">
-          <label for="dividerOpacitySlider">Độ rõ / đậm gạch ngang: <strong id="dividerOpacityVal">100%</strong></label>
-          <input type="range" id="dividerOpacitySlider" min="20" max="200" value="100" />
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">5. Kích thước & Màu sắc</div>
-        <div class="field">
-          <label for="scaleSlider">Tỷ lệ dấu tổng: <strong id="scaleLabel">100%</strong></label>
-          <input type="range" id="scaleSlider" min="60" max="150" value="100" />
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="timeColorInput">Màu chữ giờ</label>
-            <input type="color" id="timeColorInput" value="#09205e" />
-          </div>
-          <div class="field">
-            <label for="barColorInput">Màu thanh dọc</label>
-            <input type="color" id="barColorInput" value="#f5b000" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="formatSelect">Định dạng tải ảnh</label>
-          <select id="formatSelect">
-            <option value="image/jpeg">JPG (Chất lượng cao 96%)</option>
-            <option value="image/png">PNG (Không nén)</option>
-          </select>
-        </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span>6. Tùy chỉnh riêng từng layer</span>
-          <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 11px;" id="btnResetLayers">Mặc định</button>
+          <span>4. Chỉnh riêng từng layer (Độc lập)</span>
+          <button type="button" class="btn-ghost" style="padding: 3px 8px; font-size: 11px;" id="btnResetLayers">Đặt lại layer</button>
         </div>
 
         <div class="field">
           <label for="layerSelect">Chọn layer cần chỉnh</label>
           <select id="layerSelect">
-            <option value="time">Giờ (Hộp số giờ)</option>
-            <option value="info">Ngày tháng & Địa chỉ</option>
-            <option value="code">Mã ảnh dưới</option>
-            <option value="side">Mã ảnh & Chữ dọc bên phải</option>
+            <option value="time">Layer 1: Chữ giờ (12:37)</option>
+            <option value="timeBox">Layer 2: Khung nền hộp giờ</option>
+            <option value="date">Layer 3: Ngày tháng</option>
+            <option value="location">Layer 4: Địa chỉ / Vị trí</option>
+            <option value="bar">Layer 5: Thanh dọc màu</option>
+            <option value="divider">Layer 6: Dấu gạch ngang</option>
+            <option value="code">Layer 7: Mã ảnh góc dưới</option>
+            <option value="codeShield">Layer 8: Khiên mã ảnh</option>
+            <option value="brand">Layer 9: Logo góc dưới phải</option>
+            <option value="sideCode">Layer 10: Mã ảnh dọc cạnh phải</option>
+            <option value="sideVerified">Layer 11: Chữ Timemark Verified dọc</option>
+            <option value="sideShield">Layer 12: Khiên chữ dọc</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="layerStyleSelect">Kiểu hiển thị layer</label>
+          <label for="layerFontSelect">Font chữ layer (Chữ "a" có dấu móc)</label>
+          <select id="layerFontSelect">
+            <option value="auto">Tự động chuẩn ảnh gốc (Be Vietnam Pro / Oswald)</option>
+            <option value="Be Vietnam Pro">Be Vietnam Pro (Chuẩn Timemark - a có móc)</option>
+            <option value="Roboto">Roboto (Nét rõ - a có móc)</option>
+            <option value="Noto Sans">Noto Sans (Đầy đủ dấu - a có móc)</option>
+            <option value="Oswald">Oswald (Chữ số &amp; tiêu đề cao gọn)</option>
+            <option value="Arial">Arial / Sans-Serif hệ thống</option>
+          </select>
+        </div>
+
+        <div class="switch-row">
+          <span>Hiển thị layer đang chọn</span>
+          <input type="checkbox" id="layerVisibleCheck" checked />
+        </div>
+
+        <div class="switch-row">
+          <span>Hiện khung nắm kéo kiểu Photoshop</span>
+          <input type="checkbox" id="showTransformGuidesCheck" checked />
+        </div>
+
+        <div class="field">
+          <label for="layerStyleSelect">Kiểu mẫu nhanh cho layer</label>
           <select id="layerStyleSelect">
             <option value="standard">Chuẩn Timemark</option>
-            <option value="tall_slim">Cao & Thanh mảnh</option>
-            <option value="bold_wide">Đậm & Rộng nét</option>
+            <option value="tall_slim">Cao &amp; Thanh mảnh</option>
+            <option value="bold_wide">Đậm &amp; Rộng nét</option>
             <option value="subtle">Nhẹ / Mờ tinh tế</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="layerSizeSlider">Kích thước layer: <strong id="layerSizeVal">100%</strong></label>
-          <input type="range" id="layerSizeSlider" min="60" max="150" value="100" />
+          <label for="layerSizeSlider">Kích thước: <strong id="layerSizeVal">100%</strong></label>
+          <input type="range" id="layerSizeSlider" min="30" max="220" value="100" />
         </div>
 
         <div class="field">
-          <label for="layerWeightSlider">Độ dày / Đậm nét: <strong id="layerWeightVal">600</strong></label>
+          <label for="layerWeightSlider">Độ đậm / Độ dày nét: <strong id="layerWeightVal">600</strong></label>
           <input type="range" id="layerWeightSlider" min="300" max="700" step="100" value="600" />
         </div>
 
         <div class="field">
-          <label for="layerWidthSlider">Độ rộng ngang (Scale X): <strong id="layerWidthVal">92%</strong></label>
-          <input type="range" id="layerWidthSlider" min="70" max="125" value="92" />
+          <label for="layerWidthSlider">Co giãn ngang (Scale X): <strong id="layerWidthVal">92%</strong></label>
+          <input type="range" id="layerWidthSlider" min="40" max="220" value="92" />
+        </div>
+
+        <div class="field">
+          <label for="layerHeightSlider">Co giãn dọc (Scale Y): <strong id="layerHeightVal">115%</strong></label>
+          <input type="range" id="layerHeightSlider" min="40" max="220" value="115" />
+        </div>
+
+        <div class="field">
+          <label for="layerOffsetXSlider">Di chuyển trái / phải: <strong id="layerOffsetXVal">0</strong></label>
+          <input type="range" id="layerOffsetXSlider" min="-500" max="500" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="layerOffsetYSlider">Di chuyển lên / xuống: <strong id="layerOffsetYVal">0</strong></label>
+          <input type="range" id="layerOffsetYSlider" min="-500" max="500" value="0" />
+        </div>
+
+        <div class="field">
+          <label for="layerOpacitySlider">Độ rõ / mờ layer: <strong id="layerOpacityVal">100%</strong></label>
+          <input type="range" id="layerOpacitySlider" min="10" max="100" value="100" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">5. Màu sắc &amp; Xuất ảnh</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="timeColorInput">Màu chữ giờ (Giữa)</label>
+            <input type="color" id="timeColorInput" value="#09205e" />
+          </div>
+          <div class="field">
+            <label for="timeColorEndInput">Màu chữ giờ (Đậm cuối)</label>
+            <input type="color" id="timeColorEndInput" value="#030b24" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="timeBgColorInput">Màu nền hộp giờ</label>
+            <input type="color" id="timeBgColorInput" value="#ffffff" />
+          </div>
+          <div class="field">
+            <label for="timeRadiusSlider">Bo góc nền giờ: <strong id="timeRadiusVal">100%</strong></label>
+            <input type="range" id="timeRadiusSlider" min="0" max="250" value="100" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="barColorInput">Màu thanh dọc</label>
+            <input type="color" id="barColorInput" value="#f5b000" />
+          </div>
+          <div class="field">
+            <label for="formatSelect">Định dạng tải ảnh</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (Chất lượng cao 96%)</option>
+              <option value="image/png">PNG (Không nén)</option>
+            </select>
+          </div>
         </div>
       </div>
     </aside>
   </main>
 
   <div class="toast" id="toastBox"></div>
+
+  <div class="save-modal" id="configModal">
+    <div class="save-modal-box">
+      <div class="card-header">
+        <span id="configModalTitle">Cấu hình thông số (JSON)</span>
+        <button type="button" class="btn-ghost" style="padding: 4px 10px; font-size: 12px;" id="btnCloseConfigModal">Đóng</button>
+      </div>
+      <textarea id="configJsonTextarea" rows="10" style="width: 100%; background: #0b111e; color: #f8fafc; border: 1px solid #27354f; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; resize: vertical;"></textarea>
+      <div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
+        <button type="button" class="btn-ghost" id="btnCopyConfigJson">Sao chép JSON</button>
+        <button type="button" class="btn-primary" id="btnApplyConfigJson" style="display: none;">Áp dụng cấu hình</button>
+      </div>
+    </div>
+  </div>
 
   <div class="save-modal" id="saveModal">
     <div class="save-modal-box">
@@ -568,7 +615,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'timemark_watermark_studio_settings_v1';
+      const STORAGE_KEY = 'timemark_watermark_studio_settings_v8';
 
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
@@ -578,12 +625,17 @@
       const btnUpload = document.getElementById('btnUpload');
       const btnNow = document.getElementById('btnNow');
       const btnSaveLocal = document.getElementById('btnSaveLocal');
+      const btnExportConfig = document.getElementById('btnExportConfig');
+      const btnImportConfig = document.getElementById('btnImportConfig');
       const btnClearLocal = document.getElementById('btnClearLocal');
       const btnDownload = document.getElementById('btnDownload');
-      const btnGPS = document.getElementById('btnGPS');
       const btnGenCode = document.getElementById('btnGenCode');
       const dropStage = document.getElementById('dropStage');
       const resolutionBadge = document.getElementById('resolutionBadge');
+      const zoomBadge = document.getElementById('zoomBadge');
+      const btnZoomIn = document.getElementById('btnZoomIn');
+      const btnZoomOut = document.getElementById('btnZoomOut');
+      const btnZoomReset = document.getElementById('btnZoomReset');
       const toastBox = document.getElementById('toastBox');
 
       const timeInput = document.getElementById('timeInput');
@@ -596,25 +648,10 @@
       const brandSubInput = document.getElementById('brandSubInput');
       const sideLabelInput = document.getElementById('sideLabelInput');
 
-      const toggleCode = document.getElementById('toggleCode');
-      const toggleBrand = document.getElementById('toggleBrand');
-      const toggleSide = document.getElementById('toggleSide');
-
-      const toggleDivider = document.getElementById('toggleDivider');
-      const dividerLengthSlider = document.getElementById('dividerLengthSlider');
-      const dividerLengthVal = document.getElementById('dividerLengthVal');
-      const dividerThicknessSlider = document.getElementById('dividerThicknessSlider');
-      const dividerThicknessVal = document.getElementById('dividerThicknessVal');
-      const dividerOpacitySlider = document.getElementById('dividerOpacitySlider');
-      const dividerOpacityVal = document.getElementById('dividerOpacityVal');
-
-      const scaleSlider = document.getElementById('scaleSlider');
-      const scaleLabel = document.getElementById('scaleLabel');
-      const timeColorInput = document.getElementById('timeColorInput');
-      const barColorInput = document.getElementById('barColorInput');
-      const formatSelect = document.getElementById('formatSelect');
-
       const layerSelect = document.getElementById('layerSelect');
+      const layerFontSelect = document.getElementById('layerFontSelect');
+      const layerVisibleCheck = document.getElementById('layerVisibleCheck');
+      const showTransformGuidesCheck = document.getElementById('showTransformGuidesCheck');
       const layerStyleSelect = document.getElementById('layerStyleSelect');
       const layerSizeSlider = document.getElementById('layerSizeSlider');
       const layerSizeVal = document.getElementById('layerSizeVal');
@@ -622,98 +659,198 @@
       const layerWeightVal = document.getElementById('layerWeightVal');
       const layerWidthSlider = document.getElementById('layerWidthSlider');
       const layerWidthVal = document.getElementById('layerWidthVal');
+      const layerHeightSlider = document.getElementById('layerHeightSlider');
+      const layerHeightVal = document.getElementById('layerHeightVal');
+      const layerOffsetXSlider = document.getElementById('layerOffsetXSlider');
+      const layerOffsetXVal = document.getElementById('layerOffsetXVal');
+      const layerOffsetYSlider = document.getElementById('layerOffsetYSlider');
+      const layerOffsetYVal = document.getElementById('layerOffsetYVal');
+      const layerOpacitySlider = document.getElementById('layerOpacitySlider');
+      const layerOpacityVal = document.getElementById('layerOpacityVal');
       const btnResetLayers = document.getElementById('btnResetLayers');
+
+      const timeColorInput = document.getElementById('timeColorInput');
+      const timeColorEndInput = document.getElementById('timeColorEndInput');
+      const timeBgColorInput = document.getElementById('timeBgColorInput');
+      const timeRadiusSlider = document.getElementById('timeRadiusSlider');
+      const timeRadiusVal = document.getElementById('timeRadiusVal');
+      const barColorInput = document.getElementById('barColorInput');
+      const formatSelect = document.getElementById('formatSelect');
+
+      const configModal = document.getElementById('configModal');
+      const configModalTitle = document.getElementById('configModalTitle');
+      const configJsonTextarea = document.getElementById('configJsonTextarea');
+      const btnCloseConfigModal = document.getElementById('btnCloseConfigModal');
+      const btnCopyConfigJson = document.getElementById('btnCopyConfigJson');
+      const btnApplyConfigJson = document.getElementById('btnApplyConfigJson');
 
       const saveModal = document.getElementById('saveModal');
       const saveModalPreview = document.getElementById('saveModalPreview');
       const btnCloseSaveModal = document.getElementById('btnCloseSaveModal');
 
       const defaultLayerConfigs = {
-        time: { style: 'standard', size: 100, weight: 600, width: 92 },
-        info: { style: 'standard', size: 100, weight: 500, width: 89 },
-        code: { style: 'standard', size: 100, weight: 500, width: 94 },
-        side: { style: 'standard', size: 100, weight: 500, width: 95 }
+        time: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 600, width: 92, height: 115, offsetX: 0, offsetY: 0, opacity: 100 },
+        timeBox: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 600, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 100 },
+        date: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 89, height: 112, offsetX: 0, offsetY: 0, opacity: 96 },
+        location: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 400, width: 89, height: 112, offsetX: 0, offsetY: 0, opacity: 96 },
+        bar: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 100 },
+        divider: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 400, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 45 },
+        code: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 94, height: 100, offsetX: 0, offsetY: 0, opacity: 66 },
+        codeShield: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 88 },
+        brand: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 600, width: 93, height: 106, offsetX: 0, offsetY: 0, opacity: 94 },
+        sideCode: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 95, height: 105, offsetX: 0, offsetY: 0, opacity: 86 },
+        sideVerified: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 95, height: 105, offsetX: 0, offsetY: 0, opacity: 86 },
+        sideShield: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 86 }
       };
 
-      const layerConfigs = {
-        time: { ...defaultLayerConfigs.time },
-        info: { ...defaultLayerConfigs.info },
-        code: { ...defaultLayerConfigs.code },
-        side: { ...defaultLayerConfigs.side }
-      };
+      const layerConfigs = {};
+      Object.keys(defaultLayerConfigs).forEach((k) => {
+        layerConfigs[k] = { ...defaultLayerConfigs[k] };
+      });
 
-      function syncDividerLabels() {
-        dividerLengthVal.textContent = `${dividerLengthSlider.value}%`;
-        dividerThicknessVal.textContent = `${dividerThicknessSlider.value}%`;
-        dividerOpacityVal.textContent = `${dividerOpacitySlider.value}%`;
+      function getLayerCfg(key) {
+        return { ...defaultLayerConfigs[key], ...(layerConfigs[key] || {}) };
+      }
+
+      function resolveFontFamily(cfg, fallbackFamily) {
+        const chosen = cfg && cfg.font ? cfg.font : 'auto';
+        if (!chosen || chosen === 'auto') {
+          return fallbackFamily;
+        }
+        if (chosen === 'Oswald') {
+          return '"Oswald", "Be Vietnam Pro", sans-serif';
+        }
+        if (chosen === 'Arial') {
+          return '"Be Vietnam Pro", "Noto Sans", Arial, sans-serif';
+        }
+        return `"${chosen}", "Be Vietnam Pro", "Noto Sans", sans-serif`;
       }
 
       function syncLayerControlsFromState() {
         const key = layerSelect.value;
-        const cfg = layerConfigs[key];
-        if (!cfg) return;
-        layerStyleSelect.value = cfg.style;
+        const cfg = getLayerCfg(key);
+        if (layerFontSelect) {
+          layerFontSelect.value = cfg.font || defaultLayerConfigs[key].font || 'auto';
+        }
+        layerVisibleCheck.checked = cfg.visible !== false;
+        layerStyleSelect.value = cfg.style || 'standard';
         layerSizeSlider.value = cfg.size;
         layerSizeVal.textContent = `${cfg.size}%`;
         layerWeightSlider.value = cfg.weight;
         layerWeightVal.textContent = `${cfg.weight}`;
         layerWidthSlider.value = cfg.width;
         layerWidthVal.textContent = `${cfg.width}%`;
+        layerHeightSlider.value = cfg.height;
+        layerHeightVal.textContent = `${cfg.height}%`;
+        layerOffsetXSlider.value = cfg.offsetX || 0;
+        layerOffsetXVal.textContent = `${cfg.offsetX || 0}`;
+        layerOffsetYSlider.value = cfg.offsetY || 0;
+        layerOffsetYVal.textContent = `${cfg.offsetY || 0}`;
+        layerOpacitySlider.value = cfg.opacity;
+        layerOpacityVal.textContent = `${cfg.opacity}%`;
       }
 
       function applyStylePresetToLayer(key, styleName) {
-        const cfg = layerConfigs[key];
-        if (!cfg) return;
+        const cfg = getLayerCfg(key);
         cfg.style = styleName;
         if (styleName === 'standard') {
+          const prevOffsetX = cfg.offsetX || 0;
+          const prevOffsetY = cfg.offsetY || 0;
+          const prevVisible = cfg.visible !== false;
+          const prevFont = cfg.font || defaultLayerConfigs[key].font || 'auto';
           Object.assign(cfg, defaultLayerConfigs[key]);
           cfg.style = 'standard';
+          cfg.font = prevFont;
+          cfg.offsetX = prevOffsetX;
+          cfg.offsetY = prevOffsetY;
+          cfg.visible = prevVisible;
         } else if (styleName === 'tall_slim') {
           cfg.size = 104;
           cfg.weight = 400;
           cfg.width = 84;
         } else if (styleName === 'bold_wide') {
-          cfg.size = 112;
+          cfg.size = 106;
           cfg.weight = 700;
-          cfg.width = 104;
+          cfg.width = 112;
         } else if (styleName === 'subtle') {
-          cfg.size = 94;
-          cfg.weight = 400;
-          cfg.width = 92;
+          cfg.opacity = 55;
         }
+        layerConfigs[key] = cfg;
+      }
+
+      function buildConfigObject() {
+        return {
+          version: 8,
+          time: timeInput.value,
+          date: dateInput.value,
+          calendar: calendarInput.value,
+          location: locationInput.value,
+          codeLabel: codeLabelInput.value,
+          codeValue: codeValueInput.value,
+          brandMain: brandMainInput.value,
+          brandSub: brandSubInput.value,
+          sideLabel: sideLabelInput.value,
+          timeColor: timeColorInput.value,
+          timeColorEnd: timeColorEndInput ? timeColorEndInput.value : '#030b24',
+          timeBgColor: timeBgColorInput ? timeBgColorInput.value : '#ffffff',
+          timeRadiusScale: timeRadiusSlider ? parseInt(timeRadiusSlider.value, 10) : 100,
+          barColor: barColorInput.value,
+          format: formatSelect.value,
+          selectedLayer: layerSelect.value,
+          showTransformGuides: showTransformGuidesCheck ? showTransformGuidesCheck.checked : true,
+          layerConfigs: layerConfigs
+        };
+      }
+
+      function applyConfigObject(data) {
+        if (!data || typeof data !== 'object') return false;
+
+        if (typeof data.time === 'string') timeInput.value = data.time;
+        if (typeof data.date === 'string') dateInput.value = data.date;
+        if (typeof data.calendar === 'string') calendarInput.value = data.calendar;
+        if (typeof data.location === 'string') locationInput.value = data.location;
+        if (typeof data.codeLabel === 'string') codeLabelInput.value = data.codeLabel;
+        if (typeof data.codeValue === 'string') codeValueInput.value = data.codeValue;
+        if (typeof data.brandMain === 'string') brandMainInput.value = data.brandMain;
+        if (typeof data.brandSub === 'string') brandSubInput.value = data.brandSub;
+        if (typeof data.sideLabel === 'string') sideLabelInput.value = data.sideLabel;
+
+        if (typeof data.timeColor === 'string') timeColorInput.value = data.timeColor;
+        if (typeof data.timeColorEnd === 'string' && timeColorEndInput) timeColorEndInput.value = data.timeColorEnd;
+        if (typeof data.timeBgColor === 'string' && timeBgColorInput) timeBgColorInput.value = data.timeBgColor;
+        if (typeof data.timeRadiusScale === 'number' && timeRadiusSlider) {
+          timeRadiusSlider.value = String(data.timeRadiusScale);
+          if (timeRadiusVal) timeRadiusVal.textContent = `${data.timeRadiusScale}%`;
+        }
+        if (typeof data.barColor === 'string') barColorInput.value = data.barColor;
+        if (typeof data.format === 'string') formatSelect.value = data.format;
+        if (typeof data.showTransformGuides === 'boolean' && showTransformGuidesCheck) {
+          showTransformGuidesCheck.checked = data.showTransformGuides;
+        }
+
+        if (data.layerConfigs && typeof data.layerConfigs === 'object') {
+          Object.keys(defaultLayerConfigs).forEach((k) => {
+            if (data.layerConfigs[k]) {
+              layerConfigs[k] = {
+                ...defaultLayerConfigs[k],
+                ...data.layerConfigs[k]
+              };
+            }
+          });
+        }
+        if (typeof data.selectedLayer === 'string' && layerConfigs[data.selectedLayer]) {
+          layerSelect.value = data.selectedLayer;
+        }
+
+        syncLayerControlsFromState();
+        return true;
       }
 
       function saveSettingsToLocal() {
         try {
-          const payload = {
-            time: timeInput.value,
-            date: dateInput.value,
-            calendar: calendarInput.value,
-            location: locationInput.value,
-            codeLabel: codeLabelInput.value,
-            codeValue: codeValueInput.value,
-            brandMain: brandMainInput.value,
-            brandSub: brandSubInput.value,
-            sideLabel: sideLabelInput.value,
-            toggleCode: toggleCode.checked,
-            toggleBrand: toggleBrand.checked,
-            toggleSide: toggleSide.checked,
-            divider: {
-              enabled: toggleDivider.checked,
-              length: parseInt(dividerLengthSlider.value, 10),
-              thickness: parseInt(dividerThicknessSlider.value, 10),
-              opacity: parseInt(dividerOpacitySlider.value, 10)
-            },
-            scale: parseInt(scaleSlider.value, 10),
-            timeColor: timeColorInput.value,
-            barColor: barColorInput.value,
-            format: formatSelect.value,
-            selectedLayer: layerSelect.value,
-            layerConfigs: layerConfigs
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(buildConfigObject()));
         } catch {
-          // Ignore storage quota or private mode errors
+          // Ignore storage quota errors
         }
       }
 
@@ -721,55 +858,7 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return false;
-          const data = JSON.parse(raw);
-          if (!data || typeof data !== 'object') return false;
-
-          if (typeof data.time === 'string') timeInput.value = data.time;
-          if (typeof data.date === 'string') dateInput.value = data.date;
-          if (typeof data.calendar === 'string') calendarInput.value = data.calendar;
-          if (typeof data.location === 'string') locationInput.value = data.location;
-          if (typeof data.codeLabel === 'string') codeLabelInput.value = data.codeLabel;
-          if (typeof data.codeValue === 'string') codeValueInput.value = data.codeValue;
-          if (typeof data.brandMain === 'string') brandMainInput.value = data.brandMain;
-          if (typeof data.brandSub === 'string') brandSubInput.value = data.brandSub;
-          if (typeof data.sideLabel === 'string') sideLabelInput.value = data.sideLabel;
-
-          if (typeof data.toggleCode === 'boolean') toggleCode.checked = data.toggleCode;
-          if (typeof data.toggleBrand === 'boolean') toggleBrand.checked = data.toggleBrand;
-          if (typeof data.toggleSide === 'boolean') toggleSide.checked = data.toggleSide;
-
-          if (data.divider && typeof data.divider === 'object') {
-            if (typeof data.divider.enabled === 'boolean') toggleDivider.checked = data.divider.enabled;
-            if (typeof data.divider.length === 'number') dividerLengthSlider.value = data.divider.length;
-            if (typeof data.divider.thickness === 'number') dividerThicknessSlider.value = data.divider.thickness;
-            if (typeof data.divider.opacity === 'number') dividerOpacitySlider.value = data.divider.opacity;
-          }
-
-          if (typeof data.scale === 'number') {
-            scaleSlider.value = data.scale;
-            scaleLabel.textContent = `${data.scale}%`;
-          }
-          if (typeof data.timeColor === 'string') timeColorInput.value = data.timeColor;
-          if (typeof data.barColor === 'string') barColorInput.value = data.barColor;
-          if (typeof data.format === 'string') formatSelect.value = data.format;
-
-          if (data.layerConfigs && typeof data.layerConfigs === 'object') {
-            Object.keys(defaultLayerConfigs).forEach((k) => {
-              if (data.layerConfigs[k]) {
-                layerConfigs[k] = {
-                  ...defaultLayerConfigs[k],
-                  ...data.layerConfigs[k]
-                };
-              }
-            });
-          }
-          if (typeof data.selectedLayer === 'string' && layerConfigs[data.selectedLayer]) {
-            layerSelect.value = data.selectedLayer;
-          }
-
-          syncDividerLabels();
-          syncLayerControlsFromState();
-          return true;
+          return applyConfigObject(JSON.parse(raw));
         } catch {
           return false;
         }
@@ -778,6 +867,14 @@
       let currentImage = null;
       let toastTimer = null;
       let activeBlobUrl = null;
+      let layerHitBoxes = [];
+      let dragSession = null;
+      let previewZoom = 1;
+
+      function isIOSDevice() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
 
       function showToast(message) {
         toastBox.textContent = message;
@@ -786,6 +883,27 @@
         toastTimer = setTimeout(() => {
           toastBox.classList.remove('show');
         }, 2400);
+      }
+
+      function applyPreviewZoom() {
+        if (!currentImage) return;
+        const W = currentImage.naturalWidth || currentImage.width || 1920;
+        const H = currentImage.naturalHeight || currentImage.height || 2560;
+        const maxStageW = Math.max(240, (dropStage ? dropStage.clientWidth : 800) - 48);
+        const maxStageH = Math.max(240, window.innerHeight - 170);
+        const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
+        const displayScale = Math.max(0.25, Math.min(4, fitScale * previewZoom));
+
+        canvas.style.width = `${Math.round(W * displayScale)}px`;
+        canvas.style.height = `${Math.round(H * displayScale)}px`;
+        if (zoomBadge) {
+          zoomBadge.textContent = `${Math.round(previewZoom * 100)}%`;
+        }
+      }
+
+      function setPreviewZoom(nextZoom) {
+        previewZoom = Math.max(0.5, Math.min(4, Number(nextZoom.toFixed(2))));
+        applyPreviewZoom();
       }
 
       function initDefaultBlackImage() {
@@ -849,54 +967,62 @@
         ctx.restore();
       }
 
-      function drawShieldCheck(cx, cy, size, strokeW, strokeColor) {
+      function drawShieldCheck(cx, cy, size, strokeW, strokeColor, scaleX = 1, scaleY = 1) {
         ctx.save();
         ctx.translate(cx, cy);
-        const w = size * 0.84;
-        const h = size;
+        ctx.scale(scaleX, scaleY);
+        const w = size * 0.78;
+        const h = size * 0.96;
 
         ctx.beginPath();
-        ctx.moveTo(0, -h * 0.48);
-        ctx.lineTo(w * 0.48, -h * 0.32);
-        ctx.lineTo(w * 0.48, h * 0.04);
-        ctx.bezierCurveTo(w * 0.48, h * 0.3, w * 0.2, h * 0.44, 0, h * 0.5);
-        ctx.bezierCurveTo(-w * 0.2, h * 0.44, -w * 0.48, h * 0.3, -w * 0.48, h * 0.04);
-        ctx.lineTo(-w * 0.48, -h * 0.32);
+        ctx.moveTo(0, -h * 0.46);
+        ctx.lineTo(w * 0.46, -h * 0.30);
+        ctx.lineTo(w * 0.46, h * 0.02);
+        ctx.bezierCurveTo(w * 0.46, h * 0.28, w * 0.22, h * 0.42, 0, h * 0.48);
+        ctx.bezierCurveTo(-w * 0.22, h * 0.42, -w * 0.46, h * 0.28, -w * 0.46, h * 0.02);
+        ctx.lineTo(-w * 0.46, -h * 0.30);
         ctx.closePath();
 
         ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = strokeW;
+        ctx.lineWidth = Math.max(1.1, strokeW * 0.88);
+        ctx.lineJoin = 'round';
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.moveTo(-w * 0.2, 0.02 * h);
-        ctx.lineTo(-w * 0.03, 0.17 * h);
-        ctx.lineTo(w * 0.22, -0.13 * h);
+        ctx.moveTo(-w * 0.21, 0);
+        ctx.lineTo(-w * 0.04, h * 0.17);
+        ctx.lineTo(w * 0.24, -h * 0.15);
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = Math.max(1.1, strokeW * 0.88);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = strokeW;
         ctx.stroke();
 
         ctx.restore();
       }
 
-      function drawTimeBadge(x, bottomY, timeStr, u, timeColor, timeCfg) {
-        const cfg = timeCfg || defaultLayerConfigs.time;
+      function drawTimeBadge(x, anchorBottomY, timeStr, u, timeColor, timeBgColor, timeCfg, timeBoxCfg, timeColorEnd, radiusScale = 1) {
+        const cfg = timeCfg;
+        const bgCfg = timeBoxCfg;
         const layerScale = cfg.size / 100;
         const widthScale = cfg.width / 100;
         const weightVal = cfg.weight;
-        const isTallSlim = cfg.style === 'tall_slim';
+        const heightScale = cfg.height / 100;
         const isSubtle = cfg.style === 'subtle';
-        const heightScale = isTallSlim ? 1.22 : 1.15;
+        const timeFontFamily = resolveFontFamily(cfg, '"Oswald", "Be Vietnam Pro", sans-serif');
+
+        const bgScale = bgCfg.size / 100;
+        const bgWidthScale = (bgCfg.width / 100) * bgScale;
+        const bgHeightScale = (bgCfg.height / 100) * bgScale;
+        const bgOffsetX = (bgCfg.offsetX || 0) * u;
+        const bgOffsetY = (bgCfg.offsetY || 0) * u;
 
         const fontSize = Math.round(u * 48 * layerScale);
         const padX = Math.round(u * 16 * layerScale);
         const padY = Math.round(u * 7.5 * layerScale);
-        const radius = Math.round(u * 10 * layerScale);
 
         ctx.save();
-        ctx.font = `${weightVal} ${fontSize}px "Oswald", sans-serif`;
+        ctx.font = `${weightVal} ${fontSize}px ${timeFontFamily}`;
 
         const parts = timeStr.split(':');
         const colonGap = u * 13.5 * layerScale;
@@ -908,89 +1034,180 @@
           textWidth = ctx.measureText(timeStr).width * widthScale;
         }
 
-        const boxW = Math.round(textWidth + padX * 2);
-        const boxH = Math.round(fontSize * 1.15 + padY * 2);
-        const boxY = Math.round(bottomY - boxH);
+        const baseBoxW = Math.round(textWidth + padX * 2);
+        const baseBoxH = Math.round(fontSize * 1.15 + padY * 2);
+        const boxW = Math.max(12, Math.round(baseBoxW * bgWidthScale));
+        const boxH = Math.max(12, Math.round(baseBoxH * bgHeightScale));
+        const radius = Math.round(u * 10 * layerScale * radiusScale);
 
-        ctx.save();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
-        ctx.shadowBlur = u * 5;
-        ctx.shadowOffsetY = u * 1.5;
-        drawRoundedRect(x, boxY, boxW, boxH, radius);
-        ctx.fillStyle = isSubtle ? 'rgba(255, 255, 255, 0.92)' : '#ffffff';
-        ctx.fill();
-        ctx.restore();
+        const textAnchorBoxX = Math.round(x + (cfg.offsetX || 0) * u);
+        const textAnchorBoxY = Math.round(anchorBottomY - baseBoxH + (cfg.offsetY || 0) * u);
 
-        ctx.save();
-        drawRoundedRect(x, boxY, boxW, boxH, radius);
-        ctx.clip();
-        ctx.strokeStyle = 'rgba(23, 58, 138, 0.12)';
-        ctx.lineWidth = Math.max(0.8, u * 0.95);
+        const boxCenterX = textAnchorBoxX + baseBoxW / 2 + bgOffsetX;
+        const boxCenterY = textAnchorBoxY + baseBoxH / 2 + bgOffsetY;
+        const boxX = Math.round(boxCenterX - boxW / 2);
+        const boxY = Math.round(boxCenterY - boxH / 2);
 
-        const stepY = Math.max(3, u * 4.5);
-        const stepX = Math.max(6, u * 10);
-        for (let wy = boxY - boxH * 0.4; wy <= boxY + boxH * 1.4; wy += stepY) {
-          ctx.beginPath();
-          for (let wx = x - stepX; wx <= x + boxW + stepX; wx += stepX) {
-            const waveY = wy + Math.sin((wx - x) / (u * 13)) * (u * 2.4);
-            if (wx === x - stepX) ctx.moveTo(wx, waveY);
-            else ctx.lineTo(wx, waveY);
-          }
-          ctx.stroke();
-        }
-
-        ctx.strokeStyle = 'rgba(15, 45, 115, 0.08)';
-        for (let wy = boxY - boxH * 0.4; wy <= boxY + boxH * 1.4; wy += stepY * 1.25) {
-          ctx.beginPath();
-          for (let wx = x - stepX; wx <= x + boxW + stepX; wx += stepX) {
-            const waveY = wy - Math.cos((wx - x) / (u * 15)) * (u * 2.1);
-            if (wx === x - stepX) ctx.moveTo(wx, waveY);
-            else ctx.lineTo(wx, waveY);
-          }
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        const centerY = boxY + boxH * 0.515;
-        const textGrad = ctx.createLinearGradient(x, boxY + padY * 0.6, x + boxW, boxY + boxH - padY * 0.5);
-        textGrad.addColorStop(0, '#1346a3');
-        textGrad.addColorStop(0.52, timeColor || '#09205e');
-        textGrad.addColorStop(1, '#040e2c');
-
-        const drawDigitPart = (partText, drawX) => {
+        if (bgCfg.visible !== false) {
           ctx.save();
-          ctx.translate(drawX, centerY);
-          ctx.scale(widthScale, heightScale);
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillStyle = textGrad;
-          ctx.fillText(partText, 0, 0);
+          ctx.globalAlpha = Math.max(0.1, Math.min(1, (bgCfg.opacity / 100) * (isSubtle ? 0.92 : 1)));
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+          ctx.shadowBlur = u * 5;
+          ctx.shadowOffsetY = u * 1.5;
+          drawRoundedRect(boxX, boxY, boxW, boxH, radius);
+          ctx.fillStyle = timeBgColor || '#ffffff';
+          ctx.fill();
           ctx.restore();
-        };
 
-        if (parts.length === 2) {
-          const p0 = parts[0];
-          const p1 = parts[1];
-          const w0 = ctx.measureText(p0).width * widthScale;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.1, Math.min(1, bgCfg.opacity / 100));
+          drawRoundedRect(boxX, boxY, boxW, boxH, radius);
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(23, 58, 138, 0.12)';
+          ctx.lineWidth = Math.max(0.8, u * 0.95);
 
-          drawDigitPart(p0, x + padX);
+          const stepY = Math.max(3, u * 4.5);
+          const stepX = Math.max(6, u * 10);
+          for (let wy = boxY - boxH * 0.4; wy <= boxY + boxH * 1.4; wy += stepY) {
+            ctx.beginPath();
+            for (let wx = boxX - stepX; wx <= boxX + boxW + stepX; wx += stepX) {
+              const waveY = wy + Math.sin((wx - boxX) / (u * 13)) * (u * 2.4);
+              if (wx === boxX - stepX) ctx.moveTo(wx, waveY);
+              else ctx.lineTo(wx, waveY);
+            }
+            ctx.stroke();
+          }
 
-          const dotSize = Math.max(2.5, u * 4.1 * layerScale);
-          const dotX = x + padX + w0 + (colonGap - dotSize) / 2;
-          const dotOffset = fontSize * 0.175;
-          ctx.fillStyle = textGrad;
-          drawRoundedRect(dotX, centerY - dotOffset - dotSize / 2, dotSize, dotSize, dotSize * 0.22);
-          ctx.fill();
-          drawRoundedRect(dotX, centerY + dotOffset - dotSize / 2, dotSize, dotSize, dotSize * 0.22);
-          ctx.fill();
+          ctx.strokeStyle = 'rgba(15, 45, 115, 0.08)';
+          for (let wy = boxY - boxH * 0.4; wy <= boxY + boxH * 1.4; wy += stepY * 1.25) {
+            ctx.beginPath();
+            for (let wx = boxX - stepX; wx <= boxX + boxW + stepX; wx += stepX) {
+              const waveY = wy - Math.cos((wx - boxX) / (u * 15)) * (u * 2.1);
+              if (wx === boxX - stepX) ctx.moveTo(wx, waveY);
+              else ctx.lineTo(wx, waveY);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
 
-          drawDigitPart(p1, x + padX + w0 + colonGap);
-        } else {
-          drawDigitPart(timeStr, x + padX);
+        if (cfg.visible !== false) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.1, Math.min(1, cfg.opacity / 100));
+
+          const centerY = textAnchorBoxY + baseBoxH * 0.515;
+          const gradTopY = textAnchorBoxY + padY * 0.4;
+          const gradBottomY = textAnchorBoxY + baseBoxH - padY * 0.4;
+          const midHex = timeColor && timeColor.toLowerCase() !== '#09205e' ? timeColor : '#09205e';
+          const endHex = timeColorEnd && timeColorEnd.toLowerCase() !== '#030b24' ? timeColorEnd : '#02081c';
+          const textGrad = ctx.createLinearGradient(0, gradTopY, 0, gradBottomY);
+          textGrad.addColorStop(0, '#1546a8');
+          textGrad.addColorStop(0.52, midHex);
+          textGrad.addColorStop(1, endHex);
+
+          const drawDigitPart = (partText, drawX) => {
+            ctx.save();
+            ctx.translate(drawX, centerY);
+            ctx.scale(widthScale, heightScale);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            const localTopY = -fontSize * 0.52;
+            const localBottomY = fontSize * 0.52;
+            const partGrad = ctx.createLinearGradient(0, localTopY, 0, localBottomY);
+            partGrad.addColorStop(0, '#1546a8');
+            partGrad.addColorStop(0.55, midHex);
+            partGrad.addColorStop(1, endHex);
+            ctx.fillStyle = partGrad;
+            ctx.fillText(partText, 0, 0);
+            ctx.restore();
+          };
+
+          if (parts.length === 2) {
+            const p0 = parts[0];
+            const p1 = parts[1];
+            const w0 = ctx.measureText(p0).width * widthScale;
+
+            drawDigitPart(p0, textAnchorBoxX + padX);
+
+            const dotSize = Math.max(2.5, u * 4.1 * layerScale);
+            const dotX = textAnchorBoxX + padX + w0 + (colonGap - dotSize) / 2;
+            const dotOffset = fontSize * 0.175;
+            ctx.save();
+            ctx.fillStyle = textGrad;
+            drawRoundedRect(dotX, centerY - dotOffset - dotSize / 2, dotSize, dotSize, dotSize * 0.22);
+            ctx.fill();
+            drawRoundedRect(dotX, centerY + dotOffset - dotSize / 2, dotSize, dotSize, dotSize * 0.22);
+            ctx.fill();
+            ctx.restore();
+
+            drawDigitPart(p1, textAnchorBoxX + padX + w0 + colonGap);
+          } else {
+            drawDigitPart(timeStr, textAnchorBoxX + padX);
+          }
+
+          ctx.restore();
+
+          layerHitBoxes.push({
+            key: 'time',
+            visible: true,
+            x: textAnchorBoxX,
+            y: textAnchorBoxY,
+            w: baseBoxW,
+            h: baseBoxH
+          });
+        }
+
+        if (bgCfg.visible !== false) {
+          layerHitBoxes.push({
+            key: 'timeBox',
+            visible: true,
+            x: boxX,
+            y: boxY,
+            w: boxW,
+            h: boxH
+          });
         }
 
         ctx.restore();
-        return { top: boxY, bottom: boxY + boxH, width: boxW, height: boxH };
+      }
+
+      function drawTransformOverlay(box, u) {
+        if (!box) return;
+        const pad = Math.max(4, u * 4);
+        const x = box.x - pad;
+        const y = box.y - pad;
+        const w = Math.max(16, box.w + pad * 2);
+        const h = Math.max(16, box.h + pad * 2);
+        const handleSize = Math.max(10, Math.min(22, u * 11));
+        const halfH = handleSize / 2;
+
+        ctx.save();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = Math.max(1.5, u * 1.8);
+        ctx.setLineDash([Math.max(4, u * 5), Math.max(3, u * 4)]);
+        ctx.strokeRect(x, y, w, h);
+        ctx.setLineDash([]);
+
+        const handles = [
+          { id: 'nw', hx: x, hy: y },
+          { id: 'n',  hx: x + w / 2, hy: y },
+          { id: 'ne', hx: x + w, hy: y },
+          { id: 'e',  hx: x + w, hy: y + h / 2 },
+          { id: 'se', hx: x + w, hy: y + h },
+          { id: 's',  hx: x + w / 2, hy: y + h },
+          { id: 'sw', hx: x, hy: y + h },
+          { id: 'w',  hx: x, hy: y + h / 2 }
+        ];
+
+        handles.forEach((pt) => {
+          ctx.fillStyle = '#0f172a';
+          ctx.strokeStyle = '#f5b000';
+          ctx.lineWidth = Math.max(1.4, u * 1.6);
+          ctx.fillRect(pt.hx - halfH, pt.hy - halfH, handleSize, handleSize);
+          ctx.strokeRect(pt.hx - halfH, pt.hy - halfH, handleSize, handleSize);
+        });
+
+        ctx.restore();
       }
 
       function renderCanvas() {
@@ -1000,12 +1217,13 @@
         const H = currentImage.naturalHeight || currentImage.height;
         canvas.width = W;
         canvas.height = H;
+        applyPreviewZoom();
 
         ctx.drawImage(currentImage, 0, 0, W, H);
+        layerHitBoxes = [];
 
         const minSide = Math.min(W, H);
-        const scaleFactor = parseInt(scaleSlider.value, 10) / 100;
-        const u = (minSide / 960) * scaleFactor;
+        const u = minSide / 960;
 
         const marginX = Math.round(W * 0.017);
         const marginBottom = Math.round(H * 0.018);
@@ -1019,47 +1237,72 @@
         const brandSub = brandSubInput.value.trim();
         const sideLabel = sideLabelInput.value.trim();
         const timeColor = timeColorInput.value;
+        const timeColorEnd = timeColorEndInput ? timeColorEndInput.value : '#030b24';
+        const timeBgColor = timeBgColorInput ? timeBgColorInput.value : '#ffffff';
+        const timeRadiusScale = timeRadiusSlider ? (parseInt(timeRadiusSlider.value, 10) / 100) : 1;
         const barColor = barColorInput.value;
 
-        const codeCfg = layerConfigs.code;
-        const infoCfg = layerConfigs.info;
-        const timeCfg = layerConfigs.time;
-        const sideCfg = layerConfigs.side;
+        const timeCfg = getLayerCfg('time');
+        const timeBoxCfg = getLayerCfg('timeBox');
+        const dateCfg = getLayerCfg('date');
+        const locationCfg = getLayerCfg('location');
+        const barCfg = getLayerCfg('bar');
+        const dividerCfg = getLayerCfg('divider');
+        const codeCfg = getLayerCfg('code');
+        const codeShieldCfg = getLayerCfg('codeShield');
+        const brandCfg = getLayerCfg('brand');
+        const sideCodeCfg = getLayerCfg('sideCode');
+        const sideVerifiedCfg = getLayerCfg('sideVerified');
+        const sideShieldCfg = getLayerCfg('sideShield');
+
+        const defaultTextFont = '"Be Vietnam Pro", "Noto Sans", "Roboto", sans-serif';
+        const codeFontFamily = resolveFontFamily(codeCfg, defaultTextFont);
+        const dateFontFamily = resolveFontFamily(dateCfg, defaultTextFont);
+        const locationFontFamily = resolveFontFamily(locationCfg, defaultTextFont);
+        const brandFontFamily = resolveFontFamily(brandCfg, defaultTextFont);
+        const sideCodeFontFamily = resolveFontFamily(sideCodeCfg, defaultTextFont);
+        const sideVerifiedFontFamily = resolveFontFamily(sideVerifiedCfg, defaultTextFont);
+        const baseCodeSize = Math.round(u * 23);
+        const baseShieldSize = Math.round(u * 22);
+        const baseCodeBottomY = H - marginBottom;
+        const fixedDividerAnchorY = baseCodeBottomY - baseShieldSize * 1.48;
+        const fixedInfoBottomY = fixedDividerAnchorY - Math.round(u * 14);
+        const baseInfoSize = Math.round(u * 26.5);
+        const baseLineGap = Math.round(u * 16);
+        const baseBarW = Math.max(3, Math.round(u * 6.5));
+        const baseLocBaselineY = fixedInfoBottomY - baseInfoSize * 0.15;
+        const baseDateBaselineY = baseLocBaselineY - baseInfoSize * 1.12 - baseLineGap;
+        const fixedBarTop = baseDateBaselineY - baseInfoSize * 0.92;
+        const fixedTimeBottomY = fixedBarTop - Math.round(u * 16);
 
         const codeScale = codeCfg.size / 100;
         const codeWidthScale = codeCfg.width / 100;
         const codeWeight = codeCfg.weight;
-        const codeHeightScale = codeCfg.style === 'tall_slim' ? 1.06 : 1.0;
-        const codeAlphaBoost = codeCfg.style === 'subtle' ? 0.78 : 1;
+        const codeHeightScale = codeCfg.height / 100;
+        const codeAlpha = Math.max(0.1, Math.min(1, codeCfg.opacity / 100));
 
-        const codeSize = Math.round(u * 23 * codeScale);
-        const shieldSize = Math.round(u * 22 * codeScale);
+        const codeSize = Math.round(baseCodeSize * codeScale);
+        const shieldSize = Math.round(baseShieldSize * codeScale);
+        const rowCenterY = Math.round(baseCodeBottomY - shieldSize * 0.52 + (codeCfg.offsetY || 0) * u);
+        const codeTextX = marginX + shieldSize * 1.24 + (codeCfg.offsetX || 0) * u;
 
-        let cursorY = H - marginBottom;
-        let dividerAnchorY = cursorY - shieldSize * 1.48;
         let baseDividerW = Math.round(W * 0.34);
 
-        if (toggleCode.checked && (codeLabel || codeVal)) {
-          const rowCenterY = Math.round(cursorY - shieldSize * 0.52);
-          dividerAnchorY = Math.round(rowCenterY - shieldSize * 0.96);
-          const textX = marginX + shieldSize * 1.24;
-
-          drawShieldCheck(
-            marginX + shieldSize * 0.45,
-            rowCenterY,
-            shieldSize,
-            Math.max(1.2, u * 1.55),
-            `rgba(255, 255, 255, ${(0.58 * codeAlphaBoost).toFixed(2)})`
-          );
+        const hasCodeText = codeCfg.visible !== false && (codeLabel || codeVal);
+        let prefixW = 0;
+        let codeValW = 0;
+        if (hasCodeText) {
+          ctx.save();
+          ctx.globalAlpha = codeAlpha;
 
           const labelWeight = Math.max(300, codeWeight - 100);
-          ctx.font = `${labelWeight} ${codeSize}px "Be Vietnam Pro", sans-serif`;
+          ctx.font = `${labelWeight} ${codeSize}px ${codeFontFamily}`;
           const prefix = codeLabel ? codeLabel + ' ' : '';
-          const prefixW = ctx.measureText(prefix).width * (codeWidthScale * 0.96);
+          prefixW = ctx.measureText(prefix).width * (codeWidthScale * 0.96);
 
           if (prefix) {
-            drawSoftText(prefix, textX, rowCenterY, {
-              fill: `rgba(255, 255, 255, ${(0.56 * codeAlphaBoost).toFixed(2)})`,
+            drawSoftText(prefix, codeTextX, rowCenterY, {
+              fill: 'rgba(255, 255, 255, 0.86)',
               baseline: 'middle',
               scaleX: codeWidthScale * 0.96,
               scaleY: codeHeightScale,
@@ -1069,9 +1312,10 @@
           }
 
           if (codeVal) {
-            ctx.font = `${codeWeight} ${codeSize}px "Be Vietnam Pro", sans-serif`;
-            drawSoftText(codeVal, textX + prefixW, rowCenterY, {
-              fill: `rgba(255, 255, 255, ${(0.66 * codeAlphaBoost).toFixed(2)})`,
+            ctx.font = `${codeWeight} ${codeSize}px ${codeFontFamily}`;
+            codeValW = ctx.measureText(codeVal).width * codeWidthScale;
+            drawSoftText(codeVal, codeTextX + prefixW, rowCenterY, {
+              fill: '#ffffff',
               baseline: 'middle',
               scaleX: codeWidthScale,
               scaleY: codeHeightScale,
@@ -1080,119 +1324,222 @@
             });
           }
 
-          const codeTextTotalW = shieldSize * 1.24 + prefixW + (codeVal ? ctx.measureText(codeVal).width * codeWidthScale : 0);
-          baseDividerW = Math.max(Math.round(W * 0.34), Math.round(codeTextTotalW + u * 24));
+          ctx.restore();
+
+          const totalCodeW = Math.max(24, prefixW + codeValW);
+          const totalCodeH = Math.max(16, codeSize * codeHeightScale * 1.15);
+          layerHitBoxes.push({
+            key: 'code',
+            visible: true,
+            x: codeTextX,
+            y: rowCenterY - totalCodeH / 2,
+            w: totalCodeW,
+            h: totalCodeH
+          });
+
+          baseDividerW = Math.max(Math.round(W * 0.34), Math.round(shieldSize * 1.24 + totalCodeW + u * 24));
         }
 
-        if (toggleDivider.checked) {
-          const lenFactor = parseInt(dividerLengthSlider.value, 10) / 100;
-          const thickFactor = parseInt(dividerThicknessSlider.value, 10) / 100;
-          const opFactor = parseInt(dividerOpacitySlider.value, 10) / 100;
-
-          const dividerW = Math.max(20, Math.round(baseDividerW * lenFactor));
-          const dividerLineW = Math.max(0.8, u * 1.35 * thickFactor);
-          const a0 = Math.min(1, 0.42 * opFactor);
-          const a1 = Math.min(1, 0.28 * opFactor);
-          const a2 = Math.min(1, 0.08 * opFactor);
-
-          const lineGrad = ctx.createLinearGradient(marginX, dividerAnchorY, marginX + dividerW, dividerAnchorY);
-          lineGrad.addColorStop(0, `rgba(255, 255, 255, ${a0.toFixed(2)})`);
-          lineGrad.addColorStop(0.75, `rgba(255, 255, 255, ${a1.toFixed(2)})`);
-          lineGrad.addColorStop(1, `rgba(255, 255, 255, ${a2.toFixed(2)})`);
+        if (codeShieldCfg.visible !== false && (codeLabel || codeVal)) {
+          const csScale = codeShieldCfg.size / 100;
+          const csSX = (codeShieldCfg.width / 100) * csScale;
+          const csSY = (codeShieldCfg.height / 100) * csScale;
+          const csAlpha = Math.max(0.1, Math.min(1, codeShieldCfg.opacity / 100));
+          const csCx = marginX + shieldSize * 0.45 + (codeShieldCfg.offsetX || 0) * u;
+          const csCy = Math.round(baseCodeBottomY - shieldSize * 0.52 + (codeShieldCfg.offsetY || 0) * u);
+          const drawShieldW = Math.max(12, shieldSize * 0.84 * csSX);
+          const drawShieldH = Math.max(12, shieldSize * csSY);
 
           ctx.save();
-          ctx.strokeStyle = lineGrad;
+          ctx.globalAlpha = csAlpha;
+          drawShieldCheck(
+            csCx,
+            csCy,
+            shieldSize,
+            Math.max(1.2, u * 1.55),
+            'rgba(255, 255, 255, 0.75)',
+            csSX,
+            csSY
+          );
+          ctx.restore();
+
+          layerHitBoxes.push({
+            key: 'codeShield',
+            visible: true,
+            x: csCx - drawShieldW / 2,
+            y: csCy - drawShieldH / 2,
+            w: drawShieldW,
+            h: drawShieldH
+          });
+        }
+
+        if (dividerCfg.visible !== false) {
+          const dividerW = Math.max(20, Math.round(baseDividerW * (dividerCfg.size / 100) * (dividerCfg.width / 100)));
+          const weightThickFactor = dividerCfg.weight / 400;
+          const dividerLineW = Math.max(0.8, u * 1.35 * weightThickFactor * (dividerCfg.height / 100));
+          const dividerX = marginX + (dividerCfg.offsetX || 0) * u;
+          const dividerY = Math.round(fixedDividerAnchorY + (dividerCfg.offsetY || 0) * u);
+          const dividerAlpha = Math.max(0.1, Math.min(1, dividerCfg.opacity / 100));
+
+          ctx.save();
+          ctx.globalAlpha = dividerAlpha;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
           ctx.lineWidth = dividerLineW;
           ctx.beginPath();
-          ctx.moveTo(marginX, dividerAnchorY);
-          ctx.lineTo(marginX + dividerW, dividerAnchorY);
+          ctx.moveTo(dividerX, dividerY);
+          ctx.lineTo(dividerX + dividerW, dividerY);
           ctx.stroke();
           ctx.restore();
-        }
 
-        if (toggleCode.checked && (codeLabel || codeVal)) {
-          cursorY = dividerAnchorY - Math.round(u * 14);
-        }
-
-        const infoScale = infoCfg.size / 100;
-        const infoWidthScale = infoCfg.width / 100;
-        const infoWeight = infoCfg.weight;
-        const infoHeightScale = infoCfg.style === 'tall_slim' ? 1.18 : (infoCfg.style === 'bold_wide' ? 1.08 : 1.12);
-        const infoAlpha = infoCfg.style === 'subtle' ? 0.8 : 0.96;
-
-        const infoSize = Math.round(u * 26.5 * infoScale);
-        const lineGap = Math.round(u * 16 * infoScale);
-        const barW = Math.max(3, Math.round(u * 6.5 * infoScale));
-        const textLeftX = marginX + barW + Math.round(u * 14 * infoScale);
-
-        const locBaselineY = cursorY - infoSize * 0.15;
-        const dateBaselineY = locBaselineY - infoSize * 1.12 - lineGap;
-        const barTop = dateBaselineY - infoSize * 0.92;
-        const barBottom = locBaselineY + infoSize * 0.18;
-
-        ctx.save();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
-        ctx.shadowBlur = u * 2.5;
-        ctx.fillStyle = barColor;
-        ctx.fillRect(marginX, barTop, barW, barBottom - barTop);
-        ctx.restore();
-
-        if (dateStr) {
-          ctx.font = `${infoWeight} ${infoSize}px "Be Vietnam Pro", sans-serif`;
-          drawSoftText(dateStr, textLeftX, dateBaselineY, {
-            fill: `rgba(255, 255, 255, ${infoAlpha.toFixed(2)})`,
-            baseline: 'alphabetic',
-            scaleX: infoWidthScale,
-            scaleY: infoHeightScale,
-            shadowBlur: 2.2,
-            shadowAlpha: 0.26
+          layerHitBoxes.push({
+            key: 'divider',
+            visible: true,
+            x: dividerX,
+            y: dividerY - Math.max(8, dividerLineW * 3),
+            w: dividerW,
+            h: Math.max(16, dividerLineW * 6)
           });
         }
 
-        if (locStr) {
-          const locWeight = Math.max(300, infoWeight - 100);
-          ctx.font = `${locWeight} ${infoSize}px "Be Vietnam Pro", sans-serif`;
-          drawSoftText(locStr, textLeftX, locBaselineY, {
-            fill: `rgba(255, 255, 255, ${(infoAlpha - 0.01).toFixed(2)})`,
+        if (dateCfg.visible !== false && dateStr) {
+          const dateScale = dateCfg.size / 100;
+          const dateWidthScale = dateCfg.width / 100;
+          const dateWeight = dateCfg.weight;
+          const dateHeightScale = dateCfg.height / 100;
+          const dateAlpha = Math.max(0.1, Math.min(1, dateCfg.opacity / 100));
+          const dateSize = Math.round(baseInfoSize * dateScale);
+          const dateX = marginX + baseBarW + Math.round(u * 14) + (dateCfg.offsetX || 0) * u;
+          const dateY = baseDateBaselineY + (dateCfg.offsetY || 0) * u;
+
+          ctx.save();
+          ctx.globalAlpha = dateAlpha;
+          ctx.font = `${dateWeight} ${dateSize}px ${dateFontFamily}`;
+          const dateW = Math.max(32, ctx.measureText(dateStr).width * dateWidthScale);
+          drawSoftText(dateStr, dateX, dateY, {
+            fill: '#ffffff',
             baseline: 'alphabetic',
-            scaleX: infoWidthScale,
-            scaleY: infoHeightScale,
+            scaleX: dateWidthScale,
+            scaleY: dateHeightScale,
             shadowBlur: 2.2,
             shadowAlpha: 0.26
           });
+          ctx.restore();
+
+          const dateTop = dateY - dateSize * 0.95 * dateHeightScale;
+          const dateH = Math.max(20, dateSize * 1.15 * dateHeightScale);
+          layerHitBoxes.push({
+            key: 'date',
+            visible: true,
+            x: dateX,
+            y: dateTop,
+            w: dateW,
+            h: dateH
+          });
         }
 
-        const timeBottomY = barTop - Math.round(u * 16);
-        drawTimeBadge(marginX, timeBottomY, timeStr, u, timeColor, timeCfg);
+        if (locationCfg.visible !== false && locStr) {
+          const locScale = locationCfg.size / 100;
+          const locWidthScale = locationCfg.width / 100;
+          const locWeight = locationCfg.weight;
+          const locHeightScale = locationCfg.height / 100;
+          const locAlpha = Math.max(0.1, Math.min(1, locationCfg.opacity / 100));
+          const locSize = Math.round(baseInfoSize * locScale);
+          const locX = marginX + baseBarW + Math.round(u * 14) + (locationCfg.offsetX || 0) * u;
+          const locY = baseLocBaselineY + (locationCfg.offsetY || 0) * u;
 
-        if (toggleBrand.checked && (brandMain || brandSub)) {
-          const rightX = W - marginX;
-          const subSize = Math.round(u * 21);
-          const mainSize = Math.round(u * 31.5);
-          const subY = H - marginBottom - subSize * 0.1;
-          const mainY = subY - subSize - Math.round(u * 7);
+          ctx.save();
+          ctx.globalAlpha = locAlpha;
+          ctx.font = `${locWeight} ${locSize}px ${locationFontFamily}`;
+          const locW = Math.max(40, ctx.measureText(locStr).width * locWidthScale);
+          drawSoftText(locStr, locX, locY, {
+            fill: 'rgba(255, 255, 255, 0.96)',
+            baseline: 'alphabetic',
+            scaleX: locWidthScale,
+            scaleY: locHeightScale,
+            shadowBlur: 2.2,
+            shadowAlpha: 0.26
+          });
+          ctx.restore();
 
-          ctx.font = `600 ${mainSize}px "Be Vietnam Pro", sans-serif`;
-          const mainW = ctx.measureText(brandMain).width * 0.93;
+          const locTop = locY - locSize * 0.95 * locHeightScale;
+          const locH = Math.max(20, locSize * 1.15 * locHeightScale);
+          layerHitBoxes.push({
+            key: 'location',
+            visible: true,
+            x: locX,
+            y: locTop,
+            w: locW,
+            h: locH
+          });
+        }
+
+        if (barCfg.visible !== false) {
+          const bScale = barCfg.size / 100;
+          const bW = Math.max(3, Math.round(baseBarW * bScale * (barCfg.width / 100)));
+          const baseBarH = Math.max(20, (baseLocBaselineY + baseInfoSize * 0.18) - (baseDateBaselineY - baseInfoSize * 0.92));
+          const bH = Math.max(16, Math.round(baseBarH * bScale * (barCfg.height / 100)));
+          const bX = Math.round(marginX + (barCfg.offsetX || 0) * u);
+          const bY = Math.round((baseDateBaselineY - baseInfoSize * 0.92) + (barCfg.offsetY || 0) * u);
+          const bAlpha = Math.max(0.1, Math.min(1, barCfg.opacity / 100));
+
+          ctx.save();
+          ctx.globalAlpha = bAlpha;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+          ctx.shadowBlur = u * 2.5;
+          ctx.fillStyle = barColor;
+          ctx.fillRect(bX, bY, bW, bH);
+          ctx.restore();
+
+          layerHitBoxes.push({
+            key: 'bar',
+            visible: true,
+            x: bX - Math.max(4, u * 4),
+            y: bY,
+            w: Math.max(14, bW + Math.max(8, u * 8)),
+            h: bH
+          });
+        }
+
+        drawTimeBadge(marginX, fixedTimeBottomY, timeStr, u, timeColor, timeBgColor, timeCfg, timeBoxCfg, timeColorEnd, timeRadiusScale);
+
+        if (brandCfg.visible !== false && (brandMain || brandSub)) {
+          const brandScale = brandCfg.size / 100;
+          const brandWidthScale = brandCfg.width / 100;
+          const brandWeight = brandCfg.weight;
+          const brandHeightScale = brandCfg.height / 100;
+          const brandAlpha = Math.max(0.1, Math.min(1, brandCfg.opacity / 100));
+          const brandOffsetY = (brandCfg.offsetY || 0) * u;
+          const brandOffsetX = (brandCfg.offsetX || 0) * u;
+
+          const rightX = W - marginX + brandOffsetX;
+          const subSize = Math.round(u * 21 * brandScale);
+          const mainSize = Math.round(u * 31.5 * brandScale);
+          const subY = H - marginBottom - subSize * 0.1 + brandOffsetY;
+          const mainY = subY - subSize - Math.round(u * 7 * brandScale);
+
+          ctx.save();
+          ctx.globalAlpha = brandAlpha;
+          ctx.font = `${brandWeight} ${mainSize}px ${brandFontFamily}`;
+          const mainW = ctx.measureText(brandMain).width * brandWidthScale;
           const centerBrandX = rightX - mainW / 2;
 
           if (brandMain.toLowerCase().startsWith('time') && brandMain.length > 4) {
             const p1 = brandMain.slice(0, 4);
             const p2 = brandMain.slice(4);
-            const w1 = ctx.measureText(p1).width * 0.93;
+            const w1 = ctx.measureText(p1).width * brandWidthScale;
             const startX = rightX - mainW;
 
             drawSoftText(p1, startX, mainY, {
               fill: '#f5b000',
-              scaleX: 0.93,
-              scaleY: 1.06,
+              scaleX: brandWidthScale,
+              scaleY: brandHeightScale,
               shadowBlur: 2,
               shadowAlpha: 0.22
             });
             drawSoftText(p2, startX + w1, mainY, {
               fill: 'rgba(255, 255, 255, 0.94)',
-              scaleX: 0.93,
-              scaleY: 1.06,
+              scaleX: brandWidthScale,
+              scaleY: brandHeightScale,
               shadowBlur: 2,
               shadowAlpha: 0.22
             });
@@ -1200,70 +1547,321 @@
             drawSoftText(brandMain, rightX, mainY, {
               fill: '#f5b000',
               align: 'right',
-              scaleX: 0.93,
-              scaleY: 1.06,
+              scaleX: brandWidthScale,
+              scaleY: brandHeightScale,
               shadowBlur: 2,
               shadowAlpha: 0.22
             });
           }
 
+          let subW = 0;
           if (brandSub) {
-            ctx.font = `400 ${subSize}px "Be Vietnam Pro", sans-serif`;
+            const subWeight = Math.max(300, brandWeight - 200);
+            ctx.font = `${subWeight} ${subSize}px ${brandFontFamily}`;
+            subW = ctx.measureText(brandSub).width * brandWidthScale * 0.98;
             drawSoftText(brandSub, centerBrandX, subY, {
               fill: 'rgba(255, 255, 255, 0.88)',
               align: 'center',
-              scaleX: 0.91,
-              scaleY: 1.08,
+              scaleX: brandWidthScale * 0.98,
+              scaleY: brandHeightScale,
               shadowBlur: 1.8,
               shadowAlpha: 0.2
             });
           }
-        }
-
-        if (toggleSide.checked && (codeVal || sideLabel)) {
-          const sideScale = sideCfg.size / 100;
-          const sideWidthScale = sideCfg.width / 100;
-          const sideWeight = sideCfg.weight;
-          const sideHeightScale = sideCfg.style === 'tall_slim' ? 1.12 : 1.05;
-          const sideAlpha = sideCfg.style === 'subtle' ? 0.68 : 0.86;
-
-          const sideSize = Math.round(u * 21.5 * sideScale);
-          const sideX = W - Math.round(W * 0.015);
-          const sideY = Math.round(H * 0.44);
-          const spacedCode = codeVal ? codeVal.split('').join(' ') : '';
-          const combined = `${spacedCode}    ${sideLabel}`.trim();
-
-          ctx.save();
-          ctx.translate(sideX, sideY);
-          ctx.rotate(-Math.PI / 2);
-
-          ctx.font = `${sideWeight} ${sideSize}px "Be Vietnam Pro", sans-serif`;
-          ctx.save();
-          ctx.scale(sideWidthScale, sideHeightScale);
-          const textWidth = ctx.measureText(combined).width;
           ctx.restore();
 
-          const shieldOffset = -textWidth / 2 - sideSize * 0.95;
-          drawShieldCheck(
-            shieldOffset,
-            0,
-            sideSize * 0.92,
-            Math.max(1.2, u * 1.45),
-            `rgba(255, 255, 255, ${(0.58 * (sideAlpha / 0.86)).toFixed(2)})`
-          );
+          const brandBlockW = Math.max(40, Math.max(mainW, subW));
+          const brandTopY = mainY - mainSize * brandHeightScale;
+          const brandBotY = subY + subSize * 0.25 * brandHeightScale;
+          layerHitBoxes.push({
+            key: 'brand',
+            visible: true,
+            x: rightX - brandBlockW,
+            y: brandTopY,
+            w: brandBlockW,
+            h: Math.max(24, brandBotY - brandTopY)
+          });
+        }
 
-          drawSoftText(combined, 0, 0, {
-            fill: `rgba(255, 255, 255, ${sideAlpha.toFixed(2)})`,
+        const baseSideX = W - Math.round(W * 0.015);
+        const baseSideY = Math.round(H * 0.44);
+        const baseSideSize = Math.round(u * 21.5);
+        const spacedCode = codeVal ? codeVal.split('').join(' ') : '';
+        const gapBetweenSideTexts = u * 36;
+
+        ctx.save();
+        ctx.font = `500 ${baseSideSize}px ${defaultTextFont}`;
+        const baseSpacedCodeW = spacedCode ? ctx.measureText(spacedCode).width * 0.95 : 0;
+        const baseVerifiedW = sideLabel ? ctx.measureText(sideLabel).width * 0.95 : 0;
+        ctx.restore();
+
+        const totalBaseSpan = baseSpacedCodeW + (spacedCode && sideLabel ? gapBetweenSideTexts : 0) + baseVerifiedW;
+        const baseSpanTopY = baseSideY - totalBaseSpan / 2;
+        const baseCodeCenterY = baseSpanTopY + baseVerifiedW + (spacedCode && sideLabel ? gapBetweenSideTexts : 0) + baseSpacedCodeW / 2;
+        const baseVerifiedCenterY = baseSpanTopY + baseVerifiedW / 2;
+
+        if (sideCodeCfg.visible !== false && spacedCode) {
+          const scScale = sideCodeCfg.size / 100;
+          const scWidthScale = sideCodeCfg.width / 100;
+          const scWeight = sideCodeCfg.weight;
+          const scHeightScale = sideCodeCfg.height / 100;
+          const scAlpha = Math.max(0.1, Math.min(1, sideCodeCfg.opacity / 100));
+
+          const scSize = Math.round(baseSideSize * scScale);
+          const scX = baseSideX + (sideCodeCfg.offsetX || 0) * u;
+          const scY = Math.round(baseCodeCenterY + (sideCodeCfg.offsetY || 0) * u);
+
+          ctx.save();
+          ctx.globalAlpha = scAlpha;
+          ctx.translate(scX, scY);
+          ctx.rotate(-Math.PI / 2);
+          ctx.font = `${scWeight} ${scSize}px ${sideCodeFontFamily}`;
+          const textWidth = Math.max(24, ctx.measureText(spacedCode).width * scWidthScale);
+          const textHeight = Math.max(16, scSize * scHeightScale * 1.15);
+
+          drawSoftText(spacedCode, 0, 0, {
+            fill: '#ffffff',
             align: 'center',
             baseline: 'middle',
-            scaleX: sideWidthScale,
-            scaleY: sideHeightScale,
+            scaleX: scWidthScale,
+            scaleY: scHeightScale,
             shadowBlur: 1.8,
             shadowAlpha: 0.2
           });
           ctx.restore();
+
+          layerHitBoxes.push({
+            key: 'sideCode',
+            visible: true,
+            x: scX - textHeight / 2,
+            y: scY - textWidth / 2,
+            w: textHeight,
+            h: textWidth
+          });
+        }
+
+        if (sideVerifiedCfg.visible !== false && sideLabel) {
+          const svScale = sideVerifiedCfg.size / 100;
+          const svWidthScale = sideVerifiedCfg.width / 100;
+          const svWeight = sideVerifiedCfg.weight;
+          const svHeightScale = sideVerifiedCfg.height / 100;
+          const svAlpha = Math.max(0.1, Math.min(1, sideVerifiedCfg.opacity / 100));
+
+          const svSize = Math.round(baseSideSize * svScale);
+          const svX = baseSideX + (sideVerifiedCfg.offsetX || 0) * u;
+          const svY = Math.round(baseVerifiedCenterY + (sideVerifiedCfg.offsetY || 0) * u);
+
+          ctx.save();
+          ctx.globalAlpha = svAlpha;
+          ctx.translate(svX, svY);
+          ctx.rotate(-Math.PI / 2);
+          ctx.font = `${svWeight} ${svSize}px ${sideVerifiedFontFamily}`;
+          const textWidth = Math.max(24, ctx.measureText(sideLabel).width * svWidthScale);
+          const textHeight = Math.max(16, svSize * svHeightScale * 1.15);
+
+          drawSoftText(sideLabel, 0, 0, {
+            fill: '#ffffff',
+            align: 'center',
+            baseline: 'middle',
+            scaleX: svWidthScale,
+            scaleY: svHeightScale,
+            shadowBlur: 1.8,
+            shadowAlpha: 0.2
+          });
+          ctx.restore();
+
+          layerHitBoxes.push({
+            key: 'sideVerified',
+            visible: true,
+            x: svX - textHeight / 2,
+            y: svY - textWidth / 2,
+            w: textHeight,
+            h: textWidth
+          });
+        }
+
+        if (sideShieldCfg.visible !== false && (spacedCode || sideLabel)) {
+          const ssScale = sideShieldCfg.size / 100;
+          const ssSX = (sideShieldCfg.width / 100) * ssScale;
+          const ssSY = (sideShieldCfg.height / 100) * ssScale;
+          const ssAlpha = Math.max(0.1, Math.min(1, sideShieldCfg.opacity / 100));
+
+          const defaultShieldBottomY = baseSpanTopY + totalBaseSpan + baseSideSize * 0.95;
+          const ssCx = baseSideX + (sideShieldCfg.offsetX || 0) * u;
+          const ssCy = Math.round(defaultShieldBottomY + (sideShieldCfg.offsetY || 0) * u);
+          const shieldDrawSize = baseSideSize * 0.92;
+
+          ctx.save();
+          ctx.globalAlpha = ssAlpha;
+          ctx.translate(ssCx, ssCy);
+          ctx.rotate(-Math.PI / 2);
+          drawShieldCheck(
+            0,
+            0,
+            shieldDrawSize,
+            Math.max(1.15, u * 1.4),
+            'rgba(255, 255, 255, 0.78)',
+            ssSX,
+            ssSY
+          );
+          ctx.restore();
+
+          const hitW = Math.max(16, shieldDrawSize * ssSY);
+          const hitH = Math.max(16, shieldDrawSize * 0.84 * ssSX);
+          layerHitBoxes.push({
+            key: 'sideShield',
+            visible: true,
+            x: ssCx - hitW / 2,
+            y: ssCy - hitH / 2,
+            w: hitW,
+            h: hitH
+          });
+        }
+
+        if (!showTransformGuidesCheck || showTransformGuidesCheck.checked) {
+          const selectedKey = layerSelect.value;
+          const activeBox = layerHitBoxes.find((b) => b.key === selectedKey && b.visible);
+          if (activeBox) {
+            drawTransformOverlay(activeBox, u);
+          }
         }
       }
+
+      function getCanvasPointFromEvent(e) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return { x: 0, y: 0 };
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        return { x, y };
+      }
+
+      function hitTestBoxAndHandle(box, px, py, u) {
+        if (!box || !box.visible) return null;
+        const pad = Math.max(4, u * 4);
+        const x = box.x - pad;
+        const y = box.y - pad;
+        const w = Math.max(16, box.w + pad * 2);
+        const h = Math.max(16, box.h + pad * 2);
+        const hitPad = Math.max(12, u * 14);
+
+        const handles = [
+          { mode: 'resize-nw', hx: x, hy: y },
+          { mode: 'resize-n',  hx: x + w / 2, hy: y },
+          { mode: 'resize-ne', hx: x + w, hy: y },
+          { mode: 'resize-e',  hx: x + w, hy: y + h / 2 },
+          { mode: 'resize-se', hx: x + w, hy: y + h },
+          { mode: 'resize-s',  hx: x + w / 2, hy: y + h },
+          { mode: 'resize-sw', hx: x, hy: y + h },
+          { mode: 'resize-w',  hx: x, hy: y + h / 2 }
+        ];
+
+        for (let i = 0; i < handles.length; i++) {
+          const hd = handles[i];
+          if (Math.abs(px - hd.hx) <= hitPad && Math.abs(py - hd.hy) <= hitPad) {
+            return hd.mode;
+          }
+        }
+
+        if (px >= x - hitPad * 0.4 && px <= x + w + hitPad * 0.4 && py >= y - hitPad * 0.4 && py <= y + h + hitPad * 0.4) {
+          return 'move';
+        }
+        return null;
+      }
+
+      function onCanvasPointerDown(e) {
+        if (!currentImage) return;
+        const pt = getCanvasPointFromEvent(e);
+        const u = Math.min(canvas.width, canvas.height) / 960;
+        const selectedKey = layerSelect.value;
+
+        const activeBox = layerHitBoxes.find((b) => b.key === selectedKey && b.visible);
+        let mode = hitTestBoxAndHandle(activeBox, pt.x, pt.y, u);
+        let targetKey = selectedKey;
+
+        if (!mode) {
+          for (let i = layerHitBoxes.length - 1; i >= 0; i--) {
+            const box = layerHitBoxes[i];
+            const foundMode = hitTestBoxAndHandle(box, pt.x, pt.y, u);
+            if (foundMode) {
+              targetKey = box.key;
+              mode = foundMode;
+              layerSelect.value = targetKey;
+              syncLayerControlsFromState();
+              break;
+            }
+          }
+        }
+
+        if (!mode) return;
+        e.preventDefault();
+
+        const cfg = getLayerCfg(targetKey);
+        dragSession = {
+          key: targetKey,
+          mode,
+          startX: pt.x,
+          startY: pt.y,
+          u,
+          startCfg: { ...cfg }
+        };
+      }
+
+      function onCanvasPointerMove(e) {
+        if (!dragSession) return;
+        e.preventDefault();
+        const pt = getCanvasPointFromEvent(e);
+        const dxCanvas = pt.x - dragSession.startX;
+        const dyCanvas = pt.y - dragSession.startY;
+        const u = dragSession.u || 1;
+        const cfg = getLayerCfg(dragSession.key);
+        const st = dragSession.startCfg;
+
+        if (dragSession.mode === 'move') {
+          cfg.offsetX = Math.max(-500, Math.min(500, Math.round((st.offsetX || 0) + dxCanvas / u)));
+          cfg.offsetY = Math.max(-500, Math.min(500, Math.round((st.offsetY || 0) + dyCanvas / u)));
+        } else if (dragSession.mode === 'resize-e' || dragSession.mode === 'resize-w') {
+          const dir = dragSession.mode === 'resize-e' ? 1 : -1;
+          const deltaPct = Math.round(((dxCanvas * dir) / (u * 120)) * 100);
+          cfg.width = Math.max(40, Math.min(220, st.width + deltaPct));
+        } else if (dragSession.mode === 'resize-n' || dragSession.mode === 'resize-s') {
+          const dir = dragSession.mode === 'resize-s' ? 1 : -1;
+          const deltaPct = Math.round(((dyCanvas * dir) / (u * 120)) * 100);
+          cfg.height = Math.max(40, Math.min(220, st.height + deltaPct));
+        } else if (
+          dragSession.mode === 'resize-se' ||
+          dragSession.mode === 'resize-nw' ||
+          dragSession.mode === 'resize-ne' ||
+          dragSession.mode === 'resize-sw'
+        ) {
+          const sx = (dragSession.mode === 'resize-se' || dragSession.mode === 'resize-ne') ? 1 : -1;
+          const sy = (dragSession.mode === 'resize-se' || dragSession.mode === 'resize-sw') ? 1 : -1;
+          const avgDelta = ((dxCanvas * sx) + (dyCanvas * sy)) / 2;
+          const deltaPct = Math.round((avgDelta / (u * 120)) * 100);
+          cfg.size = Math.max(30, Math.min(220, st.size + deltaPct));
+        }
+
+        layerConfigs[dragSession.key] = cfg;
+        if (layerSelect.value === dragSession.key) {
+          syncLayerControlsFromState();
+        }
+        renderCanvas();
+      }
+
+      function onCanvasPointerUp() {
+        if (!dragSession) return;
+        dragSession = null;
+        saveSettingsToLocal();
+      }
+
+      canvas.addEventListener('mousedown', onCanvasPointerDown);
+      window.addEventListener('mousemove', onCanvasPointerMove);
+      window.addEventListener('mouseup', onCanvasPointerUp);
+
+      canvas.addEventListener('touchstart', onCanvasPointerDown, { passive: false });
+      window.addEventListener('touchmove', onCanvasPointerMove, { passive: false });
+      window.addEventListener('touchend', onCanvasPointerUp);
 
       function generateRandomCode(length = 14) {
         const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
@@ -1346,67 +1944,102 @@
         showToast('Đã lưu thông số vào bộ nhớ trình duyệt');
       });
 
-      btnClearLocal.addEventListener('click', () => {
+      btnExportConfig.addEventListener('click', () => {
+        const jsonStr = JSON.stringify(buildConfigObject(), null, 2);
+        configModalTitle.textContent = 'Xuất cấu hình thông số (JSON)';
+        configJsonTextarea.value = jsonStr;
+        configJsonTextarea.readOnly = true;
+        btnCopyConfigJson.style.display = 'inline-flex';
+        btnApplyConfigJson.style.display = 'none';
+        configModal.classList.add('open');
+
         try {
-          localStorage.removeItem(STORAGE_KEY);
-          showToast('Đã xóa thông số đã lưu');
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'timemark-config.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         } catch {
-          showToast('Không thể xóa dữ liệu lưu');
+          // Modal still displays JSON for copy
         }
       });
 
-      calendarInput.addEventListener('change', () => {
-        if (!calendarInput.value) return;
-        const [yyyy, mo, dd] = calendarInput.value.split('-');
-        dateInput.value = `${dd}/${mo}/${yyyy}`;
-        renderCanvas();
-        saveSettingsToLocal();
+      btnImportConfig.addEventListener('click', () => {
+        configModalTitle.textContent = 'Dán / Nhập cấu hình JSON';
+        configJsonTextarea.value = '';
+        configJsonTextarea.readOnly = false;
+        btnCopyConfigJson.style.display = 'none';
+        btnApplyConfigJson.style.display = 'inline-flex';
+        configModal.classList.add('open');
       });
 
-      btnGPS.addEventListener('click', () => {
-        if (!navigator.geolocation) {
-          showToast('Trình duyệt không hỗ trợ GPS');
-          return;
+      btnCopyConfigJson.addEventListener('click', () => {
+        configJsonTextarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Đã sao chép cấu hình JSON');
+        } catch {
+          showToast('Vui lòng bôi đen và sao chép thủ công');
         }
-        const prev = locationInput.value;
-        locationInput.value = 'Đang lấy vị trí GPS...';
-        navigator.geolocation.getCurrentPosition(
-          async (pos) => {
-            try {
-              const { latitude, longitude } = pos.coords;
-              const res = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=vi`
-              );
-              const data = await res.json();
-              const addr = data.address || {};
-              const street = addr.road || addr.pedestrian || '';
-              const ward = addr.suburb || addr.quarter || addr.village || addr.town || '';
-              const province = addr.city || addr.state || addr.province || '';
-              const formatted = [street, ward, province].filter(Boolean).join(', ');
-              locationInput.value = formatted || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
-              renderCanvas();
-              saveSettingsToLocal();
-              showToast('Đã cập nhật địa điểm GPS');
-            } catch {
-              locationInput.value = prev;
-              showToast('Không thể tra cứu địa chỉ');
-            }
-          },
-          () => {
-            locationInput.value = prev;
-            showToast('Vui lòng cấp quyền vị trí');
+      });
+
+      btnApplyConfigJson.addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(configJsonTextarea.value);
+          if (!applyConfigObject(parsed)) {
+            showToast('Cấu hình JSON không hợp lệ');
+            return;
           }
-        );
+          renderCanvas();
+          saveSettingsToLocal();
+          configModal.classList.remove('open');
+          showToast('Đã áp dụng cấu hình thành công');
+        } catch {
+          showToast('Lỗi định dạng JSON');
+        }
       });
 
-      function isIOSDevice() {
-        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      btnCloseConfigModal.addEventListener('click', () => {
+        configModal.classList.remove('open');
+      });
+
+      configModal.addEventListener('click', (e) => {
+        if (e.target === configModal) {
+          configModal.classList.remove('open');
+        }
+      });
+
+      if (btnClearLocal) {
+        btnClearLocal.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            // Ignore storage errors
+          }
+          showToast('Đã xóa cấu hình đã lưu');
+        });
+      }
+
+      if (timeRadiusSlider) {
+        timeRadiusSlider.addEventListener('input', () => {
+          const val = parseInt(timeRadiusSlider.value, 10);
+          if (timeRadiusVal) timeRadiusVal.textContent = `${val}%`;
+          renderCanvas();
+          saveSettingsToLocal();
+        });
       }
 
       btnDownload.addEventListener('click', () => {
         if (!currentImage) return;
+        const prevGuides = showTransformGuidesCheck ? showTransformGuidesCheck.checked : false;
+        if (showTransformGuidesCheck) showTransformGuidesCheck.checked = false;
         renderCanvas();
+        if (showTransformGuidesCheck) showTransformGuidesCheck.checked = prevGuides;
+
         const mimeType = formatSelect.value;
         const ext = mimeType === 'image/png' ? 'png' : 'jpg';
         const code = (codeValueInput.value.trim() || 'TIMEMARK').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -1414,6 +2047,7 @@
 
         canvas.toBlob(
           (blob) => {
+            renderCanvas();
             if (!blob) return;
             if (activeBlobUrl) {
               URL.revokeObjectURL(activeBlobUrl);
@@ -1451,23 +2085,34 @@
         }
       });
 
-      [toggleDivider, dividerLengthSlider, dividerThicknessSlider, dividerOpacitySlider].forEach((el) => {
-        el.addEventListener('input', () => {
-          syncDividerLabels();
-          renderCanvas();
-          saveSettingsToLocal();
-        });
-        el.addEventListener('change', () => {
-          syncDividerLabels();
-          renderCanvas();
-          saveSettingsToLocal();
-        });
-      });
-
       layerSelect.addEventListener('change', () => {
         syncLayerControlsFromState();
+        renderCanvas();
         saveSettingsToLocal();
       });
+
+      if (layerFontSelect) {
+        layerFontSelect.addEventListener('change', () => {
+          const key = layerSelect.value;
+          layerConfigs[key].font = layerFontSelect.value;
+          renderCanvas();
+          saveSettingsToLocal();
+        });
+      }
+
+      layerVisibleCheck.addEventListener('change', () => {
+        const key = layerSelect.value;
+        layerConfigs[key].visible = layerVisibleCheck.checked;
+        renderCanvas();
+        saveSettingsToLocal();
+      });
+
+      if (showTransformGuidesCheck) {
+        showTransformGuidesCheck.addEventListener('change', () => {
+          renderCanvas();
+          saveSettingsToLocal();
+        });
+      }
 
       layerStyleSelect.addEventListener('change', () => {
         const key = layerSelect.value;
@@ -1504,52 +2149,97 @@
         saveSettingsToLocal();
       });
 
+      layerHeightSlider.addEventListener('input', () => {
+        const key = layerSelect.value;
+        const val = parseInt(layerHeightSlider.value, 10);
+        layerConfigs[key].height = val;
+        layerHeightVal.textContent = `${val}%`;
+        renderCanvas();
+        saveSettingsToLocal();
+      });
+
+      layerOffsetXSlider.addEventListener('input', () => {
+        const key = layerSelect.value;
+        const val = parseInt(layerOffsetXSlider.value, 10);
+        layerConfigs[key].offsetX = val;
+        layerOffsetXVal.textContent = `${val}`;
+        renderCanvas();
+        saveSettingsToLocal();
+      });
+
+      layerOffsetYSlider.addEventListener('input', () => {
+        const key = layerSelect.value;
+        const val = parseInt(layerOffsetYSlider.value, 10);
+        layerConfigs[key].offsetY = val;
+        layerOffsetYVal.textContent = `${val}`;
+        renderCanvas();
+        saveSettingsToLocal();
+      });
+
+      layerOpacitySlider.addEventListener('input', () => {
+        const key = layerSelect.value;
+        const val = parseInt(layerOpacitySlider.value, 10);
+        layerConfigs[key].opacity = val;
+        layerOpacityVal.textContent = `${val}%`;
+        renderCanvas();
+        saveSettingsToLocal();
+      });
+
       btnResetLayers.addEventListener('click', () => {
         Object.keys(defaultLayerConfigs).forEach((k) => {
           layerConfigs[k] = { ...defaultLayerConfigs[k] };
         });
-        toggleDivider.checked = true;
-        dividerLengthSlider.value = 100;
-        dividerThicknessSlider.value = 100;
-        dividerOpacitySlider.value = 100;
-        syncDividerLabels();
         syncLayerControlsFromState();
         renderCanvas();
         saveSettingsToLocal();
-        showToast('Đã khôi phục cấu hình layer mặc định');
+        showToast('Đã khôi phục toàn bộ layer mặc định');
       });
 
       [
         timeInput,
         dateInput,
+        calendarInput,
         locationInput,
         codeLabelInput,
         codeValueInput,
         brandMainInput,
         brandSubInput,
         sideLabelInput,
-        toggleCode,
-        toggleBrand,
-        toggleSide,
-        scaleSlider,
         timeColorInput,
+        timeColorEndInput,
+        timeBgColorInput,
         barColorInput,
         formatSelect
-      ].forEach((el) => {
-        el.addEventListener('input', () => {
-          if (el === scaleSlider) {
-            scaleLabel.textContent = `${scaleSlider.value}%`;
-          }
-          renderCanvas();
-          saveSettingsToLocal();
+      ]
+        .filter(Boolean)
+        .forEach((el) => {
+          const handleUpdate = () => {
+            if (el === calendarInput && calendarInput.value) {
+              const parts = calendarInput.value.split('-');
+              if (parts.length === 3) {
+                dateInput.value = `${parts[2]}/${parts[1]}/${parts[0]}`;
+              }
+            }
+            renderCanvas();
+            saveSettingsToLocal();
+          };
+          el.addEventListener('input', handleUpdate);
+          el.addEventListener('change', handleUpdate);
         });
-        el.addEventListener('change', () => {
-          renderCanvas();
-          saveSettingsToLocal();
-        });
+
+      if (btnZoomIn) {
+        btnZoomIn.addEventListener('click', () => setPreviewZoom(previewZoom + 0.25));
+      }
+      if (btnZoomOut) {
+        btnZoomOut.addEventListener('click', () => setPreviewZoom(previewZoom - 0.25));
+      }
+      if (btnZoomReset) {
+        btnZoomReset.addEventListener('click', () => setPreviewZoom(1));
+      }
+      window.addEventListener('resize', () => {
+        applyPreviewZoom();
       });
 
-      syncDividerLabels();
       syncLayerControlsFromState();
       loadSettingsFromLocal();
       initDefaultBlackImage();
