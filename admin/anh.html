@@ -793,8 +793,14 @@
       }
 
       // Quy đổi phần trăm opacity (10..100) sang alpha có độ chuyển đậm/nhạt rõ ràng trên màn hình điện thoại
-      function getLayerAlpha(opacityPct, extraFactor = 1) {
-        const clamped = Math.max(5, Math.min(100, Number(opacityPct ?? 100)));
+      function getLayerAlpha(opacityPct, extraFactor = 1, layerKey = '') {
+        const clamped = Math.max(10, Math.min(100, Number(opacityPct ?? 100)));
+        if (layerKey === 'code') {
+          // Đảm bảo mã ảnh vẫn có dải chuyển độ mờ rõ ràng trên màn hình điện thoại (từ 0.14 đến 1.0)
+          const minAlpha = 0.14;
+          const norm = (clamped - 10) / 90;
+          return Math.max(minAlpha, Math.min(1, (minAlpha + Math.pow(norm, 1.15) * (1 - minAlpha)) * extraFactor));
+        }
         const curved = Math.pow(clamped / 100, 1.45);
         return Math.max(0.03, Math.min(1, curved * extraFactor));
       }
@@ -1423,7 +1429,7 @@
         const codeWidthScale = codeCfg.width / 100;
         const codeWeight = codeCfg.weight;
         const codeHeightScale = codeCfg.height / 100;
-        const codeAlpha = getLayerAlpha(codeCfg.opacity);
+        const codeAlpha = getLayerAlpha(codeCfg.opacity, 1, 'code');
 
         const codeSize = Math.round(baseCodeSize * codeScale);
         const shieldSize = Math.round(baseShieldSize * codeScale);
@@ -2133,15 +2139,38 @@
           });
 
           const { latitude, longitude } = pos.coords;
-          const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accept-language=vi`;
-          const res = await fetch(url, {
-            headers: { Accept: 'application/json' }
-          });
-          if (!res.ok) {
-            throw new Error('Reverse geocode failed');
+          const cacheBust = Date.now();
+          let addr = {};
+          let displayName = '';
+
+          try {
+            const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accept-language=vi&_=${cacheBust}`;
+            const res = await fetch(url, {
+              cache: 'no-store',
+              headers: { Accept: 'application/json' }
+            });
+            if (res.ok) {
+              const data = await res.json();
+              addr = (data && data.address) || {};
+              displayName = (data && data.display_name) || '';
+            }
+          } catch {
+            // Fallback to secondary reverse geocode provider
           }
-          const data = await res.json();
-          const addr = (data && data.address) || {};
+
+          if (!Object.keys(addr).length) {
+            const bdcUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&localityLanguage=vi`;
+            const bdcRes = await fetch(bdcUrl, { cache: 'no-store' });
+            if (bdcRes.ok) {
+              const bdc = await bdcRes.json();
+              addr = {
+                road: bdc.locality || '',
+                suburb: bdc.ward || '',
+                city: bdc.principalSubdivision || ''
+              };
+              displayName = [bdc.locality, bdc.city || bdc.principalSubdivision].filter(Boolean).join(', ');
+            }
+          }
 
           const house = addr.house_number ? `${addr.house_number} ` : '';
           const road = addr.road || addr.pedestrian || addr.footway || addr.street || addr.hamlet || '';
@@ -2162,8 +2191,8 @@
           if (provinceInput && provinceVal) provinceInput.value = provinceVal;
 
           composeLocationFromParts();
-          if (!locationInput.value.trim() && data && data.display_name) {
-            locationInput.value = data.display_name.split(',').slice(0, 3).map((s) => s.trim()).join(', ');
+          if (!locationInput.value.trim() && displayName) {
+            locationInput.value = displayName.split(',').slice(0, 3).map((s) => s.trim()).join(', ');
           }
 
           renderCanvas();
