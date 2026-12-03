@@ -151,9 +151,8 @@
       border-radius: 4px;
       overflow: auto;
       background: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
+      margin: 0 auto;
     }
 
     @media (max-width: 960px) {
@@ -168,8 +167,8 @@
       }
 
       .canvas-frame.is-landscape {
-        width: 100%;
-        max-height: 56vh;
+        max-width: 100%;
+        max-height: 62vh;
       }
 
       .canvas-frame.is-portrait {
@@ -943,17 +942,18 @@
           frameEl.classList.toggle('is-portrait', !isLandscape);
         }
 
-        const stagePadding = isMobile ? 24 : 48;
-        const maxStageW = Math.max(220, (dropStage ? dropStage.clientWidth : window.innerWidth) - stagePadding);
+        const stagePadding = isMobile ? 26 : 48;
+        const stageWidth = dropStage ? dropStage.getBoundingClientRect().width : window.innerWidth;
+        const maxStageW = Math.max(200, stageWidth - stagePadding);
         const maxStageH = isMobile
-          ? Math.max(220, Math.round(window.innerHeight * (isLandscape ? 0.54 : 0.72)))
+          ? Math.max(200, Math.round(window.innerHeight * (isLandscape ? 0.62 : 0.72)))
           : Math.max(240, window.innerHeight - 170);
 
         const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
-        const displayScale = Math.max(0.12, Math.min(4, fitScale * previewZoom));
+        const displayScale = Math.max(0.08, Math.min(4, fitScale * previewZoom));
 
-        canvas.style.width = `${Math.round(W * displayScale)}px`;
-        canvas.style.height = `${Math.round(H * displayScale)}px`;
+        canvas.style.width = `${Math.floor(W * displayScale)}px`;
+        canvas.style.height = `${Math.floor(H * displayScale)}px`;
         if (zoomBadge) {
           zoomBadge.textContent = `${Math.round(previewZoom * 100)}%`;
         }
@@ -2005,157 +2005,99 @@
         showToast('Đã lưu thông số vào bộ nhớ trình duyệt');
       });
 
-      btnExportConfig.addEventListener('click', () => {
-        const jsonStr = JSON.stringify(buildConfigObject(), null, 2);
-        configModalTitle.textContent = 'Xuất cấu hình thông số (JSON)';
-        if (importFileRow) importFileRow.style.display = 'none';
-        configJsonTextarea.value = jsonStr;
-        configJsonTextarea.readOnly = true;
-        btnCopyConfigJson.style.display = 'inline-flex';
-        btnApplyConfigJson.style.display = 'none';
-        configModal.classList.add('open');
-
-        if (!isMobileOrTouchDevice()) {
+      if (btnClearLocal) {
+        btnClearLocal.addEventListener('click', () => {
           try {
-            const blob = new Blob([jsonStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'timemark-config.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            localStorage.removeItem(STORAGE_KEY);
           } catch {
-            // Modal still displays JSON for copy
+            // Ignore storage errors
           }
-        }
-      });
-
-      btnImportConfig.addEventListener('click', () => {
-        configModalTitle.textContent = 'Nhập cấu hình từ máy tính / điện thoại';
-        if (importFileRow) importFileRow.style.display = 'flex';
-        configJsonTextarea.value = '';
-        configJsonTextarea.readOnly = false;
-        btnCopyConfigJson.style.display = 'none';
-        btnApplyConfigJson.style.display = 'inline-flex';
-        configModal.classList.add('open');
-      });
-
-      if (btnPickConfigFile && configFilePicker) {
-        btnPickConfigFile.addEventListener('click', () => {
-          configFilePicker.value = '';
-          configFilePicker.click();
+          showToast('Đã xóa thông số đã lưu');
         });
+      }
 
-        configFilePicker.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const text = String(ev.target && ev.target.result ? ev.target.result : '');
-            configJsonTextarea.value = text;
-            try {
-              const cleaned = text.replace(/^\uFEFF/, '').trim();
-              const parsed = JSON.parse(cleaned);
-              if (applyConfigObject(parsed)) {
-                saveSettingsToLocal();
-                configModal.classList.remove('open');
-                showToast('Đã đồng bộ cấu hình từ file thành công');
-              } else {
-                showToast('File JSON không đúng định dạng cấu hình');
-              }
-            } catch {
-              showToast('Không đọc được JSON trong file đã chọn');
+      btnDownload.addEventListener('click', () => {
+        if (!currentImage) return;
+        const prevGuides = showTransformGuidesCheck ? showTransformGuidesCheck.checked : false;
+        if (showTransformGuidesCheck) {
+          showTransformGuidesCheck.checked = false;
+        }
+        renderCanvas();
+
+        const mimeType = formatSelect.value || 'image/jpeg';
+        const ext = mimeType === 'image/png' ? 'png' : 'jpg';
+        const code = (codeValueInput.value.trim() || 'TIMEMARK').replace(/[^a-zA-Z0-9_-]/g, '');
+        const fileName = `Timemark_${code}.${ext}`;
+        latestExportFileName = fileName;
+
+        const finishRestoreGuides = () => {
+          if (showTransformGuidesCheck) {
+            showTransformGuidesCheck.checked = prevGuides;
+            renderCanvas();
+          }
+        };
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              finishRestoreGuides();
+              showToast('Không thể xuất ảnh, thử lại');
+              return;
             }
-          };
-          reader.readAsText(file, 'utf-8');
-        });
-      }
+            latestExportBlob = blob;
+            if (activeBlobUrl) {
+              URL.revokeObjectURL(activeBlobUrl);
+            }
+            const url = URL.createObjectURL(blob);
+            activeBlobUrl = url;
 
-      btnCopyConfigJson.addEventListener('click', () => {
-        configJsonTextarea.focus();
-        configJsonTextarea.select();
-        configJsonTextarea.setSelectionRange(0, configJsonTextarea.value.length);
-        try {
-          document.execCommand('copy');
-          showToast('Đã sao chép cấu hình JSON');
-        } catch {
-          showToast('Vui lòng bôi đen và sao chép thủ công');
-        }
+            if (isMobileOrTouchDevice()) {
+              if (saveModalPreview) saveModalPreview.src = url;
+              if (btnDirectDownloadLink) {
+                btnDirectDownloadLink.href = url;
+                btnDirectDownloadLink.download = fileName;
+              }
+              if (btnShareMobileImage) {
+                const canShareFiles = typeof navigator !== 'undefined' &&
+                  typeof navigator.canShare === 'function' &&
+                  navigator.canShare({ files: [new File([blob], fileName, { type: mimeType })] });
+                btnShareMobileImage.style.display = canShareFiles ? 'inline-flex' : 'none';
+              }
+              if (saveModal) saveModal.classList.add('open');
+              finishRestoreGuides();
+              showToast('Nhấn giữ ảnh để lưu hoặc bấm Lưu vào Ảnh / Chia sẻ');
+              return;
+            }
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            finishRestoreGuides();
+            showToast(`Đã tải xuống ${fileName}`);
+          },
+          mimeType,
+          0.96
+        );
       });
 
-      btnApplyConfigJson.addEventListener('click', () => {
-        try {
-          const cleaned = configJsonTextarea.value.replace(/^\uFEFF/, '').trim();
-          const parsed = JSON.parse(cleaned);
-          if (!applyConfigObject(parsed)) {
-            showToast('Cấu hình JSON không hợp lệ');
-            return;
-          }
-          saveSettingsToLocal();
-          configModal.classList.remove('open');
-          showToast('Đã áp dụng & đồng bộ cấu hình thành công');
-        } catch {
-          showToast('Lỗi định dạng JSON — kiểm tra lại dấu ngoặc');
-        }
-      });
-
-      btnImportConfig.addEventListener('click', () => {
-        configModalTitle.textContent = 'Dán / Nhập cấu hình JSON';
-        configJsonTextarea.value = '';
-        configJsonTextarea.readOnly = false;
-        btnCopyConfigJson.style.display = 'none';
-        btnApplyConfigJson.style.display = 'inline-flex';
-        configModal.classList.add('open');
-      });
-
-      btnCopyConfigJson.addEventListener('click', () => {
-        configJsonTextarea.select();
-        try {
-          document.execCommand('copy');
-          showToast('Đã sao chép cấu hình JSON');
-        } catch {
-          showToast('Vui lòng bôi đen và sao chép thủ công');
-        }
-      });
-
-      btnApplyConfigJson.addEventListener('click', () => {
-        try {
-          const parsed = JSON.parse(configJsonTextarea.value);
-          if (!applyConfigObject(parsed)) {
-            showToast('Cấu hình JSON không hợp lệ');
-            return;
-          }
-          renderCanvas();
-          saveSettingsToLocal();
-          configModal.classList.remove('open');
-          showToast('Đã áp dụng cấu hình thành công');
-        } catch {
-          showToast('Lỗi định dạng JSON');
-        }
-      });
-
-      btnCloseConfigModal.addEventListener('click', () => {
-        configModal.classList.remove('open');
-      });
-
-      configModal.addEventListener('click', (e) => {
-        if (e.target === configModal) {
-          configModal.classList.remove('open');
-        }
-      });
-
-      if (btnCloseSaveModal) {
-        btnCloseSaveModal.addEventListener('click', () => {
-          saveModal.classList.remove('open');
-        });
-      }
-
-      if (saveModal) {
-        saveModal.addEventListener('click', (e) => {
-          if (e.target === saveModal) {
-            saveModal.classList.remove('open');
+      if (btnShareMobileImage) {
+        btnShareMobileImage.addEventListener('click', async () => {
+          if (!latestExportBlob) return;
+          try {
+            const file = new File([latestExportBlob], latestExportFileName, {
+              type: latestExportBlob.type || 'image/jpeg'
+            });
+            if (navigator.share) {
+              await navigator.share({
+                files: [file],
+                title: latestExportFileName
+              });
+            }
+          } catch {
+            // User cancelled share sheet
           }
         });
       }
