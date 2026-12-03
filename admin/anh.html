@@ -293,19 +293,12 @@
     select:focus {
       border-color: var(--accent);
     }
-    }
-
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(1) brightness(1.2);
-      opacity: 0.9;
-      cursor: pointer;
-    }
 
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
-      touch-action: pan-y;
+      touch-action: pan-x;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -313,14 +306,6 @@
       input[type="range"] {
         min-height: 36px;
         padding: 6px 0;
-      }
-
-      #layerOpacitySlider {
-        touch-action: none !important;
-        user-select: none;
-        -webkit-user-select: none;
-        position: relative;
-        z-index: 5;
       }
     }
 
@@ -1092,7 +1077,6 @@
           ? Math.max(220, Math.round(window.innerHeight * 0.78))
           : Math.max(260, window.innerHeight - 150);
 
-        // Dùng cùng công thức fitScale trên mọi thiết bị để bố cục ảnh xem trước đồng bộ nhất quán
         const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
         const displayScale = Math.max(0.08, Math.min(4, fitScale * previewZoom));
 
@@ -1242,12 +1226,14 @@
         const boxH = Math.max(12, Math.round(baseBoxH * bgHeightScale));
         const radius = Math.round(u * 10 * layerScale * radiusScale);
 
-        // Neo khung giờ và nền giờ theo tọa độ chuẩn độc lập kích thước màn hình hiển thị
-        const textAnchorBoxX = Math.round(x + (cfg.offsetX || 0) * u);
-        const textAnchorBoxY = Math.round(anchorBottomY - baseBoxH + (cfg.offsetY || 0) * u);
+        // Khung giờ neo theo vị trí chuẩn; khung nền giờ giữ khớp vị trí chuẩn trừ khi có offsetX/offsetY riêng
+        const baseTextBoxX = Math.round(x);
+        const baseTextBoxY = Math.round(anchorBottomY - baseBoxH);
+        const textAnchorBoxX = Math.round(baseTextBoxX + (cfg.offsetX || 0) * u);
+        const textAnchorBoxY = Math.round(baseTextBoxY + (cfg.offsetY || 0) * u);
 
-        const boxX = Math.round(textAnchorBoxX + (baseBoxW - boxW) / 2 + bgOffsetX);
-        const boxY = Math.round(textAnchorBoxY + (baseBoxH - boxH) / 2 + bgOffsetY);
+        const boxX = Math.round(baseTextBoxX + (baseBoxW - boxW) / 2 + bgOffsetX);
+        const boxY = Math.round(baseTextBoxY + (baseBoxH - boxH) / 2 + bgOffsetY);
 
         if (bgCfg.visible !== false) {
           ctx.save();
@@ -1265,7 +1251,6 @@
           drawRoundedRect(boxX, boxY, boxW, boxH, radius);
           ctx.clip();
 
-          // Họa tiết sóng lưới cong đan nhẹ giống ảnh gốc Timemark
           const waveLen = Math.max(24, u * 42);
           const waveAmp = Math.max(2.2, u * 3.6);
           const rowStep = Math.max(4.5, u * 7.2);
@@ -2573,6 +2558,8 @@
           const val = parseInt(timeRadiusSlider.value, 10);
           if (timeRadiusVal) timeRadiusVal.textContent = `${val}%`;
           renderCanvas();
+        });
+        timeRadiusSlider.addEventListener('change', () => {
           saveSettingsToLocal();
         });
       }
@@ -2605,8 +2592,8 @@
         layerConfigs[key].size = val;
         layerSizeVal.textContent = `${val}%`;
         renderCanvas();
-        saveSettingsToLocal();
       });
+      layerSizeSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerWeightSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2614,8 +2601,8 @@
         layerConfigs[key].weight = val;
         layerWeightVal.textContent = `${val}`;
         renderCanvas();
-        saveSettingsToLocal();
       });
+      layerWeightSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerWidthSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2623,8 +2610,8 @@
         layerConfigs[key].width = val;
         layerWidthVal.textContent = `${val}%`;
         renderCanvas();
-        saveSettingsToLocal();
       });
+      layerWidthSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerHeightSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2632,8 +2619,8 @@
         layerConfigs[key].height = val;
         layerHeightVal.textContent = `${val}%`;
         renderCanvas();
-        saveSettingsToLocal();
       });
+      layerHeightSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerOffsetXSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2641,8 +2628,8 @@
         layerConfigs[key].offsetX = val;
         layerOffsetXVal.textContent = `${val}`;
         renderCanvas();
-        saveSettingsToLocal();
       });
+      layerOffsetXSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerOffsetYSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2650,9 +2637,10 @@
         layerConfigs[key].offsetY = val;
         layerOffsetYVal.textContent = `${val}`;
         renderCanvas();
-        saveSettingsToLocal();
       });
+      layerOffsetYSlider.addEventListener('change', () => saveSettingsToLocal());
 
+      // Dùng sự kiện input & change chuẩn của trình duyệt để kéo độ mờ/rõ mượt trên cả iOS và Android
       layerOpacitySlider.addEventListener('input', () => {
         const key = layerSelect.value || 'time';
         const val = parseInt(layerOpacitySlider.value, 10);
@@ -2660,7 +2648,6 @@
         layerConfigs[key] = Object.assign({}, current, { opacity: val });
         layerOpacityVal.textContent = `${val}%`;
         renderCanvas();
-        saveSettingsToLocal();
       });
 
       layerOpacitySlider.addEventListener('change', () => {
@@ -2672,104 +2659,6 @@
         renderCanvas();
         saveSettingsToLocal();
       });
-
-      function setOpacityValueFromClientX(clientX, shouldSave = false) {
-        if (!layerOpacitySlider || typeof clientX !== 'number') return;
-        const rect = layerOpacitySlider.getBoundingClientRect();
-        if (!rect.width) return;
-        const min = Number(layerOpacitySlider.min || 10);
-        const max = Number(layerOpacitySlider.max || 100);
-        const step = Math.max(1, Number(layerOpacitySlider.step || 1));
-        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const rawVal = min + ratio * (max - min);
-        const snappedVal = Math.max(min, Math.min(max, Math.round(rawVal / step) * step));
-
-        const key = (layerSelect && layerSelect.value) || 'code';
-        if (!layerConfigs[key]) {
-          layerConfigs[key] = { ...defaultLayerConfigs[key] };
-        }
-        layerConfigs[key].opacity = snappedVal;
-        layerOpacitySlider.value = String(snappedVal);
-        if (layerOpacityVal) {
-          layerOpacityVal.textContent = `${snappedVal}%`;
-        }
-        renderCanvas();
-        if (shouldSave) {
-          saveSettingsToLocal();
-        }
-      }
-
-      let isDraggingOpacitySlider = false;
-
-      layerOpacitySlider.addEventListener('pointerdown', (e) => {
-        isDraggingOpacitySlider = true;
-        try {
-          if (layerOpacitySlider.setPointerCapture && e.pointerId !== undefined) {
-            layerOpacitySlider.setPointerCapture(e.pointerId);
-          }
-        } catch {
-          // Ignore pointer capture errors on mobile browsers
-        }
-        setOpacityValueFromClientX(e.clientX, false);
-      });
-
-      layerOpacitySlider.addEventListener('pointermove', (e) => {
-        if (!isDraggingOpacitySlider) return;
-        setOpacityValueFromClientX(e.clientX, false);
-      });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!isDraggingOpacitySlider) return;
-        setOpacityValueFromClientX(e.clientX, false);
-      });
-
-      const finishOpacityPointerDrag = (e) => {
-        if (!isDraggingOpacitySlider) return;
-        isDraggingOpacitySlider = false;
-        if (e && typeof e.clientX === 'number') {
-          setOpacityValueFromClientX(e.clientX, true);
-        } else {
-          saveSettingsToLocal();
-        }
-      };
-
-      layerOpacitySlider.addEventListener('pointerup', finishOpacityPointerDrag);
-      window.addEventListener('pointerup', finishOpacityPointerDrag);
-      window.addEventListener('pointercancel', finishOpacityPointerDrag);
-
-      layerOpacitySlider.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches.length) {
-          e.preventDefault();
-          isDraggingOpacitySlider = true;
-          setOpacityValueFromClientX(e.touches[0].clientX, false);
-        }
-      }, { passive: false });
-
-      layerOpacitySlider.addEventListener('touchmove', (e) => {
-        if (!isDraggingOpacitySlider) return;
-        if (e.touches && e.touches.length) {
-          e.preventDefault();
-          setOpacityValueFromClientX(e.touches[0].clientX, false);
-        }
-      }, { passive: false });
-
-      window.addEventListener('touchmove', (e) => {
-        if (!isDraggingOpacitySlider) return;
-        if (e.touches && e.touches.length) {
-          setOpacityValueFromClientX(e.touches[0].clientX, false);
-        }
-      }, { passive: true });
-
-      window.addEventListener('touchend', (e) => {
-        if (!isDraggingOpacitySlider) return;
-        const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
-        isDraggingOpacitySlider = false;
-        if (touch) {
-          setOpacityValueFromClientX(touch.clientX, true);
-        } else {
-          saveSettingsToLocal();
-        }
-      }, { passive: true });
 
       [
         timeInput,
