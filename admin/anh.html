@@ -298,15 +298,29 @@
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
-      touch-action: pan-x;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
     @media (max-width: 960px) {
       input[type="range"] {
+        height: 36px;
         min-height: 36px;
         padding: 6px 0;
       }
+    }
+
+    .opacity-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .opacity-presets button {
+      padding: 5px 6px;
+      font-size: 11.5px;
+      justify-content: center;
     }
 
     .code-group {
@@ -603,7 +617,13 @@
 
         <div class="field">
           <label for="layerOpacitySlider">Độ rõ / mờ layer: <strong id="layerOpacityVal">100%</strong></label>
-          <input type="range" id="layerOpacitySlider" min="10" max="100" value="100" />
+          <input type="range" id="layerOpacitySlider" min="5" max="100" step="1" value="100" />
+          <div class="opacity-presets">
+            <button type="button" class="btn-ghost" data-opacity-preset="25">25%</button>
+            <button type="button" class="btn-ghost" data-opacity-preset="50">50%</button>
+            <button type="button" class="btn-ghost" data-opacity-preset="75">75%</button>
+            <button type="button" class="btn-ghost" data-opacity-preset="100">100%</button>
+          </div>
         </div>
       </div>
 
@@ -686,7 +706,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'timemark_watermark_studio_settings_v8';
+      const STORAGE_KEY = 'timemark_watermark_studio_settings_v9';
 
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
@@ -800,11 +820,11 @@
         return fallbackFont;
       }
 
-      function getLayerAlpha(opacityVal, multiplier = 1, layerKey = '') {
-        const pct = Math.max(0, Math.min(100, Number.isFinite(Number(opacityVal)) ? Number(opacityVal) : 100));
-        const normalized = pct / 100;
-        const curved = Math.pow(normalized, 1.15);
-        return Math.max(0.05, Math.min(1, curved * multiplier));
+      function getLayerAlpha(opacityVal, multiplier = 1) {
+        const parsed = Number(opacityVal);
+        const pct = Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 100;
+        const linear = pct / 100;
+        return Math.max(0.05, Math.min(1, linear * multiplier));
       }
 
       function applyStylePresetToLayer(key, stylePreset) {
@@ -861,6 +881,27 @@
 
         if (layerOpacitySlider) layerOpacitySlider.value = String(cfg.opacity);
         if (layerOpacityVal) layerOpacityVal.textContent = `${cfg.opacity}%`;
+      }
+
+      function setLayerOpacityDirect(newVal, shouldSave = true) {
+        const key = (layerSelect && layerSelect.value) || 'code';
+        const num = Number(newVal);
+        const clamped = Math.max(5, Math.min(100, Number.isFinite(num) ? Math.round(num) : 100));
+        const current = getLayerCfg(key);
+        layerConfigs[key] = {
+          ...current,
+          opacity: clamped
+        };
+        if (layerOpacitySlider) {
+          layerOpacitySlider.value = String(clamped);
+        }
+        if (layerOpacityVal) {
+          layerOpacityVal.textContent = `${clamped}%`;
+        }
+        renderCanvas();
+        if (shouldSave) {
+          saveSettingsToLocal();
+        }
       }
 
       function buildConfigObject() {
@@ -1226,7 +1267,6 @@
         const boxH = Math.max(12, Math.round(baseBoxH * bgHeightScale));
         const radius = Math.round(u * 10 * layerScale * radiusScale);
 
-        // Khung giờ neo theo vị trí chuẩn; khung nền giờ giữ khớp vị trí chuẩn trừ khi có offsetX/offsetY riêng
         const baseTextBoxX = Math.round(x);
         const baseTextBoxY = Math.round(anchorBottomY - baseBoxH);
         const textAnchorBoxX = Math.round(baseTextBoxX + (cfg.offsetX || 0) * u);
@@ -1469,7 +1509,7 @@
         const codeWidthScale = codeCfg.width / 100;
         const codeWeight = codeCfg.weight;
         const codeHeightScale = codeCfg.height / 100;
-        const codeAlpha = getLayerAlpha(codeCfg.opacity, 1, 'code');
+        const codeAlpha = getLayerAlpha(codeCfg.opacity, 1);
 
         const codeSize = Math.round(baseCodeSize * codeScale);
         const shieldSize = Math.round(baseShieldSize * codeScale);
@@ -2640,24 +2680,19 @@
       });
       layerOffsetYSlider.addEventListener('change', () => saveSettingsToLocal());
 
-      // Dùng sự kiện input & change chuẩn của trình duyệt để kéo độ mờ/rõ mượt trên cả iOS và Android
       layerOpacitySlider.addEventListener('input', () => {
-        const key = layerSelect.value || 'time';
-        const val = parseInt(layerOpacitySlider.value, 10);
-        const current = getLayerCfg(key);
-        layerConfigs[key] = Object.assign({}, current, { opacity: val });
-        layerOpacityVal.textContent = `${val}%`;
-        renderCanvas();
+        setLayerOpacityDirect(layerOpacitySlider.value, false);
       });
 
       layerOpacitySlider.addEventListener('change', () => {
-        const key = layerSelect.value || 'time';
-        const val = parseInt(layerOpacitySlider.value, 10);
-        const current = getLayerCfg(key);
-        layerConfigs[key] = Object.assign({}, current, { opacity: val });
-        layerOpacityVal.textContent = `${val}%`;
-        renderCanvas();
-        saveSettingsToLocal();
+        setLayerOpacityDirect(layerOpacitySlider.value, true);
+      });
+
+      document.querySelectorAll('[data-opacity-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const presetVal = btn.getAttribute('data-opacity-preset');
+          setLayerOpacityDirect(presetVal, true);
+        });
       });
 
       [
