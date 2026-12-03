@@ -817,9 +817,9 @@
         const pct = Math.max(0, Math.min(100, Number.isFinite(Number(opacityVal)) ? Number(opacityVal) : 100));
         const normalized = pct / 100;
         const curved = layerKey === 'code'
-          ? Math.pow(normalized, 0.72)
-          : Math.pow(normalized, 1.35);
-        return Math.max(0.02, Math.min(1, curved * multiplier));
+          ? normalized
+          : Math.pow(normalized, 1.15);
+        return Math.max(0.05, Math.min(1, curved * multiplier));
       }
 
       function applyStylePresetToLayer(key, stylePreset) {
@@ -2687,13 +2687,15 @@
         const rawVal = min + ratio * (max - min);
         const snappedVal = Math.max(min, Math.min(max, Math.round(rawVal / step) * step));
 
+        const key = (layerSelect && layerSelect.value) || 'time';
         layerOpacitySlider.value = String(snappedVal);
-        const key = layerSelect.value;
         layerConfigs[key] = {
           ...getLayerCfg(key),
           opacity: snappedVal
         };
-        layerOpacityVal.textContent = `${snappedVal}%`;
+        if (layerOpacityVal) {
+          layerOpacityVal.textContent = `${snappedVal}%`;
+        }
         renderCanvas();
         if (shouldSave) {
           saveSettingsToLocal();
