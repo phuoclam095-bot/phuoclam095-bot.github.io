@@ -305,6 +305,15 @@
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (max-width: 960px) {
+      input[type="range"] {
+        min-height: 36px;
+        padding: 6px 0;
+      }
     }
 
     .code-group {
@@ -2631,6 +2640,44 @@
         };
         layerOpacityVal.textContent = `${val}%`;
         renderCanvas();
+      }, { passive: true });
+
+      function applyOpacityFromTouchClientX(clientX) {
+        if (!layerOpacitySlider || typeof clientX !== 'number') return;
+        const rect = layerOpacitySlider.getBoundingClientRect();
+        if (!rect.width) return;
+        const min = Number(layerOpacitySlider.min || 10);
+        const max = Number(layerOpacitySlider.max || 100);
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const val = Math.round(min + ratio * (max - min));
+        layerOpacitySlider.value = String(val);
+        const key = layerSelect.value;
+        layerConfigs[key] = {
+          ...getLayerCfg(key),
+          opacity: val
+        };
+        layerOpacityVal.textContent = `${val}%`;
+        renderCanvas();
+      }
+
+      layerOpacitySlider.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length) {
+          applyOpacityFromTouchClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      layerOpacitySlider.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length) {
+          applyOpacityFromTouchClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      layerOpacitySlider.addEventListener('touchend', (e) => {
+        const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+        if (touch) {
+          applyOpacityFromTouchClientX(touch.clientX);
+        }
+        saveSettingsToLocal();
       }, { passive: true });
 
       [
