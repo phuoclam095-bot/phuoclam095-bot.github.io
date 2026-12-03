@@ -143,6 +143,7 @@
 
     .canvas-frame {
       position: relative;
+      width: fit-content;
       max-width: 100%;
       max-height: calc(100vh - 135px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
@@ -161,11 +162,13 @@
       }
 
       .canvas-frame {
-        width: 100%;
+        width: fit-content;
+        max-width: 100%;
         max-height: 75vh;
       }
 
       .canvas-frame.is-landscape {
+        width: 100%;
         max-height: 56vh;
       }
 
@@ -518,7 +521,7 @@
 
         <div class="switch-row">
           <span>Hiện khung nắm kéo kiểu Photoshop</span>
-          <input type="checkbox" id="showTransformGuidesCheck" checked />
+          <input type="checkbox" id="showTransformGuidesCheck" />
         </div>
 
         <div class="field">
@@ -833,7 +836,7 @@
           barColor: barColorInput.value,
           format: formatSelect.value,
           selectedLayer: layerSelect.value,
-          showTransformGuides: showTransformGuidesCheck ? showTransformGuidesCheck.checked : true,
+          showTransformGuides: showTransformGuidesCheck ? showTransformGuidesCheck.checked : false,
           layerConfigs: layerConfigs
         };
       }
@@ -862,6 +865,8 @@
         if (typeof data.format === 'string') formatSelect.value = data.format;
         if (typeof data.showTransformGuides === 'boolean' && showTransformGuidesCheck) {
           showTransformGuidesCheck.checked = data.showTransformGuides;
+        } else if (showTransformGuidesCheck) {
+          showTransformGuidesCheck.checked = false;
         }
 
         if (data.layerConfigs && typeof data.layerConfigs === 'object') {
@@ -1825,6 +1830,7 @@
 
       function onCanvasPointerDown(e) {
         if (!currentImage) return;
+        if (showTransformGuidesCheck && !showTransformGuidesCheck.checked) return;
         const pt = getCanvasPointFromEvent(e);
         const u = Math.min(canvas.width, canvas.height) / 960;
         const selectedKey = layerSelect.value;
@@ -1938,6 +1944,7 @@
           const img = new Image();
           img.onload = () => {
             currentImage = img;
+            previewZoom = 1;
             codeValueInput.value = generateRandomCode(14);
             const isLandscape = img.naturalWidth > img.naturalHeight;
             resolutionBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px (${isLandscape ? 'Ngang' : 'Dọc'})`;
@@ -2139,95 +2146,16 @@
         }
       });
 
-      if (btnClearLocal) {
-        btnClearLocal.addEventListener('click', () => {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch {
-            // Ignore storage errors
-          }
-          showToast('Đã xóa cấu hình đã lưu');
+      if (btnCloseSaveModal) {
+        btnCloseSaveModal.addEventListener('click', () => {
+          saveModal.classList.remove('open');
         });
       }
 
-      if (timeRadiusSlider) {
-        timeRadiusSlider.addEventListener('input', () => {
-          const val = parseInt(timeRadiusSlider.value, 10);
-          if (timeRadiusVal) timeRadiusVal.textContent = `${val}%`;
-          renderCanvas();
-          saveSettingsToLocal();
-        });
-      }
-
-      btnDownload.addEventListener('click', () => {
-        if (!currentImage) return;
-        const prevGuides = showTransformGuidesCheck ? showTransformGuidesCheck.checked : false;
-        if (showTransformGuidesCheck) showTransformGuidesCheck.checked = false;
-        renderCanvas();
-        if (showTransformGuidesCheck) showTransformGuidesCheck.checked = prevGuides;
-
-        const mimeType = formatSelect.value;
-        const ext = mimeType === 'image/png' ? 'png' : 'jpg';
-        const code = (codeValueInput.value.trim() || 'TIMEMARK').replace(/[^a-zA-Z0-9_-]/g, '');
-        const fileName = `Timemark_${code}.${ext}`;
-        latestExportFileName = fileName;
-
-        const dataUrl = canvas.toDataURL(mimeType, 0.96);
-
-        canvas.toBlob(
-          (blob) => {
-            renderCanvas();
-            latestExportBlob = blob || null;
-            if (activeBlobUrl) {
-              URL.revokeObjectURL(activeBlobUrl);
-              activeBlobUrl = null;
-            }
-            const blobUrl = blob ? URL.createObjectURL(blob) : dataUrl;
-            if (blob) activeBlobUrl = blobUrl;
-
-            if (isMobileOrTouchDevice()) {
-              saveModalPreview.src = dataUrl;
-              if (btnDirectDownloadLink) {
-                btnDirectDownloadLink.href = blobUrl;
-                btnDirectDownloadLink.download = fileName;
-              }
-              if (btnShareMobileImage) {
-                const canShareFiles = Boolean(navigator.share && navigator.canShare && blob);
-                btnShareMobileImage.style.display = canShareFiles ? 'inline-flex' : 'none';
-              }
-              saveModal.classList.add('open');
-              showToast('Nhấn giữ vào ảnh hoặc bấm Lưu để tải về điện thoại');
-              return;
-            }
-
-            const link = document.createElement('a');
-            link.href = blobUrl;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast(`Đã tải xuống ${fileName}`);
-          },
-          mimeType,
-          0.96
-        );
-      });
-
-      if (btnShareMobileImage) {
-        btnShareMobileImage.addEventListener('click', async () => {
-          if (!latestExportBlob || !navigator.share) return;
-          try {
-            const file = new File([latestExportBlob], latestExportFileName, {
-              type: latestExportBlob.type || 'image/jpeg'
-            });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                files: [file],
-                title: latestExportFileName
-              });
-            }
-          } catch {
-            showToast('Bạn có thể nhấn giữ trực tiếp vào ảnh để lưu');
+      if (saveModal) {
+        saveModal.addEventListener('click', (e) => {
+          if (e.target === saveModal) {
+            saveModal.classList.remove('open');
           }
         });
       }
