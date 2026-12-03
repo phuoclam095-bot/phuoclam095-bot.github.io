@@ -294,6 +294,69 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Modal lưu ảnh thân thiện cho Safari iOS */
+    .save-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .save-modal-backdrop.open {
+      display: flex;
+    }
+
+    .save-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .save-modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .save-modal-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .save-modal-img-wrap {
+      max-height: 55vh;
+      overflow: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #000;
+      display: flex;
+      justify-content: center;
+    }
+
+    .save-modal-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .save-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     #fileInput {
       display: none;
     }
@@ -428,6 +491,21 @@
 
   <div class="toast" id="toastBox"></div>
 
+  <div class="save-modal-backdrop" id="saveModal">
+    <div class="save-modal">
+      <div class="save-modal-title">Lưu ảnh trên Safari</div>
+      <div class="save-modal-hint">
+        Nhấn giữ vào ảnh bên dưới rồi chọn <strong>Thêm vào Ảnh</strong> (hoặc bấm <strong>Chia sẻ / Lưu</strong>). Ảnh cũng đã được tải vào ứng dụng <strong>Tệp</strong> (mục Tải về).
+      </div>
+      <div class="save-modal-img-wrap">
+        <img id="saveModalPreview" alt="Ảnh Timemark đã xuất" />
+      </div>
+      <div class="save-modal-actions">
+        <button type="button" class="btn-ghost" id="btnCloseSaveModal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const canvas = document.getElementById('stampCanvas');
@@ -455,12 +533,17 @@
       const timeColorInput = document.getElementById('timeColorInput');
       const barColorInput = document.getElementById('barColorInput');
       const formatSelect = document.getElementById('formatSelect');
+      const saveModal = document.getElementById('saveModal');
+      const saveModalPreview = document.getElementById('saveModalPreview');
+      const btnCloseSaveModal = document.getElementById('btnCloseSaveModal');
 
       let currentImage = null;
       let toastTimer = null;
+      let activeBlobUrl = null;
 
-      function showToast(msg) {
-        toastBox.textContent = msg;
+      function showToast(message) {
+        if (!toastBox) return;
+        toastBox.textContent = message;
         toastBox.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
@@ -986,11 +1069,61 @@
         const mime = formatSelect.value;
         const ext = mime === 'image/png' ? 'png' : 'jpg';
         const code = codeValueInput.value.trim() || 'timemark';
-        const link = document.createElement('a');
-        link.download = `Timemark_${code}.${ext}`;
-        link.href = canvas.toDataURL(mime, 0.96);
-        link.click();
-        showToast('Đang tải ảnh về máy...');
+        const fileName = `Timemark_${code}.${ext}`;
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              const dataUrl = canvas.toDataURL(mime, 0.96);
+              if (isIOS) {
+                saveModalPreview.src = dataUrl;
+                saveModal.classList.add('open');
+                showToast('Nhấn giữ ảnh để lưu vào Ảnh');
+              } else {
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = dataUrl;
+                link.click();
+                showToast('Đang tải ảnh về máy...');
+              }
+              return;
+            }
+
+            if (activeBlobUrl) {
+              URL.revokeObjectURL(activeBlobUrl);
+            }
+            activeBlobUrl = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = activeBlobUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            if (isIOS) {
+              saveModalPreview.src = activeBlobUrl;
+              saveModal.classList.add('open');
+              showToast('Kiểm tra mục Tải về hoặc nhấn giữ ảnh');
+            } else {
+              showToast('Đang tải ảnh về máy...');
+            }
+          },
+          mime,
+          0.96
+        );
+      });
+
+      btnCloseSaveModal.addEventListener('click', () => {
+        saveModal.classList.remove('open');
+      });
+
+      saveModal.addEventListener('click', (e) => {
+        if (e.target === saveModal) {
+          saveModal.classList.remove('open');
+        }
       });
 
       [
