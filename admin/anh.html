@@ -316,9 +316,11 @@
       }
 
       #layerOpacitySlider {
-        touch-action: none;
+        touch-action: none !important;
         user-select: none;
         -webkit-user-select: none;
+        position: relative;
+        z-index: 5;
       }
     }
 
@@ -816,9 +818,7 @@
       function getLayerAlpha(opacityVal, multiplier = 1, layerKey = '') {
         const pct = Math.max(0, Math.min(100, Number.isFinite(Number(opacityVal)) ? Number(opacityVal) : 100));
         const normalized = pct / 100;
-        const curved = layerKey === 'code'
-          ? normalized
-          : Math.pow(normalized, 1.15);
+        const curved = Math.pow(normalized, 1.15);
         return Math.max(0.05, Math.min(1, curved * multiplier));
       }
 
@@ -1023,6 +1023,7 @@
         }
 
         syncLayerControlsFromState();
+        saveSettingsToLocal();
         renderCanvas();
         return true;
       }
@@ -2653,24 +2654,20 @@
       });
 
       layerOpacitySlider.addEventListener('input', () => {
-        const key = layerSelect.value;
+        const key = layerSelect.value || 'time';
         const val = parseInt(layerOpacitySlider.value, 10);
-        layerConfigs[key] = {
-          ...getLayerCfg(key),
-          opacity: val
-        };
+        const current = getLayerCfg(key);
+        layerConfigs[key] = Object.assign({}, current, { opacity: val });
         layerOpacityVal.textContent = `${val}%`;
         renderCanvas();
         saveSettingsToLocal();
       });
 
       layerOpacitySlider.addEventListener('change', () => {
-        const key = layerSelect.value;
+        const key = layerSelect.value || 'time';
         const val = parseInt(layerOpacitySlider.value, 10);
-        layerConfigs[key] = {
-          ...getLayerCfg(key),
-          opacity: val
-        };
+        const current = getLayerCfg(key);
+        layerConfigs[key] = Object.assign({}, current, { opacity: val });
         layerOpacityVal.textContent = `${val}%`;
         renderCanvas();
         saveSettingsToLocal();
@@ -2687,12 +2684,12 @@
         const rawVal = min + ratio * (max - min);
         const snappedVal = Math.max(min, Math.min(max, Math.round(rawVal / step) * step));
 
-        const key = (layerSelect && layerSelect.value) || 'time';
+        const key = (layerSelect && layerSelect.value) || 'code';
+        if (!layerConfigs[key]) {
+          layerConfigs[key] = { ...defaultLayerConfigs[key] };
+        }
+        layerConfigs[key].opacity = snappedVal;
         layerOpacitySlider.value = String(snappedVal);
-        layerConfigs[key] = {
-          ...getLayerCfg(key),
-          opacity: snappedVal
-        };
         if (layerOpacityVal) {
           layerOpacityVal.textContent = `${snappedVal}%`;
         }
@@ -2706,24 +2703,23 @@
 
       layerOpacitySlider.addEventListener('pointerdown', (e) => {
         isDraggingOpacitySlider = true;
-        if (typeof e.preventDefault === 'function' && e.pointerType !== 'mouse') {
-          e.preventDefault();
-        }
         try {
-          if (typeof layerOpacitySlider.setPointerCapture === 'function' && e.pointerId != null) {
+          if (layerOpacitySlider.setPointerCapture && e.pointerId !== undefined) {
             layerOpacitySlider.setPointerCapture(e.pointerId);
           }
         } catch {
-          // Ignore pointer capture errors
+          // Ignore pointer capture errors on mobile browsers
         }
         setOpacityValueFromClientX(e.clientX, false);
       });
 
       layerOpacitySlider.addEventListener('pointermove', (e) => {
         if (!isDraggingOpacitySlider) return;
-        if (typeof e.preventDefault === 'function' && e.pointerType !== 'mouse') {
-          e.preventDefault();
-        }
+        setOpacityValueFromClientX(e.clientX, false);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDraggingOpacitySlider) return;
         setOpacityValueFromClientX(e.clientX, false);
       });
 
@@ -2738,22 +2734,34 @@
       };
 
       layerOpacitySlider.addEventListener('pointerup', finishOpacityPointerDrag);
-      layerOpacitySlider.addEventListener('pointercancel', finishOpacityPointerDrag);
+      window.addEventListener('pointerup', finishOpacityPointerDrag);
+      window.addEventListener('pointercancel', finishOpacityPointerDrag);
 
       layerOpacitySlider.addEventListener('touchstart', (e) => {
         if (e.touches && e.touches.length) {
+          e.preventDefault();
           isDraggingOpacitySlider = true;
           setOpacityValueFromClientX(e.touches[0].clientX, false);
         }
-      }, { passive: true });
+      }, { passive: false });
 
       layerOpacitySlider.addEventListener('touchmove', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        if (e.touches && e.touches.length) {
+          e.preventDefault();
+          setOpacityValueFromClientX(e.touches[0].clientX, false);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDraggingOpacitySlider) return;
         if (e.touches && e.touches.length) {
           setOpacityValueFromClientX(e.touches[0].clientX, false);
         }
       }, { passive: true });
 
-      layerOpacitySlider.addEventListener('touchend', (e) => {
+      window.addEventListener('touchend', (e) => {
+        if (!isDraggingOpacitySlider) return;
         const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
         isDraggingOpacitySlider = false;
         if (touch) {
