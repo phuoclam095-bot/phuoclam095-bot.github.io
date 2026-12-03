@@ -34,7 +34,7 @@
     }
 
     body {
-      font-family: 'Be Vietnam Pro', 'Noto Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Roboto', 'Be Vietnam Pro', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-app);
       color: var(--text);
       min-height: 100vh;
@@ -293,34 +293,35 @@
     select:focus {
       border-color: var(--accent);
     }
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(1.2);
+      opacity: 0.9;
+      cursor: pointer;
+    }
 
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
-      touch-action: manipulation;
+      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
     }
 
     @media (max-width: 960px) {
       input[type="range"] {
-        height: 36px;
         min-height: 36px;
         padding: 6px 0;
       }
-    }
 
-    .opacity-presets {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .opacity-presets button {
-      padding: 5px 6px;
-      font-size: 11.5px;
-      justify-content: center;
+      #layerOpacitySlider {
+        touch-action: none !important;
+        user-select: none;
+        -webkit-user-select: none;
+        position: relative;
+        z-index: 5;
+      }
     }
 
     .code-group {
@@ -556,9 +557,9 @@
         <div class="field">
           <label for="layerFontSelect">Font chữ layer (Chữ "a" có dấu móc)</label>
           <select id="layerFontSelect">
-            <option value="auto">Tự động chuẩn ảnh gốc (Be Vietnam Pro / Oswald)</option>
+            <option value="Roboto" selected>Roboto (Mặc định - Nét rõ, a có móc)</option>
+            <option value="auto">Tự động (Roboto / Oswald cho số giờ)</option>
             <option value="Be Vietnam Pro">Be Vietnam Pro (Chuẩn Timemark - a có móc)</option>
-            <option value="Roboto">Roboto (Nét rõ - a có móc)</option>
             <option value="Noto Sans">Noto Sans (Đầy đủ dấu - a có móc)</option>
             <option value="Oswald">Oswald (Chữ số &amp; tiêu đề cao gọn)</option>
             <option value="Arial">Arial / Sans-Serif hệ thống</option>
@@ -617,49 +618,13 @@
 
         <div class="field">
           <label for="layerOpacitySlider">Độ rõ / mờ layer: <strong id="layerOpacityVal">100%</strong></label>
-          <input type="range" id="layerOpacitySlider" min="5" max="100" step="1" value="100" />
-          <div class="opacity-presets">
-            <button type="button" class="btn-ghost" data-opacity-preset="25">25%</button>
-            <button type="button" class="btn-ghost" data-opacity-preset="50">50%</button>
-            <button type="button" class="btn-ghost" data-opacity-preset="75">75%</button>
-            <button type="button" class="btn-ghost" data-opacity-preset="100">100%</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">5. Màu sắc &amp; Xuất ảnh</div>
-        <div class="row-2">
-          <div class="field">
-            <label for="timeColorInput">Màu chữ giờ (Giữa)</label>
-            <input type="color" id="timeColorInput" value="#09205e" />
-          </div>
-          <div class="field">
-            <label for="timeColorEndInput">Màu chữ giờ (Đậm cuối)</label>
-            <input type="color" id="timeColorEndInput" value="#030b24" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="timeBgColorInput">Màu nền hộp giờ</label>
-            <input type="color" id="timeBgColorInput" value="#ffffff" />
-          </div>
-          <div class="field">
-            <label for="timeRadiusSlider">Bo góc nền giờ: <strong id="timeRadiusVal">100%</strong></label>
-            <input type="range" id="timeRadiusSlider" min="0" max="250" value="100" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="barColorInput">Màu thanh dọc</label>
-            <input type="color" id="barColorInput" value="#f5b000" />
-          </div>
-          <div class="field">
-            <label for="formatSelect">Định dạng tải ảnh</label>
-            <select id="formatSelect">
-              <option value="image/jpeg">JPG (Chất lượng cao 96%)</option>
-              <option value="image/png">PNG (Không nén)</option>
-            </select>
+          <input type="range" id="layerOpacitySlider" min="10" max="100" value="100" />
+          <div id="opacityQuickBtns" style="display: flex; gap: 6px; margin-top: 4px;">
+            <button type="button" class="btn-ghost" data-opacity="15" style="flex: 1; padding: 5px 4px; font-size: 11.5px; justify-content: center;">15%</button>
+            <button type="button" class="btn-ghost" data-opacity="35" style="flex: 1; padding: 5px 4px; font-size: 11.5px; justify-content: center;">35%</button>
+            <button type="button" class="btn-ghost" data-opacity="55" style="flex: 1; padding: 5px 4px; font-size: 11.5px; justify-content: center;">55%</button>
+            <button type="button" class="btn-ghost" data-opacity="75" style="flex: 1; padding: 5px 4px; font-size: 11.5px; justify-content: center;">75%</button>
+            <button type="button" class="btn-ghost" data-opacity="100" style="flex: 1; padding: 5px 4px; font-size: 11.5px; justify-content: center;">100%</button>
           </div>
         </div>
       </div>
@@ -706,7 +671,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'timemark_watermark_studio_settings_v9';
+      const STORAGE_KEY = 'timemark_watermark_studio_settings_v8';
 
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
@@ -764,6 +729,7 @@
       const layerOffsetYVal = document.getElementById('layerOffsetYVal');
       const layerOpacitySlider = document.getElementById('layerOpacitySlider');
       const layerOpacityVal = document.getElementById('layerOpacityVal');
+      const opacityQuickBtns = document.getElementById('opacityQuickBtns');
       const btnResetLayers = document.getElementById('btnResetLayers');
 
       const timeColorInput = document.getElementById('timeColorInput');
@@ -791,18 +757,18 @@
       const btnCloseSaveModal = document.getElementById('btnCloseSaveModal');
 
       const defaultLayerConfigs = {
-        time: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 600, width: 92, height: 115, offsetX: 0, offsetY: 0, opacity: 100 },
-        timeBox: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 600, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 100 },
-        date: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 89, height: 112, offsetX: 0, offsetY: 0, opacity: 96 },
-        location: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 400, width: 89, height: 112, offsetX: 0, offsetY: 0, opacity: 96 },
-        bar: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 100 },
-        divider: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 400, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 45 },
-        code: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 94, height: 100, offsetX: 0, offsetY: 0, opacity: 66 },
-        codeShield: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 88 },
-        brand: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 600, width: 93, height: 106, offsetX: 0, offsetY: 0, opacity: 94 },
-        sideCode: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 95, height: 105, offsetX: 0, offsetY: 0, opacity: 86 },
-        sideVerified: { visible: true, font: 'Be Vietnam Pro', style: 'standard', size: 100, weight: 500, width: 95, height: 105, offsetX: 0, offsetY: 0, opacity: 86 },
-        sideShield: { visible: true, font: 'auto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 86 }
+        time: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 600, width: 92, height: 115, offsetX: 0, offsetY: 0, opacity: 100 },
+        timeBox: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 600, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 100 },
+        date: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 89, height: 112, offsetX: 0, offsetY: 0, opacity: 96 },
+        location: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 400, width: 89, height: 112, offsetX: 0, offsetY: 0, opacity: 96 },
+        bar: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 100 },
+        divider: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 400, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 45 },
+        code: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 94, height: 100, offsetX: 0, offsetY: 0, opacity: 66 },
+        codeShield: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 88 },
+        brand: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 600, width: 93, height: 106, offsetX: 0, offsetY: 0, opacity: 94 },
+        sideCode: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 95, height: 105, offsetX: 0, offsetY: 0, opacity: 86 },
+        sideVerified: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 95, height: 105, offsetX: 0, offsetY: 0, opacity: 86 },
+        sideShield: { visible: true, font: 'Roboto', style: 'standard', size: 100, weight: 500, width: 100, height: 100, offsetX: 0, offsetY: 0, opacity: 86 }
       };
 
       const layerConfigs = {};
@@ -811,20 +777,20 @@
       });
 
       function resolveFontFamily(cfg, fallbackFont) {
-        const fontChoice = cfg && cfg.font ? cfg.font : 'auto';
-        if (fontChoice === 'Be Vietnam Pro') return '"Be Vietnam Pro", "Noto Sans", "Roboto", sans-serif';
+        const fontChoice = cfg && cfg.font ? cfg.font : 'Roboto';
         if (fontChoice === 'Roboto') return '"Roboto", "Noto Sans", "Be Vietnam Pro", sans-serif';
+        if (fontChoice === 'Be Vietnam Pro') return '"Be Vietnam Pro", "Noto Sans", "Roboto", sans-serif';
         if (fontChoice === 'Noto Sans') return '"Noto Sans", "Be Vietnam Pro", "Roboto", sans-serif';
-        if (fontChoice === 'Oswald') return '"Oswald", "Be Vietnam Pro", sans-serif';
+        if (fontChoice === 'Oswald') return '"Oswald", "Roboto", sans-serif';
         if (fontChoice === 'Arial') return 'Arial, Helvetica, sans-serif';
-        return fallbackFont;
+        return fallbackFont || '"Roboto", "Noto Sans", sans-serif';
       }
 
-      function getLayerAlpha(opacityVal, multiplier = 1) {
-        const parsed = Number(opacityVal);
-        const pct = Number.isFinite(parsed) ? Math.max(0, Math.min(100, parsed)) : 100;
-        const linear = pct / 100;
-        return Math.max(0.05, Math.min(1, linear * multiplier));
+      function getLayerAlpha(opacityVal, multiplier = 1, layerKey = '') {
+        const pct = Math.max(0, Math.min(100, Number.isFinite(Number(opacityVal)) ? Number(opacityVal) : 100));
+        const normalized = pct / 100;
+        const curved = Math.pow(normalized, 1.15);
+        return Math.max(0.05, Math.min(1, curved * multiplier));
       }
 
       function applyStylePresetToLayer(key, stylePreset) {
@@ -881,27 +847,6 @@
 
         if (layerOpacitySlider) layerOpacitySlider.value = String(cfg.opacity);
         if (layerOpacityVal) layerOpacityVal.textContent = `${cfg.opacity}%`;
-      }
-
-      function setLayerOpacityDirect(newVal, shouldSave = true) {
-        const key = (layerSelect && layerSelect.value) || 'code';
-        const num = Number(newVal);
-        const clamped = Math.max(5, Math.min(100, Number.isFinite(num) ? Math.round(num) : 100));
-        const current = getLayerCfg(key);
-        layerConfigs[key] = {
-          ...current,
-          opacity: clamped
-        };
-        if (layerOpacitySlider) {
-          layerOpacitySlider.value = String(clamped);
-        }
-        if (layerOpacityVal) {
-          layerOpacityVal.textContent = `${clamped}%`;
-        }
-        renderCanvas();
-        if (shouldSave) {
-          saveSettingsToLocal();
-        }
       }
 
       function buildConfigObject() {
@@ -1009,15 +954,15 @@
         if (typeof data.brandSub === 'string') brandSubInput.value = data.brandSub;
         if (typeof data.sideLabel === 'string') sideLabelInput.value = data.sideLabel;
 
-        if (typeof data.timeColor === 'string') timeColorInput.value = data.timeColor;
+        if (typeof data.timeColor === 'string' && timeColorInput) timeColorInput.value = data.timeColor;
         if (typeof data.timeColorEnd === 'string' && timeColorEndInput) timeColorEndInput.value = data.timeColorEnd;
         if (typeof data.timeBgColor === 'string' && timeBgColorInput) timeBgColorInput.value = data.timeBgColor;
         if (typeof data.timeRadiusScale === 'number' && timeRadiusSlider) {
           timeRadiusSlider.value = String(data.timeRadiusScale);
           if (timeRadiusVal) timeRadiusVal.textContent = `${data.timeRadiusScale}%`;
         }
-        if (typeof data.barColor === 'string') barColorInput.value = data.barColor;
-        if (typeof data.format === 'string') formatSelect.value = data.format;
+        if (typeof data.barColor === 'string' && barColorInput) barColorInput.value = data.barColor;
+        if (typeof data.format === 'string' && formatSelect) formatSelect.value = data.format;
         if (typeof data.showTransformGuides === 'boolean' && showTransformGuidesCheck) {
           showTransformGuidesCheck.checked = data.showTransformGuides;
         } else if (showTransformGuidesCheck) {
@@ -1118,6 +1063,7 @@
           ? Math.max(220, Math.round(window.innerHeight * 0.78))
           : Math.max(260, window.innerHeight - 150);
 
+        // Dùng cùng công thức fitScale trên mọi thiết bị để bố cục ảnh xem trước đồng bộ nhất quán
         const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
         const displayScale = Math.max(0.08, Math.min(4, fitScale * previewZoom));
 
@@ -1267,13 +1213,12 @@
         const boxH = Math.max(12, Math.round(baseBoxH * bgHeightScale));
         const radius = Math.round(u * 10 * layerScale * radiusScale);
 
-        const baseTextBoxX = Math.round(x);
-        const baseTextBoxY = Math.round(anchorBottomY - baseBoxH);
-        const textAnchorBoxX = Math.round(baseTextBoxX + (cfg.offsetX || 0) * u);
-        const textAnchorBoxY = Math.round(baseTextBoxY + (cfg.offsetY || 0) * u);
+        // Neo khung giờ và nền giờ theo tọa độ chuẩn độc lập kích thước màn hình hiển thị
+        const textAnchorBoxX = Math.round(x + (cfg.offsetX || 0) * u);
+        const textAnchorBoxY = Math.round(anchorBottomY - baseBoxH + (cfg.offsetY || 0) * u);
 
-        const boxX = Math.round(baseTextBoxX + (baseBoxW - boxW) / 2 + bgOffsetX);
-        const boxY = Math.round(baseTextBoxY + (baseBoxH - boxH) / 2 + bgOffsetY);
+        const boxX = Math.round(textAnchorBoxX + (baseBoxW - boxW) / 2 + bgOffsetX);
+        const boxY = Math.round(textAnchorBoxY + (baseBoxH - boxH) / 2 + bgOffsetY);
 
         if (bgCfg.visible !== false) {
           ctx.save();
@@ -1291,6 +1236,7 @@
           drawRoundedRect(boxX, boxY, boxW, boxH, radius);
           ctx.clip();
 
+          // Họa tiết sóng lưới cong đan nhẹ giống ảnh gốc Timemark
           const waveLen = Math.max(24, u * 42);
           const waveAmp = Math.max(2.2, u * 3.6);
           const rowStep = Math.max(4.5, u * 7.2);
@@ -1458,19 +1404,19 @@
         const marginX = Math.round(W * 0.017);
         const marginBottom = Math.round(H * 0.018);
 
-        const timeStr = timeInput.value.trim() || '12:37';
-        const dateStr = dateInput.value.trim();
-        const locStr = locationInput.value.trim();
-        const codeLabel = codeLabelInput.value.trim();
-        const codeVal = codeValueInput.value.trim();
-        const brandMain = brandMainInput.value.trim();
-        const brandSub = brandSubInput.value.trim();
-        const sideLabel = sideLabelInput.value.trim();
-        const timeColor = timeColorInput.value;
+        const timeStr = (timeInput && timeInput.value.trim()) || '12:37';
+        const dateStr = dateInput ? dateInput.value.trim() : '';
+        const locStr = locationInput ? locationInput.value.trim() : '';
+        const codeLabel = codeLabelInput ? codeLabelInput.value.trim() : '';
+        const codeVal = codeValueInput ? codeValueInput.value.trim() : '';
+        const brandMain = brandMainInput ? brandMainInput.value.trim() : '';
+        const brandSub = brandSubInput ? brandSubInput.value.trim() : '';
+        const sideLabel = sideLabelInput ? sideLabelInput.value.trim() : '';
+        const timeColor = timeColorInput ? timeColorInput.value : '#09205e';
         const timeColorEnd = timeColorEndInput ? timeColorEndInput.value : '#030b24';
         const timeBgColor = timeBgColorInput ? timeBgColorInput.value : '#ffffff';
         const timeRadiusScale = timeRadiusSlider ? (parseInt(timeRadiusSlider.value, 10) / 100) : 1;
-        const barColor = barColorInput.value;
+        const barColor = barColorInput ? barColorInput.value : '#f5b000';
 
         const timeCfg = getLayerCfg('time');
         const timeBoxCfg = getLayerCfg('timeBox');
@@ -1485,7 +1431,7 @@
         const sideVerifiedCfg = getLayerCfg('sideVerified');
         const sideShieldCfg = getLayerCfg('sideShield');
 
-        const defaultTextFont = '"Be Vietnam Pro", "Noto Sans", "Roboto", sans-serif';
+        const defaultTextFont = '"Roboto", "Noto Sans", "Be Vietnam Pro", sans-serif';
         const codeFontFamily = resolveFontFamily(codeCfg, defaultTextFont);
         const dateFontFamily = resolveFontFamily(dateCfg, defaultTextFont);
         const locationFontFamily = resolveFontFamily(locationCfg, defaultTextFont);
@@ -1509,7 +1455,7 @@
         const codeWidthScale = codeCfg.width / 100;
         const codeWeight = codeCfg.weight;
         const codeHeightScale = codeCfg.height / 100;
-        const codeAlpha = getLayerAlpha(codeCfg.opacity, 1);
+        const codeAlpha = getLayerAlpha(codeCfg.opacity, 1, 'code');
 
         const codeSize = Math.round(baseCodeSize * codeScale);
         const shieldSize = Math.round(baseShieldSize * codeScale);
@@ -1523,7 +1469,10 @@
         let codeValW = 0;
         if (hasCodeText) {
           ctx.save();
-          ctx.globalAlpha = codeAlpha;
+          // Trên iOS Safari, kết hợp globalAlpha với shadowBlur dễ làm chữ trắng bị sáng đục không mờ đi;
+          // truyền trực tiếp alpha vào màu fillStyle và giảm bóng tương ứng để độ mờ hiển thị chuẩn trên iPhone.
+          const effectiveAlpha = Math.max(0.05, Math.min(1, codeAlpha));
+          ctx.globalAlpha = 1;
 
           const labelWeight = Math.max(300, codeWeight - 100);
           ctx.font = `${labelWeight} ${codeSize}px ${codeFontFamily}`;
@@ -1532,12 +1481,12 @@
 
           if (prefix) {
             drawSoftText(prefix, codeTextX, rowCenterY, {
-              fill: 'rgba(255, 255, 255, 0.86)',
+              fill: `rgba(255, 255, 255, ${(0.86 * effectiveAlpha).toFixed(3)})`,
               baseline: 'middle',
               scaleX: codeWidthScale * 0.96,
               scaleY: codeHeightScale,
-              shadowBlur: 1.6,
-              shadowAlpha: 0.16
+              shadowBlur: effectiveAlpha > 0.35 ? 1.4 : 0,
+              shadowAlpha: 0.16 * effectiveAlpha
             });
           }
 
@@ -1545,12 +1494,12 @@
             ctx.font = `${codeWeight} ${codeSize}px ${codeFontFamily}`;
             codeValW = ctx.measureText(codeVal).width * codeWidthScale;
             drawSoftText(codeVal, codeTextX + prefixW, rowCenterY, {
-              fill: '#ffffff',
+              fill: `rgba(255, 255, 255, ${effectiveAlpha.toFixed(3)})`,
               baseline: 'middle',
               scaleX: codeWidthScale,
               scaleY: codeHeightScale,
-              shadowBlur: 1.6,
-              shadowAlpha: 0.18
+              shadowBlur: effectiveAlpha > 0.35 ? 1.4 : 0,
+              shadowAlpha: 0.18 * effectiveAlpha
             });
           }
 
@@ -2484,9 +2433,9 @@
         }
         renderCanvas();
 
-        const mimeType = formatSelect.value || 'image/jpeg';
+        const mimeType = (formatSelect && formatSelect.value) || 'image/jpeg';
         const ext = mimeType === 'image/png' ? 'png' : 'jpg';
-        const code = (codeValueInput.value.trim() || 'TIMEMARK').replace(/[^a-zA-Z0-9_-]/g, '');
+        const code = ((codeValueInput && codeValueInput.value.trim()) || 'TIMEMARK').replace(/[^a-zA-Z0-9_-]/g, '');
         const fileName = `Timemark_${code}.${ext}`;
         latestExportFileName = fileName;
 
@@ -2598,8 +2547,6 @@
           const val = parseInt(timeRadiusSlider.value, 10);
           if (timeRadiusVal) timeRadiusVal.textContent = `${val}%`;
           renderCanvas();
-        });
-        timeRadiusSlider.addEventListener('change', () => {
           saveSettingsToLocal();
         });
       }
@@ -2632,8 +2579,8 @@
         layerConfigs[key].size = val;
         layerSizeVal.textContent = `${val}%`;
         renderCanvas();
+        saveSettingsToLocal();
       });
-      layerSizeSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerWeightSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2641,8 +2588,8 @@
         layerConfigs[key].weight = val;
         layerWeightVal.textContent = `${val}`;
         renderCanvas();
+        saveSettingsToLocal();
       });
-      layerWeightSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerWidthSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2650,8 +2597,8 @@
         layerConfigs[key].width = val;
         layerWidthVal.textContent = `${val}%`;
         renderCanvas();
+        saveSettingsToLocal();
       });
-      layerWidthSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerHeightSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2659,8 +2606,8 @@
         layerConfigs[key].height = val;
         layerHeightVal.textContent = `${val}%`;
         renderCanvas();
+        saveSettingsToLocal();
       });
-      layerHeightSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerOffsetXSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2668,8 +2615,8 @@
         layerConfigs[key].offsetX = val;
         layerOffsetXVal.textContent = `${val}`;
         renderCanvas();
+        saveSettingsToLocal();
       });
-      layerOffsetXSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerOffsetYSlider.addEventListener('input', () => {
         const key = layerSelect.value;
@@ -2677,23 +2624,141 @@
         layerConfigs[key].offsetY = val;
         layerOffsetYVal.textContent = `${val}`;
         renderCanvas();
+        saveSettingsToLocal();
       });
-      layerOffsetYSlider.addEventListener('change', () => saveSettingsToLocal());
 
       layerOpacitySlider.addEventListener('input', () => {
-        setLayerOpacityDirect(layerOpacitySlider.value, false);
+        const key = layerSelect.value || 'time';
+        const val = parseInt(layerOpacitySlider.value, 10);
+        const current = getLayerCfg(key);
+        layerConfigs[key] = Object.assign({}, current, { opacity: val });
+        layerOpacityVal.textContent = `${val}%`;
+        renderCanvas();
+        saveSettingsToLocal();
       });
 
       layerOpacitySlider.addEventListener('change', () => {
-        setLayerOpacityDirect(layerOpacitySlider.value, true);
+        const key = layerSelect.value || 'time';
+        const val = parseInt(layerOpacitySlider.value, 10);
+        const current = getLayerCfg(key);
+        layerConfigs[key] = Object.assign({}, current, { opacity: val });
+        layerOpacityVal.textContent = `${val}%`;
+        renderCanvas();
+        saveSettingsToLocal();
       });
 
-      document.querySelectorAll('[data-opacity-preset]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const presetVal = btn.getAttribute('data-opacity-preset');
-          setLayerOpacityDirect(presetVal, true);
+      if (opacityQuickBtns) {
+        opacityQuickBtns.querySelectorAll('button[data-opacity]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = parseInt(btn.getAttribute('data-opacity') || '100', 10);
+            const key = (layerSelect && layerSelect.value) || 'code';
+            const current = getLayerCfg(key);
+            layerConfigs[key] = Object.assign({}, current, { opacity: val });
+            if (layerOpacitySlider) layerOpacitySlider.value = String(val);
+            if (layerOpacityVal) layerOpacityVal.textContent = `${val}%`;
+            renderCanvas();
+            saveSettingsToLocal();
+          });
         });
+      }
+
+      function setOpacityValueFromClientX(clientX, shouldSave = false) {
+        if (!layerOpacitySlider || typeof clientX !== 'number') return;
+        const rect = layerOpacitySlider.getBoundingClientRect();
+        if (!rect.width) return;
+        const min = Number(layerOpacitySlider.min || 10);
+        const max = Number(layerOpacitySlider.max || 100);
+        const step = Math.max(1, Number(layerOpacitySlider.step || 1));
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const rawVal = min + ratio * (max - min);
+        const snappedVal = Math.max(min, Math.min(max, Math.round(rawVal / step) * step));
+
+        const key = (layerSelect && layerSelect.value) || 'code';
+        if (!layerConfigs[key]) {
+          layerConfigs[key] = { ...defaultLayerConfigs[key] };
+        }
+        layerConfigs[key].opacity = snappedVal;
+        layerOpacitySlider.value = String(snappedVal);
+        if (layerOpacityVal) {
+          layerOpacityVal.textContent = `${snappedVal}%`;
+        }
+        renderCanvas();
+        if (shouldSave) {
+          saveSettingsToLocal();
+        }
+      }
+
+      let isDraggingOpacitySlider = false;
+
+      layerOpacitySlider.addEventListener('pointerdown', (e) => {
+        isDraggingOpacitySlider = true;
+        try {
+          if (layerOpacitySlider.setPointerCapture && e.pointerId !== undefined) {
+            layerOpacitySlider.setPointerCapture(e.pointerId);
+          }
+        } catch {
+          // Ignore pointer capture errors on mobile browsers
+        }
+        setOpacityValueFromClientX(e.clientX, false);
       });
+
+      layerOpacitySlider.addEventListener('pointermove', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        setOpacityValueFromClientX(e.clientX, false);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        setOpacityValueFromClientX(e.clientX, false);
+      });
+
+      const finishOpacityPointerDrag = (e) => {
+        if (!isDraggingOpacitySlider) return;
+        isDraggingOpacitySlider = false;
+        if (e && typeof e.clientX === 'number') {
+          setOpacityValueFromClientX(e.clientX, true);
+        } else {
+          saveSettingsToLocal();
+        }
+      };
+
+      layerOpacitySlider.addEventListener('pointerup', finishOpacityPointerDrag);
+      window.addEventListener('pointerup', finishOpacityPointerDrag);
+      window.addEventListener('pointercancel', finishOpacityPointerDrag);
+
+      layerOpacitySlider.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length) {
+          e.preventDefault();
+          isDraggingOpacitySlider = true;
+          setOpacityValueFromClientX(e.touches[0].clientX, false);
+        }
+      }, { passive: false });
+
+      layerOpacitySlider.addEventListener('touchmove', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        if (e.touches && e.touches.length) {
+          e.preventDefault();
+          setOpacityValueFromClientX(e.touches[0].clientX, false);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        if (e.touches && e.touches.length) {
+          setOpacityValueFromClientX(e.touches[0].clientX, false);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+        isDraggingOpacitySlider = false;
+        if (touch) {
+          setOpacityValueFromClientX(touch.clientX, true);
+        } else {
+          saveSettingsToLocal();
+        }
+      }, { passive: true });
 
       [
         timeInput,
