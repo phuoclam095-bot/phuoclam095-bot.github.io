@@ -314,6 +314,12 @@
         min-height: 36px;
         padding: 6px 0;
       }
+
+      #layerOpacitySlider {
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
     }
 
     .code-group {
@@ -797,130 +803,159 @@
         layerConfigs[k] = { ...defaultLayerConfigs[k] };
       });
 
-      function getLayerCfg(key) {
-        return { ...defaultLayerConfigs[key], ...(layerConfigs[key] || {}) };
+      function resolveFontFamily(cfg, fallbackFont) {
+        const fontChoice = cfg && cfg.font ? cfg.font : 'auto';
+        if (fontChoice === 'Be Vietnam Pro') return '"Be Vietnam Pro", "Noto Sans", "Roboto", sans-serif';
+        if (fontChoice === 'Roboto') return '"Roboto", "Noto Sans", "Be Vietnam Pro", sans-serif';
+        if (fontChoice === 'Noto Sans') return '"Noto Sans", "Be Vietnam Pro", "Roboto", sans-serif';
+        if (fontChoice === 'Oswald') return '"Oswald", "Be Vietnam Pro", sans-serif';
+        if (fontChoice === 'Arial') return 'Arial, Helvetica, sans-serif';
+        return fallbackFont;
       }
 
-      // Quy đổi phần trăm opacity (10..100) sang alpha có độ chuyển đậm/nhạt rõ ràng trên màn hình điện thoại
-      function getLayerAlpha(opacityPct, extraFactor = 1, layerKey = '') {
-        const clamped = Math.max(10, Math.min(100, Number(opacityPct ?? 100)));
-        if (layerKey === 'code') {
-          // Đảm bảo mã ảnh vẫn có dải chuyển độ mờ rõ ràng trên màn hình điện thoại (từ 0.14 đến 1.0)
-          const minAlpha = 0.14;
-          const norm = (clamped - 10) / 90;
-          return Math.max(minAlpha, Math.min(1, (minAlpha + Math.pow(norm, 1.15) * (1 - minAlpha)) * extraFactor));
-        }
-        const curved = Math.pow(clamped / 100, 1.45);
-        return Math.max(0.03, Math.min(1, curved * extraFactor));
+      function getLayerAlpha(opacityVal, multiplier = 1, layerKey = '') {
+        const pct = Math.max(0, Math.min(100, Number.isFinite(Number(opacityVal)) ? Number(opacityVal) : 100));
+        const normalized = pct / 100;
+        const curved = layerKey === 'code'
+          ? Math.pow(normalized, 0.72)
+          : Math.pow(normalized, 1.35);
+        return Math.max(0.02, Math.min(1, curved * multiplier));
       }
 
-      function resolveFontFamily(cfg, fallbackFamily) {
-        const chosen = cfg && cfg.font ? cfg.font : 'auto';
-        if (!chosen || chosen === 'auto') {
-          return fallbackFamily;
+      function applyStylePresetToLayer(key, stylePreset) {
+        const cfg = getLayerCfg(key);
+        cfg.style = stylePreset;
+        if (stylePreset === 'standard') {
+          const base = defaultLayerConfigs[key] || cfg;
+          cfg.size = base.size;
+          cfg.weight = base.weight;
+          cfg.width = base.width;
+          cfg.height = base.height;
+          cfg.opacity = base.opacity;
+        } else if (stylePreset === 'tall_slim') {
+          cfg.width = 76;
+          cfg.height = 128;
+          cfg.weight = Math.max(400, Math.min(600, cfg.weight));
+        } else if (stylePreset === 'bold_wide') {
+          cfg.width = 112;
+          cfg.height = 104;
+          cfg.weight = 700;
+        } else if (stylePreset === 'subtle') {
+          cfg.opacity = Math.min(cfg.opacity, 55);
         }
-        if (chosen === 'Oswald') {
-          return '"Oswald", "Be Vietnam Pro", sans-serif';
-        }
-        if (chosen === 'Arial') {
-          return '"Be Vietnam Pro", "Noto Sans", Arial, sans-serif';
-        }
-        return `"${chosen}", "Be Vietnam Pro", "Noto Sans", sans-serif`;
+        layerConfigs[key] = cfg;
       }
 
       function syncLayerControlsFromState() {
-        const key = layerSelect.value;
+        const key = layerSelect && layerConfigs[layerSelect.value] ? layerSelect.value : 'time';
+        if (layerSelect) layerSelect.value = key;
         const cfg = getLayerCfg(key);
         layerConfigs[key] = cfg;
 
-        if (layerFontSelect) {
-          layerFontSelect.value = cfg.font || defaultLayerConfigs[key].font || 'auto';
-        }
-        layerVisibleCheck.checked = cfg.visible !== false;
-        layerStyleSelect.value = cfg.style || 'standard';
+        if (layerVisibleCheck) layerVisibleCheck.checked = cfg.visible !== false;
+        if (layerFontSelect) layerFontSelect.value = cfg.font || 'auto';
+        if (layerStyleSelect) layerStyleSelect.value = cfg.style || 'standard';
 
-        const sizeVal = Number(cfg.size ?? 100);
-        const weightVal = Number(cfg.weight ?? 500);
-        const widthVal = Number(cfg.width ?? 100);
-        const heightVal = Number(cfg.height ?? 100);
-        const offsetXVal = Number(cfg.offsetX ?? 0);
-        const offsetYVal = Number(cfg.offsetY ?? 0);
-        const opacityVal = Number(cfg.opacity ?? 100);
+        if (layerSizeSlider) layerSizeSlider.value = String(cfg.size);
+        if (layerSizeVal) layerSizeVal.textContent = `${cfg.size}%`;
 
-        layerSizeSlider.value = String(sizeVal);
-        layerSizeVal.textContent = `${sizeVal}%`;
+        if (layerWeightSlider) layerWeightSlider.value = String(cfg.weight);
+        if (layerWeightVal) layerWeightVal.textContent = `${cfg.weight}`;
 
-        layerWeightSlider.value = String(weightVal);
-        layerWeightVal.textContent = `${weightVal}`;
+        if (layerWidthSlider) layerWidthSlider.value = String(cfg.width);
+        if (layerWidthVal) layerWidthVal.textContent = `${cfg.width}%`;
 
-        layerWidthSlider.value = String(widthVal);
-        layerWidthVal.textContent = `${widthVal}%`;
+        if (layerHeightSlider) layerHeightSlider.value = String(cfg.height);
+        if (layerHeightVal) layerHeightVal.textContent = `${cfg.height}%`;
 
-        layerHeightSlider.value = String(heightVal);
-        layerHeightVal.textContent = `${heightVal}%`;
+        if (layerOffsetXSlider) layerOffsetXSlider.value = String(cfg.offsetX);
+        if (layerOffsetXVal) layerOffsetXVal.textContent = `${cfg.offsetX}`;
 
-        layerOffsetXSlider.value = String(offsetXVal);
-        layerOffsetXVal.textContent = `${offsetXVal}`;
+        if (layerOffsetYSlider) layerOffsetYSlider.value = String(cfg.offsetY);
+        if (layerOffsetYVal) layerOffsetYVal.textContent = `${cfg.offsetY}`;
 
-        layerOffsetYSlider.value = String(offsetYVal);
-        layerOffsetYVal.textContent = `${offsetYVal}`;
-
-        layerOpacitySlider.value = String(opacityVal);
-        layerOpacityVal.textContent = `${opacityVal}%`;
-      }
-
-      function applyStylePresetToLayer(key, styleName) {
-        const cfg = getLayerCfg(key);
-        cfg.style = styleName;
-        if (styleName === 'standard') {
-          const prevOffsetX = cfg.offsetX || 0;
-          const prevOffsetY = cfg.offsetY || 0;
-          const prevVisible = cfg.visible !== false;
-          const prevFont = cfg.font || defaultLayerConfigs[key].font || 'auto';
-          Object.assign(cfg, defaultLayerConfigs[key]);
-          cfg.style = 'standard';
-          cfg.font = prevFont;
-          cfg.offsetX = prevOffsetX;
-          cfg.offsetY = prevOffsetY;
-          cfg.visible = prevVisible;
-        } else if (styleName === 'tall_slim') {
-          cfg.size = 104;
-          cfg.weight = 400;
-          cfg.width = 84;
-        } else if (styleName === 'bold_wide') {
-          cfg.size = 106;
-          cfg.weight = 700;
-          cfg.width = 112;
-        } else if (styleName === 'subtle') {
-          cfg.opacity = 55;
-        }
-        layerConfigs[key] = cfg;
+        if (layerOpacitySlider) layerOpacitySlider.value = String(cfg.opacity);
+        if (layerOpacityVal) layerOpacityVal.textContent = `${cfg.opacity}%`;
       }
 
       function buildConfigObject() {
+        const exportedLayers = {};
+        Object.keys(defaultLayerConfigs).forEach((k) => {
+          exportedLayers[k] = { ...getLayerCfg(k) };
+        });
         return {
-          version: 8,
-          time: timeInput.value,
-          date: dateInput.value,
-          calendar: calendarInput.value,
+          time: timeInput ? timeInput.value : '12:37',
+          date: dateInput ? dateInput.value : '03/12/2026',
+          calendar: calendarInput ? calendarInput.value : '2026-12-03',
           street: streetInput ? streetInput.value : '',
           ward: wardInput ? wardInput.value : '',
           province: provinceInput ? provinceInput.value : '',
-          location: locationInput.value,
-          codeLabel: codeLabelInput.value,
-          codeValue: codeValueInput.value,
-          brandMain: brandMainInput.value,
-          brandSub: brandSubInput.value,
-          sideLabel: sideLabelInput.value,
-          timeColor: timeColorInput.value,
+          location: locationInput ? locationInput.value : '',
+          codeLabel: codeLabelInput ? codeLabelInput.value : 'Mã ảnh:',
+          codeValue: codeValueInput ? codeValueInput.value : '',
+          brandMain: brandMainInput ? brandMainInput.value : 'Timemark',
+          brandSub: brandSubInput ? brandSubInput.value : '100% Chân thực',
+          sideLabel: sideLabelInput ? sideLabelInput.value : 'Timemark Verified',
+          timeColor: timeColorInput ? timeColorInput.value : '#09205e',
           timeColorEnd: timeColorEndInput ? timeColorEndInput.value : '#030b24',
           timeBgColor: timeBgColorInput ? timeBgColorInput.value : '#ffffff',
           timeRadiusScale: timeRadiusSlider ? parseInt(timeRadiusSlider.value, 10) : 100,
-          barColor: barColorInput.value,
-          format: formatSelect.value,
-          selectedLayer: layerSelect.value,
-          showTransformGuides: showTransformGuidesCheck ? showTransformGuidesCheck.checked : false,
-          layerConfigs: layerConfigs
+          barColor: barColorInput ? barColorInput.value : '#f5b000',
+          format: formatSelect ? formatSelect.value : 'image/jpeg',
+          showTransformGuides: showTransformGuidesCheck ? Boolean(showTransformGuidesCheck.checked) : false,
+          selectedLayer: layerSelect ? layerSelect.value : 'time',
+          layerConfigs: exportedLayers
+        };
+      }
+
+      if (btnResetLayers) {
+        btnResetLayers.addEventListener('click', () => {
+          Object.keys(defaultLayerConfigs).forEach((k) => {
+            layerConfigs[k] = { ...defaultLayerConfigs[k] };
+          });
+          if (timeRadiusSlider) {
+            timeRadiusSlider.value = '100';
+            if (timeRadiusVal) timeRadiusVal.textContent = '100%';
+          }
+          syncLayerControlsFromState();
+          renderCanvas();
+          saveSettingsToLocal();
+          showToast('Đã đặt lại cấu hình các layer mặc định');
+        });
+      }
+
+      if (btnGenCode) {
+        btnGenCode.addEventListener('click', () => {
+          refreshPhotoCode();
+          showToast('Đã tạo mã định danh mới');
+        });
+      }
+
+      function getLayerCfg(key) {
+        const base = defaultLayerConfigs[key] || {
+          visible: true,
+          font: 'auto',
+          style: 'standard',
+          size: 100,
+          weight: 500,
+          width: 100,
+          height: 100,
+          offsetX: 0,
+          offsetY: 0,
+          opacity: 100
+        };
+        const cur = (layerConfigs && layerConfigs[key]) || {};
+        return {
+          visible: cur.visible !== undefined ? Boolean(cur.visible) : base.visible,
+          font: cur.font || base.font,
+          style: cur.style || base.style,
+          size: Number.isFinite(Number(cur.size)) ? Number(cur.size) : base.size,
+          weight: Number.isFinite(Number(cur.weight)) ? Number(cur.weight) : base.weight,
+          width: Number.isFinite(Number(cur.width)) ? Number(cur.width) : base.width,
+          height: Number.isFinite(Number(cur.height)) ? Number(cur.height) : base.height,
+          offsetX: Number.isFinite(Number(cur.offsetX)) ? Number(cur.offsetX) : base.offsetX,
+          offsetY: Number.isFinite(Number(cur.offsetY)) ? Number(cur.offsetY) : base.offsetY,
+          opacity: Number.isFinite(Number(cur.opacity)) ? Number(cur.opacity) : base.opacity
         };
       }
 
@@ -966,9 +1001,19 @@
         if (data.layerConfigs && typeof data.layerConfigs === 'object') {
           Object.keys(defaultLayerConfigs).forEach((k) => {
             if (data.layerConfigs[k] && typeof data.layerConfigs[k] === 'object') {
+              const incoming = data.layerConfigs[k];
+              const base = defaultLayerConfigs[k];
               layerConfigs[k] = {
-                ...defaultLayerConfigs[k],
-                ...data.layerConfigs[k]
+                visible: incoming.visible !== undefined ? Boolean(incoming.visible) : base.visible,
+                font: typeof incoming.font === 'string' && incoming.font ? incoming.font : base.font,
+                style: typeof incoming.style === 'string' && incoming.style ? incoming.style : base.style,
+                size: Number.isFinite(Number(incoming.size)) ? Number(incoming.size) : base.size,
+                weight: Number.isFinite(Number(incoming.weight)) ? Number(incoming.weight) : base.weight,
+                width: Number.isFinite(Number(incoming.width)) ? Number(incoming.width) : base.width,
+                height: Number.isFinite(Number(incoming.height)) ? Number(incoming.height) : base.height,
+                offsetX: Number.isFinite(Number(incoming.offsetX)) ? Number(incoming.offsetX) : base.offsetX,
+                offsetY: Number.isFinite(Number(incoming.offsetY)) ? Number(incoming.offsetY) : base.offsetY,
+                opacity: Number.isFinite(Number(incoming.opacity)) ? Number(incoming.opacity) : base.opacity
               };
             }
           });
@@ -1046,11 +1091,12 @@
           ? Math.max(220, Math.round(window.innerHeight * 0.78))
           : Math.max(260, window.innerHeight - 150);
 
+        // Dùng cùng công thức fitScale trên mọi thiết bị để bố cục ảnh xem trước đồng bộ nhất quán
         const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
         const displayScale = Math.max(0.08, Math.min(4, fitScale * previewZoom));
 
-        canvas.style.width = `${Math.floor(W * displayScale)}px`;
-        canvas.style.height = `${Math.floor(H * displayScale)}px`;
+        canvas.style.width = `${Math.round(W * displayScale)}px`;
+        canvas.style.height = `${Math.round(H * displayScale)}px`;
         if (zoomBadge) {
           zoomBadge.textContent = `${Math.round(previewZoom * 100)}%`;
         }
@@ -1195,13 +1241,12 @@
         const boxH = Math.max(12, Math.round(baseBoxH * bgHeightScale));
         const radius = Math.round(u * 10 * layerScale * radiusScale);
 
+        // Neo khung giờ và nền giờ theo tọa độ chuẩn độc lập kích thước màn hình hiển thị
         const textAnchorBoxX = Math.round(x + (cfg.offsetX || 0) * u);
         const textAnchorBoxY = Math.round(anchorBottomY - baseBoxH + (cfg.offsetY || 0) * u);
 
-        const boxCenterX = textAnchorBoxX + baseBoxW / 2 + bgOffsetX;
-        const boxCenterY = textAnchorBoxY + baseBoxH / 2 + bgOffsetY;
-        const boxX = Math.round(boxCenterX - boxW / 2);
-        const boxY = Math.round(boxCenterY - boxH / 2);
+        const boxX = Math.round(textAnchorBoxX + (baseBoxW - boxW) / 2 + bgOffsetX);
+        const boxY = Math.round(textAnchorBoxY + (baseBoxH - boxH) / 2 + bgOffsetY);
 
         if (bgCfg.visible !== false) {
           ctx.save();
@@ -2631,53 +2676,89 @@
         saveSettingsToLocal();
       });
 
-      layerOpacitySlider.addEventListener('touchmove', () => {
-        const key = layerSelect.value;
-        const val = parseInt(layerOpacitySlider.value, 10);
-        layerConfigs[key] = {
-          ...getLayerCfg(key),
-          opacity: val
-        };
-        layerOpacityVal.textContent = `${val}%`;
-        renderCanvas();
-      }, { passive: true });
-
-      function applyOpacityFromTouchClientX(clientX) {
+      function setOpacityValueFromClientX(clientX, shouldSave = false) {
         if (!layerOpacitySlider || typeof clientX !== 'number') return;
         const rect = layerOpacitySlider.getBoundingClientRect();
         if (!rect.width) return;
         const min = Number(layerOpacitySlider.min || 10);
         const max = Number(layerOpacitySlider.max || 100);
+        const step = Math.max(1, Number(layerOpacitySlider.step || 1));
         const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        const val = Math.round(min + ratio * (max - min));
-        layerOpacitySlider.value = String(val);
+        const rawVal = min + ratio * (max - min);
+        const snappedVal = Math.max(min, Math.min(max, Math.round(rawVal / step) * step));
+
+        layerOpacitySlider.value = String(snappedVal);
         const key = layerSelect.value;
         layerConfigs[key] = {
           ...getLayerCfg(key),
-          opacity: val
+          opacity: snappedVal
         };
-        layerOpacityVal.textContent = `${val}%`;
+        layerOpacityVal.textContent = `${snappedVal}%`;
         renderCanvas();
+        if (shouldSave) {
+          saveSettingsToLocal();
+        }
       }
+
+      let isDraggingOpacitySlider = false;
+
+      layerOpacitySlider.addEventListener('pointerdown', (e) => {
+        isDraggingOpacitySlider = true;
+        if (typeof e.preventDefault === 'function' && e.pointerType !== 'mouse') {
+          e.preventDefault();
+        }
+        try {
+          if (typeof layerOpacitySlider.setPointerCapture === 'function' && e.pointerId != null) {
+            layerOpacitySlider.setPointerCapture(e.pointerId);
+          }
+        } catch {
+          // Ignore pointer capture errors
+        }
+        setOpacityValueFromClientX(e.clientX, false);
+      });
+
+      layerOpacitySlider.addEventListener('pointermove', (e) => {
+        if (!isDraggingOpacitySlider) return;
+        if (typeof e.preventDefault === 'function' && e.pointerType !== 'mouse') {
+          e.preventDefault();
+        }
+        setOpacityValueFromClientX(e.clientX, false);
+      });
+
+      const finishOpacityPointerDrag = (e) => {
+        if (!isDraggingOpacitySlider) return;
+        isDraggingOpacitySlider = false;
+        if (e && typeof e.clientX === 'number') {
+          setOpacityValueFromClientX(e.clientX, true);
+        } else {
+          saveSettingsToLocal();
+        }
+      };
+
+      layerOpacitySlider.addEventListener('pointerup', finishOpacityPointerDrag);
+      layerOpacitySlider.addEventListener('pointercancel', finishOpacityPointerDrag);
 
       layerOpacitySlider.addEventListener('touchstart', (e) => {
         if (e.touches && e.touches.length) {
-          applyOpacityFromTouchClientX(e.touches[0].clientX);
+          isDraggingOpacitySlider = true;
+          setOpacityValueFromClientX(e.touches[0].clientX, false);
         }
       }, { passive: true });
 
       layerOpacitySlider.addEventListener('touchmove', (e) => {
         if (e.touches && e.touches.length) {
-          applyOpacityFromTouchClientX(e.touches[0].clientX);
+          setOpacityValueFromClientX(e.touches[0].clientX, false);
         }
       }, { passive: true });
 
       layerOpacitySlider.addEventListener('touchend', (e) => {
         const touch = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
+        isDraggingOpacitySlider = false;
         if (touch) {
-          applyOpacityFromTouchClientX(touch.clientX);
+          setOpacityValueFromClientX(touch.clientX, true);
+        } else {
+          saveSettingsToLocal();
         }
-        saveSettingsToLocal();
       }, { passive: true });
 
       [
