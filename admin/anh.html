@@ -1121,27 +1121,42 @@
           ctx.globalAlpha = Math.max(0.1, Math.min(1, bgCfg.opacity / 100));
           drawRoundedRect(boxX, boxY, boxW, boxH, radius);
           ctx.clip();
-          ctx.strokeStyle = 'rgba(23, 58, 138, 0.12)';
-          ctx.lineWidth = Math.max(0.8, u * 0.95);
 
-          const stepY = Math.max(3, u * 4.5);
-          const stepX = Math.max(6, u * 10);
-          for (let wy = boxY - boxH * 0.4; wy <= boxY + boxH * 1.4; wy += stepY) {
+          const periodX = Math.max(12, u * 22);
+          const ampY = Math.max(3, u * 5.2);
+          const rowGap = Math.max(3.5, u * 5.8);
+          const stepX = Math.max(2, u * 2.5);
+
+          ctx.lineWidth = Math.max(0.65, u * 0.85);
+          ctx.strokeStyle = 'rgba(72, 112, 192, 0.14)';
+
+          for (let wy = boxY - ampY * 2; wy <= boxY + boxH + ampY * 2; wy += rowGap) {
             ctx.beginPath();
-            for (let wx = boxX - stepX; wx <= boxX + boxW + stepX; wx += stepX) {
-              const waveY = wy + Math.sin((wx - boxX) / (u * 13)) * (u * 2.4);
-              if (wx === boxX - stepX) ctx.moveTo(wx, waveY);
+            for (let wx = boxX - periodX; wx <= boxX + boxW + periodX; wx += stepX) {
+              const phase = ((wx - boxX) / periodX) * Math.PI * 2;
+              const waveY = wy + Math.sin(phase) * ampY;
+              if (wx === boxX - periodX) ctx.moveTo(wx, waveY);
+              else ctx.lineTo(wx, waveY);
+            }
+            ctx.stroke();
+
+            ctx.beginPath();
+            for (let wx = boxX - periodX; wx <= boxX + boxW + periodX; wx += stepX) {
+              const phase = ((wx - boxX) / periodX) * Math.PI * 2;
+              const waveY = wy - Math.sin(phase) * ampY;
+              if (wx === boxX - periodX) ctx.moveTo(wx, waveY);
               else ctx.lineTo(wx, waveY);
             }
             ctx.stroke();
           }
 
-          ctx.strokeStyle = 'rgba(15, 45, 115, 0.08)';
-          for (let wy = boxY - boxH * 0.4; wy <= boxY + boxH * 1.4; wy += stepY * 1.25) {
+          ctx.strokeStyle = 'rgba(95, 130, 205, 0.08)';
+          for (let wy = boxY - ampY * 2; wy <= boxY + boxH + ampY * 2; wy += rowGap) {
             ctx.beginPath();
-            for (let wx = boxX - stepX; wx <= boxX + boxW + stepX; wx += stepX) {
-              const waveY = wy - Math.cos((wx - boxX) / (u * 15)) * (u * 2.1);
-              if (wx === boxX - stepX) ctx.moveTo(wx, waveY);
+            for (let wx = boxX - periodX; wx <= boxX + boxW + periodX; wx += stepX) {
+              const phase = ((wx - boxX) / periodX) * Math.PI * 2 + Math.PI / 2;
+              const waveY = wy + Math.sin(phase) * ampY;
+              if (wx === boxX - periodX) ctx.moveTo(wx, waveY);
               else ctx.lineTo(wx, waveY);
             }
             ctx.stroke();
