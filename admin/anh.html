@@ -150,6 +150,28 @@
       border-radius: 4px;
       overflow: auto;
       background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 960px) {
+      .preview-stage {
+        padding: 12px;
+      }
+
+      .canvas-frame {
+        width: 100%;
+        max-height: 75vh;
+      }
+
+      .canvas-frame.is-landscape {
+        max-height: 56vh;
+      }
+
+      .canvas-frame.is-portrait {
+        max-height: 76vh;
+      }
     }
 
     canvas {
@@ -592,7 +614,12 @@
         <span id="configModalTitle">Cấu hình thông số (JSON)</span>
         <button type="button" class="btn-ghost" style="padding: 4px 10px; font-size: 12px;" id="btnCloseConfigModal">Đóng</button>
       </div>
-      <textarea id="configJsonTextarea" rows="10" style="width: 100%; background: #0b111e; color: #f8fafc; border: 1px solid #27354f; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; resize: vertical;"></textarea>
+      <div id="importFileRow" style="display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+        <input type="file" id="configFilePicker" accept=".json,application/json,text/plain" style="display: none;" />
+        <button type="button" class="btn-ghost" id="btnPickConfigFile">Chọn file timemark-config.json</button>
+        <span style="font-size: 11.5px; color: #94a3b8;">Hoặc dán nội dung JSON vào ô bên dưới</span>
+      </div>
+      <textarea id="configJsonTextarea" rows="10" placeholder='Dán mã cấu hình JSON vào đây hoặc bấm "Chọn file timemark-config.json"...' style="width: 100%; background: #0b111e; color: #f8fafc; border: 1px solid #27354f; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; resize: vertical;"></textarea>
       <div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
         <button type="button" class="btn-ghost" id="btnCopyConfigJson">Sao chép JSON</button>
         <button type="button" class="btn-primary" id="btnApplyConfigJson" style="display: none;">Áp dụng cấu hình</button>
@@ -603,12 +630,16 @@
   <div class="save-modal" id="saveModal">
     <div class="save-modal-box">
       <div class="card-header">
-        <span>Lưu ảnh trên điện thoại / Safari</span>
+        <span>Lưu ảnh về điện thoại</span>
         <button type="button" class="btn-ghost" style="padding: 4px 10px; font-size: 12px;" id="btnCloseSaveModal">Đóng</button>
       </div>
       <img id="saveModalPreview" alt="Ảnh đã đóng dấu Timemark" />
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
+        <button type="button" class="btn-primary" id="btnShareMobileImage" style="display: none;">Lưu vào Ảnh / Chia sẻ</button>
+        <a id="btnDirectDownloadLink" class="btn-accent" style="text-decoration: none; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center;">Tải file ảnh</a>
+      </div>
       <p class="save-modal-note">
-        Trên iPhone/iPad (Safari): <strong>Nhấn giữ vào ảnh</strong> rồi chọn <strong>"Thêm vào Ảnh"</strong> để lưu thẳng vào thư viện ảnh, hoặc mở ứng dụng <strong>Tệp (Files)</strong> để xem file đã tải.
+        Trên điện thoại (iPhone / Android / Zalo): <strong>Nhấn giữ trực tiếp vào ảnh phía trên</strong> rồi chọn <strong>"Lưu vào Ảnh" / "Tải hình ảnh xuống"</strong>, hoặc bấm <strong>"Lưu vào Ảnh / Chia sẻ"</strong>.
       </p>
     </div>
   </div>
@@ -679,6 +710,9 @@
 
       const configModal = document.getElementById('configModal');
       const configModalTitle = document.getElementById('configModalTitle');
+      const importFileRow = document.getElementById('importFileRow');
+      const configFilePicker = document.getElementById('configFilePicker');
+      const btnPickConfigFile = document.getElementById('btnPickConfigFile');
       const configJsonTextarea = document.getElementById('configJsonTextarea');
       const btnCloseConfigModal = document.getElementById('btnCloseConfigModal');
       const btnCopyConfigJson = document.getElementById('btnCopyConfigJson');
@@ -686,6 +720,8 @@
 
       const saveModal = document.getElementById('saveModal');
       const saveModalPreview = document.getElementById('saveModalPreview');
+      const btnShareMobileImage = document.getElementById('btnShareMobileImage');
+      const btnDirectDownloadLink = document.getElementById('btnDirectDownloadLink');
       const btnCloseSaveModal = document.getElementById('btnCloseSaveModal');
 
       const defaultLayerConfigs = {
@@ -830,7 +866,7 @@
 
         if (data.layerConfigs && typeof data.layerConfigs === 'object') {
           Object.keys(defaultLayerConfigs).forEach((k) => {
-            if (data.layerConfigs[k]) {
+            if (data.layerConfigs[k] && typeof data.layerConfigs[k] === 'object') {
               layerConfigs[k] = {
                 ...defaultLayerConfigs[k],
                 ...data.layerConfigs[k]
@@ -843,6 +879,7 @@
         }
 
         syncLayerControlsFromState();
+        renderCanvas();
         return true;
       }
 
@@ -867,13 +904,16 @@
       let currentImage = null;
       let toastTimer = null;
       let activeBlobUrl = null;
+      let latestExportBlob = null;
+      let latestExportFileName = 'Timemark.jpg';
       let layerHitBoxes = [];
       let dragSession = null;
       let previewZoom = 1;
 
-      function isIOSDevice() {
-        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      function isMobileOrTouchDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+          window.innerWidth <= 900;
       }
 
       function showToast(message) {
@@ -889,10 +929,23 @@
         if (!currentImage) return;
         const W = currentImage.naturalWidth || currentImage.width || 1920;
         const H = currentImage.naturalHeight || currentImage.height || 2560;
-        const maxStageW = Math.max(240, (dropStage ? dropStage.clientWidth : 800) - 48);
-        const maxStageH = Math.max(240, window.innerHeight - 170);
+        const isLandscape = W > H;
+        const isMobile = window.innerWidth <= 960;
+
+        const frameEl = canvas.parentElement;
+        if (frameEl) {
+          frameEl.classList.toggle('is-landscape', isLandscape);
+          frameEl.classList.toggle('is-portrait', !isLandscape);
+        }
+
+        const stagePadding = isMobile ? 24 : 48;
+        const maxStageW = Math.max(220, (dropStage ? dropStage.clientWidth : window.innerWidth) - stagePadding);
+        const maxStageH = isMobile
+          ? Math.max(220, Math.round(window.innerHeight * (isLandscape ? 0.54 : 0.72)))
+          : Math.max(240, window.innerHeight - 170);
+
         const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
-        const displayScale = Math.max(0.25, Math.min(4, fitScale * previewZoom));
+        const displayScale = Math.max(0.12, Math.min(4, fitScale * previewZoom));
 
         canvas.style.width = `${Math.round(W * displayScale)}px`;
         canvas.style.height = `${Math.round(H * displayScale)}px`;
@@ -1886,10 +1939,11 @@
           img.onload = () => {
             currentImage = img;
             codeValueInput.value = generateRandomCode(14);
-            resolutionBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
+            const isLandscape = img.naturalWidth > img.naturalHeight;
+            resolutionBadge.textContent = `${img.naturalWidth} × ${img.naturalHeight} px (${isLandscape ? 'Ngang' : 'Dọc'})`;
             renderCanvas();
             saveSettingsToLocal();
-            showToast('Đã cập nhật ảnh & mã định danh mới');
+            showToast(`Đã cập nhật ảnh ${isLandscape ? 'ngang' : 'dọc'} & mã định danh mới`);
           };
           img.src = e.target.result;
         };
@@ -1947,24 +2001,96 @@
       btnExportConfig.addEventListener('click', () => {
         const jsonStr = JSON.stringify(buildConfigObject(), null, 2);
         configModalTitle.textContent = 'Xuất cấu hình thông số (JSON)';
+        if (importFileRow) importFileRow.style.display = 'none';
         configJsonTextarea.value = jsonStr;
         configJsonTextarea.readOnly = true;
         btnCopyConfigJson.style.display = 'inline-flex';
         btnApplyConfigJson.style.display = 'none';
         configModal.classList.add('open');
 
+        if (!isMobileOrTouchDevice()) {
+          try {
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'timemark-config.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          } catch {
+            // Modal still displays JSON for copy
+          }
+        }
+      });
+
+      btnImportConfig.addEventListener('click', () => {
+        configModalTitle.textContent = 'Nhập cấu hình từ máy tính / điện thoại';
+        if (importFileRow) importFileRow.style.display = 'flex';
+        configJsonTextarea.value = '';
+        configJsonTextarea.readOnly = false;
+        btnCopyConfigJson.style.display = 'none';
+        btnApplyConfigJson.style.display = 'inline-flex';
+        configModal.classList.add('open');
+      });
+
+      if (btnPickConfigFile && configFilePicker) {
+        btnPickConfigFile.addEventListener('click', () => {
+          configFilePicker.value = '';
+          configFilePicker.click();
+        });
+
+        configFilePicker.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const text = String(ev.target && ev.target.result ? ev.target.result : '');
+            configJsonTextarea.value = text;
+            try {
+              const cleaned = text.replace(/^\uFEFF/, '').trim();
+              const parsed = JSON.parse(cleaned);
+              if (applyConfigObject(parsed)) {
+                saveSettingsToLocal();
+                configModal.classList.remove('open');
+                showToast('Đã đồng bộ cấu hình từ file thành công');
+              } else {
+                showToast('File JSON không đúng định dạng cấu hình');
+              }
+            } catch {
+              showToast('Không đọc được JSON trong file đã chọn');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+      }
+
+      btnCopyConfigJson.addEventListener('click', () => {
+        configJsonTextarea.focus();
+        configJsonTextarea.select();
+        configJsonTextarea.setSelectionRange(0, configJsonTextarea.value.length);
         try {
-          const blob = new Blob([jsonStr], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'timemark-config.json';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          document.execCommand('copy');
+          showToast('Đã sao chép cấu hình JSON');
         } catch {
-          // Modal still displays JSON for copy
+          showToast('Vui lòng bôi đen và sao chép thủ công');
+        }
+      });
+
+      btnApplyConfigJson.addEventListener('click', () => {
+        try {
+          const cleaned = configJsonTextarea.value.replace(/^\uFEFF/, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (!applyConfigObject(parsed)) {
+            showToast('Cấu hình JSON không hợp lệ');
+            return;
+          }
+          saveSettingsToLocal();
+          configModal.classList.remove('open');
+          showToast('Đã áp dụng & đồng bộ cấu hình thành công');
+        } catch {
+          showToast('Lỗi định dạng JSON — kiểm tra lại dấu ngoặc');
         }
       });
 
@@ -2044,26 +2170,38 @@
         const ext = mimeType === 'image/png' ? 'png' : 'jpg';
         const code = (codeValueInput.value.trim() || 'TIMEMARK').replace(/[^a-zA-Z0-9_-]/g, '');
         const fileName = `Timemark_${code}.${ext}`;
+        latestExportFileName = fileName;
+
+        const dataUrl = canvas.toDataURL(mimeType, 0.96);
 
         canvas.toBlob(
           (blob) => {
             renderCanvas();
-            if (!blob) return;
+            latestExportBlob = blob || null;
             if (activeBlobUrl) {
               URL.revokeObjectURL(activeBlobUrl);
+              activeBlobUrl = null;
             }
-            const url = URL.createObjectURL(blob);
-            activeBlobUrl = url;
+            const blobUrl = blob ? URL.createObjectURL(blob) : dataUrl;
+            if (blob) activeBlobUrl = blobUrl;
 
-            if (isIOSDevice()) {
-              saveModalPreview.src = url;
+            if (isMobileOrTouchDevice()) {
+              saveModalPreview.src = dataUrl;
+              if (btnDirectDownloadLink) {
+                btnDirectDownloadLink.href = blobUrl;
+                btnDirectDownloadLink.download = fileName;
+              }
+              if (btnShareMobileImage) {
+                const canShareFiles = Boolean(navigator.share && navigator.canShare && blob);
+                btnShareMobileImage.style.display = canShareFiles ? 'inline-flex' : 'none';
+              }
               saveModal.classList.add('open');
-              showToast('Nhấn giữ ảnh để lưu vào Ảnh hoặc mở Tệp');
+              showToast('Nhấn giữ vào ảnh hoặc bấm Lưu để tải về điện thoại');
               return;
             }
 
             const link = document.createElement('a');
-            link.href = url;
+            link.href = blobUrl;
             link.download = fileName;
             document.body.appendChild(link);
             link.click();
@@ -2075,28 +2213,22 @@
         );
       });
 
-      btnCloseSaveModal.addEventListener('click', () => {
-        saveModal.classList.remove('open');
-      });
-
-      saveModal.addEventListener('click', (e) => {
-        if (e.target === saveModal) {
-          saveModal.classList.remove('open');
-        }
-      });
-
-      layerSelect.addEventListener('change', () => {
-        syncLayerControlsFromState();
-        renderCanvas();
-        saveSettingsToLocal();
-      });
-
-      if (layerFontSelect) {
-        layerFontSelect.addEventListener('change', () => {
-          const key = layerSelect.value;
-          layerConfigs[key].font = layerFontSelect.value;
-          renderCanvas();
-          saveSettingsToLocal();
+      if (btnShareMobileImage) {
+        btnShareMobileImage.addEventListener('click', async () => {
+          if (!latestExportBlob || !navigator.share) return;
+          try {
+            const file = new File([latestExportBlob], latestExportFileName, {
+              type: latestExportBlob.type || 'image/jpeg'
+            });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: latestExportFileName
+              });
+            }
+          } catch {
+            showToast('Bạn có thể nhấn giữ trực tiếp vào ảnh để lưu');
+          }
         });
       }
 
