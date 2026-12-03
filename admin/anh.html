@@ -269,20 +269,35 @@
       font-family: inherit;
       font-size: 13px;
       outline: none;
+      color-scheme: dark;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      filter: invert(1) brightness(1.55);
+      opacity: 0.95;
+      padding: 2px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 960px) {
+      input[type="text"],
+      input[type="date"],
+      select {
+        font-size: 16px;
+        min-height: 40px;
+      }
     }
 
     input:focus,
     select:focus {
       border-color: var(--accent);
     }
+    }
 
-    input[type="color"] {
-      width: 100%;
-      height: 34px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px;
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(1.2);
+      opacity: 0.9;
       cursor: pointer;
     }
 
@@ -2090,6 +2105,90 @@
         return true;
       }
 
+      function composeLocationFromParts() {
+        if (!locationInput) return;
+        const s = streetInput ? streetInput.value.trim() : '';
+        const w = wardInput ? wardInput.value.trim() : '';
+        const p = provinceInput ? provinceInput.value.trim() : '';
+        const parts = [s, w, p].filter(Boolean);
+        locationInput.value = parts.join(', ');
+      }
+
+      async function fetchCurrentLocationAddress() {
+        if (!navigator.geolocation) {
+          showToast('Trình duyệt không hỗ trợ định vị GPS');
+          return;
+        }
+        if (btnGetLocation) {
+          btnGetLocation.disabled = true;
+          btnGetLocation.textContent = 'Đang lấy...';
+        }
+        try {
+          const pos = await new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, {
+              enableHighAccuracy: true,
+              timeout: 12000,
+              maximumAge: 0
+            });
+          });
+
+          const { latitude, longitude } = pos.coords;
+          const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accept-language=vi`;
+          const res = await fetch(url, {
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) {
+            throw new Error('Reverse geocode failed');
+          }
+          const data = await res.json();
+          const addr = (data && data.address) || {};
+
+          const house = addr.house_number ? `${addr.house_number} ` : '';
+          const road = addr.road || addr.pedestrian || addr.footway || addr.street || addr.hamlet || '';
+          const streetVal = `${house}${road}`.trim() || (addr.suburb || addr.neighbourhood || '');
+
+          const wardRaw = addr.quarter || addr.suburb || addr.village || addr.ward || addr.city_district || '';
+          const wardVal = wardRaw
+            ? (/^(p\.|phường|xã|tt\.|thị trấn)/i.test(wardRaw) ? wardRaw : `P. ${wardRaw}`)
+            : '';
+
+          const provinceRaw = addr.city || addr.state || addr.province || addr.county || '';
+          const provinceVal = provinceRaw
+            .replace(/^(tỉnh|thành phố|tp\.?)\s+/i, '')
+            .trim();
+
+          if (streetInput && streetVal) streetInput.value = streetVal;
+          if (wardInput && wardVal) wardInput.value = wardVal;
+          if (provinceInput && provinceVal) provinceInput.value = provinceVal;
+
+          composeLocationFromParts();
+          if (!locationInput.value.trim() && data && data.display_name) {
+            locationInput.value = data.display_name.split(',').slice(0, 3).map((s) => s.trim()).join(', ');
+          }
+
+          renderCanvas();
+          saveSettingsToLocal();
+          showToast('Đã cập nhật địa chỉ theo vị trí hiện tại');
+        } catch (err) {
+          if (err && err.code === 1) {
+            showToast('Bạn đã từ chối quyền truy cập vị trí');
+          } else {
+            showToast('Không lấy được vị trí, hãy kiểm tra GPS/mạng');
+          }
+        } finally {
+          if (btnGetLocation) {
+            btnGetLocation.disabled = false;
+            btnGetLocation.textContent = 'Lấy vị trí';
+          }
+        }
+      }
+
+      if (btnGetLocation) {
+        btnGetLocation.addEventListener('click', () => {
+          fetchCurrentLocationAddress();
+        });
+      }
+
       if (btnGetTimeInline) {
         btnGetTimeInline.addEventListener('click', () => {
           applyCurrentTimeNow();
@@ -2473,21 +2572,37 @@
       layerOpacitySlider.addEventListener('input', () => {
         const key = layerSelect.value;
         const val = parseInt(layerOpacitySlider.value, 10);
-        layerConfigs[key].opacity = val;
+        layerConfigs[key] = {
+          ...getLayerCfg(key),
+          opacity: val
+        };
         layerOpacityVal.textContent = `${val}%`;
         renderCanvas();
         saveSettingsToLocal();
       });
 
-      btnResetLayers.addEventListener('click', () => {
-        Object.keys(defaultLayerConfigs).forEach((k) => {
-          layerConfigs[k] = { ...defaultLayerConfigs[k] };
-        });
-        syncLayerControlsFromState();
+      layerOpacitySlider.addEventListener('change', () => {
+        const key = layerSelect.value;
+        const val = parseInt(layerOpacitySlider.value, 10);
+        layerConfigs[key] = {
+          ...getLayerCfg(key),
+          opacity: val
+        };
+        layerOpacityVal.textContent = `${val}%`;
         renderCanvas();
         saveSettingsToLocal();
-        showToast('Đã khôi phục toàn bộ layer mặc định');
       });
+
+      layerOpacitySlider.addEventListener('touchmove', () => {
+        const key = layerSelect.value;
+        const val = parseInt(layerOpacitySlider.value, 10);
+        layerConfigs[key] = {
+          ...getLayerCfg(key),
+          opacity: val
+        };
+        layerOpacityVal.textContent = `${val}%`;
+        renderCanvas();
+      }, { passive: true });
 
       [
         timeInput,
@@ -2518,6 +2633,8 @@
               }
             } else if (el === streetInput || el === wardInput || el === provinceInput) {
               composeLocationFromParts();
+            } else if (el === locationInput) {
+              // Cho phép sửa trực tiếp ô vị trí hiển thị mà không bị ghi đè ngay lập tức
             }
             renderCanvas();
             saveSettingsToLocal();
