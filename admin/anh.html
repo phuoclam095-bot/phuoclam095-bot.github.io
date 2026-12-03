@@ -1122,42 +1122,31 @@
           drawRoundedRect(boxX, boxY, boxW, boxH, radius);
           ctx.clip();
 
-          const periodX = Math.max(12, u * 22);
-          const ampY = Math.max(3, u * 5.2);
-          const rowGap = Math.max(3.5, u * 5.8);
-          const stepX = Math.max(2, u * 2.5);
+          // Họa tiết sóng lưới cong đan nhẹ giống ảnh gốc Timemark
+          const waveLen = Math.max(24, u * 42);
+          const waveAmp = Math.max(2.2, u * 3.6);
+          const rowStep = Math.max(4.5, u * 7.2);
+          const segStep = Math.max(3, u * 4);
 
-          ctx.lineWidth = Math.max(0.65, u * 0.85);
-          ctx.strokeStyle = 'rgba(72, 112, 192, 0.14)';
+          ctx.lineWidth = Math.max(0.6, u * 0.75);
+          ctx.strokeStyle = 'rgba(62, 102, 184, 0.13)';
 
-          for (let wy = boxY - ampY * 2; wy <= boxY + boxH + ampY * 2; wy += rowGap) {
+          for (let wy = boxY - waveAmp * 2; wy <= boxY + boxH + waveAmp * 2; wy += rowStep) {
             ctx.beginPath();
-            for (let wx = boxX - periodX; wx <= boxX + boxW + periodX; wx += stepX) {
-              const phase = ((wx - boxX) / periodX) * Math.PI * 2;
-              const waveY = wy + Math.sin(phase) * ampY;
-              if (wx === boxX - periodX) ctx.moveTo(wx, waveY);
-              else ctx.lineTo(wx, waveY);
+            for (let wx = boxX - waveLen; wx <= boxX + boxW + waveLen; wx += segStep) {
+              const theta = ((wx - boxX) / waveLen) * Math.PI * 2;
+              const y1 = wy + Math.sin(theta) * waveAmp;
+              if (wx === boxX - waveLen) ctx.moveTo(wx, y1);
+              else ctx.lineTo(wx, y1);
             }
             ctx.stroke();
 
             ctx.beginPath();
-            for (let wx = boxX - periodX; wx <= boxX + boxW + periodX; wx += stepX) {
-              const phase = ((wx - boxX) / periodX) * Math.PI * 2;
-              const waveY = wy - Math.sin(phase) * ampY;
-              if (wx === boxX - periodX) ctx.moveTo(wx, waveY);
-              else ctx.lineTo(wx, waveY);
-            }
-            ctx.stroke();
-          }
-
-          ctx.strokeStyle = 'rgba(95, 130, 205, 0.08)';
-          for (let wy = boxY - ampY * 2; wy <= boxY + boxH + ampY * 2; wy += rowGap) {
-            ctx.beginPath();
-            for (let wx = boxX - periodX; wx <= boxX + boxW + periodX; wx += stepX) {
-              const phase = ((wx - boxX) / periodX) * Math.PI * 2 + Math.PI / 2;
-              const waveY = wy + Math.sin(phase) * ampY;
-              if (wx === boxX - periodX) ctx.moveTo(wx, waveY);
-              else ctx.lineTo(wx, waveY);
+            for (let wx = boxX - waveLen; wx <= boxX + boxW + waveLen; wx += segStep) {
+              const theta = ((wx - boxX) / waveLen) * Math.PI * 2;
+              const y2 = wy - Math.sin(theta) * waveAmp;
+              if (wx === boxX - waveLen) ctx.moveTo(wx, y2);
+              else ctx.lineTo(wx, y2);
             }
             ctx.stroke();
           }
@@ -2028,6 +2017,159 @@
             // Ignore storage errors
           }
           showToast('Đã xóa thông số đã lưu');
+        });
+      }
+
+      let btnDownloadConfigJson = null;
+      if (configModal && btnCopyConfigJson) {
+        const actionRow = btnCopyConfigJson.parentElement;
+        if (actionRow) {
+          btnDownloadConfigJson = document.createElement('button');
+          btnDownloadConfigJson.type = 'button';
+          btnDownloadConfigJson.className = 'btn-ghost';
+          btnDownloadConfigJson.textContent = 'Tải file .json';
+          actionRow.insertBefore(btnDownloadConfigJson, btnCopyConfigJson);
+        }
+      }
+
+      function openConfigModal(mode) {
+        if (!configModal || !configJsonTextarea) return;
+        const isImport = mode === 'import';
+        if (configModalTitle) {
+          configModalTitle.textContent = isImport ? 'Nhập cấu hình thông số (JSON)' : 'Xuất cấu hình thông số (JSON)';
+        }
+        if (importFileRow) {
+          importFileRow.style.display = isImport ? 'flex' : 'none';
+        }
+        if (btnApplyConfigJson) {
+          btnApplyConfigJson.style.display = isImport ? 'inline-flex' : 'none';
+        }
+        if (btnDownloadConfigJson) {
+          btnDownloadConfigJson.style.display = isImport ? 'none' : 'inline-flex';
+        }
+        if (!isImport) {
+          configJsonTextarea.value = JSON.stringify(buildConfigObject(), null, 2);
+        } else {
+          configJsonTextarea.value = '';
+        }
+        configModal.classList.add('open');
+      }
+
+      if (btnExportConfig) {
+        btnExportConfig.addEventListener('click', () => {
+          openConfigModal('export');
+        });
+      }
+
+      if (btnImportConfig) {
+        btnImportConfig.addEventListener('click', () => {
+          openConfigModal('import');
+        });
+      }
+
+      if (btnCloseConfigModal && configModal) {
+        btnCloseConfigModal.addEventListener('click', () => {
+          configModal.classList.remove('open');
+        });
+      }
+
+      if (configModal) {
+        configModal.addEventListener('click', (e) => {
+          if (e.target === configModal) {
+            configModal.classList.remove('open');
+          }
+        });
+      }
+
+      if (btnCopyConfigJson && configJsonTextarea) {
+        btnCopyConfigJson.addEventListener('click', () => {
+          const text = configJsonTextarea.value || JSON.stringify(buildConfigObject(), null, 2);
+          configJsonTextarea.value = text;
+          configJsonTextarea.select();
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+          if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast('Đã sao chép cấu hình JSON'),
+              () => showToast('Hãy nhấn giữ nội dung để sao chép')
+            );
+          } else {
+            showToast(copied ? 'Đã sao chép cấu hình JSON' : 'Hãy nhấn giữ nội dung để sao chép');
+          }
+        });
+      }
+
+      if (btnDownloadConfigJson) {
+        btnDownloadConfigJson.addEventListener('click', () => {
+          const jsonStr = JSON.stringify(buildConfigObject(), null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'timemark-config.json';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('Đã tải file timemark-config.json');
+        });
+      }
+
+      if (btnPickConfigFile && configFilePicker) {
+        btnPickConfigFile.addEventListener('click', () => {
+          configFilePicker.value = '';
+          configFilePicker.click();
+        });
+
+        configFilePicker.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const content = String((ev && ev.target && ev.target.result) || '');
+            if (configJsonTextarea) {
+              configJsonTextarea.value = content;
+            }
+            try {
+              const parsed = JSON.parse(content);
+              if (applyConfigObject(parsed)) {
+                saveSettingsToLocal();
+                if (configModal) configModal.classList.remove('open');
+                showToast('Đã nạp và áp dụng file cấu hình thành công');
+              } else {
+                showToast('File JSON không hợp lệ');
+              }
+            } catch {
+              showToast('Không đọc được nội dung JSON từ file');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+      }
+
+      if (btnApplyConfigJson && configJsonTextarea) {
+        btnApplyConfigJson.addEventListener('click', () => {
+          const raw = configJsonTextarea.value.trim();
+          if (!raw) {
+            showToast('Vui lòng dán nội dung JSON hoặc chọn file');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(raw);
+            if (applyConfigObject(parsed)) {
+              saveSettingsToLocal();
+              if (configModal) configModal.classList.remove('open');
+              showToast('Đã áp dụng cấu hình thành công');
+            } else {
+              showToast('Cấu trúc cấu hình không hợp lệ');
+            }
+          } catch {
+            showToast('Chuỗi JSON không đúng định dạng');
+          }
         });
       }
 
