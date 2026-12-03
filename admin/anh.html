@@ -940,14 +940,16 @@
         if (frameEl) {
           frameEl.classList.toggle('is-landscape', isLandscape);
           frameEl.classList.toggle('is-portrait', !isLandscape);
+          frameEl.style.maxHeight = 'none';
+          frameEl.style.overflow = previewZoom > 1 ? 'auto' : 'visible';
         }
 
-        const stagePadding = isMobile ? 26 : 48;
+        const stagePadding = isMobile ? 24 : 48;
         const stageWidth = dropStage ? dropStage.getBoundingClientRect().width : window.innerWidth;
         const maxStageW = Math.max(200, stageWidth - stagePadding);
         const maxStageH = isMobile
-          ? Math.max(200, Math.round(window.innerHeight * (isLandscape ? 0.62 : 0.72)))
-          : Math.max(240, window.innerHeight - 170);
+          ? Math.max(220, Math.round(window.innerHeight * 0.78))
+          : Math.max(260, window.innerHeight - 150);
 
         const fitScale = Math.min(maxStageW / W, maxStageH / H, 1);
         const displayScale = Math.max(0.08, Math.min(4, fitScale * previewZoom));
