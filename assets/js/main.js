@@ -74,7 +74,7 @@ function updateUI() {
         const statusEl = document.getElementById('userStatusDisplay');
 
         if (isVIP) {
-            if (statusEl) statusEl.innerHTML = `<span class="status-tag tag-active">ACTIVE - Hạn: ${new Date(expiry).toLocaleDateString('vi-VN')}</span>`;
+            if (statusEl) statusEl.innerHTML = `<span class="status-tag-inline">HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}</span>`;
             if (statusBanner) statusBanner.style.display = 'none';
             if (btnCreate) { btnCreate.classList.remove('d-none'); btnCreate.disabled = false; }
             if (vipSpeedNotice) vipSpeedNotice.style.display = 'block';
@@ -83,7 +83,7 @@ function updateUI() {
             if (allowCommentInput) allowCommentInput.disabled = false;
             if (limitPhotosInput) limitPhotosInput.disabled = false;
         } else if (status === 'new') {
-            if (statusEl) statusEl.innerHTML = `<span class="status-tag tag-new">MỚI</span>`;
+            if (statusEl) statusEl.innerHTML = `<span class="status-tag-inline">MỚI</span>`;
             if (btnCreate) btnCreate.classList.add('d-none');
             if (driveLinkInput) driveLinkInput.disabled = true;
             if (statusBanner) {
@@ -102,7 +102,7 @@ function updateUI() {
                 `;
             }
         } else {
-            if (statusEl) statusEl.innerHTML = `<span class="status-tag tag-expired">EXPIRED</span>`;
+            if (statusEl) statusEl.innerHTML = `<span class="status-tag-inline tag-expired">HẾT HẠN</span>`;
             if (btnCreate) btnCreate.classList.add('d-none');
             if (driveLinkInput) driveLinkInput.disabled = true;
             if (statusBanner) {
