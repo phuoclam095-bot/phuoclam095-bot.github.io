@@ -65,6 +65,10 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
         ? `https://drive.google.com/thumbnail?id=${coverId}&sz=w400`
         : 'https://images.unsplash.com/photo-1542838132-e0c19b48b940?auto=format&fit=crop&w=600&q=80';
 
+    const selectedCount = Number(album.selected_photos || 0);
+    const totalCount = Number(album.total_photos || 0);
+    const pct = totalCount > 0 ? Math.min(100, Math.round((selectedCount / totalCount) * 100)) : 0;
+
     const localStudioSlug = localStorage.getItem('admin_studio_slug');
     let rawStudio = localStudioSlug || album.studio_slug || album.studioSlug || album.studio || 'studio';
 
@@ -79,13 +83,18 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
             <span class="cover-edit-badge"><i class="fas fa-camera me-1"></i>Đổi ảnh bìa</span>
             <div class="album-vip-title">${folderName}</div>
         </div>
+        <div class="album-progress-wrap">
+            <div class="album-progress-track">
+                <div class="album-progress-fill" style="width: ${pct}%;"></div>
+            </div>
+        </div>
         <div class="stats-grid">
             <div class="stat-pill" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')">
-                <span class="stat-val">${album.selected_photos || 0}</span>
+                <span class="stat-val">${selectedCount}</span>
                 <span class="stat-lab" data-i18n="lbl_selected">CHỌN</span>
             </div>
             <div class="stat-pill">
-                <span class="stat-val text-white">${album.total_photos || 0}</span>
+                <span class="stat-val text-white">${totalCount}</span>
                 <span class="stat-lab" data-i18n="lbl_total">TỔNG</span>
             </div>
             <div class="stat-pill" onclick="openNoteModal('${id}', '${albumTitle}')">
@@ -398,18 +407,19 @@ function closeZipLoading() {
                 const badge = document.getElementById('badgeStatus'); 
                 const expText = document.getElementById('userExpiryText');
                 if (isVIP) {
-                    if (isVIP) {
-                        if (badge) {
-                            badge.className = "status-tag tag-active";
-                            badge.innerText = "ACTIVE - Hạn: " + new Date(expiry).toLocaleDateString('vi-VN');
-                        }
-                        if (expText) expText.innerText = "";
-                        
-                        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
-                        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                    }           
+                    if (badge) {
+                        badge.className = "status-tag-inline";
+                        badge.innerText = "HSD: " + new Date(expiry).toLocaleDateString('vi-VN');
+                    }
                     if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
                     if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                } else {
+                    if (badge) {
+                        badge.className = "status-tag-inline tag-expired";
+                        badge.innerText = status === 'new' ? "MỚI" : "HẾT HẠN";
+                    }
+                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
                 } else {
                     if (badge) {
                         badge.className = "status-tag tag-expired";
