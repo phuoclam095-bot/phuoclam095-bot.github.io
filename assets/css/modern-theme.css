@@ -1021,3 +1021,278 @@ body {
     font-size: 0.65rem;
     cursor: pointer;
 }
+/* ==========================================================================
+   TRANG QUẢN LÝ ALBUM (MANAGA) - BỔ SUNG VÀO MODERN-THEME.CSS
+   ========================================================================== */
+
+#toastNotice {
+    position: fixed;
+    top: 86px;
+    right: 20px;
+    background: var(--bg-surface);
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    z-index: 10500;
+    display: none;
+    box-shadow: var(--shadow-card);
+}
+
+.supreme-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-align: center;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.search-wrapper {
+    max-width: 560px;
+    margin: 0 auto 28px;
+}
+
+.search-inner {
+    display: flex;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-color);
+    border-radius: 50px;
+    padding: 10px 18px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+}
+
+.search-inner:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.search-inner input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 0.88rem;
+    font-weight: 600;
+    outline: none;
+}
+
+#albumGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 22px;
+    padding-bottom: 40px;
+}
+
+/* Album Card VIP */
+.album-card-vip {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.album-card-vip:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-primary);
+}
+
+.card-img-header {
+    position: relative;
+    height: 185px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bg-surface-elevated);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.card-img-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(7, 11, 20, 0.92) 0%, rgba(7, 11, 20, 0.25) 55%, rgba(7, 11, 20, 0.15) 100%);
+    z-index: 1;
+}
+
+.card-img-header::after {
+    content: "\f030  Đổi ảnh bìa";
+    font-family: "Font Awesome 6 Free", var(--font-sans);
+    font-weight: 900;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(7, 11, 20, 0.75);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.68rem;
+    padding: 4px 10px;
+    border-radius: 50px;
+    z-index: 2;
+    opacity: 0.85;
+    transition: var(--transition);
+}
+
+.card-img-header:hover::after {
+    opacity: 1;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.album-vip-title {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 14px 14px 10px;
+}
+
+.stat-pill {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-pill:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.stat-val {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+.stat-pill .text-white {
+    color: var(--text-main) !important;
+}
+
+.stat-lab {
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+/* Actions Grid */
+.vip-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 6px 14px 16px;
+}
+
+.btn-vip {
+    border: none;
+    border-radius: 11px;
+    padding: 9px 8px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: #ffffff;
+}
+
+.btn-vip:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.btn-vip.v-export {
+    background: #f59e0b;
+    color: #090d16 !important;
+}
+
+.btn-vip.v-export i {
+    color: #090d16 !important;
+}
+
+.btn-vip.v-delete {
+    grid-column: span 3;
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-vip.v-delete:hover {
+    background: var(--danger);
+    color: #ffffff;
+}
+
+/* Modals & Cover Grid */
+.alert-supreme {
+    background: var(--primary-soft);
+    border: 1px solid var(--border-primary);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.85rem;
+    border-radius: 12px;
+}
+
+.cover-grid-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--bg-surface-elevated);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+
+#fileNamesOutput {
+    background: var(--bg-input);
+    color: var(--primary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 14px;
+}
+
+.zip-tip-box {
+    background: rgba(245, 158, 11, 0.08);
+}
