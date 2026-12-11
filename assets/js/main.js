@@ -563,7 +563,9 @@ function copyFinalLink() {
         setTimeout(() => { document.getElementById('btnCopyMain').innerText = "COPY LINK"; }, 2000);
     });
 }
-
+document.addEventListener('DOMContentLoaded', () => {
+    updateUI();
+});
 window.onload = () => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('auth_status') === 'success') {
