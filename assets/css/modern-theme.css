@@ -1305,23 +1305,29 @@ body {
 .album-meta-row {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow: hidden;
 }
 
 .meta-chip {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 4px 9px;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 7px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
     background: var(--bg-surface-elevated);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: var(--transition);
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .meta-chip.chip-green {
@@ -1338,14 +1344,7 @@ body {
 }
 .meta-chip.chip-amber:hover { border-color: #f59e0b; }
 
-/* Nút thao tác đáy thẻ */
-.vip-actions-bar {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    gap: 8px;
-    padding-top: 4px;
-    margin-top: auto;
-}
+
 
 .btn-vip-main {
     height: 36px;
@@ -1398,7 +1397,42 @@ body {
     box-shadow: var(--shadow-card);
     min-width: 195px;
 }
+.vip-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+    margin-top: auto;
+    width: 100%;
+    overflow: hidden;
+}
 
+.btn-vip-main,
+.btn-vip-ghost {
+    height: 36px;
+    min-width: 0;
+    flex: 1;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-vip-main span,
+.btn-vip-ghost span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 .dropdown-item-clean {
     display: flex;
     align-items: center;
