@@ -80,72 +80,58 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
     const driveFolderUrl = `https://drive.google.com/drive/folders/${id}`;
 
     card.innerHTML = `
-        <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" data-i18n-title="title_change_cover" title="Bấm để đổi ảnh bìa">
+        <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Bấm để đổi ảnh bìa">
             <img src="${img}" alt="${folderName}" loading="lazy" onerror="this.src='https://drive.google.com/thumbnail?id=${coverId}&sz=w600'">
             <div class="cover-top-bar">
                 <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
-                    <i class="fas fa-heart me-1"></i>${selectedCount}/${totalCount} (${pct}%)
+                    <i class="fas fa-heart me-1"></i>${pct}%
                 </span>
                 <span class="cover-edit-badge">
                     <i class="fas fa-camera me-1"></i>Đổi bìa
                 </span>
             </div>
+            <div class="cover-progress-line">
+                <div class="cover-progress-fill" style="width: ${pct}%;"></div>
+            </div>
         </div>
 
         <div class="album-card-body">
-            <div class="d-flex align-items-start justify-content-between gap-2">
+            <div class="d-flex align-items-center justify-content-between gap-2">
                 <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
-                <div class="dropdown flex-shrink-0">
-                    <button type="button" class="btn-card-dots" data-bs-toggle="dropdown" title="Tùy chọn">
-                        <i class="fas fa-ellipsis-h"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-clean">
-                        <li>
-                            <button type="button" class="dropdown-item-clean" onclick="openDirectCoverModal('${id}', '${albumTitle}')">
-                                <i class="fas fa-image text-info"></i> <span>Đổi ảnh bìa</span>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" class="dropdown-item-clean" onclick="openSettingsModal('${id}')">
-                                <i class="fas fa-sliders-h text-primary"></i> <span data-i18n="btn_config_album">Cài đặt cấu hình</span>
-                            </button>
-                        </li>
-                        <li><hr class="dropdown-divider my-1 opacity-25"></li>
-                        <li>
-                            <button type="button" class="dropdown-item-clean danger v-delete" onclick="deleteAlbum('${id}', '${albumTitle}')">
-                                <i class="fas fa-trash-alt"></i> <span data-i18n="btn_delete_album">Xóa album</span>
-                            </button>
-                        </li>
-                    </ul>
+                <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+            </div>
+
+            <!-- 3 Khối chỉ số có màu sắc & hiệu ứng Hover -->
+            <div class="stats-grid-colored">
+                <div class="stat-box-item box-selected" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')" title="Xem danh sách ảnh khách đã chọn">
+                    <span class="stat-box-num">${selectedCount}</span>
+                    <span class="stat-box-lbl" data-i18n="lbl_selected">CHỌN</span>
+                </div>
+                <div class="stat-box-item box-total" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Xem toàn bộ ảnh trong album">
+                    <span class="stat-box-num">${totalCount}</span>
+                    <span class="stat-box-lbl" data-i18n="lbl_total">TỔNG</span>
+                </div>
+                <div class="stat-box-item box-note" onclick="openNoteModal('${id}', '${albumTitle}')" title="Xem ghi chú chỉnh sửa của khách">
+                    <span class="stat-box-num">${commentCount}</span>
+                    <span class="stat-box-lbl" data-i18n="lbl_note">GHI CHÚ</span>
                 </div>
             </div>
 
-            <!-- Thanh chỉ số gọn 1 hàng ngang -->
-            <div class="album-meta-row">
-                <button type="button" class="meta-chip chip-green" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')">
-                    <i class="fas fa-check-circle"></i>
-                    <span><strong data-i18n="lbl_selected">Chọn</strong>: ${selectedCount}</span>
+            <!-- Hàng nút chức năng đầy đủ chữ, có màu sắc hài hòa -->
+            <div class="vip-actions-row">
+                <button type="button" class="btn-act btn-act-zip" onclick="downloadSelectedZip('${id}', '${albumTitle}')" title="Tải toàn bộ ảnh đã chọn dạng file ZIP">
+                    <i class="fas fa-download"></i> <span>Tải ZIP</span>
                 </button>
-                <span class="meta-chip chip-slate">
-                    <i class="fas fa-images"></i>
-                    <span><strong data-i18n="lbl_total">Tổng</strong>: ${totalCount}</span>
-                </span>
-                <button type="button" class="meta-chip ${commentCount > 0 ? 'chip-amber' : 'chip-slate'}" onclick="openNoteModal('${id}', '${albumTitle}')">
-                    <i class="fas fa-comment-dots"></i>
-                    <span><strong data-i18n="lbl_note">Ghi chú</strong>: ${commentCount}</span>
+                <button type="button" class="btn-act btn-act-link" onclick="openAlbumLinksModal('${albumTitle}', '${clientPageUrl}', '${driveFolderUrl}')" title="Lấy link gửi khách & link Drive">
+                    <i class="fas fa-link"></i> <span>Link</span>
                 </button>
-            </div>
-
-            <!-- Thanh nút thao tác tinh tế -->
-            <div class="vip-actions-bar">
-                <button type="button" class="btn-vip-main" onclick="downloadSelectedZip('${id}', '${albumTitle}')" title="Tải tất cả ảnh đã chọn kèm ghi chú thành file ZIP">
-                    <i class="fas fa-arrow-down"></i> <span data-i18n="btn_download_final">Tải Final</span>
+                <button type="button" class="btn-act btn-act-copy v-export" onclick="handleExportClick('${id}', '${albumTitle}')" title="Sao chép danh sách tên file">
+                    <i class="far fa-copy"></i> <span>Copy</span>
                 </button>
-                <button type="button" class="btn-vip-ghost" onclick="openAlbumLinksModal('${albumTitle}', '${clientPageUrl}', '${driveFolderUrl}')" title="Xem và sao chép liên kết truy cập album">
-                    <i class="fas fa-link"></i> <span data-i18n="btn_link">Link</span>
-                </button>
-                <button type="button" class="btn-vip-ghost v-export" onclick="handleExportClick('${id}', '${albumTitle}')" title="Trích xuất tên file">
-                    <i class="far fa-copy"></i> <span data-i18n="btn_copy_album">Copy</span>
+                <button type="button" class="btn-act-del v-delete" onclick="deleteAlbum('${id}', '${albumTitle}')" title="Xóa album">
+                    <i class="fas fa-trash-alt"></i>
                 </button>
             </div>
         </div>`;
