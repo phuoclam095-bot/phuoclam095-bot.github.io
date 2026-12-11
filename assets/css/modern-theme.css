@@ -1735,186 +1735,140 @@ body {
 }
 
 .supreme-title-clean {
-    font-size: 1.5rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    color: var(--text-main);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, #10b981 0%, #38bdf8 60%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     margin: 0;
 }
 
-.search-box-clean {
-    position: relative;
-    width: 300px;
-    max-width: 100%;
-}
-
-.search-box-clean i {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    font-size: 0.82rem;
-}
-
-.search-box-clean input {
-    width: 100%;
-    height: 38px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    border-radius: 11px;
-    padding: 0 46px 0 36px;
-    font-size: 0.82rem;
-    outline: none;
-    transition: var(--transition);
-}
-
-.search-box-clean input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-soft);
-}
-
-.count-chip-clean {
-    position: absolute;
-    right: 7px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-}
-
-/* Lưới Album 4 cột trên màn hình rộng, 3 cột laptop */
 #albumGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-    gap: 20px;
-    padding-bottom: 48px;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 22px;
+    padding-bottom: 50px;
 }
 
-/* Bento Album Card sang trọng */
+/* Thẻ Album Gallery Card */
 .album-card-vip {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 20px;
-    padding: 10px;
+    overflow: hidden;
     box-shadow: var(--shadow-card);
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    transition: var(--transition);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .album-card-vip:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-primary);
+    transform: translateY(-5px);
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 22px 45px -12px rgba(16, 185, 129, 0.18);
 }
 
+/* Khung ảnh bìa sạch 100% - Không chữ che mặt */
 .card-img-header {
     position: relative;
-    height: 175px;
-    border-radius: 14px;
+    height: 195px;
+    width: 100%;
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-color: var(--bg-surface-elevated);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 18px;
     overflow: hidden;
+    transition: transform 0.4s ease;
 }
 
-.card-img-header::before {
-    content: "";
+.album-card-vip:hover .card-img-header {
+    transform: scale(1.03);
+}
+
+/* Viền mảnh chuyển sắc dưới chân ảnh bìa */
+.card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, #10b981, #38bdf8, #f59e0b) 1;
+}
+
+/* Huy hiệu tiến độ % góc trái ảnh */
+.cover-progress-pill {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(7, 11, 20, 0.35) 0%, rgba(7, 11, 20, 0.78) 100%);
-    z-index: 1;
-    transition: var(--transition);
-}
-
-.card-img-header:hover::before {
-    background: radial-gradient(circle at center, rgba(7, 11, 20, 0.45) 0%, rgba(7, 11, 20, 0.86) 100%);
-}
-
-.cover-edit-badge {
-    position: absolute;
-    top: 9px;
-    right: 9px;
+    top: 10px;
+    left: 10px;
     z-index: 2;
-    background: rgba(7, 11, 20, 0.65);
+    background: rgba(7, 11, 20, 0.72);
     backdrop-filter: blur(8px);
-    color: rgba(255, 255, 255, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 0.65rem;
-    font-weight: 700;
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
     padding: 3px 9px;
     border-radius: 50px;
+}
+
+/* Nút Đổi ảnh bìa góc phải ảnh */
+.cover-edit-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    background: rgba(7, 11, 20, 0.72);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
     opacity: 0;
+    transform: translateY(-4px);
     transition: var(--transition);
 }
 
-.card-img-header:hover .cover-edit-badge {
+.card-img-wrapper:hover .cover-edit-badge {
     opacity: 1;
+    transform: translateY(0);
 }
 
 @media (max-width: 768px) {
-    .cover-edit-badge { opacity: 1; }
+    .cover-edit-badge { opacity: 1; transform: none; }
+}
+
+/* Khu vực thông tin & tên album tách riêng bên dưới ảnh */
+.album-card-body {
+    padding: 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
 }
 
 .album-vip-title {
-    position: relative;
-    z-index: 2;
-    color: #ffffff;
+    color: var(--text-main);
     font-weight: 800;
     font-size: 1.02rem;
     line-height: 1.35;
-    text-align: center;
-    width: 100%;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    letter-spacing: -0.015em;
+    margin: 0;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Thanh tiến độ chọn ảnh */
-.album-progress-wrap {
-    padding: 0 4px;
-}
-
-.album-progress-track {
-    height: 4px;
-    width: 100%;
-    background: var(--bg-surface-elevated);
-    border-radius: 99px;
-    overflow: hidden;
-}
-
-.album-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary), #34d399);
-    border-radius: 99px;
-    transition: width 0.4s ease;
-}
-
-/* Chỉ số dạng Pill mềm mại */
+/* 3 Ô chỉ số có màu sắc phân biệt rõ ràng */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 0 2px;
+    gap: 8px;
 }
 
 .stat-pill {
-    background: var(--bg-surface-elevated);
-    border: 1px solid transparent;
     border-radius: 12px;
     padding: 8px 4px;
     text-align: center;
@@ -1923,24 +1877,45 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    border: 1px solid transparent;
 }
 
-.stat-pill:hover {
-    border-color: var(--border-primary);
-    background: var(--primary-soft);
+.stat-pill.pill-selected {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.25);
+}
+.stat-pill.pill-selected:hover {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: #10b981;
+}
+
+.stat-pill.pill-total {
+    background: rgba(56, 189, 248, 0.09);
+    border-color: rgba(56, 189, 248, 0.22);
+}
+.stat-pill.pill-total:hover {
+    border-color: #38bdf8;
+}
+
+.stat-pill.pill-note {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.25);
+}
+.stat-pill.pill-note:hover {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: #f59e0b;
 }
 
 .stat-val {
     font-family: var(--font-mono);
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     font-weight: 800;
-    color: var(--primary);
     line-height: 1.15;
 }
 
-.stat-pill .text-white {
-    color: var(--text-main) !important;
-}
+.pill-selected .stat-val { color: #10b981; }
+.pill-total .stat-val { color: #38bdf8; }
+.pill-note .stat-val { color: #f59e0b; }
 
 .stat-lab {
     font-size: 0.62rem;
@@ -1948,21 +1923,22 @@ body {
     color: var(--text-muted);
     margin-top: 2px;
     text-transform: uppercase;
+    letter-spacing: 0.3px;
 }
 
-/* Hàng nút thao tác tinh gọn */
+/* Thanh nút bấm màu sắc hài hòa */
 .vip-actions-bar {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 2px 2px 4px;
+    margin-top: auto;
 }
 
 .btn-vip-main {
     flex: 1;
     height: 36px;
-    background: var(--primary);
-    color: #04130d;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
     border: none;
     border-radius: 10px;
     padding: 0 10px;
@@ -1973,20 +1949,21 @@ body {
     justify-content: center;
     gap: 5px;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
     transition: var(--transition);
     white-space: nowrap;
 }
 
 .btn-vip-main:hover:not(:disabled) {
-    background: var(--primary-hover);
-    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
 }
 
-.btn-vip-ghost {
+.btn-vip-link {
     height: 36px;
-    background: var(--bg-surface-elevated);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
+    background: rgba(56, 189, 248, 0.14);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
     border-radius: 10px;
     padding: 0 10px;
     font-size: 0.72rem;
@@ -2000,7 +1977,51 @@ body {
     white-space: nowrap;
 }
 
-.btn-vip-ghost:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+.btn-vip-link:hover {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+.btn-vip-copy {
+    height: 36px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 10px;
+    padding: 0 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-vip-copy:hover {
+    background: #d97706;
+    color: #ffffff;
+    border-color: #d97706;
+}
+
+.btn-vip-more {
+    height: 36px;
+    width: 34px;
+    background: var(--bg-surface-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-vip-more:hover {
+    border-color: #a855f7;
+    color: #a855f7;
 }
