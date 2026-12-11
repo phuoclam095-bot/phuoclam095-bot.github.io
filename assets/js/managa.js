@@ -18,7 +18,7 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
                     
                     document.getElementById('albumCount').innerText = albums.length;
                     
-                    const currentLang = localStorage.getItem('site_lang') || 'vi';
+                    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
                     if (typeof applyTranslations === 'function') {
                         applyTranslations(currentLang); 
                     }
@@ -40,7 +40,7 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
             
             grid.appendChild(fragment);
             displayedCount += nextBatch.length; 
-            const currentLang = localStorage.getItem('site_lang') || 'vi';
+            const currentLang = localStorage.getItem('preferred_lang') || 'vi';
                     if (typeof applyTranslations === 'function') {
                         applyTranslations(currentLang); 
                     }
