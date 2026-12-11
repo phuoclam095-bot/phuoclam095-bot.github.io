@@ -59,7 +59,6 @@ function updateUI() {
         if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
-        if (mobileMenuBtn) mobileMenuBtn.style.setProperty('display', 'inline-flex', 'important');
         if (authReminder) authReminder.style.setProperty('display', 'none', 'important');
         if (extraTextNotice) extraTextNotice.style.display = 'none';
 
