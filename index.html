@@ -20,7 +20,110 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=2.0">
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=2.1">
+
+    <style>
+        /* Bổ sung style riêng cho các khu vực Demo tương tác trên trang PR */
+        .demo-photo-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .demo-photo-card.is-picked {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+        .demo-photo-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .demo-photo-card:hover img {
+            transform: scale(1.04);
+        }
+        .demo-wm-badge {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.15);
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 900;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+        }
+        .cull-thumb-btn {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            opacity: 0.65;
+            transition: 0.2s;
+        }
+        .cull-thumb-btn.active {
+            border-color: var(--primary);
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+        .step-number-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: #04130d;
+            font-weight: 900;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .faq-item-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .faq-question-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .faq-answer-body {
+            padding: 0 20px 16px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            display: none;
+        }
+        .faq-item-box.open .faq-answer-body {
+            display: block;
+        }
+        .faq-item-box.open .faq-chevron {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+    </style>
 </head>
 <body>
 
@@ -36,12 +139,17 @@
                     <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
                 </a>
 
+                <!-- Center Area: Anchor Links (Guest PR) OR Admin Nav Links (Logged In) -->
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
-                    <div id="marqueeContainer" class="marquee-pill">
-                        <span class="marquee-dot"></span>
-                        <div class="marquee-track">
-                            <span class="marquee-text">Dịch vụ chọn ảnh link Google Drive cực nhanh - Lọc ảnh miễn phí 100% - Đồng bộ Google Calendar - chonanhnhanh.vn</span>
-                        </div>
+                    <div id="marqueeContainer" class="d-flex align-items-center gap-1 bg-transparent border-0 p-0">
+                        <ul class="modern-nav-list">
+                            <li><a href="#demo-gallery" class="modern-nav-link">Dùng Thử Chọn Ảnh</a></li>
+                            <li><a href="#feature-cull" class="modern-nav-link">Lọc Ảnh Free</a></li>
+                            <li><a href="#feature-calendar" class="modern-nav-link">Lịch Google</a></li>
+                            <li><a href="#how-it-works" class="modern-nav-link">Quy Trình</a></li>
+                            <li><a href="#pricing" class="modern-nav-link">Bảng Giá</a></li>
+                            <li><a href="#faq" class="modern-nav-link">Hỏi Đáp</a></li>
+                        </ul>
                     </div>
 
                     <ul class="modern-nav-list" id="adminNavLinks" style="display: none;">
@@ -125,38 +233,59 @@
     </div>
 
     <!-- ======================================================================
-         PHẦN 1: TRANG CHỦ PR (HIỂN THỊ KHI CHƯA ĐĂNG NHẬP)
+         PHẦN 1: TRANG CHỦ PR ĐẦY ĐỦ + DÙNG THỬ DEMO TƯƠNG TÁC (KHI CHƯA LOGIN)
          ====================================================================== -->
     <div id="landingPrSection">
 
-        <!-- HERO SECTION -->
+        <!-- Thanh nút quay lại Workspace nếu User đã đăng nhập và đang bấm xem trước PR -->
+        <div id="backToWorkspaceBar" style="display: none; background: var(--primary-soft); border-bottom: 1px solid var(--border-primary); padding: 10px 0;">
+            <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span class="small fw-bold text-emerald"><i class="fas fa-eye me-2"></i>Bạn đang xem trang Giới thiệu & Bảng giá ở chế độ xem trước.</span>
+                <button type="button" class="btn-copy-action" onclick="togglePrPreviewMode(false)">
+                    <i class="fas fa-arrow-left me-1"></i>QUAY LẠI TẠO ALBUM VIP
+                </button>
+            </div>
+        </div>
+
+        <!-- 1. HERO SECTION -->
         <section class="pr-section pt-4 pt-lg-5">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
                         <div class="badge-pill-emerald mb-3">
-                            <i class="fas fa-sparkles"></i>
-                            <span>Nền tảng All-in-One cho Nhiếp ảnh gia & Studio</span>
+                            <i class="fas fa-bolt"></i>
+                            <span>Giải pháp vận hành Studio & Nhiếp ảnh gia 4.0</span>
                         </div>
                         <h1 class="pr-hero-title mb-3">
-                            Chọn Ảnh Drive Siêu Tốc & <span class="text-gradient-emerald">Quản Lý Studio</span> Trong Một Nền Tảng
+                            Trả Ảnh & Chọn Ảnh Từ <span class="text-gradient-emerald">Google Drive</span> Nhanh Gấp 5 Lần
                         </h1>
-                        <p class="text-muted-custom mb-4" style="font-size: 1rem; line-height: 1.7;">
-                            Gửi link Google Drive cho khách chọn ảnh trực tuyến không cần tải về, lọc ảnh RAW/JPG miễn phí ngay trên trình duyệt và đồng bộ lịch chụp 2 chiều với Google Calendar.
+                        <p class="text-muted-custom mb-4" style="font-size: 1rem; line-height: 1.75;">
+                            Chấm dứt cảnh khách hàng phải tải hàng chục GB ảnh gốc về máy hoặc nhắn tin ghi tay từng mã số file. Tạo link album sang trọng từ Google Drive chỉ trong 3 giây, kèm công cụ <strong>Lọc ảnh miễn phí</strong> và <strong>Đồng bộ Google Calendar</strong>.
                         </p>
                         <div class="d-flex flex-wrap gap-3 mb-4">
                             <button type="button" class="btn-primary-gradient" onclick="startGoogleLogin()">
                                 <i class="fab fa-google me-2"></i>DÙNG THỬ MIỄN PHÍ 30 NGÀY
                             </button>
-                            <a href="cull" class="btn-outline-pill py-3 px-4">
-                                <i class="fas fa-filter"></i>
-                                <span>LỌC ẢNH MIỄN PHÍ NGAY</span>
+                            <a href="#demo-gallery" class="btn-outline-pill py-3 px-4">
+                                <i class="fas fa-play-circle"></i>
+                                <span>TRẢI NGHIỆM DEMO TRỰC TIẾP</span>
                             </a>
                         </div>
-                        <div class="d-flex flex-wrap gap-4 small text-muted-custom fw-semibold">
-                            <span><i class="fas fa-check-circle text-emerald me-1"></i>Không tốn dung lượng lưu trữ</span>
-                            <span><i class="fas fa-check-circle text-emerald me-1"></i>Đóng dấu Logo tự động</span>
-                            <span><i class="fas fa-check-circle text-emerald me-1"></i>Xuất mã lọc Lightroom 1 click</span>
+
+                        <!-- Key Metrics -->
+                        <div class="row g-3 pt-2 border-top border-subtle">
+                            <div class="col-4">
+                                <div class="fs-4 fw-black text-emerald">80%</div>
+                                <div class="small text-muted-custom">Thời gian hậu kỳ tiết kiệm</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="fs-4 fw-black text-amber">0 GB</div>
+                                <div class="small text-muted-custom">Không tốn dung lượng host</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="fs-4 fw-black text-indigo">100%</div>
+                                <div class="small text-muted-custom">Chuẩn xác tên file gốc</div>
+                            </div>
                         </div>
                     </div>
 
@@ -168,40 +297,40 @@
                                     <span style="background:#f59e0b;"></span>
                                     <span style="background:#10b981;"></span>
                                 </div>
-                                <span class="font-mono-code small text-muted-custom">chonanhnhanh.vn/studio/wedding-album</span>
-                                <span class="badge-pill-emerald py-1 px-2" style="font-size:0.65rem;">LIVE</span>
+                                <span class="font-mono-code small text-muted-custom">chonanhnhanh.vn/studio/prewedding-dalat</span>
+                                <span class="badge-pill-emerald py-1 px-2" style="font-size:0.65rem;">VIP ALBUM</span>
                             </div>
                             <div class="p-4">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <div>
-                                        <div class="fw-bold">ALBUM PHÓNG SỰ CƯỚI — MINH & LAN</div>
-                                        <div class="small text-muted-custom">Nguồn: Google Drive • Đã chọn 38/50 ảnh</div>
+                                        <div class="fw-bold">PRE-WEDDING ĐÀ LẠT — HOÀNG & LINH</div>
+                                        <div class="small text-muted-custom">Kết nối trực tiếp Google Drive • Đã chọn 42/50 ảnh</div>
                                     </div>
-                                    <span class="btn-copy-action">CHỐT CHỌN (38)</span>
+                                    <span class="btn-copy-action">CHỐT CHỌN (42)</span>
                                 </div>
                                 <div class="row g-2">
                                     <div class="col-4">
                                         <div class="position-relative rounded-3 overflow-hidden border border-success">
-                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:135px; object-fit:cover;" alt="Demo">
+                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:140px; object-fit:cover;" alt="Demo">
                                             <span class="position-absolute top-0 end-0 m-1 badge bg-danger rounded-circle p-1"><i class="fas fa-heart"></i></span>
                                         </div>
                                     </div>
                                     <div class="col-4">
                                         <div class="position-relative rounded-3 overflow-hidden border border-success">
-                                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:135px; object-fit:cover;" alt="Demo">
+                                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:140px; object-fit:cover;" alt="Demo">
                                             <span class="position-absolute top-0 end-0 m-1 badge bg-danger rounded-circle p-1"><i class="fas fa-heart"></i></span>
                                         </div>
                                     </div>
                                     <div class="col-4">
                                         <div class="position-relative rounded-3 overflow-hidden border border-secondary">
-                                            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:135px; object-fit:cover;" alt="Demo">
-                                            <span class="position-absolute bottom-0 start-0 m-1 badge bg-dark" style="font-size:0.6rem;">Retouch da</span>
+                                            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:140px; object-fit:cover;" alt="Demo">
+                                            <span class="position-absolute bottom-0 start-0 m-1 badge bg-dark" style="font-size:0.6rem;"><i class="fas fa-comment me-1 text-amber"></i>Bóp gọn tay</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="mt-3 p-2 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--bg-surface-elevated); border: 1px solid var(--border-color);">
                                     <span class="font-mono-code small text-emerald">IMG_0412, IMG_0418, IMG_0425...</span>
-                                    <span class="small fw-bold text-amber"><i class="fas fa-copy me-1"></i>Copy mã Lightroom</span>
+                                    <span class="small fw-bold text-amber"><i class="fas fa-copy me-1"></i>Xuất file Lightroom</span>
                                 </div>
                             </div>
                         </div>
@@ -210,7 +339,95 @@
             </div>
         </section>
 
-        <!-- TÍNH NĂNG NỔI BẬT 1: LỌC ẢNH MIỄN PHÍ 100% -->
+        <!-- 2. SO SÁNH GIẢI PHÁP (TRUYỀN THỐNG VS CHONANHNHANH.VN) -->
+        <section class="pr-section pr-section-alt">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="badge-pill-emerald mb-2"><i class="fas fa-scale-balanced"></i> Tại sao hơn 1.200+ Studio chuyển đổi?</div>
+                    <h2 class="studio-card-title">So Sánh Quy Trình Làm Việc Truyền Thống & ChonAnhNhanh.vn</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="pr-card h-100" style="border-color: rgba(239, 68, 68, 0.3);">
+                            <div class="d-flex align-items-center gap-2 mb-3 text-danger fw-bold">
+                                <i class="fas fa-times-circle fs-5"></i>
+                                <span>CÁCH GỬI DRIVE / ZALO TRUYỀN THỐNG</span>
+                            </div>
+                            <ul class="pricing-list">
+                                <li><i class="fas fa-xmark text-danger mt-1"></i><span>Khách mở link Drive trên điện thoại load cực chậm, ảnh mờ hoặc bắt tải cả thư mục nặng hàng chục GB.</span></li>
+                                <li><i class="fas fa-xmark text-danger mt-1"></i><span>Khách chụp màn hình hoặc gõ tay từng mã số file gửi qua Zalo — dễ sai số, sót ảnh, tốn hàng giờ đối chiếu.</span></li>
+                                <li><i class="fas fa-xmark text-danger mt-1"></i><span>Không đóng dấu logo bảo vệ bản quyền, khách dễ lấy ảnh gốc chưa chỉnh sửa đăng mạng xã hội.</span></li>
+                                <li><i class="fas fa-xmark text-danger mt-1"></i><span>Ghi chú chỉnh sửa nằm rải rác trong tin nhắn, thợ Photoshop dễ làm sót yêu cầu của khách.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="pr-card h-100" style="border-color: var(--primary);">
+                            <div class="d-flex align-items-center gap-2 mb-3 text-emerald fw-bold">
+                                <i class="fas fa-check-circle fs-5"></i>
+                                <span>QUY TRÌNH CHUYÊN NGHIỆP VỚI CHONANHNHANH.VN</span>
+                            </div>
+                            <ul class="pricing-list">
+                                <li><i class="fas fa-check text-emerald mt-1"></i><span>Tự động nén thumbnail siêu nhẹ, khách lướt mượt 1.000+ ảnh trên điện thoại chỉ trong vài giây.</span></li>
+                                <li><i class="fas fa-check text-emerald mt-1"></i><span>Chạm thả tim chọn ảnh, giới hạn số lượng tối đa theo gói chụp và ghi chú trực tiếp lên từng tấm ảnh.</span></li>
+                                <li><i class="fas fa-check text-emerald mt-1"></i><span>Tự động chèn Watermark Logo Studio lên ảnh xem trước, khóa tải ảnh gốc khi chưa thanh toán.</span></li>
+                                <li><i class="fas fa-check text-emerald mt-1"></i><span>Xuất chuỗi mã tên file chỉ với 1 cú nhấp chuột để dán thẳng vào Lightroom hoặc tự động copy file từ ổ cứng.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DÙNG THỬ DEMO TƯƠNG TÁC TRỰC TIẾP: CHỌN ẢNH KHÁCH HÀNG -->
+        <section class="pr-section" id="demo-gallery">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <div class="badge-pill-emerald mb-2"><i class="fas fa-hand-pointer"></i> Trải nghiệm thực tế ngay tại đây</div>
+                    <h2 class="studio-card-title">Dùng Thử Giao Diện Chọn Ảnh Của Khách Hàng</h2>
+                    <p class="studio-card-subtitle">Hãy bấm thả tim chọn thử vài bức ảnh bên dưới, bật/tắt Watermark và bấm <strong>Xuất mã lọc Lightroom</strong> để xem cách hệ thống hoạt động.</p>
+                </div>
+
+                <div class="mockup-window">
+                    <!-- Demo Toolbar -->
+                    <div class="mockup-bar flex-wrap gap-2 py-3 px-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fw-bold text-emerald"><i class="fas fa-images me-1"></i>ALBUM MẪU STUDIO</span>
+                            <span class="badge bg-secondary" id="demoPickedCounter">Đã chọn: 3/6 ảnh</span>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <button type="button" class="btn-outline-pill py-1 px-3" id="demoFilterBtn" onclick="toggleDemoGalleryFilter()">
+                                <i class="fas fa-heart text-danger"></i> Chỉ xem ảnh đã chọn
+                            </button>
+                            <button type="button" class="btn-outline-pill py-1 px-3" id="demoWmBtn" onclick="toggleDemoWatermark()">
+                                <i class="fas fa-stamp"></i> Watermark: BẬT
+                            </button>
+                            <button type="button" class="btn-copy-action" onclick="exportDemoLightroom()">
+                                <i class="fas fa-file-export me-1"></i>XUẤT MÃ LỌC LIGHTROOM
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Demo Photo Grid -->
+                    <div class="p-4">
+                        <div class="row g-3" id="demoGalleryGrid"></div>
+
+                        <!-- Export Output Box -->
+                        <div class="mt-4 p-3 rounded-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: var(--bg-surface-elevated); border: 1px dashed var(--border-primary);">
+                            <div>
+                                <div class="small text-muted-custom fw-bold mb-1">CHUỖI MÃ TÊN FILE XUẤT RA CHO LIGHTROOM / PHOTOSHOP:</div>
+                                <div class="font-mono-code text-emerald fw-bold" id="demoExportString">IMG_1021, IMG_1023, IMG_1025</div>
+                            </div>
+                            <button type="button" class="btn-copy-action" id="btnCopyDemoCodes" onclick="copyDemoExportCodes()">
+                                <i class="fas fa-copy me-1"></i>SAO CHÉP MÃ FILE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TÍNH NĂNG LỌC ẢNH MIỄN PHÍ 100% (KÈM MINH HỌA TƯƠNG TÁC) -->
         <section class="pr-section pr-section-alt" id="feature-cull">
             <div class="container">
                 <div class="row align-items-center g-5">
@@ -221,59 +438,85 @@
                                 <span class="badge bg-success">MIỄN PHÍ 100%</span>
                             </div>
                             <div class="p-3">
+                                <!-- Loupe Main Preview -->
                                 <div class="position-relative rounded-3 overflow-hidden mb-3" style="background:#050811;">
-                                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" class="w-100" style="height:230px; object-fit:cover;" alt="Culling Preview">
-                                    <div class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded bg-dark bg-opacity-75 text-white font-mono-code" style="font-size:0.7rem;">
-                                        DSC_8942.ARW • 85mm f/1.4 • 1/1000s • ISO 100
+                                    <img id="cullDemoMainImg" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" class="w-100" style="height:240px; object-fit:cover;" alt="Culling Preview">
+                                    <div id="cullDemoExif" class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded bg-dark bg-opacity-75 text-white font-mono-code" style="font-size:0.7rem;">
+                                        DSC_8941.ARW • 85mm f/1.4 • 1/1000s • ISO 100
                                     </div>
-                                    <div class="position-absolute bottom-0 end-0 m-2 badge bg-success px-3 py-2">
+                                    <div id="cullDemoStatusBadge" class="position-absolute bottom-0 end-0 m-2 badge bg-success px-3 py-2">
                                         <i class="fas fa-check me-1"></i>GIỮ LẠI (P)
                                     </div>
                                 </div>
-                                <div class="d-flex justify-content-between align-items-center gap-2">
-                                    <div class="d-flex gap-2">
-                                        <span class="badge bg-success bg-opacity-25 text-emerald px-3 py-2">Giữ: 142 ảnh</span>
-                                        <span class="badge bg-danger bg-opacity-25 text-danger px-3 py-2">Loại: 38 ảnh</span>
+
+                                <!-- Filmstrip -->
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <div class="cull-thumb-btn active" id="cullThumb0" onclick="selectCullDemo(0)">
+                                            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=300&q=70" class="w-100" style="height:56px; object-fit:cover;" alt="Thumb 1">
+                                        </div>
                                     </div>
-                                    <a href="cull" class="btn-copy-action text-decoration-none">MỞ TRÌNH LỌC ẢNH</a>
+                                    <div class="col-4">
+                                        <div class="cull-thumb-btn" id="cullThumb1" onclick="selectCullDemo(1)">
+                                            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=300&q=70" class="w-100" style="height:56px; object-fit:cover;" alt="Thumb 2">
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="cull-thumb-btn" id="cullThumb2" onclick="selectCullDemo(2)">
+                                            <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=300&q=70" class="w-100" style="height:56px; object-fit:cover;" alt="Thumb 3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Interactive Action Buttons -->
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-sm btn-success fw-bold" onclick="setCullDemoStatus('keep')">
+                                            <i class="fas fa-check me-1"></i>Giữ (P)
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-danger fw-bold" onclick="setCullDemoStatus('reject')">
+                                            <i class="fas fa-times me-1"></i>Loại (X)
+                                        </button>
+                                    </div>
+                                    <a href="cull" class="btn-copy-action text-decoration-none">MỞ TRÌNH LỌC ẢNH THẬT</a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-lg-6 order-1 order-lg-2">
-                        <div class="badge-pill-emerald mb-2"><i class="fas fa-filter"></i> Công cụ miễn phí</div>
-                        <h2 class="studio-card-title mb-3">Lọc Ảnh Miễn Phí 100% Trực Tiếp Trên Trình Duyệt</h2>
-                        <p class="text-muted-custom mb-4" style="line-height: 1.7;">
-                            Không cần cài đặt phần mềm nặng máy hay upload lên mạng. Mở trực tiếp thư mục hàng nghìn file ảnh RAW (CR2, CR3, NEF, ARW) và JPG từ ổ cứng để phân loại siêu tốc.
+                        <div class="badge-pill-emerald mb-2"><i class="fas fa-filter"></i> Công cụ miễn phí 100%</div>
+                        <h2 class="studio-card-title mb-3">Lọc Ảnh RAW & JPG Siêu Tốc Ngay Trên Trình Duyệt</h2>
+                        <p class="text-muted-custom mb-4" style="line-height: 1.75;">
+                            Không cần cài đặt phần mềm nặng máy hay upload file lên mạng. Mở trực tiếp thư mục hàng nghìn file ảnh RAW (CR2, CR3, NEF, ARW) và JPG từ ổ cứng để phân loại tức thì.
                         </p>
                         <ul class="pricing-list">
-                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Đọc trực tiếp từ ổ cứng:</strong> Tốc độ lướt ảnh tức thì, bảo mật tuyệt đối dữ liệu gốc.</span></li>
-                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Phím tắt chuyên nghiệp:</strong> Nhấn <code>P</code> để Giữ, <code>X</code> để Loại, mũi tên để chuyển ảnh nhanh.</span></li>
-                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Tự động copy/di chuyển file:</strong> Xuất danh sách tên file hoặc tự tách ảnh đã chọn sang thư mục mới.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Đọc trực tiếp từ ổ cứng:</strong> Tốc độ lướt ảnh 0 độ trễ, bảo mật tuyệt đối dữ liệu gốc tại máy.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Phím tắt chuẩn nhiếp ảnh:</strong> Nhấn <code>P</code> để Giữ, <code>X</code> để Loại, dùng phím mũi tên để duyệt ảnh.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Tách file tự động:</strong> Copy hoặc di chuyển toàn bộ ảnh đã chọn sang thư mục riêng chỉ với 1 click.</span></li>
                         </ul>
                         <a href="cull" class="btn-primary-gradient d-inline-block text-decoration-none mt-2">
-                            <i class="fas fa-play me-2"></i>TRẢI NGHIỆM LỌC ẢNH NGAY
+                            <i class="fas fa-play me-2"></i>SỬ DỤNG LỌC ẢNH MIỄN PHÍ
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- TÍNH NĂNG NỔI BẬT 2: LỊCH ĐỒNG BỘ GOOGLE CALENDAR -->
+        <!-- 5. TÍNH NĂNG LỊCH ĐỒNG BỘ GOOGLE CALENDAR (KÈM MINH HỌA TƯƠNG TÁC) -->
         <section class="pr-section" id="feature-calendar">
             <div class="container">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
-                        <div class="badge-pill-emerald mb-2"><i class="fab fa-google"></i> Đồng bộ 2 chiều</div>
+                        <div class="badge-pill-emerald mb-2"><i class="fab fa-google"></i> Đồng bộ 2 chiều tự động</div>
                         <h2 class="studio-card-title mb-3">Quản Lý Lịch Chụp & Đồng Bộ Google Calendar</h2>
-                        <p class="text-muted-custom mb-4" style="line-height: 1.7;">
-                            Kiểm soát toàn bộ lịch chụp, lịch thử váy, lịch trả ảnh và hợp đồng khách hàng trên một bảng điều khiển duy nhất — tự động đẩy sang Google Calendar trên điện thoại của cả ekip.
+                        <p class="text-muted-custom mb-4" style="line-height: 1.75;">
+                            Kiểm soát toàn bộ lịch chụp, lịch thử váy, lịch trả ảnh và hợp đồng khách hàng trên một màn hình duy nhất — tự động đẩy sang Google Calendar trên điện thoại của cả ekip.
                         </p>
                         <ul class="pricing-list">
-                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Đồng bộ tức thì lên Google Calendar:</strong> Nhận thông báo nhắc lịch tự động trên iPhone/Android trước giờ chụp.</span></li>
-                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Quản lý công nợ & hợp đồng:</strong> Theo dõi tiền cọc, gói chụp, ekip phụ trách và in hợp đồng nhanh.</span></li>
-                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Tránh trùng lịch chụp:</strong> Cảnh báo thông minh khi các ca chụp bị chồng chéo khung giờ.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Nhắc lịch tự động trên điện thoại:</strong> Đồng bộ trực tiếp với Google Calendar, báo trước giờ chụp cho thợ và makeup.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Quản lý hợp đồng & công nợ:</strong> Theo dõi tiền cọc, gói chụp, ekip phụ trách và xuất hóa đơn nhanh chóng.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Chống trùng ca chụp:</strong> Cảnh báo thông minh khi các lịch chụp bị trùng khung giờ trong ngày.</span></li>
                         </ul>
                         <button type="button" class="btn-outline-pill py-2 px-4 mt-2" onclick="startGoogleLogin()">
                             <i class="fas fa-calendar-check"></i>
@@ -285,7 +528,9 @@
                         <div class="mockup-window">
                             <div class="mockup-bar">
                                 <span class="small fw-bold text-indigo"><i class="fas fa-calendar-alt me-1"></i>LỊCH STUDIO & GOOGLE CALENDAR</span>
-                                <span class="badge bg-primary">SYNCED <i class="fas fa-sync-alt ms-1"></i></span>
+                                <button type="button" class="btn btn-sm btn-primary fw-bold py-0 px-2" style="font-size:0.7rem;" id="syncCalendarDemoBtn" onclick="triggerCalendarDemoSync()">
+                                    <i class="fas fa-sync-alt me-1"></i>Đồng bộ ngay
+                                </button>
                             </div>
                             <div class="p-4 d-flex flex-column gap-3">
                                 <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--bg-surface-elevated); border-left: 4px solid #10b981;">
@@ -319,8 +564,47 @@
             </div>
         </section>
 
-        <!-- BẢNG GIÁ 4 GÓI: NÂNG CẤP QUY TRÌNH STUDIO -->
-        <section class="pr-section pr-section-alt" id="pricing">
+        <!-- 6. QUY TRÌNH 3 BƯỚC ĐƠN GIẢN -->
+        <section class="pr-section pr-section-alt" id="how-it-works">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="badge-pill-emerald mb-2"><i class="fas fa-route"></i> Thao tác siêu tốc</div>
+                    <h2 class="studio-card-title">Quy Trình 3 Bước Trả Ảnh Cho Khách Hàng</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="pr-card h-100">
+                            <div class="step-number-badge">01</div>
+                            <h5 class="fw-bold mb-2">Dán Link Thư Mục Drive</h5>
+                            <p class="small text-muted-custom mb-0" style="line-height:1.65;">
+                                Upload ảnh lên Google Drive của bạn, bật chế độ chia sẻ công khai rồi dán đường dẫn vào <strong>ChonAnhNhanh.vn</strong>. Hệ thống tự động tạo link riêng mang tên Studio của bạn.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="pr-card h-100">
+                            <div class="step-number-badge">02</div>
+                            <h5 class="fw-bold mb-2">Khách Hàng Chọn Ảnh & Ghi Chú</h5>
+                            <p class="small text-muted-custom mb-0" style="line-height:1.65;">
+                                Gửi link cho khách qua Zalo/Messenger. Khách xem ảnh mượt mà trên điện thoại, bấm thả tim chọn đủ số lượng ảnh theo gói và nhập ghi chú chỉnh sửa chi tiết.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="pr-card h-100">
+                            <div class="step-number-badge">03</div>
+                            <h5 class="fw-bold mb-2">Lọc File & Hậu Kỳ Tức Thì</h5>
+                            <p class="small text-muted-custom mb-0" style="line-height:1.65;">
+                                Nhận thông báo ngay khi khách chốt xong. Copy chuỗi mã tên file dán vào Lightroom hoặc dùng công cụ <strong>Sao Chép</strong> để tự động tách file gốc từ ổ cứng ra thư mục retouch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BẢNG GIÁ 4 GÓI: NÂNG CẤP QUY TRÌNH STUDIO -->
+        <section class="pr-section" id="pricing">
             <div class="container">
                 <div class="text-center mb-5">
                     <div class="badge-pill-emerald mb-2"><i class="fas fa-crown"></i> Chi phí tối ưu cho mọi quy mô</div>
@@ -343,7 +627,7 @@
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Lưu trữ toàn bộ album ổn định trong 30 ngày</span></li>
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Cho phép tải ảnh gốc Full HD sắc nét</span></li>
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ gắn thêm Watermark bảo vệ Studio</span></li>
-                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ kỹ thuật qua Zalo 6 nhanh chóng</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ kỹ thuật qua Zalo nhanh chóng</span></li>
                             </ul>
                         </div>
                     </div>
@@ -360,7 +644,7 @@
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tối ưu hóa 150% hiệu suất tải lớn cho Studio</span></li>
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tự động hóa 2 Thumbnail siêu mượt dễ sử dụng</span></li>
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Lưu trữ album an toàn suốt 90 ngày liên tục</span></li>
-                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tính năng gắn dấu Dấu Logo thương hiệu</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tính năng gắn dấu Logo thương hiệu</span></li>
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hệ thống bảo mật dữ liệu chuẩn Studio</span></li>
                                 <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ kỹ thuật & chăm sóc qua Zalo</span></li>
                             </ul>
@@ -411,6 +695,75 @@
                     <button type="button" id="prSelectedPlanBtn" class="btn-primary-gradient px-5 py-3" onclick="startGoogleLogin()">
                         <i class="fas fa-bolt me-2"></i>ĐĂNG KÝ UNLIMITED VIP (500.000đ) — DÙNG THỬ 30 NGÀY
                     </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. ĐÁNH GIÁ STUDIO & FAQ -->
+        <section class="pr-section pr-section-alt" id="faq">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <div class="badge-pill-emerald mb-2"><i class="fas fa-quote-left"></i> Phản hồi thực tế</div>
+                        <h2 class="studio-card-title mb-4">Chủ Studio Nói Gì Về ChonAnhNhanh.vn?</h2>
+                        <div class="d-flex flex-column gap-3">
+                            <div class="pr-card">
+                                <div class="text-amber small mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <p class="small text-muted-custom mb-2">"Mùa cưới cao điểm mỗi tuần 15-20 show, nhờ có ChonAnhNhanh.vn mà khâu gửi ảnh và nhặt file gốc để retouch giảm từ 2 tiếng xuống còn chưa tới 5 phút."</p>
+                                <div class="fw-bold small">— Minh Tuấn Wedding Studio (TP.HCM)</div>
+                            </div>
+                            <div class="pr-card">
+                                <div class="text-amber small mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                <p class="small text-muted-custom mb-2">"Tính năng Lọc ảnh miễn phí đọc file RAW Sony cực nhanh, lại đồng bộ lịch chụp thẳng sang Google Calendar nên cả ekip không bao giờ bị trễ giờ."</p>
+                                <div class="fw-bold small">— Hoàng Nam Photography (Đà Nẵng)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="badge-pill-emerald mb-2"><i class="fas fa-circle-question"></i> Giải đáp thắc mắc</div>
+                        <h2 class="studio-card-title mb-4">Câu Hỏi Thường Gặp (FAQ)</h2>
+
+                        <div class="faq-item-box open">
+                            <button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')">
+                                <span>1. Tôi có cần upload lại ảnh lên website không?</span>
+                                <i class="fas fa-chevron-down faq-chevron"></i>
+                            </button>
+                            <div class="faq-answer-body">
+                                Không cần. Bạn chỉ cần upload ảnh lên Google Drive như thói quen hằng ngày, bật quyền xem công khai cho thư mục rồi dán link vào hệ thống. ChonAnhNhanh.vn sẽ tự động đọc và tạo giao diện chọn ảnh siêu mượt mà không tốn dung lượng lưu trữ của bạn.
+                            </div>
+                        </div>
+
+                        <div class="faq-item-box">
+                            <button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')">
+                                <span>2. Khách hàng có cần đăng nhập tài khoản để chọn ảnh không?</span>
+                                <i class="fas fa-chevron-down faq-chevron"></i>
+                            </button>
+                            <div class="faq-answer-body">
+                                Hoàn toàn không. Khách hàng chỉ cần bấm vào đường dẫn bạn gửi qua Zalo/Messenger là có thể xem ảnh, thả tim chọn ảnh và ghi chú chỉnh sửa ngay lập tức trên cả điện thoại lẫn máy tính.
+                            </div>
+                        </div>
+
+                        <div class="faq-item-box">
+                            <button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')">
+                                <span>3. Công cụ Lọc ảnh miễn phí có giới hạn số lượng ảnh không?</span>
+                                <i class="fas fa-chevron-down faq-chevron"></i>
+                            </button>
+                            <div class="faq-answer-body">
+                                Không giới hạn. Công cụ Lọc ảnh xử lý trực tiếp trên trình duyệt từ ổ cứng máy tính của bạn nên bạn có thể lọc hàng nghìn file RAW/JPG hoàn toàn miễn phí và bảo mật tuyệt đối.
+                            </div>
+                        </div>
+
+                        <div class="faq-item-box">
+                            <button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')">
+                                <span>4. Làm sao để nhận 30 ngày dùng thử miễn phí?</span>
+                                <i class="fas fa-chevron-down faq-chevron"></i>
+                            </button>
+                            <div class="faq-answer-body">
+                                Bạn chỉ cần bấm nút <strong>LOGIN VIP</strong> bằng tài khoản Google ở góc trên bên phải, hệ thống sẽ tự động tặng 30 ngày dùng thử đầy đủ tính năng VIP mà không yêu cầu thẻ thanh toán.
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -554,15 +907,14 @@
                                 <button type="button" class="btn-outline-pill" onclick="new bootstrap.Modal(document.getElementById('installAppModal')).show()" data-i18n="btn_install_guide">
                                     <i class="fas fa-download"></i> HƯỚNG DẪN CÀI APP LÊN ĐIỆN THOẠI & MÁY TÍNH
                                 </button>
-                                <button type="button" class="btn-outline-pill" onclick="togglePrPreviewMode(true)">
-                                    <i class="fas fa-tags"></i> XEM BẢNG GIÁ & TÍNH NĂNG
+                                <button type="button" class="btn-outline-pill" onclick="openPrOverviewFromWorkspace()">
+                                    <i class="fas fa-tags"></i> XEM TRANG GIỚI THIỆU & BẢNG GIÁ
                                 </button>
                             </div>
 
                         </div>
                     </div>
 
-                    <!-- Quick Ecosystem Shortcuts -->
                     <div class="row g-3 mt-3">
                         <div class="col-6 col-md-3">
                             <a href="managa" class="quick-feature-tile">
@@ -740,5 +1092,139 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/core.js"></script>
     <script src="./assets/js/main.js"></script>
+
+    <!-- Script điều khiển các Demo Tương Tác trên trang PR -->
+    <script>
+        const DEMO_GALLERY_ITEMS = [
+            { code: 'IMG_1021', url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80', picked: true },
+            { code: 'IMG_1022', url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80', picked: false },
+            { code: 'IMG_1023', url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=500&q=80', picked: true },
+            { code: 'IMG_1024', url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80', picked: false },
+            { code: 'IMG_1025', url: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=500&q=80', picked: true },
+            { code: 'IMG_1026', url: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=500&q=80', picked: false }
+        ];
+        let demoFilterOnlyPicked = false;
+        let demoShowWatermark = true;
+
+        function renderDemoGallery() {
+            const grid = document.getElementById('demoGalleryGrid');
+            if (!grid) return;
+            const visibleItems = demoFilterOnlyPicked ? DEMO_GALLERY_ITEMS.filter(x => x.picked) : DEMO_GALLERY_ITEMS;
+            grid.innerHTML = visibleItems.map(item => `
+                <div class="col-6 col-md-4">
+                    <div class="demo-photo-card ${item.picked ? 'is-picked' : ''}" onclick="toggleDemoPhotoPick('${item.code}')">
+                        <img src="${item.url}" alt="${item.code}">
+                        ${demoShowWatermark ? '<div class="demo-wm-badge">© STUDIO VIP</div>' : ''}
+                        <span class="position-absolute top-0 end-0 m-2 badge rounded-circle p-2 ${item.picked ? 'bg-danger' : 'bg-dark bg-opacity-75'}">
+                            <i class="fas fa-heart"></i>
+                        </span>
+                        <span class="position-absolute bottom-0 start-0 m-2 badge bg-dark bg-opacity-75 font-mono-code" style="font-size:0.68rem;">
+                            ${item.code}.JPG
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+
+            const pickedCodes = DEMO_GALLERY_ITEMS.filter(x => x.picked).map(x => x.code);
+            document.getElementById('demoPickedCounter').innerText = `Đã chọn: ${pickedCodes.length}/${DEMO_GALLERY_ITEMS.length} ảnh`;
+            document.getElementById('demoExportString').innerText = pickedCodes.length ? pickedCodes.join(', ') : 'Chưa chọn ảnh nào';
+        }
+
+        function toggleDemoPhotoPick(code) {
+            const item = DEMO_GALLERY_ITEMS.find(x => x.code === code);
+            if (item) {
+                item.picked = !item.picked;
+                renderDemoGallery();
+            }
+        }
+
+        function toggleDemoGalleryFilter() {
+            demoFilterOnlyPicked = !demoFilterOnlyPicked;
+            const btn = document.getElementById('demoFilterBtn');
+            btn.innerHTML = demoFilterOnlyPicked
+                ? '<i class="fas fa-th-large"></i> Hiển thị tất cả'
+                : '<i class="fas fa-heart text-danger"></i> Chỉ xem ảnh đã chọn';
+            renderDemoGallery();
+        }
+
+        function toggleDemoWatermark() {
+            demoShowWatermark = !demoShowWatermark;
+            document.getElementById('demoWmBtn').innerHTML = `<i class="fas fa-stamp"></i> Watermark: ${demoShowWatermark ? 'BẬT' : 'TẮT'}`;
+            renderDemoGallery();
+        }
+
+        function exportDemoLightroom() {
+            copyDemoExportCodes();
+        }
+
+        function copyDemoExportCodes() {
+            const text = document.getElementById('demoExportString').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('btnCopyDemoCodes');
+                btn.innerHTML = '<i class="fas fa-check me-1"></i>ĐÃ SAO CHÉP!';
+                setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy me-1"></i>SAO CHÉP MÃ FILE'; }, 2000);
+            });
+        }
+
+        // Cull Demo Interactive
+        const CULL_DEMO_DATA = [
+            { img: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80', exif: 'DSC_8941.ARW • 85mm f/1.4 • 1/1000s • ISO 100', status: 'keep' },
+            { img: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80', exif: 'DSC_8942.ARW • 35mm f/1.8 • 1/640s • ISO 200', status: 'keep' },
+            { img: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80', exif: 'DSC_8943.ARW • 50mm f/1.2 • 1/1250s • ISO 100', status: 'reject' }
+        ];
+        let currentCullIdx = 0;
+
+        function selectCullDemo(idx) {
+            currentCullIdx = idx;
+            const item = CULL_DEMO_DATA[idx];
+            document.getElementById('cullDemoMainImg').src = item.img;
+            document.getElementById('cullDemoExif').innerText = item.exif;
+            [0, 1, 2].forEach(i => document.getElementById('cullThumb' + i).classList.toggle('active', i === idx));
+            updateCullBadge(item.status);
+        }
+
+        function setCullDemoStatus(st) {
+            CULL_DEMO_DATA[currentCullIdx].status = st;
+            updateCullBadge(st);
+        }
+
+        function updateCullBadge(st) {
+            const badge = document.getElementById('cullDemoStatusBadge');
+            if (st === 'keep') {
+                badge.className = 'position-absolute bottom-0 end-0 m-2 badge bg-success px-3 py-2';
+                badge.innerHTML = '<i class="fas fa-check me-1"></i>GIỮ LẠI (P)';
+            } else {
+                badge.className = 'position-absolute bottom-0 end-0 m-2 badge bg-danger px-3 py-2';
+                badge.innerHTML = '<i class="fas fa-times me-1"></i>LOẠI BỎ (X)';
+            }
+        }
+
+        // Calendar Demo Sync
+        function triggerCalendarDemoSync() {
+            const btn = document.getElementById('syncCalendarDemoBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Đang đồng bộ...';
+            setTimeout(() => {
+                btn.className = 'btn btn-sm btn-success fw-bold py-0 px-2';
+                btn.innerHTML = '<i class="fas fa-check me-1"></i>Đã đồng bộ Google!';
+                setTimeout(() => {
+                    btn.className = 'btn btn-sm btn-primary fw-bold py-0 px-2';
+                    btn.innerHTML = '<i class="fas fa-sync-alt me-1"></i>Đồng bộ ngay';
+                }, 2500);
+            }, 700);
+        }
+
+        // Mở chế độ xem trước PR khi đã đăng nhập
+        function openPrOverviewFromWorkspace() {
+            const backBar = document.getElementById('backToWorkspaceBar');
+            if (backBar) backBar.style.display = 'block';
+            if (typeof togglePrPreviewMode === 'function') {
+                togglePrPreviewMode(true);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDemoGallery();
+        });
+    </script>
 </body>
 </html>
