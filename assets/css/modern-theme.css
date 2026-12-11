@@ -1668,15 +1668,16 @@ body {
    ========================================================================== */
 
 .user-profile-pill-single {
-    display: inline-flex;
-    align-items: center;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
     gap: 7px;
     height: 36px;
     background: var(--bg-surface-elevated);
     border: 1px solid var(--border-color);
     padding: 0 12px 0 4px;
     border-radius: 50px;
-    white-space: nowrap;
+    white-space: nowrap !important;
 }
 
 .user-profile-pill-single .user-avatar-box img {
@@ -1703,13 +1704,17 @@ body {
 }
 
 .status-tag-inline {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-mono);
     font-size: 0.66rem;
     font-weight: 700;
     color: var(--primary);
     background: var(--primary-soft);
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 50px;
+    white-space: nowrap !important;
+    flex-shrink: 0;
 }
 
 .status-tag-inline.tag-expired {
