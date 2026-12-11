@@ -1,25 +1,29 @@
-// --- 1. XỬ LÝ SÁNG / TỐI & TỰ ĐỔI ICON ---
-function updateThemeUI(theme) {
-    const icon = document.getElementById('themeIcon');
-    if (!icon) return;
-    icon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-}
-
-function initTheme() {
+// --- 1. KHÓA GIAO DIỆN SÁNG / TỐI NGAY LẬP TỨC TRONG <HEAD> ---
+(function () {
     const savedTheme = localStorage.getItem('site_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeUI(savedTheme);
+})();
+
+function updateThemeUI(theme) {
+    const icon = document.getElementById('themeIcon');
+    if (icon) {
+        icon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+    }
 }
 
 function toggleDarkMode() {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('site_theme', newTheme);
     updateThemeUI(newTheme);
 }
 
-// --- 2. XỬ LÝ ĐA NGÔN NGỮ KHÔNG GIỰT (CACHE SESSIONSTORAGE) ---
+// --- 2. ĐỒNG BỘ NGÔN NGỮ TOÀN HỆ THỐNG (KHÔNG GIỰT KHI CHUYỂN TAB) ---
+function getActiveLang() {
+    return localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi';
+}
+
 function updateLangUI(lang) {
     const btnVi = document.getElementById('btnVi');
     const btnEn = document.getElementById('btnEn');
@@ -29,51 +33,51 @@ function updateLangUI(lang) {
     btnEn.classList.toggle('active', lang === 'en');
 }
 
-function applyTranslationsToDOM(translations) {
-    if (!translations) return;
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (translations[key]) {
-            element.innerHTML = translations[key];
-        }
-    });
+function applyTranslations(lang) {
+    const activeLang = lang || getActiveLang();
+    updateLangUI(activeLang);
 
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-        const key = element.getAttribute('data-i18n-placeholder');
-        if (translations[key]) {
-            element.placeholder = translations[key];
-        }
-    });
+    // Nếu là tiếng Việt mặc định (HTML gốc đã viết sẵn tiếng Việt) và chưa cache file vi.json thì không cần ghi đè
+    const cacheKey = `i18n_dict_${activeLang}`;
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+        try {
+            const translations = JSON.parse(cached);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key]) el.innerHTML = translations[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[key]) el.placeholder = translations[key];
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (translations[key]) el.title = translations[key];
+            });
+        } catch (e) {}
+    }
 }
 
 async function changeLanguage(lang) {
     localStorage.setItem('preferred_lang', lang);
+    localStorage.setItem('site_lang', lang);
     updateLangUI(lang);
 
-    // 1. Áp dụng ngay từ cache nếu đã có để không bị nháy chữ
-    const cacheKey = `i18n_cache_${lang}`;
-    const cachedRaw = sessionStorage.getItem(cacheKey);
-    if (cachedRaw) {
-        try {
-            applyTranslationsToDOM(JSON.parse(cachedRaw));
-        } catch (e) {}
+    const cacheKey = `i18n_dict_${lang}`;
+    if (localStorage.getItem(cacheKey)) {
+        applyTranslations(lang);
     }
 
-    // 2. Chỉ fetch nếu là tiếng Anh hoặc chưa có trong cache
-    if (!cachedRaw) {
-        try {
-            const response = await fetch(`./assets/locales/${lang}.json`);
+    try {
+        const response = await fetch(`./assets/locales/${lang}.json`);
+        if (response.ok) {
             const translations = await response.json();
-            sessionStorage.setItem(cacheKey, JSON.stringify(translations));
-            applyTranslationsToDOM(translations);
-        } catch (e) {
-            console.error("Lỗi chuyển đổi ngôn ngữ:", e);
+            localStorage.setItem(cacheKey, JSON.stringify(translations));
+            applyTranslations(lang);
         }
-    }
-
-    if (typeof allContractsGlobal !== 'undefined' && Array.isArray(allContractsGlobal)) {
-        if (typeof populateMonthFilter === 'function') populateMonthFilter(allContractsGlobal);
-        if (typeof renderTable === 'function') renderTable(allContractsGlobal);
+    } catch (e) {
+        console.error("Lỗi tải từ điển ngôn ngữ:", e);
     }
 
     const bubble = document.getElementById('aiSuggestion');
@@ -85,19 +89,23 @@ async function changeLanguage(lang) {
     }
 }
 
-function initLanguage() {
-    const savedLang = localStorage.getItem('preferred_lang') || 'vi';
-    updateLangUI(savedLang);
-    // Nếu đang là tiếng Việt mặc định và chưa từng chuyển sang EN thì không cần fetch lại gây giật
-    if (savedLang === 'vi' && !sessionStorage.getItem('i18n_cache_vi')) {
-        return;
-    }
-    changeLanguage(savedLang);
-}
-
-// Chạy ngay khi script được nạp (không đợi chậm trễ)
-initTheme();
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
-    initLanguage();
+    const savedTheme = localStorage.getItem('site_theme') || 'dark';
+    updateThemeUI(savedTheme);
+
+    const currentLang = getActiveLang();
+    localStorage.setItem('preferred_lang', currentLang);
+    localStorage.setItem('site_lang', currentLang);
+    updateLangUI(currentLang);
+
+    // Chỉ gọi fetch khi cần hoặc áp dụng ngay từ localStorage để không nháy màn hình
+    if (currentLang === 'en' || localStorage.getItem(`i18n_dict_${currentLang}`)) {
+        changeLanguage(currentLang);
+    } else {
+        // Nạp ngầm vi.json vào cache cho các lần chuyển đổi sau
+        fetch('./assets/locales/vi.json')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => { if (data) localStorage.setItem('i18n_dict_vi', JSON.stringify(data)); })
+            .catch(() => {});
+    }
 });
