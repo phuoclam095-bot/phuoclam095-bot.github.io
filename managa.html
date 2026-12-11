@@ -65,14 +65,11 @@
                     </div>
 
                     <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
-                        <div class="user-profile-pill">
+                        <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
-                            <div class="d-flex flex-column overflow-hidden">
-                                <span id="userNameDisplay" class="user-name-text"></span>
-                                <div style="margin-top: 2px;">
-                                    <span id="badgeStatus" class="status-tag tag-active">...</span>
-                                </div>
-                            </div>
+                            <span id="userNameDisplay" class="user-name-text"></span>
+                            <span class="user-divider">•</span>
+                            <span id="badgeStatus" class="status-tag-inline">...</span>
                         </div>
                         <button class="control-icon-btn text-danger-hover" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
