@@ -382,61 +382,62 @@ function closeZipLoading() {
     }
 }
         function updateHeaderUI() {
-            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const status = localStorage.getItem('admin_status') || 'new';
-            const expiry = getExpiryTimestamp();
-            const name = localStorage.getItem('admin_name') || 'Anh/Chị';
-            const isVIP = (status === 'active' && expiry > Date.now());
-            const navLinks = document.getElementById('adminNavLinks');
-            const loggedInNav = document.getElementById('loggedInNav');
-            const loggedOutNav = document.getElementById('loggedOutNav');
-            const mainWorkGrid = document.getElementById('mainWorkGrid');
-            const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
-            if (isLoggedIn) {
-                if(navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-                if(loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-                if(loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
-                const nameDisplay = document.getElementById('userNameDisplay');
-                if (nameDisplay) nameDisplay.innerText = name;
-                const avatarPlaceholder = document.getElementById('avatarPlaceholder');
-                const av = localStorage.getItem('admin_avatar');
-                if (avatarPlaceholder) {
-                    avatarPlaceholder.innerHTML = av && av !== 'null' ? `<img src="${av}">` : `<i class="fas fa-user-circle" style="font-size:30px; color:var(--primary)"></i>`;
-                }
-                const badge = document.getElementById('badgeStatus'); 
-                const expText = document.getElementById('userExpiryText');
-                if (isVIP) {
-                    if (badge) {
-                        badge.className = "status-tag-inline";
-                        badge.innerText = "HSD: " + new Date(expiry).toLocaleDateString('vi-VN');
-                    }
-                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
-                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                } else {
-                    if (badge) {
-                        badge.className = "status-tag-inline tag-expired";
-                        badge.innerText = status === 'new' ? "MỚI" : "HẾT HẠN";
-                    }
-                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-                } else {
-                    if (badge) {
-                        badge.className = "status-tag tag-expired";
-                        badge.innerText = status === 'new' ? "MỚI" : "EXPIRED";
-                    }
-                    if (expText) expText.innerText = expiry > 0 ? " - Hết hạn" : "";
-                    
-                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-                }
-                } else { 
-                    if(navLinks) navLinks.style.setProperty('display', 'none', 'important');
-                    if(loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-                    if(loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-                    if(mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-                    if(vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-                }
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+    const status = localStorage.getItem('admin_status') || 'new';
+    const expiry = getExpiryTimestamp();
+    const name = localStorage.getItem('admin_name') || 'Anh/Chị';
+    const isVIP = (status === 'active' && expiry > Date.now());
+
+    const navLinks = document.getElementById('adminNavLinks');
+    const loggedInNav = document.getElementById('loggedInNav');
+    const loggedOutNav = document.getElementById('loggedOutNav');
+    const mainWorkGrid = document.getElementById('mainWorkGrid');
+    const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+
+    if (isLoggedIn) {
+        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+
+        const nameDisplay = document.getElementById('userNameDisplay');
+        if (nameDisplay) nameDisplay.innerText = name;
+
+        const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+        const av = localStorage.getItem('admin_avatar');
+        if (avatarPlaceholder) {
+            avatarPlaceholder.innerHTML = av && av !== 'null'
+                ? `<img src="${av}" alt="Avatar">`
+                : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+        }
+
+        const badge = document.getElementById('badgeStatus');
+        const expText = document.getElementById('userExpiryText');
+
+        if (isVIP) {
+            if (badge) {
+                badge.className = "status-tag-inline";
+                badge.innerText = "HSD: " + new Date(expiry).toLocaleDateString('vi-VN');
             }
+            if (expText) expText.innerText = "";
+            if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
+            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+        } else {
+            if (badge) {
+                badge.className = "status-tag-inline tag-expired";
+                badge.innerText = status === 'new' ? "MỚI" : "HẾT HẠN";
+            }
+            if (expText) expText.innerText = "";
+            if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+        }
+    } else {
+        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+    }
+}
             function handleCopyTabClick(e) {
                 e.preventDefault();
                 e.stopPropagation();
