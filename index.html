@@ -1,298 +1,744 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chonanhnhanh.vn - Chọn ảnh nhanh chóng từ link Driver - Lên Lịch - Studio - Chụp Ảnh</title>
+    <title>Chonanhnhanh.vn - Chọn ảnh nhanh chóng từ link Drive - Lên Lịch - Studio - Chụp Ảnh</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chonanhnhanh.vn/">
     <meta property="og:title" content="Chonanhnhanh.vn - Hệ Thống Chọn Ảnh Nhanh">
     <meta property="og:description" content="Hệ thống quản lý khách hàng và chọn ảnh nhanh chóng qua link Google Drive.">
     <meta property="og:image" content="https://chonanhnhanh.vn/default-cover.jpg">
-    <style>
-        .navbar {
-            min-height: 85px !important;
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-        }
-        
-        /* Đồng bộ kích thước và khoảng cách menu */
-        .navbar-nav {
-            display: flex !important;
-            flex-direction: row !important;
-            gap: 6px !important;
-            align-items: center !important;
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        
-        .nav-link {
-            font-size: 0.72rem !important;
-            padding: 8px 10px !important;
-            font-weight: 700 !important;
-            text-transform: uppercase !important;
-            white-space: nowrap !important;
-        }
-    </style>
-    <link rel="stylesheet" href="./assets/css/global.css?v=16.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=2.0">
 </head>
 <body>
-    
-       <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
-            <div class="container-fluid px-3 px-lg-5 d-flex flex-wrap align-items-center justify-content-between">
-                <a class="navbar-brand-left m-0" href="./">CHONANHNHANH<span style="color:#f0c300">.VN</span></a>
-                
-                
-                
-                <div class="d-flex align-items-center ms-auto order-lg-3">
-                    <button class="btn btn-sm" id="themeToggleBtn" onclick="toggleDarkMode()" title="Chuyển đổi Sáng / Tối" style="background: rgba(0,0,0,0.05); border: 1px solid rgba(0,176,155,0.3); color: var(--primary); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s;">
-                        <i id="themeIcon" class="fas fa-moon"></i>
-                    </button>
-                
-                    <div class="btn-group ms-2" role="group" style="margin-left: 5px !important; margin-right: 5px !important;">
-                        <button type="button" id="btnVi" class="btn btn-sm fw-bold" onclick="changeLanguage('vi')" style="font-size: 0.65rem; padding: 6px 8px; border-top-left-radius: 20px; border-bottom-left-radius: 20px;">VN</button>
-                        <button type="button" id="btnEn" class="btn btn-sm fw-bold" onclick="changeLanguage('en')" style="font-size: 0.65rem; padding: 6px 8px; border-top-right-radius: 20px; border-bottom-right-radius: 20px;">EN</button>
-                    </div>
-                    <div id="loggedOutNav">
-                        <div class="btn-login-rainbow" onclick="startGoogleLogin()">
-                            <span>LOGIN VIP</span>
+
+    <div class="bg-ambient-glow"></div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="app-navbar fixed-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 74px;">
+
+                <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
+                    <div class="brand-icon-box"><i class="fas fa-aperture"></i></div>
+                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                </a>
+
+                <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+                    <div id="marqueeContainer" class="marquee-pill">
+                        <span class="marquee-dot"></span>
+                        <div class="marquee-track">
+                            <span class="marquee-text">Dịch vụ chọn ảnh link Google Drive cực nhanh - Lọc ảnh miễn phí 100% - Đồng bộ Google Calendar - chonanhnhanh.vn</span>
                         </div>
                     </div>
-                    <div id="loggedInNav" class="d-flex align-items-center">
-                        <div class="user-pill">
-                            <div id="avatarPlaceholder"></div>
+
+                    <ul class="modern-nav-list" id="adminNavLinks" style="display: none;">
+                        <li><a href="./" class="modern-nav-link active" data-i18n="nav_create">Tạo Album</a></li>
+                        <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                        <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                        <li><a href="copy_local" class="modern-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                        <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                        <li><a href="blog" class="modern-nav-link">Blog</a></li>
+                        <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                        <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                        <li><a href="guide" class="modern-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                        <li><a href="fedback" class="modern-nav-link" data-i18n="nav_feedback">Góp Ý</a></li>
+                        <li><a href="privacy" class="modern-nav-link" data-i18n="nav_privacy">Bảo Mật</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="Chuyển đổi Sáng / Tối">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                    </button>
+
+                    <div class="lang-switcher-group" role="group">
+                        <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
+                        <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    </div>
+
+                    <div id="loggedOutNav">
+                        <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
+                            <i class="fab fa-google"></i>
+                            <span>LOGIN VIP</span>
+                        </button>
+                    </div>
+
+                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                        <div class="user-profile-pill">
+                            <div id="avatarPlaceholder" class="user-avatar-box"></div>
                             <div class="d-flex flex-column overflow-hidden">
-                                <span id="userNameDisplay" style="font-weight:900; font-size:0.75rem; line-height:1"></span>
+                                <span id="userNameDisplay" class="user-name-text"></span>
                                 <div id="userStatusDisplay"></div>
                             </div>
                         </div>
-                        <button class="btn btn-link text-primary p-0 ms-2" onclick="openStudioConfigModal()" title="Cấu hình Studio" style="cursor:pointer">
+                        <button class="control-icon-btn" onclick="openStudioConfigModal()" title="Cấu hình Studio">
                             <i class="fas fa-cog"></i>
                         </button>
-                        <button class="btn btn-link text-danger p-0 ms-2" onclick="logoutAdmin()" style="cursor:pointer">
+                        <button class="control-icon-btn text-danger-hover" onclick="logoutAdmin()" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
-                </div>
-    
-                <div class="nav-center-container" id="navCenterArea">
-                    <div id="marqueeContainer" class="marquee-wrapper">
-                        <span class="marquee-text">Dịch vụ chọn ảnh link Google Drive cực nhanh - Chính xác 100% - Nạp tiền tự động - chonanhnhanh.vn</span>
-                    </div>
-                    
-                    <ul class="navbar-nav" id="adminNavLinks">
-                        <li><a href="./" class="nav-link active" data-i18n="nav_create">Tạo Album</a></li>
-                        <li><a href="managa" class="nav-link" data-i18n="nav_manage">Quản Lý</a></li>
-                        <li><a href="crm" class="nav-link" data-i18n="nav_calendar">Lịch</a></li>
-                        <li><a href="copy_local" class="nav-link" data-i18n="nav_copy">Sao Chép</a></li>
-                        <li><a href="blog" class="nav-link">Blog</a></li>
-                        <li><a href="cull" class="nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
-                        <li><a href="payment" class="nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
-                        <li><a href="lienhe" class="nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
-                        <li><a href="guide" class="nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
-                        <li><a href="fedback" class="nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
-                        <li><a href="privacy" class="nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
-                    </ul>
-                </div>
-    
-            </div>
-        </nav>
 
-    <div class="main-container">
-        <div class="rainbow-border-wrapper">
-            <div class="create-card">
-                <h1 class="luxury-title" data-i18n="luxury_title">Thiết Lập Album VIP</h1>
-                
-                <div id="accountNotice" class="text-center mb-4" style="display:none; font-size:0.85rem; font-weight:700; line-height:1.6;"></div>
-                
-                <div class="mb-4">
-                    <label data-i18n="drive_label" style="font-size:0.75rem; color:var(--primary); font-weight:900; margin-bottom:10px; display:block; text-transform:uppercase;">Link Thư Mục Google Drive</label>
-                    <input type="text" id="driveLink" data-i18n-placeholder="drive_placeholder" placeholder="Dán link thư mục tại đây..." autocomplete="off">
+                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" style="display: none;" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer">
+                        <i class="fas fa-bars"></i>
+                    </button>
                 </div>
-                <div class="switch-container">
-                    <div class="switch-group"><span data-i18n="lbl_download">Cho phép tải ảnh</span><label class="toggle-switch"><input type="checkbox" id="allowDownload" ><span class="slider"></span></label></div>
-                    <div class="switch-group"><span data-i18n="lbl_comment">Cho phép bình luận</span><label class="toggle-switch"><input type="checkbox" id="allowComment" checked><span class="slider"></span></label></div>
-                
-                    <div class="switch-group">
-                        <span data-i18n="lbl_limit">Giới hạn số ảnh</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="limitPhotos" onchange="toggleLimitInput()">
-                            <span class="slider"></span>
-                        </label>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
+        <div class="offcanvas-header border-bottom border-subtle">
+            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled d-flex flex-column gap-2" id="mobileAdminNavLinks">
+                <li><a href="./" class="mobile-nav-link active" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+                <li><a href="blog" class="mobile-nav-link"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         PHẦN 1: TRANG CHỦ PR (HIỂN THỊ KHI CHƯA ĐĂNG NHẬP)
+         ====================================================================== -->
+    <div id="landingPrSection">
+
+        <!-- HERO SECTION -->
+        <section class="pr-section pt-4 pt-lg-5">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="badge-pill-emerald mb-3">
+                            <i class="fas fa-sparkles"></i>
+                            <span>Nền tảng All-in-One cho Nhiếp ảnh gia & Studio</span>
+                        </div>
+                        <h1 class="pr-hero-title mb-3">
+                            Chọn Ảnh Drive Siêu Tốc & <span class="text-gradient-emerald">Quản Lý Studio</span> Trong Một Nền Tảng
+                        </h1>
+                        <p class="text-muted-custom mb-4" style="font-size: 1rem; line-height: 1.7;">
+                            Gửi link Google Drive cho khách chọn ảnh trực tuyến không cần tải về, lọc ảnh RAW/JPG miễn phí ngay trên trình duyệt và đồng bộ lịch chụp 2 chiều với Google Calendar.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <button type="button" class="btn-primary-gradient" onclick="startGoogleLogin()">
+                                <i class="fab fa-google me-2"></i>DÙNG THỬ MIỄN PHÍ 30 NGÀY
+                            </button>
+                            <a href="cull" class="btn-outline-pill py-3 px-4">
+                                <i class="fas fa-filter"></i>
+                                <span>LỌC ẢNH MIỄN PHÍ NGAY</span>
+                            </a>
+                        </div>
+                        <div class="d-flex flex-wrap gap-4 small text-muted-custom fw-semibold">
+                            <span><i class="fas fa-check-circle text-emerald me-1"></i>Không tốn dung lượng lưu trữ</span>
+                            <span><i class="fas fa-check-circle text-emerald me-1"></i>Đóng dấu Logo tự động</span>
+                            <span><i class="fas fa-check-circle text-emerald me-1"></i>Xuất mã lọc Lightroom 1 click</span>
+                        </div>
                     </div>
-                    <div class="mb-3 mt-2 px-2" id="limitNumberContainer" style="display: none;">
-                        <label data-i18n="lbl_limit_sub" style="font-size: 0.7rem; color: var(--primary); font-weight: 900; margin-bottom: 5px; display: block; text-transform: uppercase;">Nhập số lượng ảnh giới hạn tối đa</label>
-                        <input type="text" id="limitPhotosInput" data-i18n-placeholder="limit_placeholder" placeholder="Ví dụ: 50" autocomplete="off" style="padding: 10px; font-size: 0.8rem;">
-                    </div>
-                    <div class="switch-group">
-                        <span data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="enableWatermark" onchange="toggleWatermarkInput()">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                    
-                    <div class="mb-3 mt-3 px-2" id="logoUploadContainer" style="display: none;">
-                        <label data-i18n="lbl_logo_upload" style="font-size: 0.7rem; color: var(--primary); font-weight: 900; margin-bottom: 5px; display: block; text-transform: uppercase;">Tải ảnh Logo từ máy tính</label>
-                        <input type="file" id="studioLogoFile" class="form-control bg-dark text-white border-secondary" accept="image/*" onchange="processLogoFile(event)" style="padding: 10px; font-size: 0.8rem;">
-                        <div class="form-text text-warning" style="font-size: 0.7rem;" data-i18n="logo_note_format">Khuyên dùng định dạng PNG nền trong suốt (Dung lượng &lt;1MB).</div>
-                        <div class="form-text text-warning" style="font-size: 0.7rem;" data-i18n="logo_note_speed">Link ảnh gửi khách chọn sẽ load lâu hơn dự kiến.</div>
-                        <div class="mt-2">
-                            <img id="logoPreview" src="" style="max-height: 40px; display: none; border-radius: 4px; border: 1px solid var(--primary);">
+
+                    <div class="col-lg-6">
+                        <div class="mockup-window">
+                            <div class="mockup-bar">
+                                <div class="mockup-dots">
+                                    <span style="background:#ef4444;"></span>
+                                    <span style="background:#f59e0b;"></span>
+                                    <span style="background:#10b981;"></span>
+                                </div>
+                                <span class="font-mono-code small text-muted-custom">chonanhnhanh.vn/studio/wedding-album</span>
+                                <span class="badge-pill-emerald py-1 px-2" style="font-size:0.65rem;">LIVE</span>
+                            </div>
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <div class="fw-bold">ALBUM PHÓNG SỰ CƯỚI — MINH & LAN</div>
+                                        <div class="small text-muted-custom">Nguồn: Google Drive • Đã chọn 38/50 ảnh</div>
+                                    </div>
+                                    <span class="btn-copy-action">CHỐT CHỌN (38)</span>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <div class="position-relative rounded-3 overflow-hidden border border-success">
+                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:135px; object-fit:cover;" alt="Demo">
+                                            <span class="position-absolute top-0 end-0 m-1 badge bg-danger rounded-circle p-1"><i class="fas fa-heart"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="position-relative rounded-3 overflow-hidden border border-success">
+                                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:135px; object-fit:cover;" alt="Demo">
+                                            <span class="position-absolute top-0 end-0 m-1 badge bg-danger rounded-circle p-1"><i class="fas fa-heart"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="position-relative rounded-3 overflow-hidden border border-secondary">
+                                            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=80" class="w-100" style="height:135px; object-fit:cover;" alt="Demo">
+                                            <span class="position-absolute bottom-0 start-0 m-1 badge bg-dark" style="font-size:0.6rem;">Retouch da</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 p-2 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--bg-surface-elevated); border: 1px solid var(--border-color);">
+                                    <span class="font-mono-code small text-emerald">IMG_0412, IMG_0418, IMG_0425...</span>
+                                    <span class="small fw-bold text-amber"><i class="fas fa-copy me-1"></i>Copy mã Lightroom</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div id="authReminder" class="remind-text-rainbow" data-i18n="auth_reminder">Vui lòng đăng nhập để sử dụng</div>
-                <div id="extraTextNotice" class="text-center mb-3" style="display:none; color:var(--primary); font-weight:900; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase;"><i class="fas fa-bolt me-2"></i>Tốc độ cực nhanh - Chính xác 100%</div>
-                
-               <div id="resultBox">
-                    <div style="text-align: center; margin-bottom: 10px;"><i class="fas fa-check-circle" style="color:var(--primary); font-size:1.2rem;"></i><span id="resFolderName" style="font-weight:800; margin-left: 5px;"></span></div>
-                    <div class="copy-link-flex"><a href="#" id="resClientLink" target="_blank">...</a><button class="btn-copy-vip" id="btnCopyMain" onclick="copyFinalLink()" data-i18n="btn_copy">COPY LINK</button></div>
+            </div>
+        </section>
+
+        <!-- TÍNH NĂNG NỔI BẬT 1: LỌC ẢNH MIỄN PHÍ 100% -->
+        <section class="pr-section pr-section-alt" id="feature-cull">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6 order-2 order-lg-1">
+                        <div class="mockup-window">
+                            <div class="mockup-bar">
+                                <span class="small fw-bold text-emerald"><i class="fas fa-bolt me-1"></i>TRÌNH LỌC ẢNH RAW / JPG TỐC ĐỘ CAO</span>
+                                <span class="badge bg-success">MIỄN PHÍ 100%</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="position-relative rounded-3 overflow-hidden mb-3" style="background:#050811;">
+                                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80" class="w-100" style="height:230px; object-fit:cover;" alt="Culling Preview">
+                                    <div class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded bg-dark bg-opacity-75 text-white font-mono-code" style="font-size:0.7rem;">
+                                        DSC_8942.ARW • 85mm f/1.4 • 1/1000s • ISO 100
+                                    </div>
+                                    <div class="position-absolute bottom-0 end-0 m-2 badge bg-success px-3 py-2">
+                                        <i class="fas fa-check me-1"></i>GIỮ LẠI (P)
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <div class="d-flex gap-2">
+                                        <span class="badge bg-success bg-opacity-25 text-emerald px-3 py-2">Giữ: 142 ảnh</span>
+                                        <span class="badge bg-danger bg-opacity-25 text-danger px-3 py-2">Loại: 38 ảnh</span>
+                                    </div>
+                                    <a href="cull" class="btn-copy-action text-decoration-none">MỞ TRÌNH LỌC ẢNH</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 order-1 order-lg-2">
+                        <div class="badge-pill-emerald mb-2"><i class="fas fa-filter"></i> Công cụ miễn phí</div>
+                        <h2 class="studio-card-title mb-3">Lọc Ảnh Miễn Phí 100% Trực Tiếp Trên Trình Duyệt</h2>
+                        <p class="text-muted-custom mb-4" style="line-height: 1.7;">
+                            Không cần cài đặt phần mềm nặng máy hay upload lên mạng. Mở trực tiếp thư mục hàng nghìn file ảnh RAW (CR2, CR3, NEF, ARW) và JPG từ ổ cứng để phân loại siêu tốc.
+                        </p>
+                        <ul class="pricing-list">
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Đọc trực tiếp từ ổ cứng:</strong> Tốc độ lướt ảnh tức thì, bảo mật tuyệt đối dữ liệu gốc.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Phím tắt chuyên nghiệp:</strong> Nhấn <code>P</code> để Giữ, <code>X</code> để Loại, mũi tên để chuyển ảnh nhanh.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Tự động copy/di chuyển file:</strong> Xuất danh sách tên file hoặc tự tách ảnh đã chọn sang thư mục mới.</span></li>
+                        </ul>
+                        <a href="cull" class="btn-primary-gradient d-inline-block text-decoration-none mt-2">
+                            <i class="fas fa-play me-2"></i>TRẢI NGHIỆM LỌC ẢNH NGAY
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TÍNH NĂNG NỔI BẬT 2: LỊCH ĐỒNG BỘ GOOGLE CALENDAR -->
+        <section class="pr-section" id="feature-calendar">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="badge-pill-emerald mb-2"><i class="fab fa-google"></i> Đồng bộ 2 chiều</div>
+                        <h2 class="studio-card-title mb-3">Quản Lý Lịch Chụp & Đồng Bộ Google Calendar</h2>
+                        <p class="text-muted-custom mb-4" style="line-height: 1.7;">
+                            Kiểm soát toàn bộ lịch chụp, lịch thử váy, lịch trả ảnh và hợp đồng khách hàng trên một bảng điều khiển duy nhất — tự động đẩy sang Google Calendar trên điện thoại của cả ekip.
+                        </p>
+                        <ul class="pricing-list">
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Đồng bộ tức thì lên Google Calendar:</strong> Nhận thông báo nhắc lịch tự động trên iPhone/Android trước giờ chụp.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Quản lý công nợ & hợp đồng:</strong> Theo dõi tiền cọc, gói chụp, ekip phụ trách và in hợp đồng nhanh.</span></li>
+                            <li><i class="fas fa-check-circle text-emerald mt-1"></i><span><strong>Tránh trùng lịch chụp:</strong> Cảnh báo thông minh khi các ca chụp bị chồng chéo khung giờ.</span></li>
+                        </ul>
+                        <button type="button" class="btn-outline-pill py-2 px-4 mt-2" onclick="startGoogleLogin()">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>KẾT NỐI GOOGLE CALENDAR NGAY</span>
+                        </button>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="mockup-window">
+                            <div class="mockup-bar">
+                                <span class="small fw-bold text-indigo"><i class="fas fa-calendar-alt me-1"></i>LỊCH STUDIO & GOOGLE CALENDAR</span>
+                                <span class="badge bg-primary">SYNCED <i class="fas fa-sync-alt ms-1"></i></span>
+                            </div>
+                            <div class="p-4 d-flex flex-column gap-3">
+                                <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--bg-surface-elevated); border-left: 4px solid #10b981;">
+                                    <div>
+                                        <div class="small text-emerald fw-bold">08:00 - 11:30 • Hôm nay</div>
+                                        <div class="fw-bold">Chụp Pre-Wedding Ngoại Cảnh — Chị Thảo</div>
+                                        <div class="small text-muted-custom">Ekip: Lam Phước • Đã cọc 3.000.000đ</div>
+                                    </div>
+                                    <span class="badge bg-success bg-opacity-25 text-emerald">Google Calendar</span>
+                                </div>
+                                <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--bg-surface-elevated); border-left: 4px solid #f59e0b;">
+                                    <div>
+                                        <div class="small text-amber fw-bold">14:00 - 17:00 • Ngày mai</div>
+                                        <div class="fw-bold">Chụp Studio Concept Nàng Thơ — Bé Mây</div>
+                                        <div class="small text-muted-custom">Gói VIP • Nhắc trước 60 phút</div>
+                                    </div>
+                                    <span class="badge bg-warning bg-opacity-25 text-amber">Đã đồng bộ</span>
+                                </div>
+                                <div class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: var(--bg-surface-elevated); border-left: 4px solid #6366f1;">
+                                    <div>
+                                        <div class="small text-indigo fw-bold">19:00 • Thứ Bảy</div>
+                                        <div class="fw-bold">Bàn giao Album & File gốc — Anh Hoàng</div>
+                                        <div class="small text-muted-custom">Thanh toán phần còn lại: 4.500.000đ</div>
+                                    </div>
+                                    <span class="badge bg-primary bg-opacity-25 text-indigo">CRM Studio</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BẢNG GIÁ 4 GÓI: NÂNG CẤP QUY TRÌNH STUDIO -->
+        <section class="pr-section pr-section-alt" id="pricing">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="badge-pill-emerald mb-2"><i class="fas fa-crown"></i> Chi phí tối ưu cho mọi quy mô</div>
+                    <h2 class="studio-card-title text-uppercase">NÂNG CẤP QUY TRÌNH STUDIO</h2>
+                    <p class="studio-card-subtitle">Tặng ngay 30 ngày dùng thử miễn phí khi đăng ký tài khoản mới. Kích hoạt tự động 24/7.</p>
                 </div>
 
-                <button class="btn-create d-none" id="btnCreate" onclick="handleCreateAlbum()" data-i18n="btn_create">KHỞI TẠO ALBUM NGAY</button>
-                <div class="text-center mt-3">
-                    <button onclick="new bootstrap.Modal(document.getElementById('installAppModal')).show()" style="background: rgba(0,235,176,0.08); border: 1px solid rgba(0,235,176,0.3); color: var(--primary); padding: 10px 20px; border-radius: 50px; font-size: 0.75rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;" data-i18n="btn_install_guide">
-                        <i class="fas fa-download"></i> HƯỚNG DẪN CÀI APP LÊN ĐIỆN THOẠI & MÁY TÍNH
+                <div class="row g-4">
+                    <!-- Gói Dùng Thử -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="pricing-card" data-plan="Gói Dùng Thử" onclick="selectPrPlan('Gói Dùng Thử', '50.000đ')">
+                            <div class="small fw-bold text-uppercase text-muted-custom mb-1">GÓI DÙNG THỬ</div>
+                            <div class="d-flex align-items-baseline gap-1 mb-2">
+                                <span class="fs-2 fw-black text-main">50.000</span>
+                                <span class="small text-muted-custom">/ 1 tháng</span>
+                            </div>
+                            <ul class="pricing-list">
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Giải pháp tạo album siêu nhanh và hiệu quả</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Đảm bảo tốc độ nhanh vượt trội 100% khi tải</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Lưu trữ toàn bộ album ổn định trong 30 ngày</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Cho phép tải ảnh gốc Full HD sắc nét</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ gắn thêm Watermark bảo vệ Studio</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ kỹ thuật qua Zalo 6 nhanh chóng</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Gói Cơ Bản -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="pricing-card" data-plan="Gói Cơ Bản" onclick="selectPrPlan('Gói Cơ Bản', '140.000đ')">
+                            <div class="small fw-bold text-uppercase text-emerald mb-1">GÓI CƠ BẢN</div>
+                            <div class="d-flex align-items-baseline gap-1 mb-2">
+                                <span class="fs-2 fw-black text-main">140.000</span>
+                                <span class="small text-muted-custom">/ 3 tháng</span>
+                            </div>
+                            <ul class="pricing-list">
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tối ưu hóa 150% hiệu suất tải lớn cho Studio</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tự động hóa 2 Thumbnail siêu mượt dễ sử dụng</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Lưu trữ album an toàn suốt 90 ngày liên tục</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tính năng gắn dấu Dấu Logo thương hiệu</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hệ thống bảo mật dữ liệu chuẩn Studio</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ kỹ thuật & chăm sóc qua Zalo</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Gói Pro -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="pricing-card" data-plan="Gói Pro" onclick="selectPrPlan('Gói Pro', '270.000đ')">
+                            <div class="small fw-bold text-uppercase text-indigo mb-1">GÓI PRO</div>
+                            <div class="d-flex align-items-baseline gap-1 mb-2">
+                                <span class="fs-2 fw-black text-main">270.000</span>
+                                <span class="small text-muted-custom">/ 6 tháng</span>
+                            </div>
+                            <ul class="pricing-list">
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Khẳng định đẳng cấp quy trình Studio chuyên nghiệp</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tốc độ tải ảnh siêu cấp 4K không cần chờ</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Tích hợp đầy đủ tính năng theo yêu cầu</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Lưu trữ dài hạn lên đến 180 ngày</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Công cụ quản lý thông minh cho Studio</span></li>
+                                <li><i class="fas fa-check-circle text-emerald mt-1"></i><span>Hỗ trợ bảo hành 24/7 cho mọi vấn đề</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Unlimited VIP -->
+                    <div class="col-md-6 col-xl-3">
+                        <div class="pricing-card vip-featured selected-plan" data-plan="Unlimited VIP" onclick="selectPrPlan('Unlimited VIP', '500.000đ')">
+                            <span class="vip-ribbon">★ Ưu đãi nhất</span>
+                            <div class="small fw-bold text-uppercase text-amber mb-1">UNLIMITED VIP</div>
+                            <div class="d-flex align-items-baseline gap-1 mb-2">
+                                <span class="fs-2 fw-black text-amber">500.000</span>
+                                <span class="small text-muted-custom">/ năm</span>
+                            </div>
+                            <ul class="pricing-list">
+                                <li><i class="fas fa-star text-amber mt-1"></i><span>Giải phóng 100% sức lao động cho chủ Studio</span></li>
+                                <li><i class="fas fa-star text-amber mt-1"></i><span>Lưu trữ trọn gói 1 năm toàn bộ dữ liệu</span></li>
+                                <li><i class="fas fa-star text-amber mt-1"></i><span>Phát triển tính năng riêng theo yêu cầu</span></li>
+                                <li><i class="fas fa-star text-amber mt-1"></i><span>Hỗ trợ chuyển đổi tài khoản miễn phí trọn đời</span></li>
+                                <li><i class="fas fa-star text-amber mt-1"></i><span>Bảo mật ở hạng tối đa cho Studio VIP</span></li>
+                                <li><i class="fas fa-star text-amber mt-1"></i><span>Support VIP 24/7 trực tiếp từ đội ngũ ADMIN</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <button type="button" id="prSelectedPlanBtn" class="btn-primary-gradient px-5 py-3" onclick="startGoogleLogin()">
+                        <i class="fas fa-bolt me-2"></i>ĐĂNG KÝ UNLIMITED VIP (500.000đ) — DÙNG THỬ 30 NGÀY
                     </button>
                 </div>
-               <div id="vipSpeedNotice" class="mt-4 text-center" style="display:none; color:var(--primary); font-weight:900; font-size:0.85rem; letter-spacing:1px;" data-i18n="speed_notice"><i class="fas fa-bolt me-2"></i>Tốc độ cực nhanh - Chính xác 100%</div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ======================================================================
+         PHẦN 2: KHÔNG GIAN LÀM VIỆC TẠO ALBUM VIP (HIỂN THỊ KHI ĐÃ ĐĂNG NHẬP)
+         ====================================================================== -->
+    <main id="studioWorkspaceSection" class="py-4" style="display: none; position: relative; z-index: 1; flex: 1;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8 col-xl-7">
+
+                    <div class="studio-card-wrapper">
+                        <div class="studio-card">
+
+                            <div class="text-center mb-4">
+                                <div class="badge-pill-emerald mb-2">
+                                    <i class="fas fa-bolt"></i>
+                                    <span data-i18n="speed_notice">Tốc độ cực nhanh - Chính xác 100%</span>
+                                </div>
+                                <h1 class="studio-card-title" data-i18n="luxury_title">Thiết Lập Album VIP</h1>
+                                <p class="studio-card-subtitle">Kết nối trực tiếp thư mục Google Drive của Studio để tạo link chọn ảnh chuyên nghiệp gửi khách hàng.</p>
+                            </div>
+
+                            <div id="accountStatusBanner" style="display: none;" class="mb-4"></div>
+                            <div id="accountNotice" class="text-center mb-4" style="display:none; font-size:0.85rem; font-weight:700; line-height:1.6;"></div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="driveLink" class="modern-label m-0" data-i18n="drive_label">
+                                        <i class="fab fa-google-drive me-1 text-emerald"></i> Link Thư Mục Google Drive
+                                    </label>
+                                    <span class="badge-hint">Chế độ công khai (Anyone with link)</span>
+                                </div>
+                                <div class="input-icon-group">
+                                    <i class="fas fa-link input-left-icon"></i>
+                                    <input type="text" id="driveLink" class="modern-input ps-5" data-i18n-placeholder="drive_placeholder" placeholder="Dán link thư mục tại đây..." autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="settings-box mb-4">
+                                <div class="settings-box-title">Cấu hình quyền hạn & hiển thị</div>
+
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-icon"><i class="fas fa-download"></i></div>
+                                        <div>
+                                            <div class="setting-name" data-i18n="lbl_download">Cho phép tải ảnh</div>
+                                            <div class="setting-desc">Khách hàng có thể tải trực tiếp file ảnh từ album</div>
+                                        </div>
+                                    </div>
+                                    <label class="modern-switch">
+                                        <input type="checkbox" id="allowDownload">
+                                        <span class="modern-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-icon"><i class="fas fa-comment-dots"></i></div>
+                                        <div>
+                                            <div class="setting-name" data-i18n="lbl_comment">Cho phép bình luận</div>
+                                            <div class="setting-desc">Khách ghi chú yêu cầu chỉnh sửa trên từng tấm ảnh</div>
+                                        </div>
+                                    </div>
+                                    <label class="modern-switch">
+                                        <input type="checkbox" id="allowComment" checked>
+                                        <span class="modern-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-icon"><i class="fas fa-images"></i></div>
+                                        <div>
+                                            <div class="setting-name" data-i18n="lbl_limit">Giới hạn số ảnh</div>
+                                            <div class="setting-desc">Khóa số lượng ảnh tối đa khách được chọn theo gói</div>
+                                        </div>
+                                    </div>
+                                    <label class="modern-switch">
+                                        <input type="checkbox" id="limitPhotos" onchange="toggleLimitInput()">
+                                        <span class="modern-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="sub-panel-box" id="limitNumberContainer" style="display: none;">
+                                    <label for="limitPhotosInput" class="modern-label small mb-2" data-i18n="lbl_limit_sub">Nhập số lượng ảnh giới hạn tối đa</label>
+                                    <input type="text" id="limitPhotosInput" class="modern-input" data-i18n-placeholder="limit_placeholder" placeholder="Ví dụ: 50" autocomplete="off">
+                                </div>
+
+                                <div class="setting-row border-0 pb-0 mb-0">
+                                    <div class="setting-info">
+                                        <div class="setting-icon"><i class="fas fa-stamp"></i></div>
+                                        <div>
+                                            <div class="setting-name" data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</div>
+                                            <div class="setting-desc">Chèn tự động logo Studio lên ảnh xem trước</div>
+                                        </div>
+                                    </div>
+                                    <label class="modern-switch">
+                                        <input type="checkbox" id="enableWatermark" onchange="toggleWatermarkInput()">
+                                        <span class="modern-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="sub-panel-box mt-3 mb-0" id="logoUploadContainer" style="display: none;">
+                                    <label for="studioLogoFile" class="modern-label small mb-2" data-i18n="lbl_logo_upload">Tải ảnh Logo từ máy tính</label>
+                                    <input type="file" id="studioLogoFile" class="form-control modern-file-input" accept="image/*" onchange="processLogoFile(event)">
+                                    <div class="mt-2 d-flex flex-column gap-1">
+                                        <small class="text-warning-custom" data-i18n="logo_note_format">Khuyên dùng định dạng PNG nền trong suốt (Dung lượng &lt;1MB).</small>
+                                        <small class="text-warning-custom" data-i18n="logo_note_speed">Link ảnh gửi khách chọn sẽ load lâu hơn dự kiến.</small>
+                                    </div>
+                                    <div class="mt-2">
+                                        <img id="logoPreview" src="" alt="Logo Preview" class="logo-preview-thumb" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="authReminder" class="auth-reminder-box mb-3" data-i18n="auth_reminder">Vui lòng đăng nhập để sử dụng</div>
+                            <div id="extraTextNotice" class="text-center mb-3" style="display:none; color:var(--primary); font-weight:800; font-size:0.82rem;"><i class="fas fa-bolt me-1"></i>Tốc độ cực nhanh - Chính xác 100%</div>
+
+                            <div id="resultBox" class="result-success-box mb-4" style="display: none;">
+                                <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
+                                    <i class="fas fa-check-circle text-emerald fs-5"></i>
+                                    <span id="resFolderName" class="fw-bold fs-6"></span>
+                                </div>
+                                <div class="copy-link-bar">
+                                    <a href="#" id="resClientLink" target="_blank" class="result-url-text">...</a>
+                                    <button type="button" class="btn-copy-action" id="btnCopyMain" onclick="copyFinalLink()" data-i18n="btn_copy">COPY LINK</button>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-primary-gradient w-100 d-none" id="btnCreate" onclick="handleCreateAlbum()" data-i18n="btn_create">KHỞI TẠO ALBUM NGAY</button>
+
+                            <div id="vipSpeedNotice" class="mt-3 text-center" style="display:none; color:var(--primary); font-weight:700; font-size:0.8rem;" data-i18n="speed_notice">
+                                <i class="fas fa-bolt me-1"></i>Tốc độ cực nhanh - Chính xác 100%
+                            </div>
+
+                            <div class="text-center mt-4 pt-3 border-top border-subtle d-flex flex-wrap justify-content-center gap-2">
+                                <button type="button" class="btn-outline-pill" onclick="new bootstrap.Modal(document.getElementById('installAppModal')).show()" data-i18n="btn_install_guide">
+                                    <i class="fas fa-download"></i> HƯỚNG DẪN CÀI APP LÊN ĐIỆN THOẠI & MÁY TÍNH
+                                </button>
+                                <button type="button" class="btn-outline-pill" onclick="togglePrPreviewMode(true)">
+                                    <i class="fas fa-tags"></i> XEM BẢNG GIÁ & TÍNH NĂNG
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Quick Ecosystem Shortcuts -->
+                    <div class="row g-3 mt-3">
+                        <div class="col-6 col-md-3">
+                            <a href="managa" class="quick-feature-tile">
+                                <div class="tile-icon emerald"><i class="fas fa-layer-group"></i></div>
+                                <div class="tile-title">Quản Lý Album</div>
+                                <div class="tile-sub">Theo dõi khách chọn</div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a href="cull" class="quick-feature-tile">
+                                <div class="tile-icon amber"><i class="fas fa-filter"></i></div>
+                                <div class="tile-title">Lọc Ảnh Free</div>
+                                <div class="tile-sub">Đọc RAW/JPG siêu tốc</div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a href="crm" class="quick-feature-tile">
+                                <div class="tile-icon indigo"><i class="fas fa-calendar-check"></i></div>
+                                <div class="tile-title">Lịch Studio</div>
+                                <div class="tile-sub">Google Calendar Sync</div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a href="payment" class="quick-feature-tile">
+                                <div class="tile-icon rose"><i class="fas fa-crown"></i></div>
+                                <div class="tile-title">Gia Hạn VIP</div>
+                                <div class="tile-sub">Chỉ từ 50.000đ/tháng</div>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
-    </div>
+    </main>
 
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.78rem; letter-spacing: 0.5px;">
+                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
+            </p>
+            <p class="mb-0 footer-desc">
+                This platform is strictly designed for professional photography studios to manage schedules, CRM, and client photo selections via Google Drive integration. We do not generate, process, or store any artificial intelligence non-consensual intimate imagery (AI NCII) or unauthorized synthetic media.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== CHAT SUPPORT WIDGET ==================== -->
     <div class="chat-support-wrapper">
         <div class="ai-suggestion-bubble" id="aiSuggestion"></div>
-        <div class="chat-trigger" onclick="toggleChat()"><i class="fas fa-comment-dots" style="color:#000; font-size:1.5rem;"></i></div>
+        <button type="button" class="chat-trigger" onclick="toggleChat()" aria-label="Hỗ trợ AI">
+            <i class="fas fa-comment-dots"></i>
+        </button>
     </div>
-    
-<div class="chat-panel" id="chatPanel">
-    <div class="chat-header">
-        <span data-i18n="chat_header">HỖ TRỢ VIP & TRỢ LÝ AI</span>
-        <i class="fas fa-times" style="cursor:pointer" onclick="toggleChat()"></i>
-    </div>
-    
-    <div class="chat-body" id="chatBody">
-        <div class="chat-row">
-            <div class="chat-avatar"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png"></div>
-            <div class="msg-bubble msg-ai" data-i18n="chat_welcome">Dạ, chonanhnhanh.vn xin chào mình ạ! Em hỗ trợ được gì cho studio của mình không?</div>
+
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <div class="d-flex align-items-center gap-2">
+                <span class="online-dot"></span>
+                <span data-i18n="chat_header">HỖ TRỢ VIP & TRỢ LÝ AI</span>
+            </div>
+            <i class="fas fa-times" style="cursor:pointer" onclick="toggleChat()"></i>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="chat-row">
+                <div class="chat-avatar"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI"></div>
+                <div class="msg-bubble msg-ai" data-i18n="chat_welcome">Dạ, chonanhnhanh.vn xin chào mình ạ! Em hỗ trợ được gì cho studio của mình không?</div>
+            </div>
+        </div>
+
+        <div class="chat-suggestions">
+            <span onclick="sendQuickChat('Hướng dẫn tạo album từ Google Drive?')" data-i18n="chat_sug_1">📂 Tạo album?</span>
+            <span onclick="sendQuickChat('Cách gia hạn tài khoản VIP?')" data-i18n="chat_sug_2">💳 Gia hạn VIP?</span>
+            <span onclick="sendQuickChat('Cách quản lý lịch trình và in hợp đồng?')" data-i18n="chat_sug_3">📅 Quản lý lịch?</span>
+        </div>
+
+        <div id="aiTypingStatus" class="ai-status-text" data-i18n="chat_typing">Trợ Lý Ảo đang trả lời...</div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Nhập câu hỏi..." data-i18n-placeholder="chat_placeholder" autocomplete="off" onkeypress="if(event.key==='Enter') sendChat()">
+            <button type="button" onclick="sendChat()" class="chat-send-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
         </div>
     </div>
 
-    <div class="chat-suggestions" style="padding: 8px 12px; background: rgba(0,0,0,0.2); display: flex; gap: 6px; overflow-x: auto; border-top: 1px solid rgba(255,255,255,0.05); white-space: nowrap;">
-        <span onclick="sendQuickChat('Hướng dẫn tạo album từ Google Drive?')" data-i18n="chat_sug_1" style="background: rgba(0,235,176,0.1); border: 1px solid var(--primary); color: var(--primary); padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">📂 Tạo album?</span>
-        <span onclick="sendQuickChat('Cách gia hạn tài khoản VIP?')" data-i18n="chat_sug_2" style="background: rgba(0,235,176,0.1); border: 1px solid var(--primary); color: var(--primary); padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">💳 Gia hạn VIP?</span>
-        <span onclick="sendQuickChat('Cách quản lý lịch trình và in hợp đồng?')" data-i18n="chat_sug_3" style="background: rgba(0,235,176,0.1); border: 1px solid var(--primary); color: var(--primary); padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; cursor: pointer;">📅 Quản lý lịch?</span>
-    </div>
-
-    <div id="aiTypingStatus" class="ai-status-text" data-i18n="chat_typing">Trợ Lý Ảo đang trả lời...</div>
-    
-    <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="Nhập câu hỏi..." data-i18n-placeholder="chat_placeholder" autocomplete="off" onkeypress="if(event.key==='Enter') sendChat()">
-        <button onclick="sendChat()" style="width:36px; height:36px; background:var(--primary); border:none; border-radius:50%; cursor:pointer;">
-            <i class="fas fa-paper-plane" style="color:#000;"></i>
-        </button>
-    </div>
-</div>
-<div class="modal fade" id="studioConfigModal" tabindex="-1" data-bs-backdrop="static">
+    <!-- ==================== MODAL: CẤU HÌNH STUDIO ==================== -->
+    <div class="modal fade" id="studioConfigModal" tabindex="-1" data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
+            <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-primary fw-900" style="font-size: 1.1rem; text-transform: uppercase;" data-i18n="modal_studio_title">Cấu Hình Thông Tin Studio</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    <h5 class="modal-title text-emerald fw-bold" style="font-size: 1.05rem; text-transform: uppercase;" data-i18n="modal_studio_title">Cấu Hình Thông Tin Studio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 15px;" data-i18n="modal_studio_desc">
+                    <p class="small text-muted-custom mb-3" data-i18n="modal_studio_desc">
                         Nhập thông tin chi tiết của studio để làm hóa đơn và tự động tạo đường dẫn.
                     </p>
                     <div class="mb-3">
-                        <label style="font-size: 0.7rem; color: var(--primary); font-weight: 900; margin-bottom: 5px; display: block; text-transform: uppercase;" data-i18n="modal_studio_name">Tên Studio / Cá Nhân</label>
-                        <input type="text" id="modalStudioNameInput" placeholder="Ví dụ: Studio Chọn Ảnh Nhanh" autocomplete="off" style="padding: 12px; font-size: 0.9rem;">
+                        <label class="modern-label small mb-1" data-i18n="modal_studio_name">Tên Studio / Cá Nhân</label>
+                        <input type="text" id="modalStudioNameInput" class="modern-input" placeholder="Ví dụ: Studio Chọn Ảnh Nhanh" autocomplete="off">
                     </div>
                     <div class="mb-3">
-                        <label style="font-size: 0.7rem; color: var(--primary); font-weight: 900; margin-bottom: 5px; display: block; text-transform: uppercase;" data-i18n="modal_studio_phone">Số điện thoại liên hệ</label>
-                        <input type="text" id="modalStudioPhoneInput" placeholder="Ví dụ: 0879029170" autocomplete="off" style="padding: 12px; font-size: 0.9rem;">
+                        <label class="modern-label small mb-1" data-i18n="modal_studio_phone">Số điện thoại liên hệ</label>
+                        <input type="text" id="modalStudioPhoneInput" class="modern-input" placeholder="Ví dụ: 0879029170" autocomplete="off">
                     </div>
                     <div class="mb-3">
-                        <label style="font-size: 0.7rem; color: var(--primary); font-weight: 900; margin-bottom: 5px; display: block; text-transform: uppercase;" data-i18n="modal_studio_address">Địa chỉ Studio</label>
-                        <input type="text" id="modalStudioAddressInput" placeholder="Ví dụ: Số 123, Đường Trần Phú" autocomplete="off" style="padding: 12px; font-size: 0.9rem;">
+                        <label class="modern-label small mb-1" data-i18n="modal_studio_address">Địa chỉ Studio</label>
+                        <input type="text" id="modalStudioAddressInput" class="modern-input" placeholder="Ví dụ: Số 123, Đường Trần Phú" autocomplete="off">
                     </div>
                     <div class="mb-3">
-                        <label style="font-size: 0.7rem; color: var(--primary); font-weight: 900; margin-bottom: 5px; display: block; text-transform: uppercase;" data-i18n="modal_studio_logo">Logo Studio (Hiển thị hóa đơn & hệ thống)</label>
-                        <input type="file" id="modalStudioLogoFile" class="form-control bg-dark text-white border-secondary" accept="image/*" onchange="processModalLogoFile(event)" style="padding: 10px; font-size: 0.8rem;">
-                        <div class="form-text text-warning" style="font-size: 0.7rem;" data-i18n="modal_studio_logo_note">Khuyên dùng PNG nền trong suốt (Dung lượng < 1MB).</div>
+                        <label class="modern-label small mb-1" data-i18n="modal_studio_logo">Logo Studio (Hiển thị hóa đơn & hệ thống)</label>
+                        <input type="file" id="modalStudioLogoFile" class="form-control modern-file-input" accept="image/*" onchange="processModalLogoFile(event)">
+                        <div class="form-text text-warning-custom small" data-i18n="modal_studio_logo_note">Khuyên dùng PNG nền trong suốt (Dung lượng &lt; 1MB).</div>
                         <div class="mt-2 text-center">
-                            <img id="modalLogoPreview" src="" style="max-height: 50px; display: none; border-radius: 4px; border: 1px solid var(--primary); object-fit: contain;">
+                            <img id="modalLogoPreview" src="" alt="Studio Logo" class="logo-preview-thumb" style="max-height: 54px; display: none;">
                         </div>
                     </div>
-                    <button class="btn-create" style="margin-top: 10px;" onclick="saveStudioConfig()" data-i18n="modal_studio_save">LƯU THÔNG TIN</button>
+                    <button type="button" class="btn-primary-gradient w-100 mt-2" onclick="saveStudioConfig()" data-i18n="modal_studio_save">LƯU THÔNG TIN</button>
                 </div>
             </div>
         </div>
     </div>
-    
-</div>
 
-    <div style="background: rgba(0, 235, 176, 0.05); border-top: 1px solid rgba(0, 235, 176, 0.2); padding: 20px 0; margin-top: 50px; text-align: center; color: #94a3b8; font-size: 0.75rem;">
-    <div class="container">
-        <p class="mb-1" style="font-weight: 700; color: var(--primary);">CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM</p>
-        <p class="mb-0">This platform is strictly designed for professional photography studios to manage schedules, CRM, and client photo selections via Google Drive integration. We do not generate, process, or store any artificial intelligence non-consensual intimate imagery (AI NCII) or unauthorized synthetic media.</p>
-    </div>
-</div>
-<div class="modal fade" id="installAppModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-900" style="font-size: 1rem; text-transform: uppercase;" data-i18n="modal_install_title">Cài Đặt Ứng Dụng ChonAnhNhanh</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-4">
-                <p class="small mb-3" data-i18n="modal_install_desc">Biến website thành ứng dụng độc lập trên màn hình chính để thao tác nhanh mượt như App chuyên nghiệp!</p>
-                
-                <div class="p-3 mb-3 rounded install-step-box">
-                    <div class="fw-bold text-primary mb-1"><i class="fab fa-apple me-2"></i><span data-i18n="install_ios_title">Đối với iPhone / iPad (Safari):</span></div>
-                    <ol class="small mb-0 ps-3" style="line-height: 1.6;">
-                        <li data-i18n="install_ios_step1">Mở trang web bằng trình duyệt <b>Safari</b>.</li>
-                        <li data-i18n="install_ios_step2">Chạm vào nút <b>Chia sẻ</b> (hình ô vuông có mũi tên hướng lên ở thanh công cụ phía dưới).</li>
-                        <li data-i18n="install_ios_step3">Cuộn xuống và chọn <b>"Thêm vào Màn hình chính" (Add to Home Screen)</b>.</li>
-                        <li data-i18n="install_ios_step4">Nhấn <b>Thêm</b> ở góc trên bên phải là xong!</li>
-                    </ol>
+    <!-- ==================== MODAL: HƯỚNG DẪN CÀI APP ==================== -->
+    <div class="modal fade" id="installAppModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="font-size: 1rem; text-transform: uppercase;" data-i18n="modal_install_title">Cài Đặt Ứng Dụng ChonAnhNhanh</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
+                <div class="modal-body p-4">
+                    <p class="small text-muted-custom mb-3" data-i18n="modal_install_desc">Biến website thành ứng dụng độc lập trên màn hình chính để thao tác nhanh mượt như App chuyên nghiệp!</p>
 
-                <div class="p-3 rounded install-step-box">
-                    <div class="fw-bold text-primary mb-1"><i class="fab fa-android me-2"></i><span data-i18n="install_android_title">Đối với Android & Máy tính (Chrome):</span></div>
-                    <ol class="small mb-0 ps-3" style="line-height: 1.6;">
-                        <li data-i18n="install_android_step1">Mở trang web bằng trình duyệt <b>Google Chrome</b>.</li>
-                        <li data-i18n="install_android_step2">Nhìn trên thanh địa chỉ <b>icon cài đặt</b> ở góc trên bên phải.</li>
-                        <li data-i18n="install_android_step3">Chọn <b>"Cài đặt ứng dụng"</b> hoặc <b>dấu 3 chấm</b> để chọn cài đặt trang.</li>
-                        <li data-i18n="install_android_step4">Xác nhận để đưa biểu tượng app ra màn hình thiết bị.</li>
-                    </ol>
+                    <div class="p-3 mb-3 rounded-3 install-step-box">
+                        <div class="fw-bold text-emerald mb-1"><i class="fab fa-apple me-2"></i><span data-i18n="install_ios_title">Đối với iPhone / iPad (Safari):</span></div>
+                        <ol class="small mb-0 ps-3" style="line-height: 1.7;">
+                            <li data-i18n="install_ios_step1">Mở trang web bằng trình duyệt <b>Safari</b>.</li>
+                            <li data-i18n="install_ios_step2">Chạm vào nút <b>Chia sẻ</b> (hình ô vuông có mũi tên hướng lên ở thanh công cụ phía dưới).</li>
+                            <li data-i18n="install_ios_step3">Cuộn xuống và chọn <b>"Thêm vào Màn hình chính" (Add to Home Screen)</b>.</li>
+                            <li data-i18n="install_ios_step4">Nhấn <b>Thêm</b> ở góc trên bên phải là xong!</li>
+                        </ol>
+                    </div>
+
+                    <div class="p-3 rounded-3 install-step-box">
+                        <div class="fw-bold text-emerald mb-1"><i class="fab fa-android me-2"></i><span data-i18n="install_android_title">Đối với Android & Máy tính (Chrome):</span></div>
+                        <ol class="small mb-0 ps-3" style="line-height: 1.7;">
+                            <li data-i18n="install_android_step1">Mở trang web bằng trình duyệt <b>Google Chrome</b>.</li>
+                            <li data-i18n="install_android_step2">Nhìn trên thanh địa chỉ <b>icon cài đặt</b> ở góc trên bên phải.</li>
+                            <li data-i18n="install_android_step3">Chọn <b>"Cài đặt ứng dụng"</b> hoặc <b>dấu 3 chấm</b> để chọn cài đặt trang.</li>
+                            <li data-i18n="install_android_step4">Xác nhận để đưa biểu tượng app ra màn hình thiết bị.</li>
+                        </ol>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-    <div id="install-prompt" style="position: fixed; bottom: 30px; left: 30px; z-index: 10000; display: flex; border: 2px solid var(--primary) !important; border-radius: 20px; padding: 15px; width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); align-items: center; gap: 12px;">
-    <img src="/web-app-manifest-192x192.png" style="width: 45px; height: 45px; border-radius: 10px; border: 1px solid var(--primary); object-fit: cover; flex-shrink: 0;" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3177/3177440.png'">
-    <div style="flex: 1; overflow: hidden;">
-        <p style="font-size: 0.8rem; font-weight: 900; margin: 0; text-transform: uppercase;" data-i18n="install_app_title">Cài App ChonAnhNhanh</p>
-        <p style="font-size: 0.7rem; margin: 2px 0 0 0;" data-i18n="install_app_desc">Thao tác quản lý mượt mà!</p>
+
+    <!-- ==================== PWA FLOATING PROMPT ==================== -->
+    <div id="install-prompt" class="pwa-install-banner">
+        <img src="/web-app-manifest-192x192.png" alt="App Icon" class="pwa-icon" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3177/3177440.png'">
+        <div class="flex-grow-1 overflow-hidden">
+            <p class="pwa-title" data-i18n="install_app_title">Cài App ChonAnhNhanh</p>
+            <p class="pwa-desc" data-i18n="install_app_desc">Thao tác quản lý mượt mà!</p>
+        </div>
+        <div class="d-flex flex-column gap-1">
+            <button type="button" id="install-button" onclick="triggerInstallApp()" class="btn-pwa-install" data-i18n="btn_install">Cài đặt</button>
+            <button type="button" onclick="dismissInstall()" class="btn-pwa-dismiss" data-i18n="btn_dismiss">Để sau</button>
+        </div>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 5px;">
-        <button id="install-button" onclick="triggerInstallApp()" style="background: var(--primary); color: #000; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 900; cursor: pointer; text-transform: uppercase;" data-i18n="btn_install">Cài đặt</button>
-        <button onclick="dismissInstall()" style="background: var(--bg-deep:); color: #000; border: none; border-radius: 8px; font-size: 0.65rem; cursor: pointer; text-align: center;" data-i18n="btn_dismiss">Để sau</button>
-    </div>
-</div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/core.js"></script> 
+    <script src="./assets/js/core.js"></script>
     <script src="./assets/js/main.js"></script>
 </body>
 </html>
