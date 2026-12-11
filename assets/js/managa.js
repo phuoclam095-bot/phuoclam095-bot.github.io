@@ -51,7 +51,7 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
             }
         });
 
-     function createAlbumCard(album) {
+    function createAlbumCard(album) {
     const card = document.createElement('div');
     const id = album.folder_id || album.folderId || album.id;
     card.className = 'album-card-vip';
@@ -62,11 +62,12 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
 
     const coverId = album.cover_image_id || album.coverImageId || album.thumbnailFileId;
     const img = coverId
-        ? `https://drive.google.com/thumbnail?id=${coverId}&sz=w600`
+        ? `https://lh3.googleusercontent.com/d/${coverId}=w600`
         : 'https://images.unsplash.com/photo-1542838132-e0c19b48b940?auto=format&fit=crop&w=600&q=80';
 
     const selectedCount = Number(album.selected_photos || 0);
     const totalCount = Number(album.total_photos || 0);
+    const commentCount = Number(album.comments || 0);
     const pct = totalCount > 0 ? Math.min(100, Math.round((selectedCount / totalCount) * 100)) : 0;
 
     const localStudioSlug = localStorage.getItem('admin_studio_slug');
@@ -79,47 +80,37 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
     const driveFolderUrl = `https://drive.google.com/drive/folders/${id}`;
 
     card.innerHTML = `
-        <div class="card-img-wrapper" style="cursor: pointer;" onclick="openDirectCoverModal('${id}', '${albumTitle}')" data-i18n-title="title_change_cover" title="Bấm để đổi ảnh bìa">
-            <span class="cover-progress-pill">${pct}% đã chọn</span>
-            <span class="cover-edit-badge"><i class="fas fa-camera me-1"></i>Đổi ảnh bìa</span>
-            <div class="card-img-header" style="background-image: url('${img}');"></div>
-        </div>
-        <div class="album-card-body">
-            <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
-            <div class="stats-grid">
-                <div class="stat-pill pill-selected" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')">
-                    <span class="stat-val">${selectedCount}</span>
-                    <span class="stat-lab" data-i18n="lbl_selected">CHỌN</span>
-                </div>
-                <div class="stat-pill pill-total">
-                    <span class="stat-val">${totalCount}</span>
-                    <span class="stat-lab" data-i18n="lbl_total">TỔNG</span>
-                </div>
-                <div class="stat-pill pill-note" onclick="openNoteModal('${id}', '${albumTitle}')">
-                    <span class="stat-val">${album.comments || 0}</span>
-                    <span class="stat-lab" data-i18n="lbl_note">GHI CHÚ</span>
-                </div>
+        <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" data-i18n-title="title_change_cover" title="Bấm để đổi ảnh bìa">
+            <img src="${img}" alt="${folderName}" loading="lazy" onerror="this.src='https://drive.google.com/thumbnail?id=${coverId}&sz=w600'">
+            <div class="cover-top-bar">
+                <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
+                    <i class="fas fa-heart me-1"></i>${selectedCount}/${totalCount} (${pct}%)
+                </span>
+                <span class="cover-edit-badge">
+                    <i class="fas fa-camera me-1"></i>Đổi bìa
+                </span>
             </div>
-            <div class="vip-actions-bar">
-                <button type="button" class="btn-vip-main" onclick="downloadSelectedZip('${id}', '${albumTitle}')" title="Tải tất cả ảnh đã chọn kèm ghi chú thành file ZIP">
-                    <i class="fas fa-download"></i> <span data-i18n="btn_download_final">TẢI FINAL</span>
-                </button>
-                <button type="button" class="btn-vip-link" onclick="openAlbumLinksModal('${albumTitle}', '${clientPageUrl}', '${driveFolderUrl}')" title="Xem và sao chép liên kết truy cập album">
-                    <i class="fas fa-link"></i> <span data-i18n="btn_link">LINK</span>
-                </button>
-                <button type="button" class="btn-vip-copy v-export" onclick="handleExportClick('${id}', '${albumTitle}')" title="Trích xuất tên file">
-                    <i class="fa-regular fa-copy"></i> <span data-i18n="btn_copy_album">COPY</span>
-                </button>
-                <div class="dropdown">
-                    <button type="button" class="btn-vip-more" data-bs-toggle="dropdown" title="Cài đặt & Tùy chọn">
-                        <i class="fas fa-ellipsis-v"></i>
+        </div>
+
+        <div class="album-card-body">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+                <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
+                <div class="dropdown flex-shrink-0">
+                    <button type="button" class="btn-card-dots" data-bs-toggle="dropdown" title="Tùy chọn">
+                        <i class="fas fa-ellipsis-h"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end dropdown-menu-clean">
+                        <li>
+                            <button type="button" class="dropdown-item-clean" onclick="openDirectCoverModal('${id}', '${albumTitle}')">
+                                <i class="fas fa-image text-info"></i> <span>Đổi ảnh bìa</span>
+                            </button>
+                        </li>
                         <li>
                             <button type="button" class="dropdown-item-clean" onclick="openSettingsModal('${id}')">
                                 <i class="fas fa-sliders-h text-primary"></i> <span data-i18n="btn_config_album">Cài đặt cấu hình</span>
                             </button>
                         </li>
+                        <li><hr class="dropdown-divider my-1 opacity-25"></li>
                         <li>
                             <button type="button" class="dropdown-item-clean danger v-delete" onclick="deleteAlbum('${id}', '${albumTitle}')">
                                 <i class="fas fa-trash-alt"></i> <span data-i18n="btn_delete_album">Xóa album</span>
@@ -127,6 +118,35 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
                         </li>
                     </ul>
                 </div>
+            </div>
+
+            <!-- Thanh chỉ số gọn 1 hàng ngang -->
+            <div class="album-meta-row">
+                <button type="button" class="meta-chip chip-green" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')">
+                    <i class="fas fa-check-circle"></i>
+                    <span><strong data-i18n="lbl_selected">Chọn</strong>: ${selectedCount}</span>
+                </button>
+                <span class="meta-chip chip-slate">
+                    <i class="fas fa-images"></i>
+                    <span><strong data-i18n="lbl_total">Tổng</strong>: ${totalCount}</span>
+                </span>
+                <button type="button" class="meta-chip ${commentCount > 0 ? 'chip-amber' : 'chip-slate'}" onclick="openNoteModal('${id}', '${albumTitle}')">
+                    <i class="fas fa-comment-dots"></i>
+                    <span><strong data-i18n="lbl_note">Ghi chú</strong>: ${commentCount}</span>
+                </button>
+            </div>
+
+            <!-- Thanh nút thao tác tinh tế -->
+            <div class="vip-actions-bar">
+                <button type="button" class="btn-vip-main" onclick="downloadSelectedZip('${id}', '${albumTitle}')" title="Tải tất cả ảnh đã chọn kèm ghi chú thành file ZIP">
+                    <i class="fas fa-arrow-down"></i> <span data-i18n="btn_download_final">Tải Final</span>
+                </button>
+                <button type="button" class="btn-vip-ghost" onclick="openAlbumLinksModal('${albumTitle}', '${clientPageUrl}', '${driveFolderUrl}')" title="Xem và sao chép liên kết truy cập album">
+                    <i class="fas fa-link"></i> <span data-i18n="btn_link">Link</span>
+                </button>
+                <button type="button" class="btn-vip-ghost v-export" onclick="handleExportClick('${id}', '${albumTitle}')" title="Trích xuất tên file">
+                    <i class="far fa-copy"></i> <span data-i18n="btn_copy_album">Copy</span>
+                </button>
             </div>
         </div>`;
     return card;
@@ -575,45 +595,45 @@ function closeZipLoading() {
 async function openDirectCoverModal(folderId, albumName) {
     currentCoverFolderId = folderId;
     document.getElementById('directCoverModalInfo').innerText = `Album: ${albumName}`;
-    
+
     const grid = document.getElementById('directCoverGrid');
-    grid.innerHTML = `<div class="text-secondary text-center py-4" style="grid-column: 1 / -1;">Đang tải ảnh từ Google Drive...</div>`;
-    
+    grid.innerHTML = `<div class="text-muted-custom text-center py-4" style="grid-column: 1 / -1;">Đang tải ảnh từ Google Drive...</div>`;
+
     new bootstrap.Modal(document.getElementById('directCoverModal')).show();
 
     try {
         const res = await fetch(`https://wsm.congtubaclieu.com.vn/webhook/get-photos?folderId=${folderId}`);
-        
-        if (!res.ok) {
-            throw new Error(`Lỗi máy chủ: ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`Lỗi máy chủ: ${res.status}`);
 
         const textData = await res.text();
-        if (!textData || textData.trim() === '') {
-            throw new Error("Webhook n8n trả về dữ liệu trống (rỗng).");
-        }
+        if (!textData || textData.trim() === '') throw new Error("Dữ liệu trống.");
 
         const data = JSON.parse(textData);
         const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
-        
+
         grid.innerHTML = '';
         if (photos.length === 0) {
-            grid.innerHTML = `<div class="text-secondary text-center py-4" style="grid-column: 1 / -1;">Album chưa có ảnh nào hoặc n8n chưa trả về danh sách ảnh.</div>`;
+            grid.innerHTML = `<div class="text-muted-custom text-center py-4" style="grid-column: 1 / -1;">Album chưa có ảnh nào.</div>`;
             return;
         }
 
+        const fragment = document.createDocumentFragment();
         photos.forEach(p => {
-            const thumbUrl = `https://drive.google.com/thumbnail?id=${p.id}&sz=w400`;
+            const cleanId = String(p.id).trim();
+            const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
+            const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
+
             const item = document.createElement('div');
-            item.style.cssText = `position: relative; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: 0.2s;`;
-            item.innerHTML = `<img src="${thumbUrl}" style="width: 100%; height: 100%; object-fit: cover;">`;
-            
-            item.onclick = () => selectThisAsCover(p.id);
-            item.onmouseover = () => item.style.borderColor = 'var(--primary)';
-            item.onmouseout = () => item.style.borderColor = 'transparent';
-        
-            grid.appendChild(item);
+            item.className = 'cover-picker-item';
+            item.innerHTML = `
+                <img src="${cdnThumbUrl}" loading="lazy" alt="${p.name || ''}"
+                     onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${fallbackUrl}';}">
+                <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
+            `;
+            item.onclick = () => selectThisAsCover(cleanId);
+            fragment.appendChild(item);
         });
+        grid.appendChild(fragment);
     } catch (e) {
         console.error("Lỗi tải ảnh:", e);
         grid.innerHTML = `<div class="text-danger text-center py-4" style="grid-column: 1 / -1;">Không thể tải danh sách ảnh (${e.message})</div>`;
