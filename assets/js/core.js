@@ -2,14 +2,7 @@
 function updateThemeUI(theme) {
     const icon = document.getElementById('themeIcon');
     if (!icon) return;
-    
-    if (theme === 'light') {
-        // Đang ở chế độ sáng -> Hiện icon Mặt Trời (bấm vào sẽ chuyển về tối)
-        icon.className = "fas fa-sun";
-    } else {
-        // Đang ở chế độ tối -> Hiện icon Mặt Trăng (bấm vào sẽ chuyển sang sáng)
-        icon.className = "fas fa-moon";
-    }
+    icon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
 }
 
 function initTheme() {
@@ -32,53 +25,44 @@ function updateLangUI(lang) {
     const btnEn = document.getElementById('btnEn');
     if (!btnVi || !btnEn) return;
 
-    if (lang === 'en') {
-        btnEn.style.cssText = "background: rgba(0,176,155,0.2); border: 1px solid var(--primary); color: var(--primary); font-size: 0.65rem; padding: 6px 8px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; font-weight: 900;";
-        btnVi.style.cssText = "background: rgba(0,0,0,0.04); border: 1px solid #cbd5e1; color: var(--text-muted, #64748b); font-size: 0.65rem; padding: 6px 8px; border-top-left-radius: 20px; border-bottom-left-radius: 20px; font-weight: 700;";
-    } else {
-        btnVi.style.cssText = "background: rgba(0,176,155,0.2); border: 1px solid var(--primary); color: var(--primary); font-size: 0.65rem; padding: 6px 8px; border-top-left-radius: 20px; border-bottom-left-radius: 20px; font-weight: 900;";
-        btnEn.style.cssText = "background: rgba(0,0,0,0.04); border: 1px solid #cbd5e1; color: var(--text-muted, #64748b); font-size: 0.65rem; padding: 6px 8px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; font-weight: 700;";
-    }
+    btnVi.classList.toggle('active', lang !== 'en');
+    btnEn.classList.toggle('active', lang === 'en');
 }
 
 async function changeLanguage(lang) {
     try {
         const response = await fetch(`./assets/locales/${lang}.json`);
         const translations = await response.json();
-        
-        // Cập nhật các thẻ có data-i18n
+
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             if (translations[key]) {
-                element.innerHTML = translations[key]; 
+                element.innerHTML = translations[key];
             }
         });
 
-        // Cập nhật placeholder nếu có
         document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
             const key = element.getAttribute('data-i18n-placeholder');
             if (translations[key]) {
                 element.placeholder = translations[key];
             }
         });
-        
-        // Lưu trước vào localStorage
+
         localStorage.setItem('preferred_lang', lang);
         updateLangUI(lang);
+
         if (typeof allContractsGlobal !== 'undefined' && Array.isArray(allContractsGlobal)) {
             if (typeof populateMonthFilter === 'function') populateMonthFilter(allContractsGlobal);
             if (typeof renderTable === 'function') renderTable(allContractsGlobal);
         }
-        // --- DÙNG TRỰC TIẾP BIẾN `lang` THAY VÌ ĐỌC LẠI LOCALSTORAGE ---
+
         const bubble = document.getElementById('aiSuggestion');
         if (bubble && bubble.style.display === 'block') {
             const userName = localStorage.getItem('admin_name') || 'Anh/Chị';
-            bubble.innerHTML = lang === 'en' 
-                ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?` 
+            bubble.innerHTML = lang === 'en'
+                ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
                 : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
         }
-        // -------------------------------------------------------------
-
     } catch (e) {
         console.error("Lỗi chuyển đổi ngôn ngữ:", e);
     }
@@ -86,10 +70,10 @@ async function changeLanguage(lang) {
 
 function initLanguage() {
     const savedLang = localStorage.getItem('preferred_lang') || 'vi';
+    updateLangUI(savedLang);
     changeLanguage(savedLang);
 }
 
-// Tự động kích hoạt khi tải trang
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initLanguage();
