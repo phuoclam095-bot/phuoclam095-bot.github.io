@@ -68,24 +68,45 @@ function updateUI() {
         if (avatarPlaceholder) {
             avatarPlaceholder.innerHTML = av && av !== 'null'
                 ? `<img src="${av}" alt="Avatar">`
-                : `<i class="fas fa-user-circle" style="font-size:28px; color:var(--primary)"></i>`;
+                : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
         }
 
         const statusEl = document.getElementById('userStatusDisplay');
+        if (statusEl) {
+            statusEl.style.display = 'inline-flex';
+            statusEl.style.alignItems = 'center';
+            statusEl.style.whiteSpace = 'nowrap';
+        }
 
         if (isVIP) {
-            if (statusEl) statusEl.innerHTML = `<span class="status-tag-inline">HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}</span>`;
+            if (statusEl) {
+                statusEl.className = 'status-tag-inline';
+                statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+            }
             if (statusBanner) statusBanner.style.display = 'none';
-            if (btnCreate) { btnCreate.classList.remove('d-none'); btnCreate.disabled = false; }
+            if (btnCreate) {
+                btnCreate.classList.remove('d-none');
+                btnCreate.disabled = false;
+            }
             if (vipSpeedNotice) vipSpeedNotice.style.display = 'block';
-            if (driveLinkInput) { driveLinkInput.disabled = false; driveLinkInput.style.opacity = '1'; }
+            if (driveLinkInput) {
+                driveLinkInput.disabled = false;
+                driveLinkInput.style.opacity = '1';
+            }
             if (allowDownloadInput) allowDownloadInput.disabled = false;
             if (allowCommentInput) allowCommentInput.disabled = false;
             if (limitPhotosInput) limitPhotosInput.disabled = false;
         } else if (status === 'new') {
-            if (statusEl) statusEl.innerHTML = `<span class="status-tag-inline">MỚI</span>`;
+            if (statusEl) {
+                statusEl.className = 'status-tag-inline';
+                statusEl.innerText = 'MỚI';
+            }
             if (btnCreate) btnCreate.classList.add('d-none');
+            if (vipSpeedNotice) vipSpeedNotice.style.display = 'none';
             if (driveLinkInput) driveLinkInput.disabled = true;
+            if (allowDownloadInput) allowDownloadInput.disabled = true;
+            if (allowCommentInput) allowCommentInput.disabled = true;
+            if (limitPhotosInput) limitPhotosInput.disabled = true;
             if (statusBanner) {
                 statusBanner.style.display = 'block';
                 statusBanner.innerHTML = `
@@ -102,9 +123,16 @@ function updateUI() {
                 `;
             }
         } else {
-            if (statusEl) statusEl.innerHTML = `<span class="status-tag-inline tag-expired">HẾT HẠN</span>`;
+            if (statusEl) {
+                statusEl.className = 'status-tag-inline tag-expired';
+                statusEl.innerText = 'HẾT HẠN';
+            }
             if (btnCreate) btnCreate.classList.add('d-none');
+            if (vipSpeedNotice) vipSpeedNotice.style.display = 'none';
             if (driveLinkInput) driveLinkInput.disabled = true;
+            if (allowDownloadInput) allowDownloadInput.disabled = true;
+            if (allowCommentInput) allowCommentInput.disabled = true;
+            if (limitPhotosInput) limitPhotosInput.disabled = true;
             if (statusBanner) {
                 statusBanner.style.display = 'block';
                 statusBanner.innerHTML = `
@@ -130,7 +158,8 @@ function updateUI() {
 
     setTimeout(() => {
         const bubble = document.getElementById('aiSuggestion');
-        if (bubble && document.getElementById('chatPanel').style.display !== 'flex') {
+        const chatPanel = document.getElementById('chatPanel');
+        if (bubble && chatPanel && chatPanel.style.display !== 'flex') {
             const currentLang = localStorage.getItem('preferred_lang') || 'vi';
             const userName = localStorage.getItem('admin_name') || 'Anh/Chị';
             bubble.innerHTML = currentLang === 'en'
@@ -140,7 +169,6 @@ function updateUI() {
         }
     }, 1500);
 }
-
 // Chuyển đổi xem PR Overview ngay cả khi đã đăng nhập
 function togglePrPreviewMode(showPr) {
     const landingPrSection = document.getElementById('landingPrSection');
