@@ -124,6 +124,25 @@
             color: var(--primary);
         }
     </style>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const isAuthSuccess = params.get('auth_status') === 'success';
+            const isLoggedIn = isAuthSuccess || localStorage.getItem('admin_is_logged_in') === 'true';
+            if (isLoggedIn) {
+                document.documentElement.classList.add('is-logged-in');
+            }
+        })();
+    </script>
+    <style>
+        /* Khóa cứng giao diện ngay từ đầu, không bao giờ nháy sang trang PR nếu đã đăng nhập */
+        html.is-logged-in #landingPrSection { display: none !important; }
+        html.is-logged-in #studioWorkspaceSection { display: block !important; }
+        html.is-logged-in #marqueeContainer,
+        html.is-logged-in #loggedOutNav { display: none !important; }
+        html.is-logged-in #adminNavLinks,
+        html.is-logged-in #loggedInNav { display: flex !important; }
+    </style>
 </head>
 <body>
 
