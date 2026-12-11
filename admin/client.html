@@ -1,498 +1,1048 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Chọn Ảnh Nhanh</title>
+    <title>Chọn Ảnh Nhanh - Client Gallery</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
-    :root {
-        --primary: #00ebb0;
-        --brand-green: #00ebb0;
-        --select-green: #00b88a;
-        --gold: #b08d57;
-        --gold-soft: #e6dcc8;
-        --bg: #faf8f5;
-        --surface: #ffffff;
-        --text: #1c1917;
-        --muted: #78716c;
-        --border: #ebe5da;
-        --header-h: 52px;
-        --footer-h: 70px;
-        --strip-h: 90px;
-    }
-    html {
-        font-size: 16px;
-    }
-    @media (max-width: 767.98px) {
+        /* ==========================================================================
+           CHONANHNHANH.VN - CLIENT GALLERY DESIGN SYSTEM (DARK & LIGHT MODE)
+           ========================================================================== */
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --primary-soft: rgba(16, 185, 129, 0.14);
+            --brand-green: #10b981;
+            --select-green: #10b981;
+            --gold: #f59e0b;
+            --gold-soft: rgba(245, 158, 11, 0.15);
+            --danger: #ef4444;
+            --header-h: 58px;
+            --footer-h: 72px;
+            --strip-h: 88px;
+            --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* DARK THEME (Phòng tối Studio - Làm nổi bật màu sắc ảnh) */
+        [data-theme="dark"] {
+            --bg: #070b14;
+            --surface: #0f172a;
+            --surface-elevated: #1e293b;
+            --stage-bg: #05080f;
+            --navbar-bg: rgba(15, 23, 42, 0.9);
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.09);
+            --card-bg: #111827;
+            --cover-overlay: rgba(7, 11, 20, 0.68);
+        }
+
+        /* LIGHT THEME (Album Cưới Cao Cấp - Thanh lịch, tinh tế) */
+        [data-theme="light"] {
+            --bg: #faf8f5;
+            --surface: #ffffff;
+            --surface-elevated: #f3efe8;
+            --stage-bg: #f4f1eb;
+            --navbar-bg: rgba(255, 255, 255, 0.94);
+            --text: #1c1917;
+            --text-secondary: #44403c;
+            --muted: #78716c;
+            --border: #e7e0d4;
+            --card-bg: #f3efe8;
+            --cover-overlay: rgba(250, 248, 245, 0.62);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         html {
-            font-size: 14.4px; /* Tương đương tỷ lệ thu gọn 90% như zoom 90% trên điện thoại */
+            font-size: 16px;
         }
-    }
-    body {
-        background-color: var(--bg);
-        color: var(--text);
-        font-family: 'Montserrat', sans-serif;
-        height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        margin: 0;
-    }
-    
-    .navbar {
-        height: var(--header-h);
-        background: rgba(255, 255, 255, 0.96);
-        border-bottom: 1px solid var(--border);
-        padding: 0 16px;
-        z-index: 5000;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-    
-    .header-left { display: flex; flex-direction: column; max-width: 72%; }
-    .album-title {
-        font-family: 'Cormorant Garamond', serif;
-        font-weight: 700;
-        font-size: 1.05rem;
-        color: var(--text);
-        letter-spacing: 0.6px;
-        text-transform: uppercase;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        line-height: 1.15;
-    }
-    #displayFileName {
-        font-size: 0.55rem;
-        color: var(--gold);
-        font-weight: 700;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        margin-top: 1px;
-    }
+        @media (max-width: 767.98px) {
+            html {
+                font-size: 14.5px;
+            }
+        }
 
-    .content-area {
-        flex: 1;
-        min-height: 0;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        background: var(--bg);
-    }
-    
-    /* Lưới 2 cột cân bằng chiều cao (JS tự phân bổ ảnh đứng/ngang vào 2 cột để khít nhau, kéo xuống mượt) */
-    #photoGrid {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-        overflow-y: auto;
-        overflow-x: hidden;
-        padding: 6px;
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 6px;
-        padding-bottom: 100px;
-        -webkit-overflow-scrolling: touch;
-        touch-action: pan-y;
-    }
-    .grid-col {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-    }
-    @media (min-width: 768px) {
-        #photoGrid {
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ==================== TOP NAVBAR ==================== */
+        .navbar {
+            height: var(--header-h);
+            background: var(--navbar-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 14px;
+            z-index: 5000;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 10px;
-            padding: 10px;
-            padding-bottom: 100px;
         }
-        .grid-col { gap: 10px; }
-    }
 
-    /* Giao diện UI phẳng, tinh tế, sang trọng, giữ đúng tỷ lệ gốc ảnh đứng/ngang */
-    .grid-item {
-        position: relative;
-        border-radius: 0;
-        overflow: hidden;
-        background: #f3efe8;
-        border: 1px solid var(--border);
-        box-shadow: none;
-        transition: border-color 0.2s, opacity 0.2s;
-        display: block;
-        width: 100%;
-    }
-    .grid-item img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        display: block;
-        transition: opacity 0.25s;
-        opacity: 0.98;
-    }
-    .grid-item:hover { border-color: var(--gold); }
-    .grid-item:hover img { opacity: 1; }
-    .grid-item.focused { border-color: #1c1917; border-width: 2px; box-shadow: none; }
-    .grid-item.selected { border-color: var(--select-green); border-width: 2px; }
-    
-    .vip-dot {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        width: 20px;
-        height: 20px;
-        background: rgba(28, 25, 23, 0.72);
-        color: #ef4444;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 10px;
-        z-index: 10;
-        border: 1px solid rgba(255, 255, 255, 0.75);
-        box-shadow: none;
-    }
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
 
-    #photoViewer {
-        position: absolute;
-        inset: 0;
-        background: #f4f1eb;
-        z-index: 4000;
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-    }
-    
-    .stage { 
-        flex: 1; 
-        min-height: 0; 
-        display: flex; 
-        align-items: center; 
-        justify-content: center; 
-        overflow: hidden; 
-        padding: 12px; 
-        position: relative; 
-        width: 100%; 
-        height: 100%;
-        background: #f4f1eb;
-    }
+        #displayFileName {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-    #photoInfoBadge { 
-        position: absolute !important; 
-        top: 12px !important; 
-        right: 15px !important; 
-        background: rgba(255, 255, 255, 0.95) !important; 
-        color: #1c1917 !important; 
-        padding: 5px 12px !important; 
-        border-radius: 12px !important; 
-        font-weight: 700 !important; 
-        font-size: 0.72rem !important; 
-        letter-spacing: 0.6px !important;
-        border: 1px solid var(--border) !important; 
-        box-shadow: none !important;
-        z-index: 6000 !important; 
-    }
+        .album-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text);
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            line-height: 1.15;
+            margin-top: 1px;
+        }
 
-    .stage-inner { 
-        position: relative !important; 
-        display: inline-flex !important; 
-        align-items: center; 
-        justify-content: center; 
-        max-width: 100% !important; 
-        max-height: 100% !important;
-        width: auto !important; 
-        height: auto !important;
-    }
-    
-    #mainImg {
-        max-width: 100%; 
-        max-height: calc(100dvh - 170px); 
-        width: auto; 
-        height: auto; 
-        object-fit: contain;
-        display: block; 
-        margin: auto; 
-        transform-origin: center center;
-        transition: transform 0.2s ease;
-        cursor: zoom-in;
-        -webkit-touch-callout: none; 
-    }
-    #mainImg.zoomed {
-        transform: scale(1.85);
-        cursor: zoom-out;
-    }
+        /* Mode Switcher Pill (Lưới / Chi tiết) */
+        .view-switcher-pill {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 3px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
 
-    #viewerHeartBtn {
-        position: absolute !important;
-        top: 52px !important; 
-        right: 15px !important;
-        width: 38px !important;
-        height: 38px !important;
-        background: rgba(28, 25, 23, 0.72) !important;
-        border: 1px solid rgba(255, 255, 255, 0.75) !important;
-        border-radius: 50% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        color: #ffffff !important;
-        font-size: 15px !important;
-        cursor: pointer !important;
-        z-index: 5900 !important;
-        box-shadow: none !important;
-        -webkit-tap-highlight-color: transparent;
-    }
+        .view-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-weight: 800;
+            font-size: 0.68rem;
+            letter-spacing: 0.5px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-    #viewerHeartBtn.selected {
-        background: rgba(28, 25, 23, 0.85) !important;
-        color: #ef4444 !important;
-        border-color: var(--select-green) !important;
-    }
+        .view-tab-btn.active {
+            background: var(--primary);
+            color: #04130d !important;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
 
-    .watermark-overlay {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none; 
-        z-index: 20;
-        overflow: hidden;
-    }
-    
-    .watermark-overlay img {
-        width: 45%; 
-        max-width: 250px; 
-        opacity: 0.35; 
-        user-select: none;
-        -webkit-user-select: none;
-    }
+        .nav-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
 
-    .heart-btn {
-        position: absolute;
-        top: 7px;
-        right: 7px;
-        width: 32px;
-        height: 32px;
-        background: rgba(28, 25, 23, 0.68);
-        border: 1px solid rgba(255, 255, 255, 0.7);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-        font-size: 12px;
-        cursor: pointer;
-        z-index: 20;
-        box-shadow: none;
-        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-        -webkit-tap-highlight-color: transparent;
-    }
-    .heart-btn.selected {
-        background: rgba(28, 25, 23, 0.85);
-        color: #ef4444;
-        border-color: var(--select-green);
-    }
+        .nav-icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
 
-    .strip-luxury {
-        height: var(--strip-h);
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 0 12px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        flex-shrink: 0;
-    }
-    .th-vip {
-        height: 64px;
-        width: 64px;
-        border-radius: 8px;
-        flex-shrink: 0;
-        overflow: hidden;
-        border: 1px solid var(--border);
-        opacity: 0.72;
-        transition: border-color 0.2s, opacity 0.2s;
-        position: relative;
-        cursor: pointer;
-        box-shadow: none;
-        background: var(--bg);
-    }
-    .th-vip img { width: 100%; height: 100%; object-fit: cover; }
-    .th-vip.act { opacity: 1; border-color: #1c1917; border-width: 2px; }
-    .th-vip.sel { border-color: var(--select-green); opacity: 1; }
+        /* ==================== CONTENT AREA & MASONRY GRID ==================== */
+        .content-area {
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+        }
 
-    .bottom-bar {
-        height: var(--footer-h);
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        padding: 0 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 5000;
-        flex-shrink: 0;
-    }
-    .bottom-bar .d-flex { gap: 6px !important; }
-    
-    .btn-action {
-        height: 40px;
-        border-radius: 10px;
-        font-weight: 700;
-        border: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: opacity 0.2s, background-color 0.2s, border-color 0.2s;
-        font-size: 0.72rem;
-        box-shadow: none;
-    }
-    .btn-sq { width: 40px; font-size: 0.98rem; }
-    .btn-text {
-        padding: 0 18px;
-        border-radius: 14px;
-        text-transform: uppercase;
-        letter-spacing: 0.9px;
-        gap: 7px;
-        white-space: nowrap;
-    }
-    
-    .bg-gray { background: #ffffff; color: #292524; border: 1px solid var(--border); }
-    .bg-primary { background: #1c1917; color: #ffffff; border: 1px solid #1c1917; }
-    .bg-danger-vip { background: #ffffff; color: #b91c1c; border: 1px solid var(--border); }
-    .bg-gradient-vip {
-        background: #efe6d5;
-        color: #1c1917;
-        border: 1px solid #b08d57;
-    }
+        #photoGrid {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 8px;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 8px;
+            padding-bottom: 110px;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
 
-    #loadOverlay {
-        position: fixed;
-        inset: 0;
-        background: #050a14;
-        z-index: 9999;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .note-badge {
-        position: absolute;
-        bottom: 7px;
-        left: 7px;
-        background: #1c1917; 
-        color: #fff;
-        border-radius: 50%;
-        width: 22px;
-        height: 22px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 10px;
-        z-index: 10;
-        border: 1px solid #fff;
-        box-shadow: none;
-    }
-</style>
+        .grid-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            #photoGrid {
+                gap: 12px;
+                padding: 14px;
+                padding-bottom: 110px;
+            }
+            .grid-col {
+                gap: 12px;
+            }
+        }
+
+        .grid-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            display: block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.35s ease, opacity 0.25s ease;
+        }
+
+        .grid-item:hover img {
+            transform: scale(1.015);
+        }
+
+        .grid-item.focused {
+            border-color: var(--gold);
+        }
+
+        .grid-item.selected {
+            border-color: var(--select-green);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);
+        }
+
+        /* Subtle gradient overlay at top-right for heart visibility */
+        .grid-item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 46px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent);
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 34px;
+            height: 34px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 13px;
+            cursor: pointer;
+            z-index: 20;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, border-color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .heart-btn:active {
+            transform: scale(0.85);
+        }
+
+        .heart-btn.selected {
+            background: #ffffff;
+            color: #ef4444;
+            border-color: var(--select-green);
+            transform: scale(1.06);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .note-badge {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(6px);
+            color: var(--gold);
+            border-radius: 50px;
+            padding: 3px 9px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            z-index: 20;
+            border: 1px solid rgba(245, 158, 11, 0.55);
+            cursor: pointer;
+        }
+
+        .photo-num-tag {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            color: rgba(255, 255, 255, 0.85);
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 6px;
+            z-index: 15;
+            pointer-events: none;
+        }
+
+        /* ==================== PHOTO VIEWER (CHI TIẾT) ==================== */
+        #photoViewer {
+            position: absolute;
+            inset: 0;
+            background: var(--stage-bg);
+            z-index: 4000;
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .stage {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 12px;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--stage-bg);
+        }
+
+        #photoInfoBadge {
+            position: absolute !important;
+            top: 12px !important;
+            left: 14px !important;
+            background: var(--surface) !important;
+            color: var(--text) !important;
+            padding: 5px 12px !important;
+            border-radius: 50px !important;
+            font-family: var(--font-mono);
+            font-weight: 700 !important;
+            font-size: 0.72rem !important;
+            border: 1px solid var(--border) !important;
+            z-index: 6000 !important;
+        }
+
+        #viewerHeartBtn {
+            position: absolute !important;
+            top: 12px !important;
+            right: 14px !important;
+            width: 42px !important;
+            height: 42px !important;
+            background: rgba(15, 23, 42, 0.75) !important;
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #ffffff !important;
+            font-size: 16px !important;
+            cursor: pointer !important;
+            z-index: 5900 !important;
+            transition: var(--transition);
+        }
+
+        #viewerHeartBtn.selected {
+            background: #ffffff !important;
+            color: #ef4444 !important;
+            border-color: var(--select-green) !important;
+            transform: scale(1.08);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+        }
+
+        /* Stage Navigation Arrows (Desktop & Tablet) */
+        .stage-nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5800;
+            opacity: 0.85;
+            transition: var(--transition);
+        }
+
+        .stage-nav-arrow:hover {
+            opacity: 1;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .stage-nav-prev { left: 14px; }
+        .stage-nav-next { right: 14px; }
+
+        @media (max-width: 576px) {
+            .stage-nav-arrow {
+                width: 34px;
+                height: 34px;
+                opacity: 0.65;
+            }
+        }
+
+        .stage-inner {
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            height: auto !important;
+        }
+
+        #mainImg {
+            max-width: 100%;
+            max-height: calc(100dvh - 175px);
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+            border-radius: 8px;
+            transform-origin: center center;
+            transition: transform 0.22s ease;
+            cursor: zoom-in;
+            -webkit-touch-callout: none;
+        }
+
+        #mainImg.zoomed {
+            transform: scale(1.85);
+            cursor: zoom-out;
+        }
+
+        .watermark-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+        }
+
+        .watermark-badge-demo {
+            padding: 8px 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.22);
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transform: rotate(-14deg);
+            user-select: none;
+        }
+
+        .watermark-overlay img {
+            width: 42%;
+            max-width: 240px;
+            opacity: 0.4;
+            user-select: none;
+        }
+
+        /* Filmstrip */
+        .strip-luxury {
+            height: var(--strip-h);
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-shrink: 0;
+        }
+
+        .strip-luxury::-webkit-scrollbar {
+            display: none;
+        }
+
+        .th-vip {
+            height: 64px;
+            width: 64px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid transparent;
+            opacity: 0.6;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            background: var(--card-bg);
+        }
+
+        .th-vip img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .th-vip.act {
+            opacity: 1;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .th-vip.sel {
+            border-color: var(--select-green);
+            opacity: 1;
+        }
+
+        .vip-dot {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 16px;
+            height: 16px;
+            background: #ffffff;
+            color: #ef4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ==================== INLINE COMMENT BAR ==================== */
+        #commentBoxContainer {
+            background: var(--surface);
+            padding: 10px 14px;
+            border-top: 1px solid var(--border);
+            display: none;
+            z-index: 4800;
+        }
+
+        .comment-modern-input {
+            background: var(--surface-elevated) !important;
+            color: var(--text) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 10px 0 0 10px !important;
+            font-size: 0.82rem;
+            padding: 8px 12px;
+        }
+
+        .comment-modern-input:focus {
+            outline: none;
+            border-color: var(--primary) !important;
+            box-shadow: none !important;
+        }
+
+        .btn-save-comment {
+            background: var(--primary);
+            color: #04130d;
+            border: none;
+            font-weight: 800;
+            font-size: 0.76rem;
+            padding: 0 14px;
+            border-radius: 0 10px 10px 0 !important;
+        }
+
+        /* ==================== BOTTOM ACTION BAR ==================== */
+        .bottom-bar {
+            height: var(--footer-h);
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 5000;
+            flex-shrink: 0;
+        }
+
+        .btn-action {
+            height: 42px;
+            border-radius: 12px;
+            font-weight: 800;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 0.74rem;
+            cursor: pointer;
+        }
+
+        .btn-sq {
+            width: 42px;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .btn-text {
+            padding: 0 18px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .bg-gray {
+            background: var(--surface-elevated);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .bg-gray:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .bg-primary {
+            background: var(--primary) !important;
+            color: #04130d !important;
+            border: 1px solid var(--primary) !important;
+        }
+
+        .bg-danger-vip {
+            background: var(--surface-elevated);
+            color: var(--danger);
+            border: 1px solid var(--border);
+        }
+
+        .bg-danger-vip:hover {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: var(--danger);
+        }
+
+        .bg-gradient-vip {
+            background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+            color: #04130d;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+        }
+
+        .bg-gradient-vip:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        /* ==================== WELCOME COVER SCREEN ==================== */
+        #welcomeCoverScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--bg);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease;
+            overflow: hidden;
+        }
+
+        #coverBgBlur {
+            position: absolute;
+            inset: -60px;
+            background-size: cover;
+            background-position: center;
+            filter: blur(50px) saturate(1.2);
+            opacity: 0.75;
+            transform: scale(1.2);
+            z-index: 1;
+        }
+
+        .cover-glass-veil {
+            position: absolute;
+            inset: 0;
+            background: var(--cover-overlay);
+            backdrop-filter: blur(8px);
+            z-index: 1;
+        }
+
+        .cover-content-box {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 560px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #coverMainImage {
+            max-height: 50vh;
+            max-width: 82vw;
+            border-radius: 26px;
+            border: 3px solid var(--gold);
+            object-fit: cover;
+            margin-bottom: 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        #coverAlbumTitle {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 2.1rem;
+            letter-spacing: 1px;
+            color: var(--text);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .btn-open-album {
+            background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
+            color: #04130d;
+            border: none;
+            padding: 13px 34px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.4);
+            transition: var(--transition);
+        }
+
+        .btn-open-album:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(16, 185, 129, 0.55);
+        }
+
+        #coverStudioName {
+            margin-top: 18px;
+            font-size: 0.72rem;
+            color: var(--text);
+            background: var(--surface);
+            padding: 5px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+        }
+
+        /* ==================== OVERLAY & MODALS ==================== */
+        #loadOverlay {
+            position: fixed;
+            inset: 0;
+            background: #070b14;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modern-modal-content {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        [data-theme="dark"] .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
 </head>
 <body>
 
-    <div id="loadOverlay"><div class="spinner-border mb-2" style="color: var(--brand-green);"></div><div style="font-weight: 900; color: var(--brand-green); font-size: 0.7rem; letter-spacing: 2px;">Chonanhnhanh.vn</div></div>
-    <div id="errorNotificationBox" style="display: none; position: fixed; inset: 0; background: #faf8f5; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
+    <!-- Loading Overlay -->
+    <div id="loadOverlay">
+        <div class="spinner-border mb-2" style="color: var(--brand-green);"></div>
+        <div style="font-weight: 900; color: var(--brand-green); font-size: 0.75rem; letter-spacing: 2px;">CHONANHNHANH.VN</div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="errorNotificationBox" style="display: none; position: fixed; inset: 0; background: var(--bg); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;">
         <i class="fas fa-exclamation-triangle fa-3x mb-3" style="color: var(--gold);"></i>
-        <h3 class="fw-bold mb-2" style="font-family: 'Cormorant Garamond', serif; color: #1c1917;">ĐÃ CÓ LỖI XẢY RA</h3>
-        <p id="errorMessageText" class="text-secondary small mb-4" style="max-width: 400px; line-height: 1.6;">
+        <h3 class="fw-bold mb-2" style="font-family: var(--font-serif);">ĐÃ CÓ LỖI XẢY RA</h3>
+        <p id="errorMessageText" class="small mb-4" style="max-width: 400px; line-height: 1.6; color: var(--muted);">
             Không thể tải dữ liệu album. Vui lòng kiểm tra lại đường dẫn hoặc thử tải lại trang.
         </p>
-        <button class="btn fw-bold px-4 py-2 text-white text-uppercase" style="background: #1c1917; border: none; border-radius: 12px; box-shadow: none; font-size: 0.72rem; letter-spacing: 1px;" onclick="location.reload()">Tải Lại Trang</button>
+        <button class="btn-open-album" onclick="location.reload()">Tải Lại Trang</button>
     </div>
+
+    <!-- Top Navbar -->
     <nav class="navbar">
         <div class="header-left">
-            <div id="displayFileName">FILENAME.JPG</div>
+            <div id="displayFileName">IMG_0842.JPG</div>
             <div class="album-title" id="albumTitle">VIP ALBUM</div>
         </div>
-        <div class="d-flex gap-3">
-            <button id="btnGrid" style="background:transparent; border:none; color:#1c1917; font-weight:800; font-size:0.7rem; letter-spacing:0.8px;" onclick="setView('grid')">LƯỚI</button>
-            <button id="btnViewer" style="background:transparent; border:none; color:#a8a29e; font-weight:800; font-size:0.7rem; letter-spacing:0.8px;" onclick="setView('viewer')">CHI TIẾT</button>
+
+        <div class="d-flex align-items-center gap-2">
+            <!-- View Mode Pill -->
+            <div class="view-switcher-pill">
+                <button id="btnGrid" class="view-tab-btn active" onclick="setView('grid')">
+                    <i class="fas fa-th-large"></i> LƯỚI
+                </button>
+                <button id="btnViewer" class="view-tab-btn" onclick="setView('viewer')">
+                    <i class="fas fa-expand"></i> CHI TIẾT
+                </button>
+            </div>
+
+            <!-- Re-open Cover Button -->
+            <button class="nav-icon-btn" onclick="reopenWelcomeCover()" title="Xem ảnh bìa chào mừng">
+                <i class="fas fa-book-open"></i>
+            </button>
+
+            <!-- Dark / Light Mode Toggle -->
+            <button class="nav-icon-btn" onclick="toggleGalleryTheme()" title="Đổi giao diện Sáng / Tối">
+                <i id="galleryThemeIcon" class="fas fa-moon"></i>
+            </button>
         </div>
     </nav>
 
+    <!-- Main Gallery Content Area -->
     <div class="content-area">
         <div id="photoGrid"></div>
-       <div id="photoViewer">
+
+        <div id="photoViewer">
             <div class="stage">
-                <div id="photoInfoBadge">0/0</div>
-                
+                <div id="photoInfoBadge">1 / 12</div>
                 <div id="viewerHeartBtn" onclick="togSel()"><i class="fas fa-heart"></i></div>
-                
+
+                <!-- Previous / Next Arrows -->
+                <button type="button" class="stage-nav-arrow stage-nav-prev" onclick="navigateViewer(-1)" aria-label="Ảnh trước">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" class="stage-nav-arrow stage-nav-next" onclick="navigateViewer(1)" aria-label="Ảnh tiếp theo">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
                 <div class="stage-inner">
-                    <img id="mainImg" src="" ondblclick="toggleMainZoom(event)">
+                    <img id="mainImg" src="" alt="Chi tiết ảnh" ondblclick="toggleMainZoom(event)">
                     <div id="clientWatermarkContainer"></div>
                 </div>
             </div>
             <div class="strip-luxury" id="strip"></div>
         </div>
     </div>
-    <div id="commentBoxContainer" style="background: #ffffff; padding: 8px 15px; border-top: 1px solid #ebe5da; display: none; z-index: 4800;">
+
+    <!-- Inline Comment Box -->
+    <div id="commentBoxContainer">
+        <div class="d-flex align-items-center justify-content-between mb-1">
+            <small class="fw-bold" style="font-size: 0.7rem; color: var(--primary);">
+                <i class="fas fa-pen-nib me-1"></i>Ghi chú yêu cầu chỉnh sửa cho ảnh: <span id="commentTargetName"></span>
+            </small>
+            <button type="button" class="btn-close" style="font-size: 0.65rem;" onclick="document.getElementById('commentBoxContainer').style.display='none'"></button>
+        </div>
         <div class="input-group input-group-sm">
-            <input type="text" id="photoCommentInput" class="form-control bg-light text-dark border-secondary" style="border-radius: 10px 0 0 10px;" placeholder="Nhập ghi chú cho ảnh này...">
-            <button class="btn btn-dark fw-bold" style="border-radius: 0 10px 10px 0;" type="button" onclick="saveCurrentComment()">Lưu ghi chú</button>
-        </div>
-    </div>
-    <div class="bottom-bar">
-        <div class="d-flex gap-2">
-            <button class="btn-action btn-sq bg-danger-vip" onclick="clearAll()"><i class="fas fa-undo-alt"></i></button>
-            <button class="btn-action btn-sq bg-gray" id="btnFilter" onclick="toggleFilter()"><i class="fas fa-eye"></i></button>
-        
-            <button class="btn-action btn-sq bg-gray" id="btnDownload" onclick="downloadPhoto()" style="display: flex;" title="Tải ảnh gốc"><i class="fas fa-download"></i></button>
-            <button class="btn-action btn-sq bg-gray" id="btnComment" onclick="commentPhoto()" style="display: flex;" title="Thêm ghi chú"><i class="fas fa-comment-dots"></i></button>
-        </div>
-        <div class="d-flex gap-2">
-            <button class="btn-action btn-text bg-gradient-vip" onclick="finalCommit()">Chốt Chọn (<span id="totalPhotos">0</span>)</button>
+            <input type="text" id="photoCommentInput" class="form-control comment-modern-input" placeholder="Ví dụ: Bóp gọn tay giúp em, chỉnh sáng da tự nhiên..." onkeypress="if(event.key==='Enter') saveCurrentComment()">
+            <button class="btn-save-comment" type="button" onclick="saveCurrentComment()">Lưu ghi chú</button>
         </div>
     </div>
 
+    <!-- Bottom Action Bar -->
+    <div class="bottom-bar">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn-action btn-sq bg-danger-vip" onclick="clearAll()" title="Bỏ chọn tất cả"><i class="fas fa-undo-alt"></i></button>
+            <button class="btn-action btn-sq bg-gray" id="btnFilter" onclick="toggleFilter()" title="Lọc xem ảnh đã chọn"><i class="fas fa-heart"></i></button>
+            <button class="btn-action btn-sq bg-gray" id="btnDownload" onclick="downloadPhoto()" title="Tải ảnh gốc"><i class="fas fa-download"></i></button>
+            <button class="btn-action btn-sq bg-gray" id="btnComment" onclick="commentPhoto()" title="Thêm ghi chú chỉnh sửa"><i class="fas fa-comment-dots"></i></button>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn-action btn-text bg-gradient-vip" onclick="finalCommit()">
+                <i class="fas fa-paper-plane"></i>
+                <span>Chốt Chọn (<span id="totalPhotos">0</span>)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- View Note Modal -->
+    <div class="modal fade" id="viewNoteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="font-size: 0.9rem; color: var(--primary);">
+                        <i class="fas fa-comment-alt me-2"></i>GHI CHÚ CHỈNH SỬA ẢNH
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <img id="modalNoteImg" src="" alt="Preview" style="width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); margin-bottom: 14px;">
+                    <div id="modalNoteContent" style="background: var(--surface-elevated); padding: 14px; border-radius: 12px; color: var(--text); font-size: 0.86rem; min-height: 56px; text-align: left; border-left: 3px solid var(--gold); word-break: break-word;">
+                        Đang tải...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Selection Modal (Thay thế confirm() mặc định để UI đẹp & đồng bộ) -->
+    <div class="modal fade" id="confirmCommitModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="font-size: 0.95rem;">
+                        <i class="fas fa-check-circle me-2 text-success"></i>XÁC NHẬN CHỐT DANH SÁCH ẢNH
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="small mb-3" style="color: var(--muted);">
+                        Bạn đã chọn <strong style="color: var(--primary); font-size: 1rem;" id="confirmCountText">0</strong> tấm ảnh để gửi về Studio hậu kỳ.
+                    </p>
+                    <div id="confirmPreviewList" class="d-flex gap-2 overflow-auto pb-2 mb-3"></div>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-sm px-3 py-2 rounded-pill" style="background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border);" data-bs-dismiss="modal">Chọn thêm</button>
+                        <button type="button" id="btnConfirmSendFinal" class="btn-open-album py-2 px-4" onclick="executeFinalSend()">Gửi Cho Studio Ngay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Cover Screen -->
+    <div id="welcomeCoverScreen">
+        <div id="coverBgBlur"></div>
+        <div class="cover-glass-veil"></div>
+        <div class="cover-content-box">
+            <img id="coverMainImage" src="" alt="Ảnh bìa album">
+            <h2 id="coverAlbumTitle">PRE-WEDDING | MINH ANH & HOÀNG NAM</h2>
+            <button type="button" class="btn-open-album" onclick="dismissWelcomeCover()">
+                <i class="fas fa-images me-2"></i>Mở Album Chọn Ảnh
+            </button>
+            <div id="coverStudioName">LAM PHUOC STUDIO</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const albumSlug = urlParams.get('album'); 
+        const albumSlug = urlParams.get('album');
         const studioSlug = urlParams.get('studio');
         let fid = '';
-        let albumSettings = { download: false, comment: false, limitPhotos: 0, watermark_enabled: true, watermark_logo: '' };
-        let watermarkHTML = ''; 
-        const PATHS = { GET: 'https://wsm.congtubaclieu.com.vn/webhook/get-photos', SAVE: 'https://wsm.congtubaclieu.com.vn/webhook/save-selection', DONE: 'https://wsm.congtubaclieu.com.vn/webhook/finish-selection' };
-        let photos=[], cur=0, currentView='grid', selectedIds = [], isFiltering = false;
+        let isDemoMode = false;
+        let albumSettings = { download: true, comment: true, limitPhotos: 0, watermark_enabled: true, watermark_logo: '' };
+        let watermarkHTML = '';
+        const PATHS = {
+            GET: 'https://wsm.congtubaclieu.com.vn/webhook/get-photos',
+            SAVE: 'https://wsm.congtubaclieu.com.vn/webhook/save-selection',
+            DONE: 'https://wsm.congtubaclieu.com.vn/webhook/finish-selection'
+        };
+        let photos = [], cur = 0, currentView = 'grid', selectedIds = [], isFiltering = false;
         let imageCache = {};
-        if (studioSlug) {
-            console.log("Đang xem album thuộc Studio: " + studioSlug);
+
+        // Bộ ảnh mẫu chất lượng cao (Đứng & Ngang đan xen) dành cho chế độ xem trước
+        const DEMO_PHOTOS = [
+            { id: 'demo_01', name: 'IMG_0842.JPG', thumb: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85', note: 'Chỉnh da sáng mịn tự nhiên giúp em nhé' },
+            { id: 'demo_02', name: 'IMG_0845.JPG', thumb: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_03', name: 'IMG_0849.JPG', thumb: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_04', name: 'IMG_0853.JPG', thumb: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_05', name: 'IMG_0858.JPG', thumb: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_06', name: 'IMG_0864.JPG', thumb: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85', note: 'In phóng lớn 60x90 tấm này' },
+            { id: 'demo_07', name: 'IMG_0871.JPG', thumb: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_08', name: 'IMG_0876.JPG', thumb: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_09', name: 'IMG_0882.JPG', thumb: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1400&q=85', note: '' },
+            { id: 'demo_10', name: 'IMG_0889.JPG', thumb: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=85', note: '' }
+        ];
+
+        // Dark / Light Mode Toggle
+        function toggleGalleryTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            const icon = document.getElementById('galleryThemeIcon');
+            if (icon) icon.className = next === 'light' ? 'fas fa-sun' : 'fas fa-moon';
         }
 
         function getLink(id, sz) {
             if (!id) return '';
             const cleanId = String(id).trim();
-            
+            if (isDemoMode || cleanId.startsWith('demo_')) {
+                const found = photos.find(x => x.id === cleanId);
+                if (found) return (sz === 's800' || sz === 'full') ? found.full : found.thumb;
+            }
             if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
             if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w800`;
             if (sz === 's800') return `https://lh3.googleusercontent.com/d/${cleanId}=h1200`;
-            
             return `https://lh3.googleusercontent.com/d/${cleanId}=s1200`;
         }
 
@@ -507,156 +1057,148 @@
             }
             img.classList.toggle('zoomed');
         }
-        
 
         function setView(v, autoZoom = false) {
             currentView = v;
             const gridEl = document.getElementById('photoGrid');
             const viewerEl = document.getElementById('photoViewer');
-        
+
             gridEl.style.display = 'none';
             viewerEl.style.display = 'none';
 
-            document.getElementById('btnGrid').style.color = (v === 'grid') ? '#1c1917' : '#a8a29e';
-            document.getElementById('btnViewer').style.color = (v === 'viewer') ? '#1c1917' : '#a8a29e';
+            document.getElementById('btnGrid').classList.toggle('active', v === 'grid');
+            document.getElementById('btnViewer').classList.toggle('active', v === 'viewer');
 
-            if(v === 'grid') {
+            if (v === 'grid') {
                 gridEl.style.display = 'flex';
                 syncGridUI();
-            } else if(v === 'viewer') {
+            } else if (v === 'viewer') {
                 viewerEl.style.display = 'flex';
                 showViewer(autoZoom);
             }
         }
-        
-       function syncGridUI() {
-        if(currentView !== 'grid') return;
-        const pCurrent = photos[cur];
-        if(pCurrent) document.getElementById('displayFileName').innerText = pCurrent.name || "UNNAMED";
-        
-        const colHeights = [];
-        const gridEl = document.getElementById('photoGrid');
-        const cols = gridEl ? Array.from(gridEl.querySelectorAll('.grid-col')) : [];
-        cols.forEach((_, idx) => { colHeights[idx] = 0; });
 
-        photos.forEach((p, i) => {
-            const el = document.getElementById(`item-${i}`); if(!el) return;
+        function syncGridUI() {
+            if (currentView !== 'grid') return;
+            const pCurrent = photos[cur];
+            if (pCurrent) document.getElementById('displayFileName').innerText = pCurrent.name || "UNNAMED";
+
+            const colHeights = [];
+            const gridEl = document.getElementById('photoGrid');
+            const cols = gridEl ? Array.from(gridEl.querySelectorAll('.grid-col')) : [];
+            cols.forEach((_, idx) => { colHeights[idx] = 0; });
+
+            photos.forEach((p, i) => {
+                const el = document.getElementById(`item-${i}`);
+                if (!el) return;
+                const isSel = selectedIds.includes(p.id);
+                const hasNote = p.note && p.note.trim() !== '';
+
+                el.classList.toggle('focused', i === cur);
+                el.classList.toggle('selected', isSel);
+                const heartIcon = el.querySelector('.heart-btn');
+                if (heartIcon) {
+                    heartIcon.classList.toggle('selected', isSel);
+                }
+
+                let noteIcon = el.querySelector('.note-badge');
+                if (hasNote) {
+                    if (!noteIcon) {
+                        el.insertAdjacentHTML('beforeend', `<div class="note-badge" title="Xem ghi chú" onclick="event.stopPropagation(); openViewNoteModal('${p.id}');"><i class="fas fa-comment-alt"></i> Ghi chú</div>`);
+                    }
+                } else if (noteIcon) {
+                    noteIcon.remove();
+                }
+
+                const shouldShow = !(isFiltering && !isSel);
+                el.style.display = shouldShow ? 'block' : 'none';
+
+                if (shouldShow && cols.length > 0) {
+                    let minIdx = 0;
+                    for (let c = 1; c < colHeights.length; c++) {
+                        if (colHeights[c] < colHeights[minIdx]) minIdx = c;
+                    }
+                    cols[minIdx].appendChild(el);
+                    const imgEl = el.querySelector('img');
+                    const ratio = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight)
+                        ? (imgEl.naturalHeight / imgEl.naturalWidth)
+                        : 1.15;
+                    colHeights[minIdx] += ratio + 0.04;
+                }
+            });
+            updateInfo();
+        }
+
+        function navigateViewer(step) {
+            if (!photos.length) return;
+            cur = (cur + step + photos.length) % photos.length;
+            showViewer();
+        }
+
+        function showViewer(autoZoom = false) {
+            const p = photos[cur];
+            if (!p) return;
+
+            document.getElementById('displayFileName').innerText = p.name || "UNNAMED";
+            document.getElementById('photoInfoBadge').innerText = `${cur + 1} / ${photos.length}`;
+
             const isSel = selectedIds.includes(p.id);
-            const hasNote = p.note && p.note.trim() !== '';
-            
-            el.classList.toggle('focused', i === cur);
-            el.classList.toggle('selected', isSel);
-            const heartIcon = el.querySelector('.heart-btn');
-            if(heartIcon) {
-                heartIcon.classList.toggle('selected', isSel);
-            }
-    
-            let noteIcon = el.querySelector('.note-badge');
-            if(hasNote) {
-                if(!noteIcon) el.insertAdjacentHTML('beforeend', `<div class="note-badge" title="Xem ghi chú" onclick="event.stopPropagation(); openViewNoteModal('${p.id}');"><i class="fas fa-comment-alt"></i></div>`);
-            } else if(noteIcon) {
-                noteIcon.remove();
+            const viewerHeart = document.getElementById('viewerHeartBtn');
+            if (viewerHeart) {
+                viewerHeart.classList.toggle('selected', isSel);
             }
 
-            const shouldShow = !(isFiltering && !isSel);
-            el.style.display = shouldShow ? 'block' : 'none';
+            const watermarkContainer = document.getElementById('clientWatermarkContainer');
+            if (watermarkContainer) {
+                watermarkContainer.innerHTML = watermarkHTML;
+            }
 
-            if (shouldShow && cols.length > 0) {
-                let minIdx = 0;
-                for (let c = 1; c < colHeights.length; c++) {
-                    if (colHeights[c] < colHeights[minIdx]) minIdx = c;
+            const mainImg = document.getElementById('mainImg');
+            if (mainImg) {
+                mainImg.classList.remove('zoomed');
+                mainImg.style.transformOrigin = 'center center';
+                const targetUrl = getLink(p.id, 's800');
+                mainImg.src = targetUrl;
+                if (!imageCache[targetUrl]) {
+                    const preloader = new Image();
+                    preloader.src = targetUrl;
+                    preloader.onload = () => { imageCache[targetUrl] = true; };
                 }
-                cols[minIdx].appendChild(el);
-                const imgEl = el.querySelector('img');
-                const ratio = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight)
-                    ? (imgEl.naturalHeight / imgEl.naturalWidth)
-                    : 1.15;
-                colHeights[minIdx] += ratio + 0.04;
-            }
-        });
-        updateInfo();
-    }
-      function showViewer(autoZoom = false) {
-        const p = photos[cur]; 
-        if(!p) return;
-        
-        document.getElementById('displayFileName').innerText = p.name || "UNNAMED";
-        document.getElementById('photoInfoBadge').innerText = `${cur + 1} / ${photos.length}`;
-    
-        const isSel = selectedIds.includes(p.id);
-        const viewerHeart = document.getElementById('viewerHeartBtn');
-        if(viewerHeart) {
-            viewerHeart.classList.toggle('selected', isSel);
-        }
-    
-        const watermarkContainer = document.getElementById('clientWatermarkContainer');
-        if (watermarkContainer) {
-            watermarkContainer.innerHTML = watermarkHTML;
-        }
-    
-        const mainImg = document.getElementById('mainImg');
-        if(mainImg) {
-            mainImg.classList.remove('zoomed');
-            mainImg.style.transformOrigin = 'center center';
-            const targetUrl = getLink(p.id, 's800');
-            if (imageCache[targetUrl]) {
-                mainImg.src = targetUrl;
-            } else {
-                mainImg.src = targetUrl;
-                const preloader = new Image();
-                preloader.src = targetUrl;
-                preloader.onload = () => { imageCache[targetUrl] = true; };
-            }
-            mainImg.onerror = function() {
-                this.src = `https://lh3.googleusercontent.com/d/${p.id}=s400`;
-            };
-            if (autoZoom) {
-                setTimeout(() => mainImg.classList.add('zoomed'), 60);
-            }
-        }
-        [cur + 1, cur + 2, cur - 1].forEach(index => {
-            if (photos[index]) {
-                const nextUrl = getLink(photos[index].id, 's800');
-                if (!imageCache[nextUrl]) {
-                    const imgPre = new Image();
-                    imgPre.src = nextUrl;
-                    imgPre.onload = () => { imageCache[nextUrl] = true; };
+                if (autoZoom) {
+                    setTimeout(() => mainImg.classList.add('zoomed'), 60);
                 }
             }
-        });
-    
-        const strip = document.getElementById('strip'); 
-        strip.innerHTML = '';    
-        photos.forEach((photoItem, i) => {
-            const isSelThumb = selectedIds.includes(photoItem.id);
-            const hasNote = photoItem.note && photoItem.note.trim() !== '';
-            if(isFiltering && !isSelThumb) return;
-            
-            const th = document.createElement('div');
-            th.className = `th-vip ${i === cur ? 'act' : ''} ${isSelThumb ? 'sel' : ''}`;
-            
-            const thumbImg = document.createElement('img');
-            thumbImg.src = getLink(photoItem.id, 's100');
-            thumbImg.onerror = function() {
-                this.src = `https://lh3.googleusercontent.com/d/${photoItem.id}=w400`;
-            };
-            th.appendChild(thumbImg);
-            if(isSelThumb) {
-                th.insertAdjacentHTML('beforeend', `<div class="vip-dot" style="width:16px; height:16px; font-size:8px; top:2px; right:2px;"><i class="fas fa-heart" style="font-size:7px;"></i></div>`);
-            }
-            
-            if(hasNote) {
-                th.insertAdjacentHTML('beforeend', `<div class="note-badge" title="Xem ghi chú" style="width:14px; height:14px; font-size:7px; bottom:2px; left:2px;" onclick="event.stopPropagation(); openViewNoteModal('${photoItem.id}');"><i class="fas fa-comment"></i></div>`);
-            }
-            
-            th.onclick = () => { cur = i; showViewer(); };
-            strip.appendChild(th);
-        });
-        
-        const activeTh = strip.querySelector('.act');
-        if(activeTh) setTimeout(() => activeTh.scrollIntoView({behavior:'smooth', inline:'center'}), 50);
-        updateInfo();
-    }
+
+            const strip = document.getElementById('strip');
+            strip.innerHTML = '';
+            photos.forEach((photoItem, i) => {
+                const isSelThumb = selectedIds.includes(photoItem.id);
+                const hasNote = photoItem.note && photoItem.note.trim() !== '';
+                if (isFiltering && !isSelThumb) return;
+
+                const th = document.createElement('div');
+                th.className = `th-vip ${i === cur ? 'act' : ''} ${isSelThumb ? 'sel' : ''}`;
+
+                const thumbImg = document.createElement('img');
+                thumbImg.src = getLink(photoItem.id, 's100');
+                th.appendChild(thumbImg);
+
+                if (isSelThumb) {
+                    th.insertAdjacentHTML('beforeend', `<div class="vip-dot"><i class="fas fa-heart"></i></div>`);
+                }
+                if (hasNote) {
+                    th.insertAdjacentHTML('beforeend', `<div class="note-badge" style="padding: 2px 5px; font-size: 8px; bottom: 3px; left: 3px;" onclick="event.stopPropagation(); openViewNoteModal('${photoItem.id}');"><i class="fas fa-comment"></i></div>`);
+                }
+
+                th.onclick = () => { cur = i; showViewer(); };
+                strip.appendChild(th);
+            });
+
+            const activeTh = strip.querySelector('.act');
+            if (activeTh) setTimeout(() => activeTh.scrollIntoView({ behavior: 'smooth', inline: 'center' }), 50);
+            updateInfo();
+        }
+
         function getGridColCount() {
             if (window.innerWidth >= 1200) return 5;
             if (window.innerWidth >= 768) return 4;
@@ -664,7 +1206,7 @@
         }
 
         function initGrid() {
-            const grid = document.getElementById('photoGrid'); 
+            const grid = document.getElementById('photoGrid');
             if (!grid) return;
             grid.innerHTML = '';
 
@@ -676,19 +1218,20 @@
                 cols.push(colDiv);
                 grid.appendChild(colDiv);
             }
-            
+
             photos.forEach((p, i) => {
                 const item = document.createElement('div');
-                item.className = 'grid-item'; 
+                item.className = 'grid-item';
                 item.id = `item-${i}`;
-                
+
                 const isSel = selectedIds.includes(p.id);
-                
+
                 item.innerHTML = `
-                    <img src="${getLink(p.id, 's400')}">
+                    <img src="${getLink(p.id, 's400')}" alt="${p.name}">
                     <div class="heart-btn ${isSel ? 'selected' : ''}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
                         <i class="fas fa-heart"></i>
                     </div>
+                    <div class="photo-num-tag">#${i + 1}</div>
                 `;
 
                 const imgEl = item.querySelector('img');
@@ -698,20 +1241,20 @@
                         window._rebalanceTimer = setTimeout(() => syncGridUI(), 80);
                     }, { once: true });
                 }
-                
+
                 let lastTapTime = 0;
-                item.onclick = (e) => {
+                item.onclick = () => {
                     const now = Date.now();
                     cur = i;
                     syncGridUI();
                     if (now - lastTapTime < 320) {
                         lastTapTime = 0;
-                        setView('viewer', true);
+                        setView('viewer', false);
                     } else {
                         lastTapTime = now;
                     }
                 };
-                item.ondblclick = () => { cur = i; setView('viewer', true); };
+                item.ondblclick = () => { cur = i; setView('viewer', false); };
                 cols[i % colCount].appendChild(item);
             });
             syncGridUI();
@@ -722,373 +1265,349 @@
                 initGrid();
             }
         });
-        
+
         function quickToggleSel(photoId) {
             const p = photos.find(x => x.id === photoId);
             if (!p) return;
             const idx = selectedIds.indexOf(photoId);
-            
+
             if (idx === -1) {
                 if (albumSettings.limitPhotos > 0 && selectedIds.length >= albumSettings.limitPhotos) {
-                    return alert(`Dạ, album này được giới hạn chọn tối đa ${albumSettings.limitPhotos} ảnh ạ!`);
+                    return showToast(`Album này giới hạn tối đa ${albumSettings.limitPhotos} ảnh ạ!`);
                 }
                 selectedIds.push(photoId);
+                showToast(`Đã chọn ${p.name}`);
             } else {
                 selectedIds.splice(idx, 1);
             }
-            
+
             localStorage.setItem('anh_da_chon_cua_khach_' + fid, JSON.stringify(selectedIds));
             syncGridUI();
-            if(currentView === 'viewer') showViewer();
-            fetch(PATHS.SAVE, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id: photoId, selected: idx === -1}) });
+            if (currentView === 'viewer') showViewer();
+            if (!isDemoMode) {
+                fetch(PATHS.SAVE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: photoId, selected: idx === -1 }) }).catch(() => {});
+            }
         }
-        async function saveCurrentComment() {
+
+        function togSel() {
             const p = photos[cur];
             if (!p) return;
-            
-            const inputEl = document.getElementById('photoCommentInput');
-            const noteVal = inputEl ? inputEl.value.trim() : '';
-
-            const notesMap = JSON.parse(localStorage.getItem('ghi_chu_anh_' + fid) || '{}');
-            if (noteVal) {
-                notesMap[p.id] = noteVal;
-                p.note = noteVal; // Cập nhật luôn vào mảng photos hiện tại
-            } else {
-                delete notesMap[p.id];
-                p.note = '';
-            }
-            localStorage.setItem('ghi_chu_anh_' + fid, JSON.stringify(notesMap));
-            
-            showToast("Đã cập nhật ghi chú thành công!");
-
-            const container = document.getElementById('commentBoxContainer');
-            if (container) container.style.display = 'none';
-
-            currentView === 'grid' ? syncGridUI() : showViewer();
-            
-            try {
-                await fetch(PATHS.SAVE, { 
-                    method: 'POST', 
-                    headers: {'Content-Type': 'application/json'}, 
-                    body: JSON.stringify({ 
-                        id: p.id, 
-                        note: noteVal 
-                    }) 
-                });
-            } catch(e) {
-                console.log("Lỗi đồng bộ ghi chú ngầm");
-            }
+            quickToggleSel(p.id);
         }
-       function togSel() {
-            const p = photos[cur];
-            if (!p) return;
-            const idx = selectedIds.indexOf(p.id);
-            
-            if (idx === -1) {
-                if (albumSettings.limitPhotos > 0 && selectedIds.length >= albumSettings.limitPhotos) {
-                    return alert(`Dạ, album này được giới hạn chọn tối đa ${albumSettings.limitPhotos} ảnh ạ!`);
-                }
-                selectedIds.push(p.id);
-            } else {
-                selectedIds.splice(idx, 1);
-            }
-            
-            localStorage.setItem('anh_da_chon_cua_khach_' + fid, JSON.stringify(selectedIds));
-            showViewer();
-            fetch(PATHS.SAVE, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id: p.id, selected: idx === -1}) });
-        }
-        
-        
+
         function openViewNoteModal(photoId) {
             const p = photos.find(x => x.id === photoId);
             if (!p) return;
-            document.getElementById('modalNoteImg').src = getLink(p.id, 's200');
+            document.getElementById('modalNoteImg').src = getLink(p.id, 's400');
             document.getElementById('modalNoteContent').innerText = p.note || "Không có ghi chú nào.";
             new bootstrap.Modal(document.getElementById('viewNoteModal')).show();
         }
+
         function toggleFilter() {
-            if(selectedIds.length === 0 && !isFiltering) return alert("Dạ chưa chọn ảnh nào!");
+            if (selectedIds.length === 0 && !isFiltering) {
+                return showToast("Dạ bạn chưa chọn tấm ảnh nào!");
+            }
             isFiltering = !isFiltering;
             document.getElementById('btnFilter').classList.toggle('bg-primary', isFiltering);
-            if(isFiltering) {
+            if (isFiltering) {
                 const firstSel = photos.findIndex(p => selectedIds.includes(p.id));
-                if(firstSel !== -1) cur = firstSel;
-                setView('grid');
+                if (firstSel !== -1) cur = firstSel;
+                showToast(`Đang lọc ${selectedIds.length} ảnh đã chọn`);
             } else {
-                setView('grid');
-                syncGridUI();
+                showToast("Hiển thị toàn bộ album");
             }
+            if (currentView === 'grid') syncGridUI();
+            else showViewer();
         }
 
-        function clearAll() { if(confirm("Xóa toàn bộ ảnh đã chọn?")) { selectedIds = []; localStorage.setItem('anh_da_chon_cua_khach_' + fid, "[]"); isFiltering = false; document.getElementById('btnFilter').classList.remove('bg-primary'); syncGridUI(); } }
+        function clearAll() {
+            if (selectedIds.length === 0) return showToast("Danh sách chọn đang trống!");
+            selectedIds = [];
+            localStorage.setItem('anh_da_chon_cua_khach_' + fid, "[]");
+            isFiltering = false;
+            document.getElementById('btnFilter').classList.remove('bg-primary');
+            syncGridUI();
+            if (currentView === 'viewer') showViewer();
+            showToast("Đã bỏ chọn toàn bộ ảnh");
+        }
 
         function updateInfo() {
             const totalEl = document.getElementById('totalPhotos');
-            if (totalEl) {
-                totalEl.innerText = selectedIds.length;
-            }
+            if (totalEl) totalEl.innerText = selectedIds.length;
         }
-        async function finalCommit(){
-            if(selectedIds.length === 0) return alert("Dạ khách chưa chọn ảnh nào ạ!");
-            if(confirm(`Gửi ${selectedIds.length} ảnh đã chọn?`)) {
-                try { await fetch(PATHS.DONE, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ id: fid, selected_ids: selectedIds, count: selectedIds.length }) }); alert("✅ Tuyệt vời! Yêu cầu đã được lưu."); } catch(e) { alert("Lỗi gửi!"); }
-            }
+
+        function finalCommit() {
+            if (selectedIds.length === 0) return showToast("Dạ khách chưa chọn ảnh nào ạ!");
+            document.getElementById('confirmCountText').innerText = selectedIds.length;
+            const listEl = document.getElementById('confirmPreviewList');
+            listEl.innerHTML = selectedIds.map(id => {
+                const p = photos.find(x => x.id === id);
+                if (!p) return '';
+                return `<img src="${getLink(p.id, 's100')}" style="width:54px; height:54px; object-fit:cover; border-radius:10px; border:2px solid var(--primary); flex-shrink:0;">`;
+            }).join('');
+            new bootstrap.Modal(document.getElementById('confirmCommitModal')).show();
         }
+
+        async function executeFinalSend() {
+            const btn = document.getElementById('btnConfirmSendFinal');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang gửi...';
+
+            if (!isDemoMode) {
+                try {
+                    await fetch(PATHS.DONE, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: fid, selected_ids: selectedIds, count: selectedIds.length })
+                    });
+                } catch (e) {}
+            }
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = 'Gửi Cho Studio Ngay';
+                const modalInst = bootstrap.Modal.getInstance(document.getElementById('confirmCommitModal'));
+                if (modalInst) modalInst.hide();
+                showToast(`✅ Tuyệt vời! Đã gửi ${selectedIds.length} ảnh về Studio.`);
+            }, 500);
+        }
+
         function showToast(msg) {
             let t = document.getElementById('toastNotice');
             if (!t) {
                 t = document.createElement('div');
                 t.id = 'toastNotice';
-                t.style.cssText = 'position:fixed; top:64px; right:16px; background:#1c1917; color:#f5efe6; padding:9px 18px; border-radius:12px; z-index:10000; font-weight:700; font-size:0.74rem; letter-spacing:0.5px; display:none; border:1px solid #b08d57;';
+                t.style.cssText = 'position:fixed; top:68px; left:50%; transform:translateX(-50%); background:#0f172a; color:#f8fafc; padding:9px 18px; border-radius:50px; z-index:10000; font-weight:700; font-size:0.75rem; letter-spacing:0.3px; display:none; border:1px solid #10b981; box-shadow:0 10px 25px rgba(0,0,0,0.4); white-space:nowrap;';
                 document.body.appendChild(t);
             }
             t.innerText = msg;
             t.style.display = 'block';
-            setTimeout(() => { t.style.display = 'none'; }, 2200);
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
         }
-        async function downloadPhoto() {
+
+        function downloadPhoto() {
             const p = photos[cur];
             if (!p) return;
-            showToast("Đang tải ảnh gốc...");
-            const downloadUrl = `https://drive.google.com/uc?export=download&id=${p.id}`;
-            const a = document.createElement('a');
-            a.href = downloadUrl;
-            a.download = p.name || `photo_${p.id}.jpg`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            showToast(`Đang tải ảnh gốc: ${p.name}...`);
+            if (!isDemoMode) {
+                const downloadUrl = `https://drive.google.com/uc?export=download&id=${p.id}`;
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = p.name || `photo_${p.id}.jpg`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
         }
-        async function commentPhoto() {
+
+        function commentPhoto() {
             const p = photos[cur];
             if (!p) return;
-            const currentNote = p.note || '';
-            const userNote = prompt(`Nhập ghi chú cho ảnh [${p.name || 'Ảnh'}]:`, currentNote);
-            if (userNote === null) return; // Khách bấm Hủy thì thoát
-            
-            const trimmedNote = userNote.trim();
-            p.note = trimmedNote;
-            
-            showToast("Đang lưu ghi chú...");
+            const container = document.getElementById('commentBoxContainer');
+            const inputEl = document.getElementById('photoCommentInput');
+            const targetName = document.getElementById('commentTargetName');
+            if (container && inputEl) {
+                targetName.innerText = p.name || 'Ảnh';
+                inputEl.value = p.note || '';
+                container.style.display = 'block';
+                inputEl.focus();
+            }
+        }
+
+        async function saveCurrentComment() {
+            const p = photos[cur];
+            if (!p) return;
+            const inputEl = document.getElementById('photoCommentInput');
+            const noteVal = inputEl ? inputEl.value.trim() : '';
+
+            p.note = noteVal;
+            const container = document.getElementById('commentBoxContainer');
+            if (container) container.style.display = 'none';
+
             currentView === 'grid' ? syncGridUI() : showViewer();
-            try {
-                await fetch(PATHS.SAVE, { 
-                    method: 'POST', 
-                    headers: {'Content-Type': 'application/json'}, 
-                    body: JSON.stringify({ 
-                        id: p.id, 
-                        note: trimmedNote 
-                    }) 
-                });
-                showToast("Đã lưu ghi chú thành công!");
-            } catch(e) {
-                alert("Lỗi kết nối khi lưu ghi chú!");
+            showToast(noteVal ? "Đã lưu ghi chú chỉnh sửa!" : "Đã xóa ghi chú ảnh");
+
+            if (!isDemoMode) {
+                try {
+                    await fetch(PATHS.SAVE, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: p.id, note: noteVal })
+                    });
+                } catch (e) {}
             }
         }
 
+        function setupDriveCoverImage(photosArray, albumData) {
+            const coverScreen = document.getElementById('welcomeCoverScreen');
+            if (!coverScreen) return;
 
-function setupDriveCoverImage(photosArray, albumData) {
-    const coverScreen = document.getElementById('welcomeCoverScreen');
-    if (!coverScreen) return;
-    
-    // Ảnh bìa chính
-    let coverImgUrl = '';
-    const customCoverId = albumData.cover_image_id || albumData.coverImageId;
-    
-    if (customCoverId) {
-        coverImgUrl = `https://lh3.googleusercontent.com/d/${customCoverId}=w800`;
-    } else if (photosArray && photosArray.length > 0) {
-        coverImgUrl = `https://lh3.googleusercontent.com/d/${photosArray[0].id}=w800`;
-    }
-
-    // Chọn một ảnh khác trong album làm nền blur sâu phía sau cho đẹp và khác với ảnh bìa
-    let bgBlurImgUrl = coverImgUrl;
-    if (photosArray && photosArray.length > 0) {
-        const altIndex = photosArray.length > 2 ? Math.min(2, photosArray.length - 1) : (photosArray.length - 1);
-        const altPhoto = photosArray[altIndex] || photosArray[0];
-        if (altPhoto && altPhoto.id) {
-            bgBlurImgUrl = `https://lh3.googleusercontent.com/d/${altPhoto.id}=w400`;
-        }
-    }
-    
-    if (coverImgUrl) {
-        const mainImgEl = document.getElementById('coverMainImage');
-        const bgBlurEl = document.getElementById('coverBgBlur');
-        const titleEl = document.getElementById('coverAlbumTitle');
-        const studioEl = document.getElementById('coverStudioName');
-
-        if (mainImgEl) mainImgEl.src = coverImgUrl;
-        if (bgBlurEl) bgBlurEl.style.backgroundImage = `url('${bgBlurImgUrl}')`;
-        if (titleEl) titleEl.innerText = albumData.folderName || 'ALBUM VIP';
-        if (studioEl) {
-            studioEl.innerText = albumData.studio_name || "CHONANHNHANH.VN";
-        }
-        
-        coverScreen.style.display = 'flex';
-    } else {
-        coverScreen.style.display = 'none';
-    }
-}
-
-function dismissWelcomeCover() {
-    const coverScreen = document.getElementById('welcomeCoverScreen');
-    if(!coverScreen) return;
-    coverScreen.style.opacity = '0';
-    setTimeout(() => {
-        coverScreen.style.display = 'none';
-    }, 500);
-}
-
-async function init() {
-    const errorBox = document.getElementById('errorNotificationBox');
-    const errorText = document.getElementById('errorMessageText');
-    const loadOverlay = document.getElementById('loadOverlay');
-
-    try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const albumSlug = urlParams.get('album');
-        const studioSlug = urlParams.get('studio');
-
-        if (!albumSlug) {
-            throw new Error("Không tìm thấy đường dẫn định danh album trên trình duyệt.");
-        }
-
-        const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
-        if (!res.ok) {
-            throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${res.status}). Album có thể không tồn tại.`);
-        }
-
-        const rawData = await res.json();
-        
-        let data = {};
-        let foundCoverId = '';
-
-        if (Array.isArray(rawData)) {
-            const itemWithCover = rawData.find(item => item.cover_image_id || item.coverImageId);
-            if (itemWithCover) {
-                foundCoverId = itemWithCover.cover_image_id || itemWithCover.coverImageId;
+            let coverImgUrl = '';
+            const customCoverId = albumData.cover_image_id || albumData.coverImageId;
+            if (customCoverId) {
+                coverImgUrl = getLink(customCoverId, 's800');
+            } else if (photosArray && photosArray.length > 0) {
+                coverImgUrl = getLink(photosArray[0].id, 's800');
             }
-            data = rawData[0] || {};
-            data.photos = rawData;
-        } else {
-            data = rawData || {};
-            foundCoverId = data.cover_image_id || data.coverImageId || '';
+
+            let bgBlurImgUrl = coverImgUrl;
+            if (photosArray && photosArray.length > 1) {
+                bgBlurImgUrl = getLink(photosArray[1].id, 's400');
+            }
+
+            if (coverImgUrl) {
+                document.getElementById('coverMainImage').src = coverImgUrl;
+                document.getElementById('coverBgBlur').style.backgroundImage = `url('${bgBlurImgUrl}')`;
+                document.getElementById('coverAlbumTitle').innerText = albumData.folderName || 'VIP ALBUM';
+                document.getElementById('coverStudioName').innerText = albumData.studio_name || "CHONANHNHANH.VN";
+                coverScreen.style.opacity = '1';
+                coverScreen.style.display = 'flex';
+            }
         }
 
-        photos = data.photos || (Array.isArray(rawData) ? rawData : []);
-        
-        window.fid = data.folder_id || albumSlug; 
-        fid = window.fid;
-
-        if (photos.length === 0) {
-            throw new Error("Album này hiện tại chưa có bức ảnh nào hoặc đang trong quá trình đồng bộ.");
+        function reopenWelcomeCover() {
+            const coverScreen = document.getElementById('welcomeCoverScreen');
+            if (!coverScreen) return;
+            coverScreen.style.opacity = '1';
+            coverScreen.style.display = 'flex';
         }
 
-        const firstItem = photos[0] || {};
-        const nestedSettings = (!Array.isArray(rawData) && data.settings && typeof data.settings === 'object') ? data.settings : {};
-
-        const toBool = (val, fallback = false) => {
-            if (val === undefined || val === null) return fallback;
-            if (typeof val === 'boolean') return val;
-            if (typeof val === 'number') return val === 1;
-            return String(val).trim().toLowerCase() === 'true';
-        };
-
-        const rawDownload = nestedSettings.download ?? nestedSettings.allow_download ?? firstItem.allow_download ?? firstItem.download ?? data.allow_download ?? false;
-        const rawComment = nestedSettings.comment ?? nestedSettings.allow_comment ?? firstItem.allow_comment ?? firstItem.comment ?? data.allow_comment ?? false;
-        const rawLimit = nestedSettings.limitPhotos ?? nestedSettings.limit_photos ?? firstItem.limit_photos ?? firstItem.limitPhotos ?? data.limit_photos ?? 0;
-        const rawWatermark = nestedSettings.watermark_enabled ?? firstItem.watermark_enabled ?? data.watermark_enabled ?? true;
-        const rawLogo = nestedSettings.watermark_logo ?? firstItem.watermark_logo ?? data.watermark_logo ?? '';
-
-        albumSettings = {
-            ...albumSettings,
-            ...nestedSettings,
-            download: toBool(rawDownload, false),
-            comment: toBool(rawComment, false),
-            limitPhotos: parseInt(rawLimit, 10) || 0,
-            watermark_enabled: toBool(rawWatermark, true),
-            watermark_logo: rawLogo || ''
-        };
-
-        let folderName = firstItem.folderName || data.folderName || "VIP ALBUM";
-        let rawStudioName = studioSlug || firstItem.studio_slug || data.studio_slug || data.studioName || firstItem.studio_name || data.studio_name || "";
-        
-        if (rawStudioName && String(rawStudioName).toLowerCase() === 'studio' && studioSlug) {
-            rawStudioName = studioSlug;
+        function dismissWelcomeCover() {
+            const coverScreen = document.getElementById('welcomeCoverScreen');
+            if (!coverScreen) return;
+            coverScreen.style.opacity = '0';
+            setTimeout(() => {
+                coverScreen.style.display = 'none';
+            }, 450);
         }
 
-        const finalStudioName = rawStudioName ? String(rawStudioName).toUpperCase() : "CHONANHNHANH.VN";
-
-        document.title = folderName;
-        document.getElementById('albumTitle').innerText = folderName;
-
-        loadOverlay.style.display = 'none';
-
-        const local = localStorage.getItem('anh_da_chon_cua_khach_' + (window.fid || albumSlug));
-        if (local) selectedIds = JSON.parse(local);
-
-        setupDriveCoverImage(photos, {
-            folderName: folderName,
-            studio_name: finalStudioName,
-            cover_image_id: foundCoverId
+        // Keyboard shortcuts in Viewer mode
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+            if (currentView === 'viewer') {
+                if (e.key === 'ArrowRight') navigateViewer(1);
+                else if (e.key === 'ArrowLeft') navigateViewer(-1);
+                else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togSel(); }
+                else if (e.key === 'Escape') setView('grid');
+            }
         });
 
-        setTimeout(() => {
-            initGrid();
-        }, 50);
+        async function init() {
+            const errorBox = document.getElementById('errorNotificationBox');
+            const errorText = document.getElementById('errorMessageText');
+            const loadOverlay = document.getElementById('loadOverlay');
 
-        const clientLogo = albumSettings.watermark_logo || '';
-        watermarkHTML = (albumSettings.watermark_enabled && clientLogo)
-            ? `<div class="watermark-overlay"><img src="${clientLogo}" alt="Logo"></div>`
-            : '';
+            try {
+                if (!albumSlug) {
+                    // Chế độ Preview Demo khi chưa truyền tham số ?album=... trên URL
+                    isDemoMode = true;
+                    photos = DEMO_PHOTOS;
+                    fid = 'demo_wedding_album';
+                    selectedIds = ['demo_01', 'demo_03', 'demo_06'];
 
-        const btnDownloadEl = document.getElementById('btnDownload');
-        const btnCommentEl = document.getElementById('btnComment');
-        if (btnDownloadEl) btnDownloadEl.style.setProperty('display', albumSettings.download ? 'flex' : 'none', 'important');
-        if (btnCommentEl) btnCommentEl.style.setProperty('display', albumSettings.comment ? 'flex' : 'none', 'important');
+                    const folderName = "PRE-WEDDING | MINH ANH & HOÀNG NAM";
+                    document.title = folderName;
+                    document.getElementById('albumTitle').innerText = folderName;
+                    loadOverlay.style.display = 'none';
 
-    } catch(e) { 
-        console.error(e);
-        loadOverlay.style.display = 'none';
-        if (errorText) errorText.innerText = e.message || "Không tìm thấy album hoặc tên đường dẫn không tồn tại.";
-        if (errorBox) {
-            errorBox.style.setProperty('display', 'flex', 'important');
+                    watermarkHTML = `<div class="watermark-overlay"><div class="watermark-badge-demo">LAM PHUOC STUDIO</div></div>`;
+                    setupDriveCoverImage(photos, {
+                        folderName: folderName,
+                        studio_name: "LAM PHUOC STUDIO"
+                    });
+                    setTimeout(() => initGrid(), 50);
+                    return;
+                }
+
+                // Kết nối dữ liệu thật từ Webhook n8n / Google Drive
+                const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
+                if (!res.ok) {
+                    throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${res.status}). Album có thể không tồn tại.`);
+                }
+
+                const rawData = await res.json();
+                let data = {};
+                let foundCoverId = '';
+
+                if (Array.isArray(rawData)) {
+                    const itemWithCover = rawData.find(item => item.cover_image_id || item.coverImageId);
+                    if (itemWithCover) foundCoverId = itemWithCover.cover_image_id || itemWithCover.coverImageId;
+                    data = rawData[0] || {};
+                    data.photos = rawData;
+                } else {
+                    data = rawData || {};
+                    foundCoverId = data.cover_image_id || data.coverImageId || '';
+                }
+
+                photos = data.photos || (Array.isArray(rawData) ? rawData : []);
+                window.fid = data.folder_id || albumSlug;
+                fid = window.fid;
+
+                if (photos.length === 0) {
+                    throw new Error("Album này hiện tại chưa có bức ảnh nào hoặc đang trong quá trình đồng bộ.");
+                }
+
+                const firstItem = photos[0] || {};
+                const nestedSettings = (!Array.isArray(rawData) && data.settings && typeof data.settings === 'object') ? data.settings : {};
+
+                const toBool = (val, fallback = false) => {
+                    if (val === undefined || val === null) return fallback;
+                    if (typeof val === 'boolean') return val;
+                    if (typeof val === 'number') return val === 1;
+                    return String(val).trim().toLowerCase() === 'true';
+                };
+
+                albumSettings = {
+                    ...albumSettings,
+                    ...nestedSettings,
+                    download: toBool(nestedSettings.download ?? nestedSettings.allow_download ?? firstItem.allow_download ?? data.allow_download, false),
+                    comment: toBool(nestedSettings.comment ?? nestedSettings.allow_comment ?? firstItem.allow_comment ?? data.allow_comment, false),
+                    limitPhotos: parseInt(nestedSettings.limitPhotos ?? nestedSettings.limit_photos ?? firstItem.limit_photos ?? data.limit_photos ?? 0, 10) || 0,
+                    watermark_enabled: toBool(nestedSettings.watermark_enabled ?? firstItem.watermark_enabled ?? data.watermark_enabled, true),
+                    watermark_logo: nestedSettings.watermark_logo ?? firstItem.watermark_logo ?? data.watermark_logo ?? ''
+                };
+
+                let folderName = firstItem.folderName || data.folderName || "VIP ALBUM";
+                let rawStudioName = studioSlug || firstItem.studio_slug || data.studio_slug || data.studioName || firstItem.studio_name || data.studio_name || "";
+                if (rawStudioName && String(rawStudioName).toLowerCase() === 'studio' && studioSlug) {
+                    rawStudioName = studioSlug;
+                }
+                const finalStudioName = rawStudioName ? String(rawStudioName).toUpperCase() : "CHONANHNHANH.VN";
+
+                document.title = folderName;
+                document.getElementById('albumTitle').innerText = folderName;
+                loadOverlay.style.display = 'none';
+
+                const local = localStorage.getItem('anh_da_chon_cua_khach_' + (window.fid || albumSlug));
+                if (local) selectedIds = JSON.parse(local);
+
+                setupDriveCoverImage(photos, {
+                    folderName: folderName,
+                    studio_name: finalStudioName,
+                    cover_image_id: foundCoverId
+                });
+
+                setTimeout(() => initGrid(), 50);
+
+                const clientLogo = albumSettings.watermark_logo || '';
+                watermarkHTML = (albumSettings.watermark_enabled && clientLogo)
+                    ? `<div class="watermark-overlay"><img src="${clientLogo}" alt="Logo"></div>`
+                    : '';
+
+                const btnDownloadEl = document.getElementById('btnDownload');
+                const btnCommentEl = document.getElementById('btnComment');
+                if (btnDownloadEl) btnDownloadEl.style.setProperty('display', albumSettings.download ? 'flex' : 'none', 'important');
+                if (btnCommentEl) btnCommentEl.style.setProperty('display', albumSettings.comment ? 'flex' : 'none', 'important');
+
+            } catch (e) {
+                console.error(e);
+                loadOverlay.style.display = 'none';
+                if (errorText) errorText.innerText = e.message || "Không tìm thấy album hoặc tên đường dẫn không tồn tại.";
+                if (errorBox) errorBox.style.setProperty('display', 'flex', 'important');
+            }
         }
-    }
-}
-init();
+        init();
     </script>
-    <div class="modal fade" id="viewNoteModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="background: #ffffff; border: 1px solid #b08d57; border-radius: 16px; box-shadow: none;">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold" style="font-size: 0.9rem; color: #1c1917;">GHI CHÚ CỦA ẢNH</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body p-4 text-center">
-                    <img id="modalNoteImg" src="" style="width: 80px; height: 80px; object-fit: cover; border-radius: 12px; border: 1px solid #ebe5da; margin-bottom: 15px;">
-                    <div id="modalNoteContent" style="background: #faf8f5; padding: 15px; border-radius: 12px; color: #1c1917; font-size: 0.88rem; min-height: 60px; text-align: left; border-left: 3px solid #b08d57; word-break: break-word;">
-                        Đang tải...
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- MÀN HÌNH CHÀO MỪNG LẤY TỪ ẢNH DRIVE -->
-<div id="welcomeCoverScreen" style="position: fixed; inset: 0; z-index: 99999; background: #faf8f5; display: none; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease; overflow: hidden;">
-    <!-- Ảnh nền blur sâu phủ kín màn hình, che hoàn toàn lưới ảnh phía sau -->
-    <div id="coverBgBlur" style="position: absolute; inset: -60px; background-size: cover; background-position: center; filter: blur(55px) saturate(1.25) brightness(0.96); opacity: 0.92; transform: scale(1.2); z-index: 1;"></div>
-    <!-- Lớp phủ kem dịu để tăng độ tương phản chữ & tên studio rõ nét -->
-    <div style="position: absolute; inset: 0; background: rgba(250, 248, 245, 0.52); z-index: 1;"></div>
-    
-    <!-- Nội dung chính ở giữa -->
-    <div style="position: relative; z-index: 2; text-align: center; max-width: 600px; padding: 20px; display: flex; flex-direction: column; align-items: center;">
-        <img id="coverMainImage" src="" alt="Ảnh bìa album" style="max-height: 55vh; max-width: 85vw; border-radius: 32px; border: 4px solid #b08d57; object-fit: contain; margin-bottom: 24px; background: #ffffff; box-shadow: 0 12px 30px rgba(28, 25, 23, 0.16);">
-        <h2 id="coverAlbumTitle" style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 2rem; letter-spacing: 1px; color: #1c1917; text-transform: uppercase; margin-bottom: 22px; text-shadow: 0 1px 12px rgba(255,255,255,0.85);">Tên Album</h2>
-        <button onclick="dismissWelcomeCover()" style="background: #1c1917; color: #f5efe6; border: 1px solid #b08d57; padding: 12px 36px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s;">
-            Xem album
-        </button>
-        <div id="coverStudioName" style="margin-top: 18px; font-size: 0.78rem; color: #1c1917; background: rgba(255, 255, 255, 0.86); padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(176, 141, 87, 0.45); font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">STUDIO NAME</div>
-    </div>
-</div>
 </body>
 </html>
