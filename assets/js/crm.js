@@ -1,10 +1,10 @@
 const PATHS = {
-            GET_CONTRACTS: 'https://wsm.congtubaclieu.com.vn/webhook/get-contracts',
-            SAVE_CONTRACT: 'https://wsm.congtubaclieu.com.vn/webhook/save-contract',
-            SETTLE_CONTRACT: 'https://wsm.congtubaclieu.com.vn/webhook/settle-contract'
-        };
+    GET_CONTRACTS: 'https://wsm.congtubaclieu.com.vn/webhook/get-contracts',
+    SAVE_CONTRACT: 'https://wsm.congtubaclieu.com.vn/webhook/save-contract',
+    SETTLE_CONTRACT: 'https://wsm.congtubaclieu.com.vn/webhook/settle-contract'
+};
 
-        function getExpiryTimestamp() {
+function getExpiryTimestamp() {
     let raw = localStorage.getItem('admin_expiry');
     if (!raw) return 0;
     if (raw.includes('/')) {
@@ -15,6 +15,7 @@ const PATHS = {
     }
     return parseInt(raw) || 0;
 }
+
 function updateHeaderUI() {
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const status = localStorage.getItem('admin_status') || 'new';
@@ -27,49 +28,48 @@ function updateHeaderUI() {
     const loggedOutNav = document.getElementById('loggedOutNav');
     const mainWorkGrid = document.getElementById('mainWorkGrid');
     const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+    const headerBar = document.querySelector('.workspace-header-bar');
+
     if (isLoggedIn) {
-        if(navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-        if(loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-        if(loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
-        
-        document.getElementById('userNameDisplay').innerText = name;
+        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+
+        const nameEl = document.getElementById('userNameDisplay');
+        if (nameEl) nameEl.innerText = name;
+
         const av = localStorage.getItem('admin_avatar');
-        document.getElementById('avatarPlaceholder').innerHTML = av && av !== 'null' ? `<img src="${av}">` : `<i class="fas fa-user-circle" style="font-size:30px; color:var(--primary)"></i>`;
-        
+        const avatarEl = document.getElementById('avatarPlaceholder');
+        if (avatarEl) {
+            avatarEl.innerHTML = av && av !== 'null'
+                ? `<img src="${av}" alt="Avatar">`
+                : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+        }
+
         const statusEl = document.getElementById('userStatusDisplay');
         if (statusEl) {
             if (isVIP) {
-                statusEl.innerHTML = `<span class="status-tag tag-active">ACTIVE - Hạn: ${new Date(expiry).toLocaleDateString('vi-VN')}</span>`;
+                statusEl.className = 'status-tag-inline';
+                statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
                 if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
                 if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                document.querySelector('.supreme-title').style.setProperty('display', 'block', 'important');       
+                if (headerBar) headerBar.style.display = 'flex';
             } else {
-                statusEl.innerHTML = `<span class="status-tag ${status === 'new' ? 'tag-new' : 'tag-expired'}">${status === 'new' ? 'MỚI' : 'EXPIRED'}</span>`;
+                statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
                 if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
                 if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-                document.querySelector('.supreme-title').style.display = 'none';
+                if (headerBar) headerBar.style.display = 'none';
             }
         }
-    } else { 
-        if(navLinks) navLinks.style.setProperty('display', 'none', 'important');
-        if(loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-        if(loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-        if(mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-        if(vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-        const supremeTitle = document.querySelector('.supreme-title');
-        if(supremeTitle) supremeTitle.style.display = 'none';
+    } else {
+        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+        if (headerBar) headerBar.style.display = 'none';
     }
-}
-function getExpiryTimestamp() {
-    let raw = localStorage.getItem('admin_expiry');
-    if (!raw) return 0;
-    if (raw.includes('/')) {
-        let parts = raw.split(/[\s/:]+/);
-        if (parts.length >= 3) {
-            return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
-        }
-    }
-    return parseInt(raw) || 0;
 }
 
         function logoutAdmin() { 
@@ -1006,7 +1006,7 @@ function handleDayCellClick(year, month, day) {
 }
 function createModalDayCell(day, month, year, isOtherMonth = false, isToday = false) {
     const cell = document.createElement('div');
-    
+
     let lunarDay = 1, lunarMonth = 1, isLeap = false;
     try {
         let solar = Solar.fromYmd(year, month, day);
@@ -1017,13 +1017,12 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
     } catch (e) {}
 
     let isFirstLunarDay = (lunarDay === 1);
-    let bgStyle = isToday ? 'rgba(234, 179, 8, 0.22)' : 'rgba(255,255,255,0.02)';
-    let borderStyle = isToday ? '1px solid rgba(234, 179, 8, 0.4)' : '1px solid rgba(255,255,255,0.05)';
 
-    cell.style.cssText = `background: ${bgStyle}; border: ${borderStyle}; border-radius: 10px; height: 115px; padding: 6px; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; opacity: ${isOtherMonth ? '0.3' : '1'}; cursor: pointer; overflow: hidden; transition: background 0.2s;`;
-
-    cell.onmouseover = () => { if(!isToday) cell.style.background = 'rgba(0,235,176,0.05)'; };
-    cell.onmouseout = () => { if(!isToday) cell.style.background = bgStyle; };
+    // Dùng class CSS chuẩn để tự đổi màu theo Dark / Light Mode
+    cell.className = 'lunar-day-cell' + (isToday ? ' is-today' : '');
+    if (isOtherMonth) {
+        cell.style.opacity = '0.35';
+    }
 
     cell.onclick = (e) => {
         if (e.target.closest('.customer-event-badge')) return;
@@ -1052,18 +1051,17 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
 
         eventsHtml += `
             <div class="customer-event-badge" onclick='event.stopPropagation(); openEditModal(${JSON.stringify(c)})' 
-                 style="background: rgba(0, 235, 176, 0.25); border-left: 2.5px solid var(--primary); padding: 2px 6px; margin-bottom: 3px; border-radius: 4px; font-size: 0.68rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background 0.2s;"
-                 onmouseover="this.style.background='rgba(0, 235, 176, 0.5)'" onmouseout="this.style.background='rgba(0, 235, 176, 0.25)'"
+                 style="background: var(--primary-soft); border-left: 3px solid var(--primary); padding: 2px 6px; margin-bottom: 3px; border-radius: 5px; font-size: 0.68rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: 0.2s;"
                  title="${c.customer_name} - ${timePart} (${c.service_package || ''})">
-                <span class="text-warning fw-bold">${timePart}</span> <span class="text-white fw-bold">${displayName}</span>
+                <span class="text-amber fw-bold">${timePart}</span> <span class="fw-bold" style="color: var(--text-main);">${displayName}</span>
             </div>
         `;
     });
 
     cell.innerHTML = `
         <div class="d-flex justify-content-between align-items-center w-100 mb-1">
-            <span style="font-size: 0.95rem; font-weight: 900; color: #fff;">${day}</span>
-            <span style="font-size: 0.78rem; color: ${isFirstLunarDay ? '#f0c300' : 'var(--primary)'}; font-weight: 800;">${lunarText}</span>
+            <span style="font-size: 0.92rem; font-weight: 800; color: var(--text-main);">${day}</span>
+            <span style="font-size: 0.75rem; color: ${isFirstLunarDay ? 'var(--accent-amber)' : 'var(--primary)'}; font-weight: 800;">${lunarText}</span>
         </div>
         <div class="flex-grow-1 overflow-y-auto" style="max-height: 75px;">
             ${eventsHtml}
