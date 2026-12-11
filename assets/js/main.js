@@ -174,11 +174,16 @@ function togglePrPreviewMode(showPr) {
     const landingPrSection = document.getElementById('landingPrSection');
     const studioWorkspaceSection = document.getElementById('studioWorkspaceSection');
     if (!landingPrSection || !studioWorkspaceSection) return;
+
     if (showPr) {
+        document.documentElement.classList.remove('is-logged-in');
         landingPrSection.style.display = 'block';
         studioWorkspaceSection.style.display = 'none';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
+        if (localStorage.getItem('admin_is_logged_in') === 'true') {
+            document.documentElement.classList.add('is-logged-in');
+        }
         updateUI();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
