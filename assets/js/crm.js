@@ -1051,9 +1051,9 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
 
         eventsHtml += `
             <div class="customer-event-badge" onclick='event.stopPropagation(); openEditModal(${JSON.stringify(c)})' 
-                 style="background: var(--primary-soft); border-left: 3px solid var(--primary); padding: 2px 6px; margin-bottom: 3px; border-radius: 5px; font-size: 0.68rem; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: 0.2s;"
                  title="${c.customer_name} - ${timePart} (${c.service_package || ''})">
-                <span class="text-amber fw-bold">${timePart}</span> <span class="fw-bold" style="color: var(--text-main);">${displayName}</span>
+                <span class="ev-time">${timePart}</span>
+                <span class="ev-name">${displayName}</span>
             </div>
         `;
     });
