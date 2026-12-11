@@ -1593,3 +1593,197 @@ body {
     box-shadow: 0 6px 20px rgba(16, 185, 129, 0.48);
     color: #ffffff !important;
 }
+/* ==========================================================================
+   TRANG QUẢN LÝ LỊCH TRÌNH & HỢP ĐỒNG (CRM) - MODERN THEME
+   ========================================================================== */
+
+.crm-stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    transition: var(--transition);
+}
+
+.crm-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-primary);
+}
+
+.crm-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.crm-stat-icon.rev { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+.crm-stat-icon.dep { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+.crm-stat-icon.rem { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+
+.crm-stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 4px 0 0;
+    line-height: 1.2;
+}
+
+.crm-panel-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+}
+
+.crm-toolbar-input,
+.crm-toolbar-select {
+    height: 36px;
+    background: var(--bg-input) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 10px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600;
+}
+
+.crm-toolbar-input:focus,
+.crm-toolbar-select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+/* Bảng dữ liệu thích ứng Dark & Light Mode */
+.crm-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text-main);
+    font-size: 0.82rem;
+}
+
+.crm-table thead th {
+    background: var(--bg-surface-elevated);
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.crm-table thead th:first-child { border-top-left-radius: 12px; border-left: 1px solid var(--border-color); }
+.crm-table thead th:last-child { border-top-right-radius: 12px; border-right: 1px solid var(--border-color); }
+
+.crm-table tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+    color: var(--text-main);
+}
+
+.crm-table tbody tr:hover td {
+    background: var(--bg-surface-elevated);
+}
+
+.crm-table .text-white {
+    color: var(--text-main) !important;
+}
+
+.text-bright-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.btn-settle {
+    background: var(--primary);
+    color: #04130d;
+    border: none;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-settle:hover {
+    background: var(--primary-hover);
+    color: #ffffff;
+}
+
+/* Modal Form Controls */
+.modern-modal .form-control,
+.modern-modal .form-select {
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 11px;
+    font-size: 0.85rem;
+    padding: 10px 12px;
+}
+
+.modern-modal .form-control:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+/* Lịch Vạn Niên Header & Ô Ngày */
+.lunar-cal-toolbar {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.btn-today-quick {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-today-quick:hover {
+    background: var(--primary);
+    color: #04130d;
+}
+
+.lunar-day-cell {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    height: 112px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    cursor: pointer;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.lunar-day-cell:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.lunar-day-cell.is-today {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid var(--accent-amber);
+}
