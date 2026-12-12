@@ -802,7 +802,8 @@
                     body: JSON.stringify({
                         message: msg,
                         sessionId: sessionId,
-                        adminEmail: localStorage.getItem('admin_email') || ''
+                        adminEmail: localStorage.getItem('admin_email') || '',
+                        userName: localStorage.getItem('admin_name') || ''
                     })
                 });
                 const data = await res.json();
