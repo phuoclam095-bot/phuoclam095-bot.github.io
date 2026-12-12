@@ -2501,3 +2501,160 @@ body, button, input, select, textarea {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     font-variant-numeric: tabular-nums !important;
 }
+
+/* ==========================================================================
+   TRANG SAO CHÉP SIÊU TỐC (COPY LOCAL) - MODERN THEME
+   ========================================================================== */
+
+.copy-workspace-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+@media (max-width: 991.98px) {
+    .copy-workspace-grid {
+        display: none !important;
+    }
+}
+
+.copy-main-card,
+.copy-log-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+}
+
+.copy-dir-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.copy-dir-card {
+    background: var(--bg-input);
+    border: 1.5px dashed var(--border-color);
+    border-radius: 14px;
+    padding: 16px 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.copy-dir-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    transform: translateY(-2px);
+}
+
+.copy-dir-card.success {
+    border-style: solid;
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.copy-dir-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.copy-dir-card.success .copy-dir-icon {
+    background: var(--primary);
+    color: #04130d;
+    border-color: var(--primary);
+}
+
+.copy-ext-input {
+    width: 78px;
+    height: 32px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--primary);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    outline: none;
+    transition: var(--transition);
+}
+
+.copy-ext-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.copy-textarea {
+    width: 100%;
+    min-height: 240px;
+    flex: 1;
+    padding: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    outline: none;
+    resize: vertical;
+    transition: var(--transition);
+}
+
+.copy-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.copy-log-console {
+    flex: 1;
+    min-height: 340px;
+    max-height: 460px;
+    overflow-y: auto;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.log-info {
+    color: #0284c7;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+[data-theme="dark"] .log-info {
+    color: #38bdf8;
+}
+
+.log-success {
+    color: var(--primary);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 500;
+}
+
+.log-error {
+    color: var(--danger);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+}
