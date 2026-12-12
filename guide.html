@@ -15,9 +15,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=23.0">
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=24.0">
 
-    <script src="./assets/js/core.js?v=23.0"></script>
+    <script src="./assets/js/core.js?v=24.0"></script>
 
     <style>
         html { scroll-behavior: smooth; }
@@ -161,7 +161,7 @@
         .guide-article-stack {
             display: flex;
             flex-direction: column;
-            gap: 26px;
+            gap: 28px;
             min-width: 0;
         }
 
@@ -250,7 +250,7 @@
         }
 
         /* ==========================================================================
-           MÀN HÌNH MACBOOK PRO / MACOS WINDOW MOCKUP
+           MÀN HÌNH MACBOOK PRO / MACOS WINDOW MOCKUP VỚI ẢNH THẬT
            ========================================================================== */
         .macbook-stage {
             background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.06) 55%, rgba(15, 23, 42, 0.04) 100%);
@@ -370,6 +370,13 @@
             padding: 2px 8px;
             border-radius: 5px;
             white-space: nowrap;
+        }
+        .mock-real-photo {
+            width: 100%;
+            height: 82px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
         }
         .mock-switch-row {
             display: flex;
@@ -517,7 +524,7 @@
         <div class="workspace-header-bar">
             <div>
                 <h1 class="supreme-title supreme-title-clean">Hướng Dẫn Sử Dụng Các Tính Năng Studio</h1>
-                <p class="mb-0 mt-1 small text-muted-custom">Minh họa trực quan trên màn hình macOS cho từng phân hệ độc lập: Lọc Ảnh AI, Tạo Album Drive, Quản Lý, Lịch CRM và Sao Chép RAW.</p>
+                <p class="mb-0 mt-1 small text-muted-custom">Minh họa trực quan trên màn hình macOS cho từng phân hệ: Lọc Ảnh AI độc lập, Tạo Album Drive, Quản Lý & Tải ZIP, Sao Chép RAW và Lịch CRM.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="lienhe" class="btn-vip-ghost text-decoration-none" style="height: 34px; font-size: 0.76rem;">
@@ -545,8 +552,8 @@
             <a href="#mod-manage" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-layer-group"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);">3. Quản Lý Album</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;">Đổi bìa & Copy mã ảnh</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--text-main);">3. Quản Lý & Tải ZIP</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;">Đổi bìa, Tải ZIP & Copy</div>
                 </div>
             </a>
             <a href="#mod-copy" class="module-nav-card">
@@ -582,7 +589,7 @@
                     </a>
                     <a href="#mod-manage" class="toc-link-item">
                         <span class="toc-badge-num">02</span>
-                        <span>Quản Lý & Copy danh sách</span>
+                        <span>Quản Lý, Tải ZIP & Copy</span>
                     </a>
                     <a href="#mod-copy" class="toc-link-item">
                         <span class="toc-badge-num">03</span>
@@ -618,7 +625,7 @@
                         <li><strong class="num-tag">1.4</strong><span>Bấm <strong>Chia vào Giu_lai / Loai_bo</strong> trên ổ cứng hoặc <strong>Xuất gói XMP</strong> để đưa sao & nhãn màu vào Lightroom.</span></li>
                     </ul>
 
-                    <!-- Màn hình MacBook: Giao diện CullPro thực tế -->
+                    <!-- Màn hình MacBook: Giao diện CullPro với ảnh cưới thực tế -->
                     <div class="macbook-stage">
                         <div class="mac-window">
                             <div class="mac-titlebar">
@@ -630,7 +637,7 @@
                                 <div class="row g-3">
                                     <!-- Cột trái Inspector thực tế -->
                                     <div class="col-md-4">
-                                        <div class="mock-card p-3">
+                                        <div class="mock-card p-3 h-100">
                                             <div class="d-flex justify-content-between align-items-center mb-2">
                                                 <span class="fw-bold" style="font-size: 0.72rem;">Chế độ chụp (Preset)</span>
                                                 <span class="mock-pointer-badge">Tùy chỉnh</span>
@@ -646,14 +653,14 @@
                                                 <span>Độ nhạy gom trùng</span><strong class="text-emerald">20</strong>
                                             </div>
                                             <div class="progress mb-2" style="height: 4px;"><div class="progress-bar" style="width: 40%; background: var(--primary);"></div></div>
-                                            <div class="small fw-semibold pt-1 border-top border-subtle" style="font-size: 0.68rem;">
-                                                <div><i class="fas fa-check-square text-emerald me-1"></i> Loại ảnh cháy sáng / thiếu sáng</div>
+                                            <div class="small fw-semibold pt-2 border-top border-subtle" style="font-size: 0.68rem;">
+                                                <div class="mb-1"><i class="fas fa-check-square text-emerald me-1"></i> Loại ảnh cháy sáng / thiếu sáng</div>
                                                 <div><i class="fas fa-check-square text-emerald me-1"></i> Loại ảnh nhắm mắt</div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <!-- Cột phải Lưới ảnh thực tế -->
+                                    <!-- Cột phải Lưới ảnh thật -->
                                     <div class="col-md-8">
                                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
                                             <div class="d-flex gap-1 flex-wrap" style="font-size: 0.68rem;">
@@ -667,9 +674,9 @@
                                         <div class="row g-2">
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2 mock-focus-ring">
-                                                    <div class="rounded-2 mb-1 d-flex align-items-center justify-content-center position-relative" style="height: 64px; background: rgba(16, 185, 129, 0.14);">
-                                                        <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.55rem;">GIỮ LẠI</span>
-                                                        <i class="fas fa-user-check text-emerald"></i>
+                                                    <div class="position-relative mb-1">
+                                                        <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">GIỮ LẠI</span>
+                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75" alt="Ảnh giữ lại" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4012.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 94.2 • 5★</div>
@@ -677,9 +684,9 @@
                                             </div>
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2" style="opacity: 0.65;">
-                                                    <div class="rounded-2 mb-1 d-flex align-items-center justify-content-center position-relative" style="height: 64px; background: rgba(245, 158, 11, 0.14);">
-                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.55rem;">TRÙNG</span>
-                                                        <i class="fas fa-clone text-amber"></i>
+                                                    <div class="position-relative mb-1">
+                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">TRÙNG</span>
+                                                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=75" alt="Ảnh trùng" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4013.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 87.5</div>
@@ -687,9 +694,9 @@
                                             </div>
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2" style="opacity: 0.65;">
-                                                    <div class="rounded-2 mb-1 d-flex align-items-center justify-content-center position-relative" style="height: 64px; background: rgba(239, 68, 68, 0.14);">
-                                                        <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size: 0.55rem;">NHẮM MẮT</span>
-                                                        <i class="fas fa-eye-slash text-danger"></i>
+                                                    <div class="position-relative mb-1">
+                                                        <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">NHẮM MẮT</span>
+                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=400&q=75" alt="Ảnh nhắm mắt" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4014.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">1 nhắm mắt</div>
@@ -697,9 +704,9 @@
                                             </div>
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2 mock-focus-ring">
-                                                    <div class="rounded-2 mb-1 d-flex align-items-center justify-content-center position-relative" style="height: 64px; background: rgba(16, 185, 129, 0.14);">
-                                                        <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.55rem;">GIỮ LẠI</span>
-                                                        <i class="fas fa-star text-amber"></i>
+                                                    <div class="position-relative mb-1">
+                                                        <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">GIỮ LẠI</span>
+                                                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=75" alt="Ảnh đẹp nhất" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4015.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 96.8 • Best</div>
@@ -807,23 +814,96 @@
                     </div>
                 </section>
 
-                <!-- ==================== PHÂN HỆ 3: QUẢN LÝ ALBUM ==================== -->
+                <!-- ==================== PHÂN HỆ 3: QUẢN LÝ ALBUM & TẢI ZIP ==================== -->
                 <section id="mod-manage" class="guide-step-section">
                     <div class="step-badge-row">
                         <span class="step-pill">Quy trình Drive • Bước 02</span>
                         <span class="small text-muted-custom fw-semibold">Tab Quản Lý</span>
                     </div>
-                    <h2 class="step-title">Theo dõi tiến độ chọn ảnh, đổi ảnh bìa & Copy danh sách mã ảnh</h2>
+                    <h2 class="step-title">Đổi ảnh bìa, Tải ZIP ảnh khách chọn từ Drive & Copy danh sách mã ảnh</h2>
                     <p class="step-lead">
-                        Tại tab <strong>Quản Lý</strong>, mỗi album hiển thị rõ số ảnh khách <strong>Đã Chọn</strong>, <strong>Tổng Ảnh</strong> và số <strong>Ghi Chú</strong> chỉnh sửa. Bạn có thể bấm nút <strong>Đổi Bìa</strong> để chọn ảnh đại diện trực tiếp từ Drive và bấm <strong>Copy</strong> để lấy danh sách tên file khách chọn.
+                        Tại tab <strong>Quản Lý</strong>, mỗi album hiển thị rõ số ảnh khách <strong>Đã Chọn</strong>, <strong>Tổng</strong> ảnh và số <strong>Ghi Chú</strong> chỉnh sửa. Bạn có thể tải trực tiếp toàn bộ ảnh khách đã chọn từ Google Drive về máy dưới dạng tệp nén <strong>ZIP</strong> hoặc copy danh sách tên file để nhặt RAW.
                     </p>
 
                     <ul class="step-checklist">
-                        <li><strong class="num-tag">3.1</strong><span>Bấm nút <strong>Đổi Bìa</strong> ở góc phải tên album để chọn trực tiếp 1 tấm đẹp nhất làm ảnh bìa.</span></li>
-                        <li><strong class="num-tag">3.2</strong><span>Nhấn nút xanh <strong>Tải ZIP / Copy</strong> để sao chép toàn bộ mã số ảnh khách hàng đã chốt.</span></li>
-                        <li><strong class="num-tag">3.3</strong><span>Nhấn <strong>Link</strong> để sao chép nhanh đường dẫn album gửi lại cho khách hàng bất cứ lúc nào.</span></li>
-                        <li><strong class="num-tag">3.4</strong><span>Nhấn <strong>Sửa</strong> nếu muốn bật/tắt lại quyền tải ảnh, bình luận hoặc đổi giới hạn số ảnh sau khi đã tạo.</span></li>
+                        <li><strong class="num-tag">3.1</strong><span><strong>Tải ZIP:</strong> Bấm nút xanh <strong>Tải ZIP</strong> để hệ thống tự động gom và tải trọn bộ các ảnh khách đã chọn từ Google Drive về máy tính.</span></li>
+                        <li><strong class="num-tag">3.2</strong><span><strong>Copy:</strong> Bấm nút <strong>Copy</strong> để sao chép nhanh danh sách tên file khách chọn dùng cho bước nhặt file RAW gốc.</span></li>
+                        <li><strong class="num-tag">3.3</strong><span><strong>Đổi Bìa:</strong> Bấm nút <strong>Đổi Bìa</strong> ở góc phải tên album để chọn 1 tấm đẹp nhất trong Drive làm ảnh đại diện.</span></li>
+                        <li><strong class="num-tag">3.4</strong><span><strong>Link & Sửa:</strong> Bấm <strong>Link</strong> để sao chép đường dẫn gửi khách, hoặc <strong>Sửa</strong> để thay đổi quyền tải/giới hạn số ảnh.</span></li>
                     </ul>
+
+                    <!-- Màn hình MacBook: Thẻ Quản Lý Album thực tế với ảnh thật -->
+                    <div class="macbook-stage">
+                        <div class="mac-window">
+                            <div class="mac-titlebar">
+                                <div class="mac-dots"><span></span><span></span><span></span></div>
+                                <div class="mac-url-pill"><i class="fas fa-lock text-emerald"></i><span>chonanhnhanh.vn/managa</span></div>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">Quản Lý Album</span>
+                            </div>
+                            <div class="mac-body">
+                                <div class="row g-3 justify-content-center">
+                                    <div class="col-md-6">
+                                        <div class="mock-card p-3">
+                                            <div class="position-relative mb-2 rounded-3 overflow-hidden" style="height: 135px;">
+                                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Ảnh bìa album" style="width: 100%; height: 100%; object-fit: cover;">
+                                                <span class="badge bg-dark bg-opacity-75 position-absolute top-0 start-0 m-2" style="font-size: 0.62rem;">100%</span>
+                                            </div>
+                                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                                <span class="fw-bold small" style="color: var(--text-main);">HoangKhuong-BaoTran</span>
+                                                <span class="mock-pointer-badge"><i class="fas fa-image"></i> Đổi Bìa</span>
+                                            </div>
+                                            <div class="row g-2 text-center mb-3">
+                                                <div class="col-4">
+                                                    <div class="p-2 rounded-2" style="background: rgba(16, 185, 129, 0.12);">
+                                                        <div class="fw-bold text-emerald small">80</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem;">ĐÃ CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="p-2 rounded-2" style="background: rgba(59, 130, 246, 0.12);">
+                                                        <div class="fw-bold text-primary small">320</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem;">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="p-2 rounded-2" style="background: rgba(245, 158, 11, 0.12);">
+                                                        <div class="fw-bold text-amber small">12</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem;">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="btn-primary-gradient px-3 py-1 flex-grow-1 text-center fw-bold" style="font-size: 0.7rem; pointer-events: none;">
+                                                    <i class="fas fa-file-archive me-1"></i> Tải ZIP (80 ảnh từ Drive)
+                                                </span>
+                                                <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
+                                                    <i class="fas fa-link"></i> Link
+                                                </span>
+                                                <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
+                                                    <i class="fas fa-pen"></i> Sửa
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 d-flex flex-column justify-content-center">
+                                        <div class="mock-card mock-focus-ring mb-2">
+                                            <div class="fw-bold small text-emerald mb-1"><i class="fas fa-file-archive me-1"></i> Tải ZIP trực tiếp từ Google Drive</div>
+                                            <p class="small text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.55;">
+                                                Khi bấm <strong>Tải ZIP</strong>, hệ thống tự động lọc đúng 80 ảnh khách đã chọn trong thư mục Drive của bạn và đóng gói thành 1 tệp <code>.zip</code> tải thẳng về thư mục <strong>Downloads</strong> trên MacBook.
+                                            </p>
+                                        </div>
+                                        <div class="mock-card">
+                                            <div class="fw-bold small mb-1" style="color: var(--text-main);"><i class="far fa-copy text-emerald me-1"></i> Copy danh sách để nhặt file RAW</div>
+                                            <p class="small text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.55;">
+                                                Nếu bạn lưu file RAW gốc trên ổ cứng ngoài và chỉ tải JPEG lên Drive, hãy bấm <strong>Copy</strong> lấy danh sách mã số rồi dán sang tab <strong>Sao Chép</strong> ở bước dưới.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="macbook-chin"></div>
+                    </div>
                 </section>
 
                 <!-- ==================== PHÂN HỆ 4: SAO CHÉP SIÊU TỐC ==================== -->
@@ -834,7 +914,7 @@
                     </div>
                     <h2 class="step-title">Tự động nhặt đúng các file RAW gốc từ ổ cứng sang thư mục trả khách</h2>
                     <p class="step-lead">
-                        Sau khi sao chép danh sách tên file khách chọn ở tab <strong>Quản Lý</strong>, bạn mở tab <strong>Sao Chép</strong> trên Chrome/Edge của macOS để hệ thống tự động tìm và chép đúng các file RAW gốc sang thư mục mới.
+                        Sau khi sao chép danh sách tên file khách chọn ở tab <strong>Quản Lý</strong>, bạn mở tab <strong>Sao Chép</strong> trên Chrome/Edge của macOS, chọn thư mục nguồn chứa file RAW và thư mục đích — hệ thống tự động đổi đuôi và chép sang ổ cứng trong vài giây.
                     </p>
 
                     <ul class="step-checklist">
