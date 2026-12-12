@@ -2658,3 +2658,586 @@ body, button, input, select, textarea {
     border-bottom: 1px solid var(--border-color);
     font-weight: 600;
 }
+
+/* ==========================================================================
+   TRANG LỌC ẢNH TỰ ĐỘNG (CULLPRO) - MODERN THEME (DARK & LIGHT MODE)
+   ========================================================================== */
+
+.cull-workspace {
+    --ac: #10b981;
+    --ok: #10b981;
+    --no: #ef4444;
+    --wa: #f59e0b;
+    --bl: #0284c7;
+    --ng: #64748b;
+}
+
+.cull-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow-card);
+}
+
+.cull-logo-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--border-primary);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.cull-header-bar h1 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-main);
+}
+
+.cull-header-bar small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.cull-workspace .pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+    align-items: center;
+}
+
+.cull-workspace .pill {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.cull-workspace .lay {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+}
+
+@media (max-width: 991.98px) {
+    .cull-workspace .lay {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cull-workspace aside {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.cull-workspace aside h3 {
+    margin: 6px 0 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.cull-workspace .bx {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.cull-workspace .bx label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--text-main);
+}
+
+.cull-workspace .bx label b {
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.cull-workspace .bx p,
+.cull-workspace .note {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    line-height: 1.45;
+}
+
+.cull-workspace input[type=range] {
+    width: 100%;
+    accent-color: var(--primary);
+    margin: 8px 0 0;
+    cursor: pointer;
+}
+
+.cull-workspace .sw {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    margin: 4px 0;
+}
+
+.cull-workspace select,
+.cull-workspace .bar2 input[type=search] {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    outline: none;
+    transition: var(--transition);
+}
+
+.cull-workspace select {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.cull-workspace select:focus,
+.cull-workspace .bar2 input[type=search]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.cull-workspace button {
+    font-family: inherit;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-elevated);
+    color: var(--text-main);
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.78rem;
+    transition: var(--transition);
+}
+
+.cull-workspace button:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.cull-workspace button.p,
+.cull-workspace #aQ,
+.cull-workspace #xC {
+    background: var(--primary) !important;
+    color: #04130d !important;
+    border-color: var(--primary) !important;
+    font-weight: 800;
+}
+
+.cull-workspace button.p:hover:not(:disabled),
+.cull-workspace #aQ:hover:not(:disabled),
+.cull-workspace #xC:hover:not(:disabled) {
+    background: var(--primary-hover) !important;
+    color: #ffffff !important;
+}
+
+.cull-workspace button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cull-workspace .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.cull-workspace main {
+    min-width: 0;
+}
+
+/* Khu vực kéo thả ảnh */
+.cull-workspace #drop {
+    background: var(--bg-surface);
+    border: 2px dashed var(--border-primary);
+    border-radius: 18px;
+    text-align: center;
+    padding: 64px 20px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+}
+
+.cull-workspace #drop.on {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.cull-workspace #drop big {
+    font-size: 2.6rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.cull-workspace #drop b {
+    font-size: 1.05rem;
+    color: var(--text-main);
+}
+
+.cull-workspace #drop p {
+    margin: 6px auto 18px;
+    max-width: 560px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+/* Thanh tiến trình phân tích */
+.cull-workspace #prog {
+    display: none;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--text-main);
+}
+
+.cull-workspace .bar {
+    height: 7px;
+    background: var(--bg-input);
+    margin-top: 10px;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.cull-workspace .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.2s ease;
+}
+
+/* Tabs thống kê */
+.cull-workspace .tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 8px;
+}
+
+.cull-workspace .tb {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 11px 13px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.cull-workspace .tb span {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cull-workspace .tb b {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.cull-workspace .tb.a {
+    background: var(--primary-soft) !important;
+    border: 1.5px solid var(--primary) !important;
+}
+
+.cull-workspace .tb.a span,
+.cull-workspace .tb.a b {
+    color: var(--primary) !important;
+}
+
+.cull-workspace .bar2 {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.cull-workspace .bar2 input[type=search] {
+    flex: 1;
+}
+
+/* Lưới ảnh & Thẻ ảnh */
+.cull-workspace .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.cull-workspace .grid::after {
+    content: "";
+    flex: 999 1 0;
+}
+
+.cull-workspace .grid .t {
+    min-width: 140px;
+}
+
+.cull-workspace .t {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    content-visibility: auto;
+    contain-intrinsic-size: 170px 220px;
+}
+
+.cull-workspace .t.sel {
+    outline: 2.5px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.cull-workspace .im {
+    position: relative;
+    background: var(--bg-input);
+}
+
+.cull-workspace .im img {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+}
+
+.cull-workspace .t:not(.keep):not(.err) img {
+    opacity: 0.45;
+}
+
+.cull-workspace .b {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.cull-workspace .ck {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 3px;
+    display: flex;
+    cursor: pointer;
+}
+
+.cull-workspace .s {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #facc15;
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 7px;
+}
+
+.cull-workspace .m {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-main);
+    font-variant-numeric: tabular-nums;
+}
+
+.cull-workspace .m span + span {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.cull-workspace .n {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 9px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.cull-workspace .n em {
+    font-style: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cull-workspace .n button {
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    border-radius: 6px;
+}
+
+.cull-workspace .g {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.cull-workspace .g h4 {
+    margin: 0 0 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* Lightbox & So sánh ảnh toàn màn hình */
+#lb {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 20, 0.95);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1090;
+    color: #ffffff;
+    padding: 14px;
+}
+
+#lb img {
+    max-width: 96vw;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#lb p {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 0.82rem;
+}
+
+#lb kbd {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-size: 0.74rem;
+}
+
+#cmp {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-body);
+    display: none;
+    flex-direction: column;
+    z-index: 1090;
+    padding: 12px;
+}
+
+.ch {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 4px 10px;
+    color: var(--text-main);
+}
+
+.ch b {
+    margin-right: auto;
+    font-size: 0.9rem;
+}
+
+#cg {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.cp {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cv {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+}
+
+.cv img {
+    display: block;
+    margin: auto;
+}
+
+.fit .cv img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.cf {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 10px;
+    font-size: 0.76rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border-color);
+}
+
+.cf span {
+    flex: 1;
+    min-width: 120px;
+    color: var(--text-muted);
+}
