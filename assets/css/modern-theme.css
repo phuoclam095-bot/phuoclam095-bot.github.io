@@ -2357,3 +2357,48 @@ body {
         margin-bottom: 0;
     }
 }
+
+/* ==========================================================================
+   FIX Z-INDEX MODAL HỢP ĐỒNG TRÊN LỊCH VẠN NIÊN + MÀU SẮC LỊCH ÂM & MOBILE BAR
+   ========================================================================== */
+
+/* Đảm bảo Modal Thêm & Sửa hợp đồng luôn nổi trên Modal Lịch Vạn Niên */
+#addContractModal,
+#editContractModal {
+    z-index: 1085 !important;
+}
+
+/* Màu sắc riêng biệt cho Lịch Âm (tách biệt hẳn với số Dương lịch) */
+.lunar-num.lunar-regular {
+    color: #0284c7 !important;
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+[data-theme="dark"] .lunar-num.lunar-regular {
+    color: #38bdf8 !important;
+}
+
+.lunar-num.lunar-first {
+    color: #d97706 !important;
+    background: rgba(245, 158, 11, 0.16);
+    padding: 0 5px;
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-weight: 800;
+}
+
+[data-theme="dark"] .lunar-num.lunar-first {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.2);
+}
+
+/* Thanh chuyển đổi Âm/Dương nằm gọn 1 hàng trên điện thoại */
+@media (max-width: 991.98px) {
+    .lunar-convert-strip {
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px solid var(--border-color);
+        overflow-x: auto;
+    }
+}
