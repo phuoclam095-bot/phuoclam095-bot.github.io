@@ -3816,3 +3816,35 @@ body, button, input, select, textarea {
     margin-top: 6px;
     padding-top: 10px;
 }
+#directCoverGrid {
+    display: block !important;
+    column-count: 4;
+    column-gap: 12px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+#directCoverGrid .cover-picker-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+    #directCoverGrid {
+        column-count: 3;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #directCoverGrid {
+        column-count: 2;
+        column-gap: 8px;
+    }
+    #directCoverGrid .cover-picker-item {
+        margin-bottom: 8px;
+    }
+}
