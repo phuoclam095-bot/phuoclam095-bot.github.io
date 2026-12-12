@@ -252,7 +252,8 @@ async function sendChat() {
             body: JSON.stringify({
                 sessionId: sid,
                 message: msg,
-                adminEmail: localStorage.getItem('admin_email') || 'Guest'
+                adminEmail: localStorage.getItem('admin_email') || 'Guest',
+                userName: localStorage.getItem('admin_name') || ''
             })
         });
         const data = await response.json();
