@@ -15,9 +15,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=27.0">
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=26.0">
 
-    <script src="./assets/js/core.js?v=27.0"></script>
+    <script src="./assets/js/core.js?v=26.0"></script>
 
     <style>
         html, body {
@@ -25,78 +25,57 @@
             overflow-x: hidden;
         }
 
-        /* Flat Design Overrides */
-        .flat-shell {
+        .feedback-workspace {
             max-width: 1240px;
             margin: 0 auto;
         }
 
-        .flat-header-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 16px 20px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 18px;
-        }
-
-        .flat-grid-2col {
+        .feedback-grid-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-            gap: 18px;
+            grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+            gap: 22px;
             align-items: start;
         }
         @media (max-width: 991.98px) {
-            .flat-grid-2col {
+            .feedback-grid-layout {
                 grid-template-columns: minmax(0, 1fr);
-                gap: 14px;
+                gap: 16px;
             }
         }
 
-        .flat-card {
+        .feedback-panel {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 24px;
-            box-shadow: none !important;
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: var(--shadow-card);
         }
         @media (max-width: 575.98px) {
-            .flat-card {
-                padding: 16px;
+            .feedback-panel {
+                padding: 18px 16px;
+                border-radius: 14px;
             }
         }
 
-        .flat-section-tag {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-        }
-
-        /* Bộ chọn chủ đề phẳng */
-        .flat-topic-grid {
+        /* Nhóm chọn loại góp ý */
+        .topic-pill-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
+            gap: 10px;
             margin-bottom: 18px;
         }
         @media (max-width: 575.98px) {
-            .flat-topic-grid {
+            .topic-pill-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
         }
 
-        .flat-topic-btn {
+        .topic-choice-btn {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 10px 12px;
-            border-radius: 6px;
+            padding: 11px 14px;
+            border-radius: 11px;
             background: var(--bg-input);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
@@ -104,40 +83,40 @@
             font-weight: 600;
             text-align: left;
             cursor: pointer;
-            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            transition: var(--transition);
         }
-        .flat-topic-btn:hover {
-            border-color: var(--text-muted);
+        .topic-choice-btn:hover {
+            border-color: var(--border-primary);
             color: var(--text-main);
         }
-        .flat-topic-btn.active {
+        .topic-choice-btn.active {
             background: var(--primary-soft);
             border-color: var(--primary);
             color: var(--primary);
             font-weight: 700;
         }
-        .flat-topic-icon {
-            width: 24px;
-            height: 24px;
-            border-radius: 4px;
+        .topic-choice-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             flex-shrink: 0;
         }
-        .flat-topic-btn.active .flat-topic-icon {
+        .topic-choice-btn.active .topic-choice-icon {
             background: var(--primary);
             border-color: var(--primary);
             color: #04130d;
         }
 
-        /* Inputs phẳng sắc nét */
-        .flat-label {
+        /* Form Inputs đồng bộ Dark/Light */
+        .fb-label {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -145,123 +124,76 @@
             margin-bottom: 6px;
         }
 
-        .flat-input {
+        .fb-control {
             width: 100%;
             background: var(--bg-input);
             border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 9px 12px;
-            font-size: 0.84rem;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
             font-weight: 500;
             color: var(--text-main);
+            transition: var(--transition);
             outline: none;
-            box-shadow: none !important;
-            transition: border-color 0.15s ease;
         }
-        .flat-input::placeholder {
+        .fb-control::placeholder {
             color: var(--text-muted);
-            opacity: 0.7;
+            opacity: 0.75;
         }
-        .flat-input:focus {
+        .fb-control:focus {
             border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
         }
-        .flat-input[readonly] {
-            opacity: 0.78;
+        .fb-control[readonly] {
+            opacity: 0.82;
             border-style: dashed;
             cursor: default;
         }
 
-        .flat-btn-submit {
-            width: 100%;
-            height: 40px;
-            border-radius: 6px;
-            background: var(--primary);
-            border: 1px solid var(--primary);
-            color: #04130d;
-            font-size: 0.84rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            box-shadow: none !important;
-            transition: filter 0.15s ease;
-        }
-        .flat-btn-submit:hover:not(:disabled) {
-            filter: brightness(1.06);
-        }
-        .flat-btn-submit:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        .flat-btn-outline {
-            height: 32px;
-            padding: 0 12px;
-            border-radius: 6px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            font-size: 0.76rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: border-color 0.15s ease;
-        }
-        .flat-btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* Khung thông báo thành công phẳng */
-        .flat-success-panel {
+        /* Trạng thái gửi thành công */
+        .fb-success-box {
             display: none;
             text-align: center;
             padding: 36px 20px;
-            border-radius: 6px;
+            border-radius: 14px;
             background: var(--primary-soft);
-            border: 1px solid var(--primary);
+            border: 1px solid var(--border-primary);
         }
-        .flat-success-mark {
-            width: 44px;
-            height: 44px;
-            border-radius: 6px;
+        .fb-success-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
             background: var(--primary);
             color: #04130d;
-            font-size: 1.15rem;
+            font-size: 1.4rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
-        /* Cột thông tin bên phải */
-        .flat-info-item {
+        /* Cột bên phải: Cam kết & Kênh hỗ trợ */
+        .info-step-card {
             display: flex;
             align-items: flex-start;
             gap: 12px;
-            padding: 12px;
-            border-radius: 6px;
+            padding: 13px 14px;
+            border-radius: 12px;
             background: var(--bg-input);
             border: 1px solid var(--border-color);
             margin-bottom: 10px;
         }
-        .flat-info-item:last-child {
+        .info-step-card:last-child {
             margin-bottom: 0;
         }
-        .flat-info-num {
-            width: 26px;
-            height: 26px;
-            border-radius: 5px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
+        .info-step-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            border: 1px solid var(--border-primary);
             color: var(--primary);
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -365,43 +297,44 @@
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-4 py-4 flat-shell" style="flex: 1;">
+    <main class="container-fluid px-3 px-xl-4 py-4 feedback-workspace" style="flex: 1;">
 
-        <div class="flat-header-bar">
+        <div class="workspace-header-bar">
             <div>
-                <h1 class="h5 fw-bold mb-1" style="color: var(--text-main);">Góp Ý & Báo Lỗi Hệ Thống</h1>
-                <p class="mb-0 small text-muted-custom">Gửi đề xuất tính năng mới hoặc báo cáo sự cố vận hành trực tiếp cho đội ngũ phát triển CHONANHNHANH.VN.</p>
+                <h1 class="supreme-title supreme-title-clean">Góp Ý & Báo Lỗi Hệ Thống</h1>
+                <p class="mb-0 mt-1 small text-muted-custom">Mọi đề xuất tính năng mới hoặc báo cáo lỗi vận hành của Studio đều được đội ngũ kỹ thuật tiếp nhận và nâng cấp trực tiếp.</p>
             </div>
-            <a href="lienhe" class="flat-btn-outline">
-                <i class="fas fa-headset text-emerald"></i>
-                <span>Hỗ trợ trực tiếp</span>
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                <a href="lienhe" class="btn-vip-ghost text-decoration-none" style="height: 34px; font-size: 0.76rem;">
+                    <i class="fas fa-headset"></i> Cần hỗ trợ gấp?
+                </a>
+            </div>
         </div>
 
-        <div class="flat-grid-2col">
-            <!-- CỘT TRÁI: FORM PHẲNG -->
-            <div class="flat-card">
+        <div class="feedback-grid-layout">
+            <!-- CỘT TRÁI: BIỂU MẪU GỬI GÓP Ý -->
+            <div class="feedback-panel">
                 <div id="formContainer">
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="flat-section-tag">1. Phân loại nội dung</span>
-                        <span class="small text-muted-custom">Tự động định tuyến</span>
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h2 class="h6 fw-bold mb-0" style="color: var(--text-main);">1. Chọn chủ đề phản hồi</h2>
+                        <span class="small text-muted-custom">Phân luồng tự động</span>
                     </div>
 
-                    <div class="flat-topic-grid" id="topicSelector">
-                        <button type="button" class="flat-topic-btn active" data-topic="Đề xuất tính năng mới" onclick="selectTopic(this)">
-                            <span class="flat-topic-icon"><i class="fas fa-lightbulb"></i></span>
+                    <div class="topic-pill-grid" id="topicSelector">
+                        <button type="button" class="topic-choice-btn active" data-topic="Đề xuất tính năng mới" onclick="selectTopic(this)">
+                            <span class="topic-choice-icon"><i class="fas fa-lightbulb"></i></span>
                             <span>Đề xuất tính năng mới</span>
                         </button>
-                        <button type="button" class="flat-topic-btn" data-topic="Báo lỗi kỹ thuật" onclick="selectTopic(this)">
-                            <span class="flat-topic-icon"><i class="fas fa-bug"></i></span>
+                        <button type="button" class="topic-choice-btn" data-topic="Báo lỗi kỹ thuật" onclick="selectTopic(this)">
+                            <span class="topic-choice-icon"><i class="fas fa-bug"></i></span>
                             <span>Báo lỗi kỹ thuật</span>
                         </button>
-                        <button type="button" class="flat-topic-btn" data-topic="Góp ý giao diện & Tốc độ" onclick="selectTopic(this)">
-                            <span class="flat-topic-icon"><i class="fas fa-sliders-h"></i></span>
+                        <button type="button" class="topic-choice-btn" data-topic="Góp ý trải nghiệm & Giao diện" onclick="selectTopic(this)">
+                            <span class="topic-choice-icon"><i class="fas fa-sliders-h"></i></span>
                             <span>Góp ý giao diện & Tốc độ</span>
                         </button>
-                        <button type="button" class="flat-topic-btn" data-topic="Tùy biến riêng cho Studio" onclick="selectTopic(this)">
-                            <span class="flat-topic-icon"><i class="fas fa-crown"></i></span>
+                        <button type="button" class="topic-choice-btn" data-topic="Yêu cầu tùy biến riêng cho Studio" onclick="selectTopic(this)">
+                            <span class="topic-choice-icon"><i class="fas fa-crown"></i></span>
                             <span>Tùy biến riêng cho Studio</span>
                         </button>
                     </div>
@@ -409,85 +342,81 @@
                     <form id="feedbackForm" onsubmit="handleSendFeedback(event)">
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label class="flat-label" for="senderName">Tên người gửi / Studio</label>
-                                <input type="text" id="senderName" class="flat-input" placeholder="Nhập tên hiển thị..." required>
+                                <label class="fb-label" for="senderName">Tên người gửi / Studio</label>
+                                <input type="text" id="senderName" class="fb-control" placeholder="Nhập tên hiển thị..." required>
                             </div>
                             <div class="col-md-6">
-                                <label class="flat-label" for="senderEmail">Email nhận phản hồi</label>
-                                <input type="email" id="senderEmail" class="flat-input" placeholder="Nhập email của bạn..." required>
+                                <label class="fb-label" for="senderEmail">Email nhận phản hồi</label>
+                                <input type="email" id="senderEmail" class="fb-control" placeholder="Nhập email của bạn..." required>
                             </div>
                         </div>
 
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="flat-label mb-0" for="content">Nội dung chi tiết <span class="text-danger">*</span></label>
+                                <label class="fb-label mb-0" for="content">Nội dung chi tiết <span class="text-danger">*</span></label>
                                 <span id="charCount" class="text-muted-custom" style="font-size: 0.7rem; font-variant-numeric: tabular-nums;">0 ký tự</span>
                             </div>
-                            <textarea id="content" class="flat-input" rows="6" placeholder="Mô tả chi tiết tính năng bạn mong muốn hoặc các bước tái hiện lỗi..." oninput="updateCharCount()" required></textarea>
+                            <textarea id="content" class="fb-control" rows="6" placeholder="Mô tả chi tiết tính năng bạn mong muốn hoặc các bước tái hiện lỗi (tên trình duyệt, thiết bị đang dùng) để đội ngũ kỹ thuật xử lý nhanh nhất..." oninput="updateCharCount()" required></textarea>
                         </div>
 
-                        <button type="submit" id="btnSubmit" class="flat-btn-submit">
+                        <button type="submit" id="btnSubmit" class="btn-primary-gradient w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2" style="height: 44px;">
                             <i class="fas fa-paper-plane"></i>
-                            <span>Gửi Góp Ý Ngay</span>
+                            <span>Gửi Góp Ý Đến Đội Ngũ Kỹ Thuật</span>
                         </button>
                     </form>
                 </div>
 
                 <!-- Thông báo gửi thành công -->
-                <div id="successMessage" class="flat-success-panel">
-                    <div class="flat-success-mark"><i class="fas fa-check"></i></div>
-                    <h2 class="h6 fw-bold mb-2" style="color: var(--text-main);">Đã Tiếp Nhận Phản Hồi</h2>
-                    <p class="small text-muted-custom mb-3 mx-auto" style="max-width: 440px; line-height: 1.6;">
-                        Cảm ơn bạn đã đóng góp ý kiến giúp <strong>CHONANHNHANH.VN</strong> hoàn thiện hơn. Đội ngũ kỹ thuật sẽ kiểm tra và phản hồi qua email hoặc Zalo trong thời gian sớm nhất.
+                <div id="successMessage" class="fb-success-box">
+                    <div class="fb-success-icon"><i class="fas fa-check"></i></div>
+                    <h3 class="h5 fw-bold mb-2" style="color: var(--text-main);">Đã Tiếp Nhận Phản Hồi!</h3>
+                    <p class="small text-muted-custom mb-4 mx-auto" style="max-width: 440px; line-height: 1.6;">
+                        Cảm ơn bạn đã dành thời gian đóng góp ý kiến giúp <strong>CHONANHNHANH.VN</strong> hoàn thiện hơn. Đội ngũ kỹ thuật sẽ xem xét và phản hồi qua email hoặc Zalo trong thời gian sớm nhất.
                     </p>
-                    <button type="button" class="flat-btn-outline" onclick="resetFeedbackForm()">
-                        <i class="fas fa-plus"></i>
-                        <span>Gửi góp ý khác</span>
+                    <button type="button" class="btn-vip-ghost" onclick="resetFeedbackForm()">
+                        <i class="fas fa-plus"></i> Gửi thêm góp ý khác
                     </button>
                 </div>
             </div>
 
-            <!-- CỘT PHẢI: THÔNG TIN PHẲNG -->
-            <aside class="flat-card">
-                <div class="mb-3">
-                    <span class="flat-section-tag">Quy trình tiếp nhận</span>
-                </div>
+            <!-- CỘT PHẢI: THÔNG TIN QUY TRÌNH XỬ LÝ -->
+            <aside class="feedback-panel">
+                <h2 class="h6 fw-bold mb-3" style="color: var(--text-main);">Quy Trình Tiếp Nhận & Nâng Cấp</h2>
 
-                <div class="flat-info-item">
-                    <span class="flat-info-num"><i class="fas fa-bolt"></i></span>
+                <div class="info-step-card">
+                    <span class="info-step-badge"><i class="fas fa-bolt"></i></span>
                     <div>
-                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Xử lý lỗi trong ngày</div>
+                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Xử lý lỗi khẩn cấp trong ngày</div>
                         <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;">
-                            Các lỗi ảnh hưởng trực tiếp đến quá trình tạo album, tải ZIP hoặc gia hạn VIP luôn được ưu tiên xử lý ngay.
+                            Các lỗi ảnh hưởng đến quá trình tạo album, tải ảnh hoặc kích hoạt gói VIP đều được ưu tiên kiểm tra và vá lỗi ngay lập tức.
                         </p>
                     </div>
                 </div>
 
-                <div class="flat-info-item">
-                    <span class="flat-info-num"><i class="fas fa-code-branch"></i></span>
+                <div class="info-step-card">
+                    <span class="info-step-badge"><i class="fas fa-code-branch"></i></span>
                     <div>
-                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Nâng cấp theo thực tế Studio</div>
+                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Cập nhật tính năng từ thực tế Studio</div>
                         <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;">
-                            Các công cụ như Lọc Ảnh CullPro, Lịch Vạn Niên Âm–Dương và Đổi Ảnh Bìa Drive đều được phát triển từ góp ý của chủ Studio.
+                            Nhiều công cụ như Lọc Ảnh CullPro, Lịch Vạn Niên Âm–Dương và Đổi Ảnh Bìa Drive đều được phát triển trực tiếp từ đề xuất của các chủ Studio.
                         </p>
                     </div>
                 </div>
 
-                <div class="flat-info-item">
-                    <span class="flat-info-num"><i class="fas fa-gift"></i></span>
+                <div class="info-step-card">
+                    <span class="info-step-badge"><i class="fas fa-gift"></i></span>
                     <div>
-                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Quà tặng tri ân đóng góp</div>
+                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Quà tặng tri ân đóng góp giá trị</div>
                         <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;">
-                            Báo cáo lỗi quan trọng hoặc ý tưởng tính năng được đưa vào bản cập nhật chính thức sẽ được tặng thêm thời hạn gói VIP.
+                            Các báo cáo lỗi quan trọng hoặc ý tưởng tính năng được đưa vào bản cập nhật chính thức sẽ được tặng thêm thời hạn sử dụng gói VIP.
                         </p>
                     </div>
                 </div>
 
                 <div class="mt-3 pt-3 border-top border-subtle d-flex align-items-center justify-content-between flex-wrap gap-2">
-                    <span class="small text-muted-custom">Liên hệ nhanh qua Zalo:</span>
-                    <a href="https://zalo.me/0879029170" target="_blank" rel="noopener" class="flat-btn-outline">
-                        <i class="fas fa-comment-dots text-emerald"></i>
-                        <span>0879 029 170</span>
+                    <span class="small text-muted-custom">Hỗ trợ trực tiếp qua Zalo:</span>
+                    <a href="https://zalo.me/0879029170" target="_blank" rel="noopener" class="btn-vip-ghost text-decoration-none" style="height: 30px; font-size: 0.74rem;">
+                        <i class="fas fa-comment-dots text-emerald"></i> 0879 029 170
                     </a>
                 </div>
             </aside>
@@ -513,7 +442,7 @@
         let selectedTopic = 'Đề xuất tính năng mới';
 
         function selectTopic(btn) {
-            document.querySelectorAll('.flat-topic-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.topic-choice-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             selectedTopic = btn.getAttribute('data-topic') || 'Góp ý chung';
         }
@@ -620,7 +549,7 @@
             } catch (error) {
                 alert("Không thể gửi phản hồi lúc này. Vui lòng thử lại hoặc nhắn trực tiếp qua Zalo 0879 029 170.");
             } finally {
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Gửi Góp Ý Ngay</span>';
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Gửi Góp Ý Đến Đội Ngũ Kỹ Thuật</span>';
                 btn.disabled = false;
             }
         }
