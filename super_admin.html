@@ -2,146 +2,563 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Quản Trị Tổng - ChonAnhNhanh.vn</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Super Admin Control Center - ChonAnhNhanh.vn</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root { --primary: #00ebb0; --bg-dark: #070e17; --card-bg: rgba(255, 255, 255, 0.03); --border-color: rgba(255, 255, 255, 0.08); }
-        body { background: var(--bg-dark); color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .sidebar { width: 260px; height: 100vh; position: fixed; background: rgba(0,0,0,0.65); border-right: 1px solid var(--border-color); padding: 25px 20px; z-index: 100; }
-        .main-content { margin-left: 260px; padding: 35px; }
-        .card-stat { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 22px; backdrop-filter: blur(10px); }
-        .table-custom { background: transparent; color: #fff; vertical-align: middle; }
-        .table-custom th { background: rgba(0, 235, 176, 0.1); color: var(--primary); border: none; padding: 14px; font-weight: 600; }
-        .table-custom td { background: rgba(255,255,255,0.015); border-color: var(--border-color); color: #ccc; padding: 14px; }
-        .badge-vip { background: rgba(0, 235, 176, 0.15); color: var(--primary); border: 1px solid var(--primary); }
-        .nav-link { color: #8a9ba8; border-radius: 10px; padding: 12px 18px; transition: all 0.2s; margin-bottom: 5px; }
-        .nav-link:hover, .nav-link.active { background: var(--primary); color: #000; font-weight: 700; }
-        .tab-pane { display: none; }
-        .tab-pane.active { display: block; }
-        /* --- CSS RESPONSIVE CHO ĐIỆN THOẠI & TABLET --- */
-    @media (max-width: 991.98px) {
-        .sidebar {
-            width: 100% !important;
-            height: auto !important;
-            position: relative !important;
-            border-right: none !important;
-            border-bottom: 1px solid var(--border-color);
-            padding: 15px !important;
-        }
-        .main-content {
-            margin-left: 0 !important;
-            padding: 15px !important;
-        }
-        /* Biến thanh thống kê thành dạng lưới 2 cột trên di động cho gọn */
-        .row.g-4 > div {
-            flex: 0 0 50%;
-            max-width: 50%;
-        }
-    }
 
-    @media (max-width: 576px) {
-        /* Màn hình điện thoại nhỏ: Thu hẹp stat cards về 1 cột hoặc giữ 2 cột siêu gọn */
-        .row.g-4 > div {
-            flex: 0 0 100%;
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --primary-soft: rgba(16, 185, 129, 0.12);
+            --primary-border: rgba(16, 185, 129, 0.35);
+            --bg-canvas: #090d16;
+            --bg-sidebar: #0d1320;
+            --bg-surface: #111827;
+            --bg-elevated: #182234;
+            --bg-input: #0b111e;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.15);
+            --text-main: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .num-tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ==================== SIDEBAR ==================== */
+        .admin-sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 6px 18px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .brand-shield {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .sidebar-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+        }
+
+        .sidebar-nav-btn.active {
+            background: var(--primary-soft);
+            border-color: var(--primary-border);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .sidebar-nav-btn i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .nav-count-pill {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sidebar-nav-btn.active .nav-count-pill {
+            background: var(--primary);
+            color: #04130d;
+        }
+
+        /* ==================== MAIN WORKSPACE ==================== */
+        .admin-main {
+            margin-left: 260px;
+            padding: 26px 30px;
+            min-height: 100vh;
+        }
+
+        .topbar-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .live-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        /* KPI Stat Cards */
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .kpi-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* Data Panel & Flat Table */
+        .data-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .data-panel-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--bg-elevated);
+        }
+
+        .search-flat-input {
+            width: 280px;
             max-width: 100%;
-        }
-        .main-content h3 {
-            font-size: 1.3rem;
-        }
-        /* Thu nhỏ chữ trong bảng trên mobile để không bị tràn */
-        .table-custom th, .table-custom td {
-            padding: 10px 8px !important;
+            height: 34px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            padding: 0 12px;
+            color: var(--text-main);
             font-size: 0.8rem;
+            outline: none;
         }
-    }
+
+        .search-flat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .table-admin {
+            width: 100%;
+            margin-bottom: 0;
+            color: var(--text-secondary);
+            border-collapse: collapse;
+        }
+
+        .table-admin thead th {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .table-admin tbody td {
+            padding: 13px 16px;
+            font-size: 0.82rem;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .table-admin tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-admin tbody tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Status Pills */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        .pill-success {
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .pill-danger {
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .pill-warning {
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .pill-info {
+            background: rgba(59, 130, 246, 0.14);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Buttons */
+        .btn-flat-primary {
+            background: var(--primary);
+            color: #04130d;
+            border: none;
+            border-radius: 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-flat-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-flat-ghost {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: 7px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+        }
+
+        .btn-flat-ghost:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* ==================== RESPONSIVE MOBILE & TABLET ==================== */
+        @media (max-width: 991.98px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 14px 16px;
+            }
+
+            .brand-box {
+                padding-bottom: 12px;
+                margin-bottom: 12px;
+            }
+
+            .sidebar-nav-list {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                gap: 6px;
+            }
+
+            .sidebar-nav-list::-webkit-scrollbar {
+                display: none;
+            }
+
+            .sidebar-nav-btn {
+                width: auto;
+                white-space: nowrap;
+                padding: 8px 12px;
+                font-size: 0.78rem;
+            }
+
+            .sidebar-footer-actions {
+                display: flex;
+                gap: 8px;
+                margin-top: 12px;
+                padding-top: 10px;
+                border-top: 1px solid var(--border-subtle);
+            }
+
+            .admin-main {
+                margin-left: 0;
+                padding: 16px;
+            }
+
+            .search-flat-input {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
 
     <!-- SIDEBAR NAVIGATION -->
-    <div class="sidebar d-flex flex-column justify-content-between">
+    <aside class="admin-sidebar">
         <div>
-            <div class="d-flex align-items-center mb-4 pb-3 border-bottom border-secondary">
-                <i class="fas fa-shield-alt text-primary fa-2x me-3"></i>
+            <div class="brand-box">
+                <div class="brand-shield"><i class="fas fa-shield-alt"></i></div>
                 <div>
-                    <h5 class="text-white fw-bold mb-0">SUPER ADMIN</h5>
-                    <small class="text-secondary">chonanhnhanh.vn</small>
+                    <div class="fw-bold text-white" style="font-size: 0.95rem; letter-spacing: 0.02em;">SUPER ADMIN</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">chonanhnhanh.vn</div>
                 </div>
             </div>
-            <ul class="nav flex-column gap-1" id="adminTabs" role="tablist">
-                <li class="nav-item"><a href="#studios" class="nav-link active" data-bs-toggle="tab" onclick="switchTab('studios')"><i class="fas fa-users me-2"></i> Quản lý Studio</a></li>
-                <li class="nav-item"><a href="#contracts" class="nav-link" data-bs-toggle="tab" onclick="switchTab('contracts')"><i class="fas fa-file-contract me-2"></i> Lịch & Hợp đồng CRM</a></li>
-                <li class="nav-item"><a href="#transactions" class="nav-link" data-bs-toggle="tab" onclick="switchTab('transactions')"><i class="fas fa-wallet me-2"></i> Giao dịch & Nạp tiền</a></li>
-                <li class="nav-item"><a href="#blogs" class="nav-link" data-bs-toggle="tab" onclick="switchTab('blogs')"><i class="fas fa-newspaper me-2"></i> Duyệt Bài Viết Blog</a></li>
-                <li class="nav-item"><a href="#feedbacks" class="nav-link" data-bs-toggle="tab" onclick="switchTab('feedbacks')"><i class="fas fa-headset me-2"></i> Góp ý & Báo lỗi</a></li>
+
+            <ul class="sidebar-nav-list" id="adminTabs">
+                <li>
+                    <button type="button" class="sidebar-nav-btn active" data-tab="studios" onclick="switchTab('studios', this)">
+                        <span><i class="fas fa-users me-2"></i>Quản lý Studio</span>
+                        <span class="nav-count-pill" id="badgeCountStudios">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="sidebar-nav-btn" data-tab="contracts" onclick="switchTab('contracts', this)">
+                        <span><i class="fas fa-file-contract me-2"></i>Lịch & Hợp đồng</span>
+                        <span class="nav-count-pill" id="badgeCountContracts">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="sidebar-nav-btn" data-tab="transactions" onclick="switchTab('transactions', this)">
+                        <span><i class="fas fa-wallet me-2"></i>Giao dịch VIP</span>
+                        <span class="nav-count-pill" id="badgeCountTx">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="sidebar-nav-btn" data-tab="blogs" onclick="switchTab('blogs', this)">
+                        <span><i class="fas fa-newspaper me-2"></i>Duyệt bài Blog</span>
+                        <span class="nav-count-pill" id="badgeCountBlogs">0</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="sidebar-nav-btn" data-tab="feedbacks" onclick="switchTab('feedbacks', this)">
+                        <span><i class="fas fa-headset me-2"></i>Góp ý & Báo lỗi</span>
+                        <span class="nav-count-pill" id="badgeCountFeedbacks">0</span>
+                    </button>
+                </li>
             </ul>
         </div>
-        <div>
-            <button onclick="loadAllData()" class="btn btn-outline-primary w-100 rounded-pill btn-sm mb-2"><i class="fas fa-sync-alt me-2"></i> Đồng bộ dữ liệu</button>
-            <button onclick="alert('Đã đăng xuất phiên quản trị tổng!')" class="btn btn-outline-danger w-100 rounded-pill btn-sm"><i class="fas fa-sign-out-alt me-2"></i> Đăng xuất</button>
+
+        <div class="sidebar-footer-actions">
+            <button type="button" id="btnSyncAll" onclick="loadAllData()" class="btn-flat-primary w-100 mb-lg-2 d-flex align-items-center justify-content-center gap-2">
+                <i class="fas fa-sync-alt"></i>
+                <span>Đồng bộ dữ liệu</span>
+            </button>
+            <button type="button" onclick="logoutSuperAdmin()" class="btn-flat-ghost w-100 text-danger d-flex align-items-center justify-content-center gap-2">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Đăng xuất</span>
+            </button>
         </div>
-    </div>
+    </aside>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <div class="main-content">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 id="currentTitle" class="fw-bold">Trung Tâm Quản Lý Studio & Hệ Thống</h3>
-            <span class="badge bg-secondary px-3 py-2 text-white"><i class="fas fa-circle text-success me-1"></i> Trạng thái: Hoạt động trực tuyến</span>
+    <main class="admin-main">
+        <div class="topbar-strip">
+            <div>
+                <h1 id="currentTitle" class="h4 fw-bold mb-1 text-white">Quản Lý Studio & Cấu Hình Album</h1>
+                <div class="small" style="color: var(--text-muted);" id="lastSyncLabel">Hệ thống quản trị tập trung CHONANHNHANH.VN</div>
+            </div>
+            <div class="live-status-badge">
+                <span class="pulse-dot"></span>
+                <span>Máy chủ trực tuyến</span>
+            </div>
         </div>
-
 
         <!-- QUICK STATS OVERVIEW -->
         <div class="row g-3 mb-4">
-            <div class="col-6 col-md-3">
-                <div class="card-stat p-3">
-                    <span class="text-secondary small">Tổng số Studio</span>
-                    <h4 class="fw-bold text-primary mt-2 mb-0" id="statStudios">--</h4>
+            <div class="col-6 col-xl-3">
+                <div class="kpi-card">
+                    <div>
+                        <div class="small fw-semibold" style="color: var(--text-muted);">Tổng số Studio</div>
+                        <div class="h4 fw-bold mt-1 mb-0 num-tabular" style="color: var(--primary);" id="statStudios">--</div>
+                    </div>
+                    <div class="kpi-icon-box" style="background: rgba(16, 185, 129, 0.14); color: #34d399;">
+                        <i class="fas fa-camera-retro"></i>
+                    </div>
                 </div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="card-stat p-3">
-                    <span class="text-secondary small">Tổng Album</span>
-                    <h4 class="fw-bold text-info mt-2 mb-0" id="statAlbums">--</h4>
+            <div class="col-6 col-xl-3">
+                <div class="kpi-card">
+                    <div>
+                        <div class="small fw-semibold" style="color: var(--text-muted);">Tổng Album Tạo</div>
+                        <div class="h4 fw-bold mt-1 mb-0 num-tabular text-info" id="statAlbums">--</div>
+                    </div>
+                    <div class="kpi-icon-box" style="background: rgba(59, 130, 246, 0.14); color: #60a5fa;">
+                        <i class="fas fa-images"></i>
+                    </div>
                 </div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="card-stat p-3">
-                    <span class="text-secondary small">Doanh Thu VIP</span>
-                    <h4 class="fw-bold text-warning mt-2 mb-0" id="statRevenue">--</h4>
+            <div class="col-6 col-xl-3">
+                <div class="kpi-card">
+                    <div>
+                        <div class="small fw-semibold" style="color: var(--text-muted);">Doanh Thu VIP</div>
+                        <div class="h4 fw-bold mt-1 mb-0 num-tabular text-warning" id="statRevenue">--</div>
+                    </div>
+                    <div class="kpi-icon-box" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24;">
+                        <i class="fas fa-coins"></i>
+                    </div>
                 </div>
             </div>
-            <div class="col-6 col-md-3">
-                <div class="card-stat p-3">
-                    <span class="text-secondary small">Blog Chờ Duyệt</span>
-                    <h4 class="fw-bold text-danger mt-2 mb-0" id="statPendingBlogs">--</h4>
+            <div class="col-6 col-xl-3">
+                <div class="kpi-card">
+                    <div>
+                        <div class="small fw-semibold" style="color: var(--text-muted);">Blog Chờ Duyệt</div>
+                        <div class="h4 fw-bold mt-1 mb-0 num-tabular text-danger" id="statPendingBlogs">--</div>
+                    </div>
+                    <div class="kpi-icon-box" style="background: rgba(239, 68, 68, 0.14); color: #f87171;">
+                        <i class="fas fa-clock"></i>
+                    </div>
                 </div>
             </div>
         </div>
 
         <!-- TAB 1: QUẢN LÝ STUDIO & ALBUM -->
         <div id="tab-studios" class="tab-pane active">
-            <div class="card card-stat p-0 overflow-hidden">
-                <div class="p-3 border-bottom border-secondary d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-server me-2"></i>Danh Sách Studio & Cấu Hình Hạn Sử Dụng</h5>
-                    <input type="text" id="searchStudio" class="form-control form-control-sm bg-dark text-white border-secondary w-25" placeholder="Tìm theo tên/email studio..." onkeyup="filterStudios()">
+            <div class="data-panel">
+                <div class="data-panel-header">
+                    <div class="fw-bold small text-uppercase" style="color: var(--primary); letter-spacing: 0.04em;">
+                        <i class="fas fa-server me-2"></i>Danh Sách Studio & Hạn Sử Dụng
+                    </div>
+                    <input type="text" id="searchStudio" class="search-flat-input" placeholder="Tìm tên, email, SĐT hoặc slug..." onkeyup="filterTableRows('searchStudio', 'studioTableBody')">
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-custom mb-0 align-middle">
+                    <table class="table-admin">
                         <thead>
                             <tr>
-                                <th class="text-center" style="width: 60px;">STT</th>
-                                <th>Studio & Thông tin</th>
+                                <th class="text-center" style="width: 56px;">STT</th>
+                                <th>Studio & Email</th>
                                 <th>Điện thoại & Slug</th>
-                                <th>Album & Tình trạng</th>
-                                <th>Hạn sử dụng</th>
+                                <th>Album & Dung lượng ảnh</th>
+                                <th>Thời hạn còn lại</th>
                                 <th>Trạng thái</th>
-                                <th class="text-end">Hành động quản lý</th>
+                                <th class="text-end">Thao tác</th>
                             </tr>
                         </thead>
                         <tbody id="studioTableBody">
-                            <tr><td colspan="7" class="text-center py-4 text-secondary">Đang tải dữ liệu bảng User & Albums...</td></tr>
+                            <tr><td colspan="7" class="text-center py-4" style="color: var(--text-muted);">Đang tải dữ liệu Studio...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -150,24 +567,26 @@
 
         <!-- TAB 2: LỊCH TRÌNH & HỢP ĐỒNG CRM -->
         <div id="tab-contracts" class="tab-pane">
-            <div class="card card-stat p-0 overflow-hidden">
-                <div class="p-3 border-bottom border-secondary d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-file-contract me-2"></i>Quản Lý Lịch & Hợp Đồng</h5>
-                    <input type="text" id="searchContract" class="form-control form-control-sm bg-dark text-white border-secondary w-25" placeholder="Tìm theo email studio..." onkeyup="filterContracts()">
+            <div class="data-panel">
+                <div class="data-panel-header">
+                    <div class="fw-bold small text-uppercase" style="color: var(--primary); letter-spacing: 0.04em;">
+                        <i class="fas fa-file-contract me-2"></i>Quản Lý Lịch Chụp & Hợp Đồng CRM
+                    </div>
+                    <input type="text" id="searchContract" class="search-flat-input" placeholder="Tìm theo email hoặc slug studio..." onkeyup="filterTableRows('searchContract', 'contractTableBody')">
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-custom mb-0 align-middle">
+                    <table class="table-admin">
                         <thead>
                             <tr>
-                                <th class="text-center" style="width: 60px;">STT</th>
+                                <th class="text-center" style="width: 56px;">STT</th>
                                 <th>Studio Email</th>
-                                <th>Slug</th>
+                                <th>Slug Studio</th>
                                 <th>Tổng Số Hợp Đồng / Lịch Chụp</th>
-                                <th class="text-end">Hành động</th>
+                                <th class="text-end">Thao tác</th>
                             </tr>
                         </thead>
                         <tbody id="contractTableBody">
-                            <tr><td colspan="5" class="text-center py-4 text-secondary">Đang tải dữ liệu hợp đồng...</td></tr>
+                            <tr><td colspan="5" class="text-center py-4" style="color: var(--text-muted);">Đang tải dữ liệu hợp đồng...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -176,25 +595,28 @@
 
         <!-- TAB 3: GIAO DỊCH & NẠP TIỀN VIP -->
         <div id="tab-transactions" class="tab-pane">
-            <div class="card card-stat p-0 overflow-hidden">
-                <div class="p-3 border-bottom border-secondary">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-wallet me-2"></i>Lịch Sử Giao Dịch Nạp Tiền Gia Hạn (Bảng `payment_transactions`)</h5>
+            <div class="data-panel">
+                <div class="data-panel-header">
+                    <div class="fw-bold small text-uppercase" style="color: var(--primary); letter-spacing: 0.04em;">
+                        <i class="fas fa-wallet me-2"></i>Lịch Sử Giao Dịch Gia Hạn VIP
+                    </div>
+                    <input type="text" id="searchTx" class="search-flat-input" placeholder="Tìm mã giao dịch SEVQR hoặc email..." onkeyup="filterTableRows('searchTx', 'transactionTableBody')">
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-custom mb-0 align-middle">
+                    <table class="table-admin">
                         <thead>
                             <tr>
-                                <th class="text-center" style="width: 60px;">STT</th>
-                                <th>Mã Giao Dịch (Code)</th>
+                                <th class="text-center" style="width: 56px;">STT</th>
+                                <th>Mã Giao Dịch</th>
                                 <th>Studio Email</th>
                                 <th>Số Tiền</th>
-                                <th>Gói Thời Gian</th>
+                                <th>Thời Hạn Gói</th>
                                 <th>Trạng Thái</th>
                                 <th>Thời Gian</th>
                             </tr>
                         </thead>
                         <tbody id="transactionTableBody">
-                            <tr><td colspan="7" class="text-center py-4 text-secondary">Đang tải dữ liệu giao dịch...</td></tr>
+                            <tr><td colspan="7" class="text-center py-4" style="color: var(--text-muted);">Đang tải dữ liệu giao dịch...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -203,24 +625,27 @@
 
         <!-- TAB 4: DUYỆT BÀI VIẾT BLOG -->
         <div id="tab-blogs" class="tab-pane">
-            <div class="card card-stat p-0 overflow-hidden">
-                <div class="p-3 border-bottom border-secondary">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-newspaper me-2"></i>Kiểm Duyệt Bài Viết Cộng Đồng (Bảng `Blog_Data`)</h5>
+            <div class="data-panel">
+                <div class="data-panel-header">
+                    <div class="fw-bold small text-uppercase" style="color: var(--primary); letter-spacing: 0.04em;">
+                        <i class="fas fa-newspaper me-2"></i>Kiểm Duyệt Bài Viết Blog Cộng Đồng
+                    </div>
+                    <input type="text" id="searchBlog" class="search-flat-input" placeholder="Tìm tiêu đề bài viết hoặc tác giả..." onkeyup="filterTableRows('searchBlog', 'blogTableBody')">
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-custom mb-0 align-middle">
+                    <table class="table-admin">
                         <thead>
                             <tr>
-                                <th class="text-center" style="width: 60px;">STT</th>
+                                <th class="text-center" style="width: 56px;">STT</th>
                                 <th>Tiêu đề & Tác giả</th>
                                 <th>Email</th>
                                 <th>Ngày đăng</th>
                                 <th>Trạng thái</th>
-                                <th class="text-end">Phê duyệt / Thao tác</th>
+                                <th class="text-end">Phê duyệt</th>
                             </tr>
                         </thead>
                         <tbody id="blogTableBody">
-                            <tr><td colspan="6" class="text-center py-4 text-secondary">Đang tải danh sách bài viết...</td></tr>
+                            <tr><td colspan="6" class="text-center py-4" style="color: var(--text-muted);">Đang tải danh sách bài viết...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -229,15 +654,18 @@
 
         <!-- TAB 5: GÓP Ý & BÁO LỖI -->
         <div id="tab-feedbacks" class="tab-pane">
-            <div class="card card-stat p-0 overflow-hidden">
-                <div class="p-3 border-bottom border-secondary">
-                    <h5 class="mb-0 text-primary"><i class="fas fa-headset me-2"></i>Hòm Thư Góp Ý & Báo Lỗi Kỹ Thuật (Bảng `fedback`)</h5>
+            <div class="data-panel">
+                <div class="data-panel-header">
+                    <div class="fw-bold small text-uppercase" style="color: var(--primary); letter-spacing: 0.04em;">
+                        <i class="fas fa-headset me-2"></i>Hòm Thư Góp Ý & Báo Lỗi Kỹ Thuật
+                    </div>
+                    <input type="text" id="searchFeedback" class="search-flat-input" placeholder="Tìm nội dung góp ý hoặc email..." onkeyup="filterTableRows('searchFeedback', 'feedbackTableBody')">
                 </div>
                 <div class="table-responsive">
-                    <table class="table table-custom mb-0 align-middle">
+                    <table class="table-admin">
                         <thead>
                             <tr>
-                                <th class="text-center" style="width: 60px;">STT</th>
+                                <th class="text-center" style="width: 56px;">STT</th>
                                 <th>Người gửi</th>
                                 <th>Email</th>
                                 <th>Nội dung phản hồi</th>
@@ -245,25 +673,25 @@
                             </tr>
                         </thead>
                         <tbody id="feedbackTableBody">
-                            <tr><td colspan="5" class="text-center py-4 text-secondary">Đang tải hòm thư góp ý...</td></tr>
+                            <tr><td colspan="5" class="text-center py-4" style="color: var(--text-muted);">Đang tải hòm thư góp ý...</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- MODAL XEM CHI TIẾT ALBUM & CẤU HÌNH -->
     <div class="modal fade" id="albumDetailModal" tabindex="-1">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content bg-dark text-white border-secondary">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title"><i class="fas fa-images text-primary me-2"></i>Chi Tiết Khách Hàng: <span id="detailStudioName" class="text-warning">--</span></h5>
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content text-white" style="background: var(--bg-surface); border: 1px solid var(--border-strong);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-subtle);">
+                    <h5 class="modal-title fw-bold fs-6"><i class="fas fa-images text-success me-2"></i>Danh Sách Album Của: <span id="detailStudioName" class="text-warning">--</span></h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" style="max-height: 75vh; overflow-y: auto;" id="albumDetailContent"></div>
-                <div class="modal-footer border-secondary">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                <div class="modal-body" id="albumDetailContent"></div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-subtle);">
+                    <button type="button" class="btn-flat-ghost" data-bs-dismiss="modal">Đóng</button>
                 </div>
             </div>
         </div>
@@ -271,27 +699,31 @@
 
     <!-- MODAL KÍCH HOẠT / GIA HẠN THỦ CÔNG -->
     <div class="modal fade" id="activateModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content bg-dark text-white border-secondary">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title">Kích Hoạt & Gia Hạn Gói Cước VIP</h5>
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-white" style="background: var(--bg-surface); border: 1px solid var(--border-strong);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-subtle);">
+                    <h5 class="modal-title fw-bold fs-6"><i class="fas fa-key text-success me-2"></i>Kích Hoạt & Gia Hạn Gói Cước VIP</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" id="modalStudioEmail">
-                    <p class="mb-3">Studio: <b id="modalStudioDisplay" class="text-primary"></b></p>
-                    <label class="form-label small text-secondary">Chọn thời gian cộng dồn:</label>
-                    <select id="durationSelect" class="form-select bg-black text-white border-secondary mb-3">
+                    <div class="p-3 rounded-2 mb-3" style="background: var(--bg-input); border: 1px solid var(--border-subtle);">
+                        <div class="small" style="color: var(--text-muted);">Tài khoản nhận gia hạn:</div>
+                        <div class="fw-bold text-white mt-1" id="modalStudioDisplay"></div>
+                    </div>
+                    <label class="form-label small fw-semibold" style="color: var(--text-secondary);">Chọn thời gian cộng dồn:</label>
+                    <select id="durationSelect" class="form-select text-white" style="background: var(--bg-input); border: 1px solid var(--border-strong);">
                         <option value="15">Nửa tháng (15 ngày)</option>
                         <option value="30" selected>1 tháng (30 ngày)</option>
                         <option value="90">3 tháng (90 ngày)</option>
+                        <option value="180">6 tháng (180 ngày)</option>
                         <option value="365">1 năm (365 ngày)</option>
                         <option value="unlimited">Vĩnh viễn / Không giới hạn</option>
                     </select>
                 </div>
-                <div class="modal-footer border-secondary justify-content-end gap-2">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
-                    <button type="button" class="btn btn-primary btn-sm fw-bold" onclick="submitActivation()">Xác nhận gia hạn</button>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-subtle);">
+                    <button type="button" class="btn-flat-ghost" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" id="btnConfirmActivate" class="btn-flat-primary" onclick="submitActivation()">Xác nhận gia hạn</button>
                 </div>
             </div>
         </div>
@@ -299,15 +731,15 @@
 
     <!-- MODAL XEM CHI TIẾT LỊCH & HỢP ĐỒNG CỦA STUDIO -->
     <div class="modal fade" id="contractDetailModal" tabindex="-1">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content bg-dark text-white border-secondary">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title"><i class="fas fa-calendar-alt text-primary me-2"></i>Danh Sách Lịch Chụp & Hợp Đồng: <span id="contractStudioEmailTitle" class="text-warning">--</span></h5>
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content text-white" style="background: var(--bg-surface); border: 1px solid var(--border-strong);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-subtle);">
+                    <h5 class="modal-title fw-bold fs-6"><i class="fas fa-calendar-alt text-success me-2"></i>Danh Sách Hợp Đồng & Lịch Chụp: <span id="contractStudioEmailTitle" class="text-warning">--</span></h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" style="max-height: 75vh; overflow-y: auto;" id="contractDetailContent"></div>
-                <div class="modal-footer border-secondary">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                <div class="modal-body" id="contractDetailContent"></div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-subtle);">
+                    <button type="button" class="btn-flat-ghost" data-bs-dismiss="modal">Đóng</button>
                 </div>
             </div>
         </div>
@@ -315,43 +747,47 @@
 
     <!-- MODAL XEM CHI TIẾT BÀI VIẾT BLOG -->
     <div class="modal fade" id="blogDetailModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content bg-dark text-white border-secondary">
-                <div class="modal-header border-secondary">
-                    <h5 class="modal-title"><i class="fas fa-newspaper text-primary me-2"></i>Chi Tiết Bài Viết Blog</h5>
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content text-white" style="background: var(--bg-surface); border: 1px solid var(--border-strong);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-subtle);">
+                    <h5 class="modal-title fw-bold fs-6"><i class="fas fa-newspaper text-success me-2"></i>Chi Tiết Bài Viết Blog</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body" style="max-height: 75vh; overflow-y: auto;" id="blogDetailContent"></div>
-                <div class="modal-footer border-secondary">
-                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
-                    <button type="button" class="btn btn-success btn-sm fw-bold" id="modalApproveBtn">Phê Duyệt Bài Viết</button>
+                <div class="modal-body" id="blogDetailContent"></div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-subtle);">
+                    <button type="button" class="btn-flat-ghost" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn-flat-primary" id="modalApproveBtn"><i class="fas fa-check me-1"></i>Phê Duyệt Bài Viết</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- TẢI THƯ VIỆN BOOTSTRAP -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- KHỐI MÃ JAVASCRIPT CHÍNH -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const TRANSACTIONS_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-transactions";
         const ADMIN_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-data";
         const CONTRACTS_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-contracts";
         const BLOGS_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-blogs";
 
-        function switchTab(tabId) {
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        }
+
+        function switchTab(tabId, btnEl) {
             document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
             document.getElementById('tab-' + tabId).classList.add('active');
-            
-            let titles = {
+
+            document.querySelectorAll('.sidebar-nav-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+
+            const titles = {
                 'studios': 'Quản Lý Studio & Cấu Hình Album',
                 'contracts': 'Trung Tâm Lịch Trình & Hợp Đồng CRM',
                 'transactions': 'Lịch Sử Giao Dịch & Nạp Tiền VIP',
                 'blogs': 'Kiểm Duyệt Bài Viết Cộng Đồng (Blog)',
                 'feedbacks': 'Hòm Thư Tiếp Nhận Góp Ý & Báo Lỗi'
             };
-            document.getElementById('currentTitle').innerText = titles[tabId];
+            document.getElementById('currentTitle').innerText = titles[tabId] || 'Super Admin';
 
             if (tabId === 'contracts') {
                 loadContractsData();
@@ -362,40 +798,182 @@
             }
         }
 
-        async function loadTransactionsData() {
-            let body = document.getElementById('transactionTableBody');
-            if (!body) return;
-            
-            body.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-secondary">Đang tải lịch sử giao dịch...</td></tr>`;
-            
+        function filterTableRows(inputId, tbodyId) {
+            const keyword = (document.getElementById(inputId)?.value || '').toLowerCase().trim();
+            const rows = document.querySelectorAll(`#${tbodyId} tr`);
+            rows.forEach(row => {
+                if (row.cells.length <= 1) return;
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(keyword) ? '' : 'none';
+            });
+        }
+
+        async function loadAllData() {
+            const syncBtn = document.getElementById('btnSyncAll');
+            if (syncBtn) {
+                syncBtn.disabled = true;
+                syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Đang đồng bộ...</span>';
+            }
+
             try {
-                let response = await fetch(TRANSACTIONS_API_URL, {
+                const response = await fetch(ADMIN_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({email: localStorage.getItem('admin_email'), action: 'get_transactions' })
+                    body: JSON.stringify({
+                        email: localStorage.getItem('admin_email'),
+                        action: 'get_all_stats'
+                    })
                 });
-                let data = await response.json();
-                
-                let resultData = Array.isArray(data) ? data[0] : data;
-                let txList = resultData.transactions || [];
+
+                const responseText = await response.text();
+                if (!responseText || responseText.trim() === "") return;
+
+                const responseJson = JSON.parse(responseText);
+                const data = Array.isArray(responseJson) ? responseJson[0] : responseJson;
+                renderAllData(data);
+
+                const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                document.getElementById('lastSyncLabel').innerText = `Đồng bộ lần cuối lúc ${nowStr}`;
+            } catch (e) {
+                console.error("Lỗi tải dữ liệu từ n8n:", e);
+            } finally {
+                if (syncBtn) {
+                    syncBtn.disabled = false;
+                    syncBtn.innerHTML = '<i class="fas fa-sync-alt"></i> <span>Đồng bộ dữ liệu</span>';
+                }
+            }
+        }
+
+        function renderAllData(data) {
+            const studios = data.studios || [];
+            const contracts = data.contracts || [];
+            const transactions = data.transactions || [];
+            const blogs = data.blogs || [];
+            const feedbacks = data.feedbacks || [];
+
+            document.getElementById('statStudios').innerText = data.totalStudios ?? studios.length;
+            document.getElementById('statAlbums').innerText = data.totalAlbums ?? 0;
+            document.getElementById('statRevenue').innerText = data.totalRevenue || "0 VNĐ";
+            document.getElementById('statPendingBlogs').innerText = data.pendingBlogs ?? 0;
+
+            document.getElementById('badgeCountStudios').innerText = studios.length;
+            document.getElementById('badgeCountContracts').innerText = contracts.length;
+            document.getElementById('badgeCountTx').innerText = transactions.length;
+            document.getElementById('badgeCountBlogs').innerText = data.pendingBlogs ?? blogs.length;
+            document.getElementById('badgeCountFeedbacks').innerText = feedbacks.length;
+
+            window.cachedStudios = studios;
+
+            // 1. Render Studios
+            const sBody = document.getElementById('studioTableBody');
+            sBody.innerHTML = '';
+            if (studios.length > 0) {
+                studios.forEach((s, index) => {
+                    const isLowDays = Number(s.daysLeft) <= 3;
+                    const daysClass = isLowDays ? 'text-danger fw-bold' : 'text-success fw-bold';
+                    const isActive = (s.vipStatus || '').toLowerCase() === 'active';
+                    const statusHtml = isActive
+                        ? `<span class="pill-badge pill-success">Active</span>`
+                        : `<span class="pill-badge pill-danger">${escapeHtml(s.vipStatus || 'Expired')}</span>`;
+
+                    const albumCount = s.albumsCount || (s.albums ? s.albums.length : 0);
+                    const photoCount = s.totalPhotosCount || 0;
+
+                    sBody.innerHTML += `
+                        <tr>
+                            <td class="text-center num-tabular" style="color: var(--text-muted);">${index + 1}</td>
+                            <td>
+                                <div class="fw-bold text-white">${escapeHtml(s.name || 'Chưa đặt tên')}</div>
+                                <div class="small" style="color: var(--text-muted);">${escapeHtml(s.email)}</div>
+                            </td>
+                            <td>
+                                <div class="num-tabular"><i class="fas fa-phone text-success me-1 small"></i>${escapeHtml(s.phone || 'Chưa cập nhật')}</div>
+                                <div class="small mono-text" style="color: var(--text-muted); font-size: 0.72rem;">/${escapeHtml(s.slug || 'N/A')}</div>
+                            </td>
+                            <td>
+                                <span class="pill-badge pill-info me-1">${albumCount} Album</span>
+                                <span class="pill-badge" style="background: rgba(255,255,255,0.06); color: var(--text-secondary);">${photoCount} ảnh</span>
+                            </td>
+                            <td class="num-tabular">
+                                <span class="${daysClass}">${escapeHtml(s.daysLeft)} ngày</span><br>
+                                <small style="color: var(--text-muted);">Hết hạn: ${escapeHtml(s.expiry_date || 'Chưa rõ')}</small>
+                            </td>
+                            <td>${statusHtml}</td>
+                            <td class="text-end">
+                                <button type="button" class="btn-flat-ghost me-1" onclick="viewStudioAlbums('${escapeHtml(s.email)}')">
+                                    <i class="fas fa-folder-open text-warning me-1"></i>Album
+                                </button>
+                                <button type="button" class="btn-flat-primary" onclick="openActivateModal('${escapeHtml(s.email)}', '${escapeHtml(s.name || 'Studio')}')">
+                                    <i class="fas fa-key me-1"></i>Gia hạn
+                                </button>
+                            </td>
+                        </tr>`;
+                });
+            } else {
+                sBody.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color: var(--text-muted);">Không có dữ liệu studio nào.</td></tr>`;
+            }
+
+            // 2. Render Feedbacks nếu có sẵn trong payload tổng
+            renderFeedbackRows(feedbacks);
+        }
+
+        function renderFeedbackRows(feedbacks) {
+            const fBody = document.getElementById('feedbackTableBody');
+            if (!fBody) return;
+            fBody.innerHTML = '';
+            if (feedbacks && feedbacks.length > 0) {
+                feedbacks.forEach((fb, index) => {
+                    fBody.innerHTML += `
+                        <tr>
+                            <td class="text-center num-tabular" style="color: var(--text-muted);">${index + 1}</td>
+                            <td class="fw-bold text-white">${escapeHtml(fb.name || 'Ẩn danh')}</td>
+                            <td class="small text-info">${escapeHtml(fb.email || 'Không có')}</td>
+                            <td style="max-width: 460px; white-space: pre-wrap;">${escapeHtml(fb.message || fb.content || '')}</td>
+                            <td class="small num-tabular" style="color: var(--text-muted);">${escapeHtml(fb.timestamp || fb.created_at || '')}</td>
+                        </tr>`;
+                });
+            } else {
+                fBody.innerHTML = `<tr><td colspan="5" class="text-center py-4" style="color: var(--text-muted);">Hòm thư góp ý trống.</td></tr>`;
+            }
+        }
+
+        async function loadTransactionsData() {
+            const body = document.getElementById('transactionTableBody');
+            if (!body) return;
+            body.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color: var(--text-muted);">Đang tải lịch sử giao dịch...</td></tr>`;
+
+            try {
+                const response = await fetch(TRANSACTIONS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: localStorage.getItem('admin_email'), action: 'get_transactions' })
+                });
+                const data = await response.json();
+                const resultData = Array.isArray(data) ? data[0] : data;
+                const txList = resultData.transactions || [];
+                document.getElementById('badgeCountTx').innerText = txList.length;
 
                 body.innerHTML = '';
                 if (txList.length > 0) {
                     txList.forEach((tx, index) => {
-                        let statusBadge = (tx.status && tx.status.toLowerCase() === 'active') ? 'success' : 'warning';
+                        const isDone = tx.status && tx.status.toLowerCase() === 'active';
+                        const badge = isDone
+                            ? `<span class="pill-badge pill-success">Active</span>`
+                            : `<span class="pill-badge pill-warning">${escapeHtml(tx.status || 'Pending')}</span>`;
+
                         body.innerHTML += `
                             <tr>
-                                <td class="text-center text-secondary">${index + 1}</td>
-                                <td><b class="text-primary">${tx.paymentCode}</b></td>
-                                <td><div class="text-white">${tx.email}</div></td>
-                                <td><b class="text-success">${tx.amount}</b></td>
-                                <td><span class="badge bg-dark border border-secondary text-info">${tx.months}</span></td>
-                                <td><span class="badge bg-${statusBadge}">${tx.status}</span></td>
-                                <td><small class="text-secondary">${tx.timestamp}</small></td>
+                                <td class="text-center num-tabular" style="color: var(--text-muted);">${index + 1}</td>
+                                <td><span class="mono-text fw-bold" style="color: var(--primary);">${escapeHtml(tx.paymentCode)}</span></td>
+                                <td class="text-white">${escapeHtml(tx.email)}</td>
+                                <td class="fw-bold text-success num-tabular">${escapeHtml(tx.amount)}</td>
+                                <td><span class="pill-badge pill-info">${escapeHtml(tx.months)}</span></td>
+                                <td>${badge}</td>
+                                <td class="small num-tabular" style="color: var(--text-muted);">${escapeHtml(tx.timestamp)}</td>
                             </tr>`;
                     });
                 } else {
-                    body.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-secondary">Chưa có lịch sử giao dịch nào.</td></tr>`;
+                    body.innerHTML = `<tr><td colspan="7" class="text-center py-4" style="color: var(--text-muted);">Chưa có lịch sử giao dịch nào.</td></tr>`;
                 }
             } catch (e) {
                 console.error("Lỗi tải giao dịch:", e);
@@ -403,396 +981,309 @@
             }
         }
 
-        async function loadAllData() {
-            try {
-                let response = await fetch(ADMIN_API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({email: localStorage.getItem('admin_email'), action: 'get_all_stats' })
-                });
-
-                let responseText = await response.text();
-                if (!responseText || responseText.trim() === "") {
-                    console.error("Phản hồi từ n8n bị rỗng.");
-                    return;
-                }
-
-                let responseJson = JSON.parse(responseText);
-                let data = Array.isArray(responseJson) ? responseJson[0] : responseJson;
-                renderAllData(data);
-
-            } catch (e) {
-                console.error("Lỗi tải dữ liệu từ n8n:", e);
-            }
-        }
-
-        function renderAllData(data) {
-            document.getElementById('statStudios').innerText = data.totalStudios || 0;
-            document.getElementById('statAlbums').innerText = data.totalAlbums || 0;
-            document.getElementById('statRevenue').innerText = data.totalRevenue || "0 VNĐ";
-            document.getElementById('statPendingBlogs').innerText = data.pendingBlogs !== undefined ? data.pendingBlogs : 0;
-            window.cachedStudios = data.studios || [];
-
-            let sBody = document.getElementById('studioTableBody');
-            sBody.innerHTML = '';
-            
-            if (data.studios && data.studios.length > 0) {
-                data.studios.forEach((s, index) => {
-                    let badgeClass = s.daysLeft <= 3 ? 'text-danger fw-bold' : 'text-success fw-bold';
-                    let statusBadge = s.vipStatus === 'active' ? 'success' : 'danger';
-
-                    sBody.innerHTML += `
-                        <tr>
-                            <td class="text-center text-secondary">${index + 1}</td>
-                            <td>
-                                <div class="fw-bold text-white">${s.name || 'Chưa đặt tên'}</div>
-                                <div class="small text-secondary">${s.email}</div>
-                            </td>
-                            <td>
-                                <div><i class="fas fa-phone text-primary me-1"></i>${s.phone || 'Chưa cập nhật'}</div>
-                                <div class="small text-secondary">slug: ${s.slug || 'N/A'}</div>
-                            </td>
-                            <td>
-                                <span class="badge bg-secondary">${s.albumsCount || (s.albums ? s.albums.length : 0)} Album</span> 
-                                <span class="badge bg-dark border border-secondary text-info">(${s.totalPhotosCount || 0} ảnh)</span>
-                            </td>
-                            <td>
-                                <span class="${badgeClass}">${s.daysLeft} ngày</span><br>
-                                <small class="text-secondary">Đến: ${s.expiry_date || 'Chưa rõ'}</small>
-                            </td>
-                            <td><span class="badge bg-${statusBadge}">${s.vipStatus || 'expired'}</span></td>
-                            <td class="text-end">
-                                <button class="btn btn-sm btn-outline-warning me-1" onclick="viewStudioAlbums('${s.email}')"><i class="fas fa-folder-open"></i> Xem Album</button>
-                                <button class="btn btn-sm btn-outline-primary" onclick="openActivateModal('${s.email}', '${s.name}')"><i class="fas fa-key"></i> Gia hạn</button>
-                            </td>
-                        </tr>`;
-                });
-            } else {
-                sBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-secondary">Không có dữ liệu studio nào.</td></tr>`;
-            }
-
-            renderTableSafely('contractTableBody', data.contracts, 5, 'Chưa có hợp đồng nào.');
-            renderTableSafely('transactionTableBody', data.transactions, 7, 'Chưa có giao dịch nạp tiền.');
-            renderTableSafely('blogTableBody', data.blogs, 6, 'Không có bài viết blog nào đang chờ duyệt.');
-            renderTableSafely('feedbackTableBody', data.feedbacks, 5, 'Hòm thư góp ý trống.');
-        }
-
-        function renderTableSafely(elementId, items, colSpan, emptyText) {
-            let body = document.getElementById(elementId);
-            if (!body) return;
-            body.innerHTML = '';
-            if (items && items.length > 0) {
-                items.forEach((item, index) => {});
-            } else {
-                body.innerHTML = `<tr><td colspan="${colSpan}" class="text-center py-4 text-secondary">${emptyText}</td></tr>`;
-            }
-        }
-
-  function viewStudioAlbums(email) {
-            let studio = window.cachedStudios.find(s => s.email === email);
+        function viewStudioAlbums(email) {
+            const studio = (window.cachedStudios || []).find(s => s.email === email);
             if (!studio) return;
 
             document.getElementById('detailStudioName').innerText = `${studio.name || 'Studio'} (${studio.email})`;
-            let container = document.getElementById('albumDetailContent');
+            const container = document.getElementById('albumDetailContent');
             container.innerHTML = '';
 
             if (!studio.albums || studio.albums.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-5 text-secondary">
-                        <i class="fas fa-folder-open fa-3x mb-3 opacity-50"></i>
-                        <p class="mb-0">Studio này chưa có album thực tế nào được kích hoạt.</p>
+                    <div class="text-center py-5" style="color: var(--text-muted);">
+                        <i class="fas fa-folder-open fa-2x mb-2 opacity-50"></i>
+                        <p class="mb-0 small">Studio này chưa có album nào được kích hoạt.</p>
                     </div>`;
             } else {
                 let listHtml = '<div class="row g-3">';
-                
-                studio.albums.forEach((album, index) => {
-                    // Ô chẵn màu tối (#111c2e), ô lẻ màu sáng hơn chút (#1a2c4e) để phân biệt rõ ràng
-                    let cardBgColor = (index % 2 === 0) ? '#111c2e' : '#1a2c4e';
-
+                studio.albums.forEach((album) => {
                     let notesHtml = '';
                     if (album.clientNotes && album.clientNotes.length > 0) {
                         album.clientNotes.forEach(n => {
                             notesHtml += `
-                                <div class="d-flex align-items-start p-2 rounded mb-1 border border-secondary border-opacity-25 bg-black bg-opacity-50">
-                                    <i class="fas fa-comment-alt text-primary mt-1 me-2 flex-shrink-0 small"></i>
+                                <div class="d-flex align-items-start p-2 rounded-2 mb-1" style="background: var(--bg-input); border: 1px solid var(--border-subtle);">
+                                    <i class="fas fa-comment-alt text-success mt-1 me-2 flex-shrink-0 small"></i>
                                     <div class="small text-break">
-                                        <span class="text-warning fw-bold">${n.photoName || 'Ảnh'}:</span> 
-                                        <span class="text-white">${n.noteText}</span>
+                                        <span class="text-warning fw-bold">${escapeHtml(n.photoName || 'Ảnh')}:</span>
+                                        <span class="text-white">${escapeHtml(n.noteText)}</span>
                                     </div>
                                 </div>`;
                         });
                     } else {
-                        notesHtml = `<div class="text-white opacity-75 small py-1"><i class="fas fa-info-circle text-info me-1"></i>Chưa có ghi chú nào từ khách hàng.</div>`;
+                        notesHtml = `<div class="small py-1" style="color: var(--text-muted);"><i class="fas fa-info-circle me-1"></i>Chưa có ghi chú nào từ khách hàng.</div>`;
                     }
 
-                    let folderUrl = album.folderId ? `https://drive.google.com/drive/folders/${album.folderId}` : '#';
-                    let watermarkText = album.config?.watermark ? '<span class="text-success fw-bold">Bật</span>' : '<span class="text-danger fw-bold">Tắt</span>';
-                    let downloadText = album.config?.allowDownload ? '<span class="text-success fw-bold">Cho phép</span>' : '<span class="text-light fw-bold opacity-75">Khóa</span>';
-                    let maxSelectText = album.config?.maxSelect ? `<span class="text-info fw-bold">${album.config.maxSelect} ảnh</span>` : '<span class="text-white fw-bold">Không giới hạn</span>';
+                    const folderUrl = album.folderId ? `https://drive.google.com/drive/folders/${album.folderId}` : '#';
+                    const watermarkText = album.config?.watermark ? '<span class="text-success fw-bold">Bật</span>' : '<span class="text-danger fw-bold">Tắt</span>';
+                    const downloadText = album.config?.allowDownload ? '<span class="text-success fw-bold">Cho phép</span>' : '<span class="text-secondary fw-bold">Khóa</span>';
+                    const maxSelectText = album.config?.maxSelect ? `<span class="text-info fw-bold">${escapeHtml(album.config.maxSelect)} ảnh</span>` : '<span class="text-white fw-bold">Không giới hạn</span>';
 
                     listHtml += `
                         <div class="col-12">
-                            <div class="card border border-secondary border-opacity-50 p-3 rounded-3 text-white shadow-sm position-relative overflow-hidden" style="background: ${cardBgColor};">
-                                <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--primary);"></div>
-                                
-                                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-2 pb-2 border-bottom border-secondary border-opacity-25">
+                            <div class="p-3 rounded-3" style="background: var(--bg-elevated); border: 1px solid var(--border-strong); border-left: 4px solid var(--primary);">
+                                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-2 pb-2" style="border-bottom: 1px solid var(--border-subtle);">
                                     <div>
-                                        <h6 class="text-white fw-bold mb-1 text-break">
-                                            <i class="fas fa-images text-primary me-2"></i>${album.albumName}
-                                        </h6>
-                                        <a href="${folderUrl}" target="_blank" class="small text-info text-decoration-none">
-                                            <i class="fab fa-google-drive me-1"></i> Mở thư mục gốc trên Google Drive <i class="fas fa-external-link-alt ms-1 small"></i>
+                                        <div class="fw-bold text-white mb-1 text-break">
+                                            <i class="fas fa-images text-success me-2"></i>${escapeHtml(album.albumName)}
+                                        </div>
+                                        <a href="${folderUrl}" target="_blank" rel="noopener" class="small text-info text-decoration-none">
+                                            <i class="fab fa-google-drive me-1"></i>Mở thư mục gốc trên Google Drive <i class="fas fa-external-link-alt ms-1 small"></i>
                                         </a>
                                     </div>
                                     <div class="d-flex gap-2">
-                                        <span class="badge bg-secondary bg-opacity-40 text-white border border-secondary">Tổng: ${album.totalPhotos || 0}</span>
-                                        <span class="badge bg-primary bg-opacity-25 text-primary border border-primary">Đã chọn: ${album.selectedCount || 0}</span>
+                                        <span class="pill-badge pill-info">Tổng: ${album.totalPhotos || 0}</span>
+                                        <span class="pill-badge pill-success">Đã chọn: ${album.selectedCount || 0}</span>
                                     </div>
                                 </div>
 
-                                <div class="d-flex flex-wrap justify-content-between gap-3 px-3 py-2 rounded mb-2 border border-secondary border-opacity-30 bg-black bg-opacity-25 small">
+                                <div class="d-flex flex-wrap justify-content-between gap-3 px-3 py-2 rounded-2 mb-2 small" style="background: var(--bg-input); border: 1px solid var(--border-subtle);">
                                     <div>Watermark: ${watermarkText}</div>
                                     <div>Giới hạn chọn: ${maxSelectText}</div>
                                     <div>Tải ảnh gốc: ${downloadText}</div>
                                 </div>
 
                                 <div>
-                                    <div class="text-uppercase text-white mb-1 small fw-bold opacity-75" style="font-size: 0.7rem;">
-                                        <i class="fas fa-clipboard-list text-warning me-1"></i> Ghi chú & Yêu cầu của khách:
+                                    <div class="text-uppercase mb-1 fw-bold" style="font-size: 0.68rem; color: var(--text-muted);">
+                                        <i class="fas fa-clipboard-list text-warning me-1"></i>Ghi chú & Yêu cầu chỉnh sửa của khách:
                                     </div>
-                                    <div class="p-2 rounded border border-secondary border-opacity-20 bg-black bg-opacity-40" style="max-height: 140px; overflow-y: auto;">
-                                        ${notesHtml}
-                                    </div>
+                                    <div style="max-height: 150px; overflow-y: auto;">${notesHtml}</div>
                                 </div>
                             </div>
                         </div>`;
                 });
-                
                 listHtml += '</div>';
                 container.innerHTML = listHtml;
             }
-            
+
             new bootstrap.Modal(document.getElementById('albumDetailModal')).show();
         }
+
         function openActivateModal(email, name) {
             document.getElementById('modalStudioEmail').value = email;
-            document.getElementById('modalStudioDisplay').innerText = name + " (" + email + ")";
+            document.getElementById('modalStudioDisplay').innerText = `${name} (${email})`;
             new bootstrap.Modal(document.getElementById('activateModal')).show();
         }
 
         async function submitActivation() {
-            let email = document.getElementById('modalStudioEmail').value;
-            let days = document.getElementById('durationSelect').value;
+            const targetEmail = document.getElementById('modalStudioEmail').value;
+            const days = document.getElementById('durationSelect').value;
+            const btn = document.getElementById('btnConfirmActivate');
+            btn.disabled = true;
+            btn.innerText = 'Đang xử lý...';
+
             try {
                 await fetch(ADMIN_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: localStorage.getItem('admin_email'),action: 'activate_studio', email: email, days: days })
+                    body: JSON.stringify({
+                        adminEmail: localStorage.getItem('admin_email'),
+                        action: 'activate_studio',
+                        email: targetEmail,
+                        days: days
+                    })
                 });
-                alert("Đã gửi lệnh kích hoạt thành công!");
+                alert(`Đã kích hoạt gia hạn (${days === 'unlimited' ? 'Vĩnh viễn' : days + ' ngày'}) cho: ${targetEmail}`);
                 bootstrap.Modal.getInstance(document.getElementById('activateModal')).hide();
                 loadAllData();
-            } catch(e) {
-                alert(`Đã giả lập kích hoạt thành công (${days} ngày) cho studio: ${email}`);
-                bootstrap.Modal.getInstance(document.getElementById('activateModal')).hide();
+            } catch (e) {
+                alert("Lỗi kết nối máy chủ khi gia hạn!");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Xác nhận gia hạn';
             }
         }
 
-        function filterStudios() {
-            let keyword = document.getElementById('searchStudio').value.toLowerCase();
-            let rows = document.querySelectorAll('#studioTableBody tr');
-            rows.forEach(row => {
-                let text = row.innerText.toLowerCase();
-                row.style.display = text.includes(keyword) ? '' : 'none';
-            });
-        }
-
         async function loadContractsData() {
-            let body = document.getElementById('contractTableBody');
+            const body = document.getElementById('contractTableBody');
             if (!body) return;
-            
-            body.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-secondary">Đang tải dữ liệu hợp đồng...</td></tr>`;
-            
+            body.innerHTML = `<tr><td colspan="5" class="text-center py-4" style="color: var(--text-muted);">Đang tải dữ liệu hợp đồng...</td></tr>`;
+
             try {
-                let response = await fetch(CONTRACTS_API_URL, {
+                const response = await fetch(CONTRACTS_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({email: localStorage.getItem('admin_email'), action: 'get_contracts' })
+                    body: JSON.stringify({ email: localStorage.getItem('admin_email'), action: 'get_contracts' })
                 });
-                let data = await response.json();
-                
-                let resultData = Array.isArray(data) ? data[0] : data;
+                const data = await response.json();
+                const resultData = Array.isArray(data) ? data[0] : data;
                 window.cachedContractsStudios = resultData.studiosContracts || resultData.contracts || [];
+                document.getElementById('badgeCountContracts').innerText = window.cachedContractsStudios.length;
 
                 body.innerHTML = '';
                 if (window.cachedContractsStudios.length > 0) {
                     window.cachedContractsStudios.forEach((item, index) => {
+                        const count = item.contractsCount || (item.contracts ? item.contracts.length : 0);
                         body.innerHTML += `
                             <tr>
-                                <td class="text-center text-secondary">${index + 1}</td>
-                                <td><div class="fw-bold text-white">${item.studioEmail || 'Chưa có email'}</div></td>
-                                <td><span class="text-secondary">${item.studioSlug || 'N/A'}</span></td>
-                                <td><span class="badge bg-primary">${item.contractsCount || (item.contracts ? item.contracts.length : 0)} Lịch / Hợp đồng</span></td>
+                                <td class="text-center num-tabular" style="color: var(--text-muted);">${index + 1}</td>
+                                <td class="fw-bold text-white">${escapeHtml(item.studioEmail || 'Chưa có email')}</td>
+                                <td class="mono-text small" style="color: var(--text-muted);">${escapeHtml(item.studioSlug || 'N/A')}</td>
+                                <td><span class="pill-badge pill-success">${count} Lịch / Hợp đồng</span></td>
                                 <td class="text-end">
-                                    <button class="btn btn-sm btn-outline-warning" onclick="viewStudioContracts('${item.studioEmail}')">
-                                        <i class="fas fa-eye"></i> Xem Chi Tiết Lịch
+                                    <button type="button" class="btn-flat-ghost" onclick="viewStudioContracts('${escapeHtml(item.studioEmail)}')">
+                                        <i class="fas fa-eye text-warning me-1"></i>Xem Chi Tiết Lịch
                                     </button>
                                 </td>
                             </tr>`;
                     });
                 } else {
-                    body.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-secondary">Chưa có dữ liệu hợp đồng nào.</td></tr>`;
+                    body.innerHTML = `<tr><td colspan="5" class="text-center py-4" style="color: var(--text-muted);">Chưa có dữ liệu hợp đồng nào.</td></tr>`;
                 }
             } catch (e) {
                 console.error("Lỗi tải hợp đồng:", e);
                 body.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-danger">Không thể kết nối tới webhook hợp đồng.</td></tr>`;
             }
         }
-       function viewStudioContracts(email) {
-    let studio = window.cachedContractsStudios.find(s => s.studioEmail === email);
-    if (!studio) return;
 
-    document.getElementById('contractStudioEmailTitle').innerText = studio.studioEmail;
-    let container = document.getElementById('contractDetailContent');
-    container.innerHTML = '';
+        function viewStudioContracts(email) {
+            const studio = (window.cachedContractsStudios || []).find(s => s.studioEmail === email);
+            if (!studio) return;
 
-    if (!studio.contracts || studio.contracts.length === 0) {
-        container.innerHTML = `<p class="text-center text-secondary py-4">Studio này chưa có lịch hẹn hoặc hợp đồng nào.</p>`;
-    } else {
-        studio.contracts.forEach(c => {
-            let badgeBg = (c.paymentStatus && c.paymentStatus.toLowerCase().includes('tất toán')) ? 'success' : 'warning';
-            
-            container.innerHTML += `
-                <div class="card bg-black border border-secondary p-3 mb-3 rounded-4 text-white">
-                    <div class="d-flex justify-content-between align-items-center mb-2 border-bottom border-secondary pb-2">
-                        <div>
-                            <h5 class="text-primary fw-bold mb-1">
-                                <i class="fas fa-user me-2"></i>${c.customerName || 'Khách lẻ'} 
-                                <span class="small text-info">(${c.customerPhone || 'Không có SĐT'})</span>
-                            </h5>
-                            <span class="small text-warning"><i class="fas fa-tag me-1"></i>Gói dịch vụ: <b>${c.servicePackage || 'Gói tiêu chuẩn'}</b></span>
-                        </div>
-                        <span class="badge bg-${badgeBg} px-3 py-2">${c.paymentStatus || 'Chưa cọc'}</span>
-                    </div>
-                    
-                    <div class="row g-3 my-1">
-                        <div class="col-md-6">
-                            <div class="p-2 bg-dark rounded border border-secondary text-light h-100">
-                                <span class="text-warning small d-block mb-1 fw-bold"><i class="fas fa-clock me-1"></i>Thời gian & Địa điểm:</span>
-                                <span class="small text-light">• Ngày sự kiện (Dương): <b class="text-white">${c.eventDate}</b></span><br>
-                                <span class="small text-light">• Ngày Âm lịch: <b class="text-info">${c.lunarDate}</b></span><br>
-                                <span class="small text-light">• Địa điểm: <b class="text-white">${c.eventLocation || 'Tại studio'}</b></span>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="p-2 bg-dark rounded border border-secondary text-light h-100">
-                                <span class="text-warning small d-block mb-1 fw-bold"><i class="fas fa-money-bill-wave me-1"></i>Tài chính & Thanh toán:</span>
-                                <span class="small text-light">• Tổng tiền: <b class="text-white">${c.totalAmount}</b></span><br>
-                                <span class="small text-light">• Đã cọc: <b class="text-success">${c.depositAmount}</b></span><br>
-                                <span class="small text-light">• Còn lại: <b class="text-danger">${c.remainingAmount}</b></span>
-                            </div>
-                        </div>
-                    </div>
+            document.getElementById('contractStudioEmailTitle').innerText = studio.studioEmail;
+            const container = document.getElementById('contractDetailContent');
+            container.innerHTML = '';
 
-                    ${c.note ? `
-                        <div class="mt-2 p-2 bg-dark rounded border border-secondary small text-light">
-                            <i class="fas fa-sticky-note text-warning me-1"></i><b>Ghi chú:</b> <span class="text-white">${c.note}</span>
-                        </div>
-                    ` : ''}
-                </div>`;
-        });
-    }
-    new bootstrap.Modal(document.getElementById('contractDetailModal')).show();
-}
-       async function loadBlogsData() {
-    let body = document.getElementById('blogTableBody');
-    if (!body) return;
-    
-    body.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-secondary">Đang tải danh sách bài viết...</td></tr>`;
-    
-    try {
-        let response = await fetch(BLOGS_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({email: localStorage.getItem('admin_email'), action: 'get_blogs' })
-        });
-        let data = await response.json();
-        
-        let resultData = Array.isArray(data) ? data[0] : data;
-        window.cachedBlogs = resultData.blogs || [];
-        let blogList = window.cachedBlogs.slice(0, 100);
+            if (!studio.contracts || studio.contracts.length === 0) {
+                container.innerHTML = `<p class="text-center py-4 small" style="color: var(--text-muted);">Studio này chưa có lịch hẹn hoặc hợp đồng nào.</p>`;
+            } else {
+                studio.contracts.forEach(c => {
+                    const isPaid = c.paymentStatus && c.paymentStatus.toLowerCase().includes('tất toán');
+                    const statusBadge = isPaid
+                        ? `<span class="pill-badge pill-success">${escapeHtml(c.paymentStatus)}</span>`
+                        : `<span class="pill-badge pill-warning">${escapeHtml(c.paymentStatus || 'Chưa cọc')}</span>`;
 
-        body.innerHTML = '';
-        if (blogList.length > 0) {
-            blogList.forEach((b, index) => {
-                let statusBadge = (b.status && b.status.toLowerCase() === 'approved') ? 'success' : 'warning';
-                
-                // Xử lý link ảnh thu nhỏ Google Drive chuẩn xác
-                let imageUrl = b.image || '';
-                if (imageUrl.includes('drive.google.com')) {
-                    let match = imageUrl.match(/(?:id=|[\/]?d\/)([a-zA-Z0-9_-]{25,})/);
-                    if (match && match[1]) {
-                        imageUrl = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w200`;
-                    }
-                }
-
-                let thumbHtml = imageUrl ? `<img src="${imageUrl}" width="40" height="40" class="rounded me-2 object-fit-cover" onerror="this.src='https://via.placeholder.com/40'">` : `<i class="fas fa-newspaper text-secondary fa-2x me-2"></i>`;
-                
-                // Hiển thị trực tiếp chuỗi ngày tháng dạng text, không dùng new Date() để tránh Invalid Date
-                let displayDate = b.date ? String(b.date) : 'Chưa rõ';
-
-                body.innerHTML += `
-                    <tr>
-                        <td class="text-center text-secondary">${index + 1}</td>
-                        <td>
-                            <div class="d-flex align-items-center">
-                                ${thumbHtml}
+                    container.innerHTML += `
+                        <div class="p-3 mb-3 rounded-3" style="background: var(--bg-elevated); border: 1px solid var(--border-strong);">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 pb-2" style="border-bottom: 1px solid var(--border-subtle);">
                                 <div>
-                                    <div class="fw-bold text-white">${b.title || ''}</div>
-                                    <div class="small text-secondary">Tác giả: ${b.author || ''}</div>
+                                    <div class="fw-bold text-white mb-1">
+                                        <i class="fas fa-user text-success me-2"></i>${escapeHtml(c.customerName || 'Khách lẻ')}
+                                        <span class="small text-info ms-1">(${escapeHtml(c.customerPhone || 'Không có SĐT')})</span>
+                                    </div>
+                                    <span class="small text-warning"><i class="fas fa-tag me-1"></i>Gói dịch vụ: <b>${escapeHtml(c.servicePackage || 'Gói tiêu chuẩn')}</b></span>
+                                </div>
+                                ${statusBadge}
+                            </div>
+
+                            <div class="row g-2 my-1">
+                                <div class="col-md-6">
+                                    <div class="p-2 rounded-2 h-100 small" style="background: var(--bg-input); border: 1px solid var(--border-subtle);">
+                                        <div class="text-warning fw-bold mb-1"><i class="fas fa-clock me-1"></i>Thời gian & Địa điểm:</div>
+                                        <div>• Dương lịch: <b class="text-white">${escapeHtml(c.eventDate)}</b></div>
+                                        <div>• Âm lịch: <b class="text-info">${escapeHtml(c.lunarDate)}</b></div>
+                                        <div>• Địa điểm: <b class="text-white">${escapeHtml(c.eventLocation || 'Tại studio')}</b></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 rounded-2 h-100 small num-tabular" style="background: var(--bg-input); border: 1px solid var(--border-subtle);">
+                                        <div class="text-warning fw-bold mb-1"><i class="fas fa-money-bill-wave me-1"></i>Tài chính & Thanh toán:</div>
+                                        <div>• Tổng tiền: <b class="text-white">${escapeHtml(c.totalAmount)}</b></div>
+                                        <div>• Đã cọc: <b class="text-success">${escapeHtml(c.depositAmount)}</b></div>
+                                        <div>• Còn lại: <b class="text-danger">${escapeHtml(c.remainingAmount)}</b></div>
+                                    </div>
                                 </div>
                             </div>
-                        </td>
-                        <td><div class="text-white">${b.email || ''}</div></td>
-                        <td><small class="text-secondary">${displayDate}</small></td>
-                        <td><span class="badge bg-${statusBadge}">${b.status || 'pending'}</span></td>
-                        <td class="text-end">
-                            <button class="btn btn-sm btn-outline-info me-1" onclick="viewBlogDetail('${b.id}')">
-                                <i class="fas fa-eye"></i> Xem
-                            </button>
-                            <button class="btn btn-sm btn-outline-success fw-bold" onclick="approveBlog('${b.id}')">
-                                <i class="fas fa-check me-1"></i> Phê Duyệt
-                            </button>
-                        </td>
-                    </tr>`;
-            });
-        } else {
-            body.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-secondary">Không có bài viết blog nào đang chờ duyệt.</td></tr>`;
+
+                            ${c.note ? `
+                                <div class="mt-2 p-2 rounded-2 small" style="background: var(--bg-input); border: 1px solid var(--border-subtle);">
+                                    <i class="fas fa-sticky-note text-warning me-1"></i><b>Ghi chú:</b> <span class="text-white">${escapeHtml(c.note)}</span>
+                                </div>` : ''}
+                        </div>`;
+                });
+            }
+            new bootstrap.Modal(document.getElementById('contractDetailModal')).show();
         }
-    } catch (e) {
-        console.error("Lỗi tải bài viết blog:", e);
-        body.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">Không thể kết nối tới webhook blog.</td></tr>`;
-    }
-}
+
+        async function loadBlogsData() {
+            const body = document.getElementById('blogTableBody');
+            if (!body) return;
+            body.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color: var(--text-muted);">Đang tải danh sách bài viết...</td></tr>`;
+
+            try {
+                const response = await fetch(BLOGS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: localStorage.getItem('admin_email'), action: 'get_blogs' })
+                });
+                const data = await response.json();
+                const resultData = Array.isArray(data) ? data[0] : data;
+                window.cachedBlogs = resultData.blogs || [];
+                const blogList = window.cachedBlogs.slice(0, 100);
+                document.getElementById('badgeCountBlogs').innerText = blogList.length;
+
+                body.innerHTML = '';
+                if (blogList.length > 0) {
+                    blogList.forEach((b, index) => {
+                        const isApproved = b.status && b.status.toLowerCase() === 'approved';
+                        const statusHtml = isApproved
+                            ? `<span class="pill-badge pill-success">Approved</span>`
+                            : `<span class="pill-badge pill-warning">${escapeHtml(b.status || 'Pending')}</span>`;
+
+                        let imageUrl = b.image || '';
+                        if (imageUrl.includes('drive.google.com')) {
+                            const match = imageUrl.match(/(?:id=|[\/]?d\/)([a-zA-Z0-9_-]{25,})/);
+                            if (match && match[1]) {
+                                imageUrl = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w200`;
+                            }
+                        }
+
+                        const thumbHtml = imageUrl
+                            ? `<img src="${imageUrl}" width="40" height="40" class="rounded-2 me-2 object-fit-cover flex-shrink-0" onerror="this.style.display='none'">`
+                            : `<div class="rounded-2 me-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:40px;height:40px;background:var(--bg-input);"><i class="fas fa-newspaper text-secondary"></i></div>`;
+
+                        const displayDate = b.date ? String(b.date) : 'Chưa rõ';
+
+                        body.innerHTML += `
+                            <tr>
+                                <td class="text-center num-tabular" style="color: var(--text-muted);">${index + 1}</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        ${thumbHtml}
+                                        <div>
+                                            <div class="fw-bold text-white">${escapeHtml(b.title || '')}</div>
+                                            <div class="small" style="color: var(--text-muted);">Tác giả: ${escapeHtml(b.author || '')}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-white small">${escapeHtml(b.email || '')}</td>
+                                <td class="small num-tabular" style="color: var(--text-muted);">${escapeHtml(displayDate)}</td>
+                                <td>${statusHtml}</td>
+                                <td class="text-end">
+                                    <button type="button" class="btn-flat-ghost me-1" onclick="viewBlogDetail('${escapeHtml(b.id)}')">
+                                        <i class="fas fa-eye text-info me-1"></i>Xem
+                                    </button>
+                                    <button type="button" class="btn-flat-primary" onclick="approveBlog('${escapeHtml(b.id)}')">
+                                        <i class="fas fa-check me-1"></i>Duyệt
+                                    </button>
+                                </td>
+                            </tr>`;
+                    });
+                } else {
+                    body.innerHTML = `<tr><td colspan="6" class="text-center py-4" style="color: var(--text-muted);">Không có bài viết blog nào.</td></tr>`;
+                }
+            } catch (e) {
+                console.error("Lỗi tải bài viết blog:", e);
+                body.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">Không thể kết nối tới webhook blog.</td></tr>`;
+            }
+        }
 
         function viewBlogDetail(blogId) {
-            let blog = window.cachedBlogs.find(b => b.id == blogId);
+            const blog = (window.cachedBlogs || []).find(b => b.id == blogId);
             if (!blog) return;
 
-            let container = document.getElementById('blogDetailContent');
+            const container = document.getElementById('blogDetailContent');
             container.innerHTML = `
-                <h4 class="text-primary fw-bold mb-3">${blog.title}</h4>
-                <div class="d-flex justify-content-between text-secondary small mb-3 pb-2 border-bottom border-secondary">
-                    <span><i class="fas fa-user me-1"></i> Tác giả: <b>${blog.author}</b> (${blog.email})</span>
-                    <span><i class="fas fa-calendar me-1"></i> Ngày: ${blog.date}</span>
+                <h4 class="fw-bold text-white mb-2">${escapeHtml(blog.title)}</h4>
+                <div class="d-flex justify-content-between flex-wrap gap-2 small mb-3 pb-2" style="color: var(--text-muted); border-bottom: 1px solid var(--border-subtle);">
+                    <span><i class="fas fa-user me-1"></i>Tác giả: <b class="text-white">${escapeHtml(blog.author)}</b> (${escapeHtml(blog.email)})</span>
+                    <span><i class="fas fa-calendar me-1"></i>Ngày: ${escapeHtml(blog.date)}</span>
                 </div>
-                ${blog.image ? `<div class="mb-3 text-center"><img src="${blog.image}" class="img-fluid rounded border border-secondary" style="max-height: 350px; object-fit: cover;"></div>` : ''}
-                <div class="p-3 bg-black rounded border border-secondary text-light" style="white-space: pre-line;">
-                    ${blog.content}
-                </div>
+                ${blog.image ? `<div class="mb-3 text-center"><img src="${blog.image}" class="img-fluid rounded-2" style="max-height: 340px; object-fit: cover; border: 1px solid var(--border-subtle);"></div>` : ''}
+                <div class="p-3 rounded-2 small text-white" style="background: var(--bg-input); border: 1px solid var(--border-subtle); white-space: pre-line; line-height: 1.65;">${escapeHtml(blog.content)}</div>
             `;
 
-            document.getElementById('modalApproveBtn').onclick = function() {
+            document.getElementById('modalApproveBtn').onclick = function () {
                 bootstrap.Modal.getInstance(document.getElementById('blogDetailModal')).hide();
                 approveBlog(blog.id);
             };
@@ -801,28 +1292,34 @@
         }
 
         async function approveBlog(postId) {
-    if (!confirm("Bạn có chắc chắn muốn phê duyệt bài viết này không?")) return;
+            if (!confirm("Bạn có chắc chắn muốn phê duyệt bài viết này không?")) return;
 
-    try {
-        let response = await fetch(BLOGS_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                email: localStorage.getItem('admin_email'),
-                action: 'approve_blog', 
-                post_id: postId // Gửi id bài viết lên n8n để update trạng thái thành 'Approved'
-            })
-        });
-        
-        let result = await response.json();
-        alert("Đã phê duyệt bài viết thành công!");
-        loadBlogsData(); // Tải lại bảng blog trong Super Admin
-    } catch(e) {
-        console.error("Lỗi duyệt bài:", e);
-        alert("Không thể kết nối tới máy chủ để duyệt bài viết.");
-    }
-}
-         document.addEventListener("DOMContentLoaded", () => {
+            try {
+                await fetch(BLOGS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: localStorage.getItem('admin_email'),
+                        action: 'approve_blog',
+                        post_id: postId
+                    })
+                });
+                alert("Đã phê duyệt bài viết thành công!");
+                loadBlogsData();
+            } catch (e) {
+                console.error("Lỗi duyệt bài:", e);
+                alert("Không thể kết nối tới máy chủ để duyệt bài viết.");
+            }
+        }
+
+        function logoutSuperAdmin() {
+            if (confirm("Đăng xuất khỏi phiên Super Admin?")) {
+                localStorage.removeItem('admin_is_logged_in');
+                window.location.href = 'index.html';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
             loadAllData();
         });
     </script>
