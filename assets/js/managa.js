@@ -82,8 +82,8 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
     card.innerHTML = `
         <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Bấm để đổi ảnh bìa">
             <img src="${img}" alt="${folderName}" loading="lazy" referrerpolicy="no-referrer" width="600" height="400"
-             onerror="if(!this.dataset.t1){this.dataset.t1='1';setTimeout(()=>{this.src='https://drive.google.com/thumbnail?id=${cleanId}&sz=w400';},1500);}else if(!this.dataset.t2){this.dataset.t2='1';setTimeout(()=>{this.src='https://drive.google.com/uc?export=view&id=${cleanId}';},2000);}"
-            <div class="cover-top-bar">
+                     onerror="if(!this.dataset.t1 && '${coverId || ''}'){this.dataset.t1='1';setTimeout(()=>{this.src='https://drive.google.com/thumbnail?id=${coverId}&sz=w600';},1500);}else if(!this.dataset.t2 && '${coverId || ''}'){this.dataset.t2='1';setTimeout(()=>{this.src='https://drive.google.com/uc?export=view&id=${coverId}';},2000);}">
+                <div class="cover-top-bar">
                 <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
                     <i class="fas fa-heart me-1"></i>${pct}%
                 </span>
