@@ -229,7 +229,21 @@ const wmCheckbox = document.getElementById('enableWatermark');
 if (wmCheckbox) {
     localStorage.setItem('studio_watermark_enabled', wmCheckbox.checked);
 }
+function formatChatMarkdown(rawText) {
+    let safe = String(rawText || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 
+    // Biến **chữ** thành in đậm <strong>chữ</strong>
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+    // Biến đầu dòng - hoặc * thành dấu •
+    safe = safe.replace(/^[\-\*]\s+/gm, '• ');
+
+    // Giữ nguyên xuống dòng
+    return safe.replace(/\n/g, '<br>');
+}
 async function sendChat() {
     const input = document.getElementById('chatInput');
     const msg = input.value.trim();
