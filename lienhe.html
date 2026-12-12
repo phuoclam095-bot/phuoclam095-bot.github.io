@@ -20,6 +20,12 @@
     <script src="./assets/js/core.js?v=20.0"></script>
 
     <style>
+        /* Chống tràn ngang tuyệt đối trên điện thoại */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         /* Dải chỉ số cam kết hỗ trợ (SLA Strip) */
         .sla-metrics-row {
             display: grid;
@@ -30,8 +36,17 @@
         }
         @media (max-width: 767.98px) {
             .sla-metrics-row {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 10px;
+                margin-bottom: 16px;
+            }
+            .sla-card {
+                padding: 12px 14px;
+            }
+            .sla-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
             }
         }
         .sla-card {
@@ -43,6 +58,7 @@
             align-items: center;
             gap: 14px;
             box-shadow: var(--shadow-card);
+            min-width: 0;
         }
         .sla-icon {
             width: 44px;
@@ -58,10 +74,10 @@
             flex-shrink: 0;
         }
 
-        /* Bố cục 2 cột chính cân đối */
+        /* Bố cục 2 cột chính cân đối - Dùng minmax(0, 1fr) để không vỡ trên mobile */
         .support-layout-grid {
             display: grid;
-            grid-template-columns: 1.35fr 1fr;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
             gap: 22px;
             max-width: 1320px;
             margin: 0 auto;
@@ -69,7 +85,8 @@
         }
         @media (max-width: 991.98px) {
             .support-layout-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
             }
         }
 
@@ -81,6 +98,13 @@
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
+            min-width: 0;
+        }
+        @media (max-width: 767.98px) {
+            .support-panel-card {
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
         }
 
         /* Thẻ kênh liên hệ màu nhận diện thương hiệu */
@@ -88,11 +112,12 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
-            margin-top: 20px;
+            margin-top: 18px;
         }
         @media (max-width: 575.98px) {
             .channel-cards-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
             }
         }
 
@@ -101,12 +126,13 @@
             background: var(--bg-input);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 18px 16px;
+            padding: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             text-decoration: none;
+            min-width: 0;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
         .channel-card-item:hover {
@@ -120,13 +146,13 @@
         .channel-card-item.ch-mail:hover { border-color: #ea4335; }
 
         .channel-icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             flex-shrink: 0;
         }
         .ch-zalo .channel-icon-box { background: rgba(0, 104, 255, 0.12); color: #0068ff; }
@@ -135,7 +161,7 @@
         .ch-mail .channel-icon-box { background: rgba(234, 67, 53, 0.12); color: #ea4335; }
 
         .channel-meta-label {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -144,11 +170,14 @@
             margin-bottom: 2px;
         }
         .channel-meta-val {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 800;
             color: var(--text-main);
             display: block;
             font-variant-numeric: tabular-nums;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .channel-arrow-badge {
             width: 28px;
@@ -172,8 +201,8 @@
 
         /* FAQ Accordion mini */
         .faq-mini-list {
-            margin-top: 22px;
-            padding-top: 20px;
+            margin-top: 20px;
+            padding-top: 18px;
             border-top: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
@@ -215,13 +244,13 @@
 
         .support-hours-strip {
             margin-top: auto;
-            padding-top: 18px;
+            padding-top: 16px;
         }
         .support-hours-inner {
             background: var(--primary-soft);
             border: 1px solid var(--border-primary);
             border-radius: 12px;
-            padding: 12px 16px;
+            padding: 12px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -229,7 +258,7 @@
             gap: 10px;
         }
 
-       /* KHUNG TRỢ LÝ AI - TỰ ĐỘNG ĐỒNG BỘ SÁNG / TỐI */
+        /* KHUNG TRỢ LÝ AI - TỰ ĐỘNG ĐỒNG BỘ SÁNG / TỐI & RESPONSIVE MOBILE */
         .ai-support-card {
             background: var(--bg-surface);
             border: 1.5px solid var(--border-primary);
@@ -238,43 +267,54 @@
             display: flex;
             flex-direction: column;
             height: 610px;
+            min-width: 0;
+            max-width: 100%;
             overflow: hidden;
             color: var(--text-main);
         }
+        @media (max-width: 767.98px) {
+            .ai-support-card {
+                height: 480px;
+                border-radius: 14px;
+            }
+        }
 
         .ai-support-head {
-            padding: 16px 20px;
+            padding: 14px 16px;
             background: linear-gradient(135deg, var(--primary-soft) 0%, var(--bg-surface-elevated) 100%);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
         }
 
         .ai-badge-bot {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
             background: var(--primary);
             color: #04130d;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            font-size: 1rem;
+            flex-shrink: 0;
         }
 
         .ai-online-pill {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             color: var(--primary);
             background: var(--primary-soft);
             border: 1px solid var(--border-primary);
-            padding: 3px 10px;
+            padding: 3px 9px;
             border-radius: 50px;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
         .ai-status-dot {
             width: 7px;
@@ -285,19 +325,19 @@
 
         .ai-chat-stream {
             flex: 1;
-            padding: 18px;
+            padding: 14px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             background: var(--bg-body);
         }
 
         .chat-row {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            max-width: 86%;
+            gap: 8px;
+            max-width: 88%;
         }
         .chat-row.is-user {
             align-self: flex-end;
@@ -308,8 +348,8 @@
         }
 
         .chat-mini-avt {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: var(--primary-soft);
             border: 1px solid var(--border-primary);
@@ -317,7 +357,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             flex-shrink: 0;
             overflow: hidden;
         }
@@ -328,10 +368,10 @@
         }
 
         .chat-bubble {
-            padding: 11px 15px;
-            border-radius: 14px;
-            font-size: 0.83rem;
-            line-height: 1.55;
+            padding: 10px 13px;
+            border-radius: 13px;
+            font-size: 0.82rem;
+            line-height: 1.5;
             word-break: break-word;
         }
         .chat-row.is-ai .chat-bubble {
@@ -339,7 +379,6 @@
             border: 1px solid var(--border-color);
             color: var(--text-main);
             border-top-left-radius: 4px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         }
         .chat-row.is-user .chat-bubble {
             background: var(--primary);
@@ -348,24 +387,29 @@
             border-top-right-radius: 4px;
         }
 
+        /* Thanh gợi ý cuộn ngang gọn trong khung, không đẩy rộng trang */
         .ai-quick-prompts {
-            padding: 10px 16px;
+            padding: 8px 12px;
             display: flex;
             gap: 6px;
             overflow-x: auto;
+            width: 100%;
+            max-width: 100%;
             border-top: 1px solid var(--border-color);
             background: var(--bg-surface);
+            -webkit-overflow-scrolling: touch;
         }
         .ai-quick-prompts::-webkit-scrollbar { display: none; }
         .quick-chip-btn {
             background: var(--bg-input);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             font-weight: 600;
-            padding: 5px 11px;
+            padding: 4px 10px;
             border-radius: 50px;
             white-space: nowrap;
+            flex-shrink: 0;
             cursor: pointer;
             transition: var(--transition);
         }
@@ -376,20 +420,21 @@
         }
 
         .ai-composer-bar {
-            padding: 14px 16px;
+            padding: 10px 12px;
             background: var(--bg-surface);
             border-top: 1px solid var(--border-color);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .ai-composer-bar input {
             flex: 1;
-            height: 40px;
+            min-width: 0;
+            height: 38px;
             background: var(--bg-input);
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 0 14px;
+            padding: 0 12px;
             color: var(--text-main);
             font-size: 0.84rem;
             outline: none;
@@ -399,11 +444,10 @@
         }
         .ai-composer-bar input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-soft);
         }
         .ai-send-btn {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
             background: var(--primary);
             color: #04130d;
@@ -413,10 +457,6 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
-            transition: var(--transition);
-        }
-        .ai-send-btn:hover {
-            filter: brightness(1.06);
         }
     </style>
 </head>
