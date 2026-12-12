@@ -1004,8 +1004,71 @@ function handleDayCellClick(year, month, day) {
     });
     addModal.show();
 }
+let selectedMobileCalDate = null;
+
+function selectMobileCalendarDay(year, month, day) {
+    selectedMobileCalDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    document.querySelectorAll('.lunar-day-cell').forEach(el => {
+        el.classList.toggle('is-selected-mobile', el.dataset.date === selectedMobileCalDate);
+    });
+    renderMobileDayDetailPanel(year, month, day);
+}
+
+function renderMobileDayDetailPanel(year, month, day) {
+    const panel = document.getElementById('mobileSelectedDayPanel');
+    if (!panel) return;
+
+    const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const matching = (allContractsGlobal || []).filter(c => c.event_date && c.event_date.startsWith(dateStr) && !c.is_hidden);
+
+    let lunarInfo = '';
+    try {
+        const lunar = Solar.fromYmd(year, month, day).getLunar();
+        lunarInfo = `Âm lịch: ${lunar.getDay()}/${Math.abs(lunar.getMonth())}${lunar.getMonth() < 0 ? 'n' : ''}/${lunar.getYear()}`;
+    } catch (e) {}
+
+    let listHtml = '';
+    if (matching.length === 0) {
+        listHtml = `<div class="text-muted-custom small py-2 text-center">Chưa có lịch chụp nào trong ngày này.</div>`;
+    } else {
+        matching.forEach(c => {
+            const cleanDt = c.event_date.replace('T', ' ');
+            const timePart = cleanDt.split(' ')[1] ? cleanDt.split(' ')[1].substring(0, 5) : '00:00';
+            listHtml += `
+                <div class="mobile-day-event-row" onclick='openEditModal(${JSON.stringify(c)})'>
+                    <div class="d-flex align-items-center gap-2 min-width-0">
+                        <span class="agenda-time-badge">${timePart}</span>
+                        <div class="text-truncate">
+                            <div class="fw-bold small" style="color: var(--text-main);">${c.customer_name || 'Khách lẻ'}</div>
+                            <div class="text-muted-custom" style="font-size: 0.72rem;">${c.service_package || 'Gói chụp'} • ${c.event_location || 'Tại studio'}</div>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right text-emerald small"></i>
+                </div>
+            `;
+        });
+    }
+
+    panel.innerHTML = `
+        <div class="mobile-day-sheet">
+            <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom border-subtle">
+                <div>
+                    <div class="fw-bold" style="font-size: 0.88rem; color: var(--text-main);">Ngày ${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}</div>
+                    <div class="text-amber fw-semibold" style="font-size: 0.72rem;"><i class="fas fa-moon me-1"></i>${lunarInfo}</div>
+                </div>
+                <button type="button" class="btn-create-toolbar border-0" style="height:32px; padding:0 12px; font-size:0.72rem;" onclick="handleDayCellClick(${year}, ${month}, ${day})">
+                    <i class="fas fa-plus"></i> Thêm lịch
+                </button>
+            </div>
+            ${listHtml}
+        </div>
+    `;
+}
+
 function createModalDayCell(day, month, year, isOtherMonth = false, isToday = false) {
     const cell = document.createElement('div');
+    const dateStrFormatted = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    cell.dataset.date = dateStrFormatted;
 
     let lunarDay = 1, lunarMonth = 1, isLeap = false;
     try {
@@ -1018,35 +1081,37 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
 
     let isFirstLunarDay = (lunarDay === 1);
 
-    // Dùng class CSS chuẩn để tự đổi màu theo Dark / Light Mode
     cell.className = 'lunar-day-cell' + (isToday ? ' is-today' : '');
-    if (isOtherMonth) {
-        cell.style.opacity = '0.35';
+    if (isOtherMonth) cell.style.opacity = '0.35';
+
+    let matchingContracts = (allContractsGlobal || []).filter(c => {
+        if (!c.event_date) return false;
+        return c.event_date.startsWith(dateStrFormatted) && !c.is_hidden;
+    });
+
+    if (matchingContracts.length > 0) {
+        cell.classList.add('has-events');
     }
 
     cell.onclick = (e) => {
+        if (window.innerWidth < 768) {
+            selectMobileCalendarDay(year, month, day);
+            return;
+        }
         if (e.target.closest('.customer-event-badge')) return;
         handleDayCellClick(year, month, day);
     };
 
     let formattedLunarDay = String(lunarDay).padStart(2, '0');
     let formattedLunarMonth = String(lunarMonth).padStart(2, '0') + (isLeap ? 'n' : '');
-    let lunarText = isFirstLunarDay ? `01/${formattedLunarMonth}` : `${formattedLunarDay}/${formattedLunarMonth}`;
-
-    let dateStrFormatted = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    let matchingContracts = (allContractsGlobal || []).filter(c => {
-        if (!c.event_date) return false;
-        return c.event_date.startsWith(dateStrFormatted) && !c.is_hidden;
-    });
+    let lunarTextDesktop = isFirstLunarDay ? `01/${formattedLunarMonth}` : `${formattedLunarDay}/${formattedLunarMonth}`;
+    let lunarTextMobile = isFirstLunarDay ? `1/${lunarMonth}` : `${lunarDay}`;
 
     let eventsHtml = '';
     matchingContracts.forEach(c => {
         let timePart = '00:00';
-        if (c.event_date.includes('T')) {
-            timePart = c.event_date.split('T')[1].substring(0, 5);
-        } else if (c.event_date.includes(' ')) {
-            timePart = c.event_date.split(' ')[1].substring(0, 5);
-        }
+        if (c.event_date.includes('T')) timePart = c.event_date.split('T')[1].substring(0, 5);
+        else if (c.event_date.includes(' ')) timePart = c.event_date.split(' ')[1].substring(0, 5);
         let displayName = c.customer_name || 'Khách';
 
         eventsHtml += `
@@ -1058,15 +1123,29 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
         `;
     });
 
+    // Chấm chỉ báo gọn gàng cho điện thoại
+    let mobileDotsHtml = '';
+    if (matchingContracts.length > 0) {
+        const dotCount = Math.min(matchingContracts.length, 3);
+        mobileDotsHtml = `<div class="mobile-event-dots">${'<span class="ev-dot"></span>'.repeat(dotCount)}</div>`;
+    }
+
     cell.innerHTML = `
-        <div class="d-flex justify-content-between align-items-center w-100 mb-1">
-            <span style="font-size: 0.92rem; font-weight: 800; color: var(--text-main);">${day}</span>
-            <span style="font-size: 0.75rem; color: ${isFirstLunarDay ? 'var(--accent-amber)' : 'var(--primary)'}; font-weight: 800;">${lunarText}</span>
+        <div class="lunar-cell-top">
+            <span class="solar-num">${day}</span>
+            <span class="lunar-num desktop-only" style="color: ${isFirstLunarDay ? 'var(--accent-amber)' : 'var(--primary)'};">${lunarTextDesktop}</span>
+            <span class="lunar-num mobile-only" style="color: ${isFirstLunarDay ? 'var(--accent-amber)' : 'var(--text-muted)'};">${lunarTextMobile}</span>
         </div>
-        <div class="flex-grow-1 overflow-y-auto" style="max-height: 75px;">
+        <div class="flex-grow-1 overflow-y-auto desktop-events-wrap" style="max-height: 75px;">
             ${eventsHtml}
         </div>
+        ${mobileDotsHtml}
     `;
+
+    // Tự động hiển thị chi tiết ngày hôm nay khi mới mở modal trên điện thoại
+    if (isToday && !isOtherMonth && window.innerWidth < 768) {
+        setTimeout(() => selectMobileCalendarDay(year, month, day), 50);
+    }
 
     return cell;
 }
