@@ -244,6 +244,7 @@ function formatChatMarkdown(rawText) {
     // Giữ nguyên xuống dòng
     return safe.replace(/\n/g, '<br>');
 }
+
 async function sendChat() {
     const input = document.getElementById('chatInput');
     const msg = input.value.trim();
@@ -271,8 +272,8 @@ async function sendChat() {
             })
         });
         const data = await response.json();
-        const aiMsg = data.reply || data.output || "Dạ, em đang bận một chút ạ!";
-        const aiMsg = formatChatMarkdown(rawAiMsg);
+        const rawAiMsg = data.reply || data.output || "Dạ, em đang bận một chút ạ!";
+        const aiMsg = formatChatMarkdown(rawAiMsg); // <-- Đã xử lý Markdown ở đây
         statusText.style.display = 'none';
         body.innerHTML += `<div class="chat-row"><div class="chat-avatar"><img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="AI"></div><div class="msg-bubble msg-ai">${aiMsg}</div></div>`;
     } catch (e) {
