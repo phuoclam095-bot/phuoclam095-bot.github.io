@@ -2105,43 +2105,62 @@ body {
 }
 
 @media (max-width: 991.98px) {
-    /* 2. Thu gọn thanh Navbar trên điện thoại để luôn thấy rõ nút 3 gạch mở Tab */
     .app-navbar .container-fluid {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
     }
 
-    .brand-text {
-        font-size: 0.86rem !important;
+    .app-navbar .d-flex.justify-content-between {
+        gap: 4px !important;
+    }
+
+    /* Cho phép cụm Logo co gọn linh hoạt, không đẩy các nút bên phải ra ngoài */
+    .app-navbar a[href="./"] {
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+        gap: 6px !important;
     }
 
     .brand-logo-img {
-        width: 30px !important;
-        height: 30px !important;
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .brand-text {
+        font-size: 0.76rem !important;
+        letter-spacing: -0.4px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
     }
 
     .control-icon-btn {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 0.78rem !important;
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.74rem !important;
     }
 
     .lang-switcher-group {
-        height: 32px !important;
+        height: 30px !important;
         padding: 2px !important;
     }
 
     .lang-btn {
-        height: 26px !important;
-        padding: 0 7px !important;
-        font-size: 0.62rem !important;
+        height: 24px !important;
+        padding: 0 6px !important;
+        font-size: 0.6rem !important;
     }
 
-    /* Thu gọn khung tài khoản trên điện thoại chỉ hiện Avatar (bấm hoặc mở menu để xem chi tiết) */
     .user-profile-pill-single {
-        padding: 2px !important;
-        height: 32px !important;
+        padding: 1px !important;
+        height: 30px !important;
         gap: 0 !important;
+        border: 1px solid var(--border-primary) !important;
+    }
+
+    .user-profile-pill-single .user-avatar-box img {
+        width: 26px !important;
+        height: 26px !important;
     }
 
     .user-profile-pill-single .user-name-text,
@@ -2150,7 +2169,7 @@ body {
         display: none !important;
     }
 
-    /* Ép nút 3 gạch mở danh sách Tab luôn hiển thị rõ ràng góc phải */
+    #mobileMenuBtn,
     button[data-bs-target="#mobileNavDrawer"] {
         display: inline-flex !important;
         background: var(--primary-soft) !important;
@@ -2158,29 +2177,29 @@ body {
         color: var(--primary) !important;
     }
 
-    /* 3. Tách riêng tầng hiển thị của Banner Cài App và Bong bóng Chat AI */
+    /* Tách tầng Banner Cài App và Bong bóng Chat AI */
     .chat-support-wrapper {
         bottom: 16px !important;
-        right: 14px !important;
+        right: 12px !important;
         z-index: 9992 !important;
     }
 
     .ai-suggestion-bubble {
-        max-width: 195px !important;
+        max-width: 190px !important;
         font-size: 0.72rem !important;
         padding: 8px 12px !important;
     }
 
     .chat-trigger {
-        width: 48px !important;
-        height: 48px !important;
-        font-size: 1.25rem !important;
+        width: 46px !important;
+        height: 46px !important;
+        font-size: 1.2rem !important;
     }
 
     .pwa-install-banner {
-        bottom: 82px !important;
-        left: 14px !important;
-        right: 14px !important;
+        bottom: 78px !important;
+        left: 12px !important;
+        right: 12px !important;
         width: auto !important;
         max-width: none !important;
         z-index: 9985 !important;
