@@ -1,384 +1,696 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CHONANHNHANH.VN - BLOG & CỘNG ĐỒNG</title>
+    <title id="pageTitle">CHONANHNHANH.VN - BLOG & CỘNG ĐỒNG STUDIO</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root { --primary: #00ebb0; --gold-vip: #f0c300; --bg-deep: #050a14; --neon: 0 0 25px rgba(0, 235, 176, 0.6); --rainbow: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff0000); }
-        .blog-card, .blog-title, .blog-desc, .review-card, .review-text, .hero-title, .section-header {
-            user-select: none !important;
-            -webkit-user-select: none !important;
-            cursor: default;
-        }
-        .btn-back-mobile { display: none; }
-        @media (min-width: 992px) {
-            .nav-center-container { 
-                position: absolute !important; 
-                left: 50% !important; 
-                top: 50% !important;
-                transform: translate(-50%, -50%) !important; 
-                display: flex !important; 
-                align-items: center !important; 
-                justify-content: center !important; 
-                width: max-content !important; 
-                z-index: 5; 
-            }
-            .navbar-nav { display: flex; flex-direction: row; gap: 5px; list-style: none; margin: 0; padding: 0; }
-            .nav-link.active::after { content: ''; position: absolute; width: 40%; height: 2px; bottom: 8px; left: 30%; background: var(--primary); box-shadow: var(--neon); }
-        }
-        
-        .btn-write-post, .btn-read, .btn-fedback-link, .nav-link { cursor: pointer !important; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; font-family: 'Montserrat', sans-serif; background-color: var(--bg-deep); background-image: linear-gradient(to bottom, rgba(5, 10, 20, 1) 0%, rgba(5, 10, 20, 0.8) 40%, rgba(5, 10, 20, 0.95) 100%), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; min-height: 100vh; padding-top: 100px; }
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=16.0">
 
-        .navbar { background: rgba(5, 10, 20, 0.95); backdrop-filter: blur(30px); border-bottom: 1px solid rgba(255,255,255,0.08); min-height: 85px; position: fixed; width: 100%; top: 0; z-index: 2000; }
-        .navbar-brand { font-weight: 900; color: var(--primary) !important; text-shadow: var(--neon); font-size: 1.25rem; }
-        .navbar-nav.mx-auto { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
-        .nav-link { color: #94a3b8 !important; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; padding: 12px 15px !important; transition: 0.3s; position: relative; }
-        .nav-link:hover, .nav-link.active { color: var(--primary) !important; }
-        .nav-link.active::after { content: ''; position: absolute; width: 40%; height: 2px; bottom: 8px; left: 30%; background: var(--primary); box-shadow: var(--neon); }
-
-        .hero-section { text-align: center; padding: 25px 20px 10px; }
-        .hero-title { font-weight: 900; font-size: 3rem; text-transform: uppercase; letter-spacing: 12px; background: linear-gradient(90deg, #fff, var(--primary), #fff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: text-shine 4s linear infinite; margin-bottom: 10px; }
-        @keyframes text-shine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
-        
-        .btn-write-post { background: var(--rainbow); padding: 3px; border-radius: 50px; border: none; transition: 0.4s; margin: 0 auto; display: block; animation: breathing 3s ease-in-out infinite; }
-        .btn-write-post span { background: #000; color: #fff; font-weight: 900; padding: 14px 45px; border-radius: 50px; display: block; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1.5px; }
-        @keyframes breathing { 0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 235, 176, 0.2); } 50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 235, 176, 0.5); } }
-
-        .marquee-container-bottom { width: 65%; margin: 20px auto 0; overflow: hidden; background: rgba(0, 235, 176, 0.08); padding: 8px 0; border-radius: 50px; border: 1px solid rgba(0, 235, 176, 0.2); }
-        .marquee-container-bottom marquee { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; color: var(--primary); letter-spacing: 1px; }
-
-        .blog-card { background: rgba(10, 17, 36, 0.95); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 28px; overflow: hidden; transition: 0.45s; height: 100%; display: flex; flex-direction: column; cursor: pointer; }
-        .blog-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(0, 235, 176, 0.25); }
-        .blog-img { height: 210px; object-fit: cover; width: 100%; border-bottom: 2px solid rgba(0, 235, 176, 0.3); }
-        .blog-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
-        .blog-title { font-weight: 900; font-size: 1.2rem; color: #fff; margin-bottom: 10px; }
-        .blog-desc { font-size: 0.85rem; color: #cbd5e1; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 15px; }
-        .btn-read { background: rgba(0, 235, 176, 0.1); border: 1.5px solid var(--primary); color: var(--primary); font-weight: 900; padding: 10px 22px; border-radius: 50px; transition: 0.3s; text-transform: uppercase; font-size: 0.7rem; width: fit-content; margin-top: auto; }
-
-        .section-header { font-weight: 900; font-size: 2.2rem; text-transform: uppercase; color: var(--primary); text-align: center; margin: 40px 0 30px; letter-spacing: 6px; text-shadow: var(--neon); }
-        .review-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border-radius: 30px; padding: 35px; border: 1.5px solid rgba(255,255,255,0.08); border-left: 6px solid var(--gold-vip); height: 100%; }
-        .user-avatar { width: 55px; height: 55px; background: var(--primary); border-radius: 50%; color: #000; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.4rem; }
-        .stars { color: var(--gold-vip); font-size: 0.9rem; }
-        .review-text { font-style: italic; color: #f8fafc; line-height: 1.8; font-size: 0.95rem; }
-        .btn-fedback-link { background: var(--gold-vip); color: #000; font-weight: 900; padding: 16px 45px; border-radius: 50px; text-transform: uppercase; text-decoration: none; display: inline-block; transition: 0.3s; box-shadow: 0 0 20px rgba(240, 195, 0, 0.3); font-size: 0.95rem; letter-spacing: 1px; border: none; }
-        .btn-fedback-link:hover { transform: scale(1.05); background: #fff; }
-
-        .footer { text-align: center; color: rgba(255,255,255,0.3); padding: 40px; font-size: 0.8rem; letter-spacing: 2px; }
-        
-        .modal-content { background: #080d1a; border: 2px solid var(--primary); border-radius: 35px; color: #fff; box-shadow: 0 0 50px rgba(0, 235, 176, 0.4); position: relative; }
-        .modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(2); opacity: 1; position: absolute; right: 25px; top: 25px; z-index: 10; }
-        .form-control { background: rgba(0,0,0,0.6); border: 1.5px solid rgba(255,255,255,0.1); color: #fff; border-radius: 18px; padding: 15px; }
-        .form-control::placeholder { color: #94a3b8 !important; opacity: 0.8; }
-        .form-control:focus { background: rgba(0,0,0,0.8); border-color: var(--primary); color: #fff; box-shadow: var(--neon); }
-
-        @media (max-width: 991.98px) {
-            body { padding-top: 150px; }
-            .navbar { padding: 10px 0; min-height: auto; }
-            
-            .navbar-brand { display: none !important; }
-            .btn-back-mobile { 
-                display: flex !important; 
-                align-items: center; 
-                justify-content: center;
-                background: rgba(255,255,255,0.08); 
-                border: 1px solid rgba(0,235,176,0.3);
-                color: var(--primary); 
-                width: 40px; 
-                height: 40px; 
-                border-radius: 50%; 
-                text-decoration: none;
-                font-size: 1rem;
-                transition: 0.2s;
-            }
-            .nav-center-container {
-                position: static !important;
-                transform: none !important;
-                width: 100% !important;
-                margin-top: 12px !important;
-                order: 3; 
-                padding: 0 15px !important; 
-                display: flex !important;
-                justify-content: center !important; 
-                align-items: center !important;
-            }
-
-            .navbar-nav {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                gap: 8px !important;
-                width: max-content !important;
-                justify-content: center !important;
-            }
-
-            .nav-link {
-                font-size: 0.72rem !important;
-                padding: 8px 14px !important;
-                background: rgba(255, 255, 255, 0.05) !important;
-                border-radius: 10px !important;
-                border: 1px solid rgba(0, 235, 176, 0.15) !important;
-            }
-            .nav-link.active {
-                background: rgba(0, 235, 176, 0.15) !important;
-                border-color: var(--primary) !important;
-            }
-
-            .hero-title { font-size: 1.8rem; letter-spacing: 4px; }
-            .marquee-container-bottom { width: 90%; }
-            .section-header { font-size: 1.5rem; letter-spacing: 2px; }
-        }
-        @media (max-width: 991.98px) {
-    body { padding-top: 150px; }
-    .navbar { min-height: auto; padding: 10px 0; }
-    
-    .nav-center-container {
-        position: static !important;
-        transform: none !important;
-        width: 100% !important;
-        margin-top: 12px !important;
-        order: 3;
-        display: flex !important;
-        overflow-x: auto !important;
-        -webkit-overflow-scrolling: touch;
-        justify-content: flex-start !important;
-        padding: 0 15px !important;
-    }
-    .nav-center-container::-webkit-scrollbar { display: none !important; }
-
-    .navbar-nav {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        gap: 8px !important;
-        width: max-content !important;
-        justify-content: flex-start !important;
-        margin: 0 !important;
-    }
-
-    .nav-link {
-        font-size: 0.72rem !important;
-        padding: 8px 14px !important;
-        background: rgba(255, 255, 255, 0.05) !important;
-        border-radius: 10px !important;
-        border: 1px solid rgba(0, 235, 176, 0.15) !important;
-    }
-    .nav-link.active {
-        background: rgba(0, 235, 176, 0.15) !important;
-        border-color: var(--primary) !important;
-    }
-    .nav-link.active::after { display: none !important; }
-
-    #loggedInNav { padding-right: 8px; }
-    .user-pill { min-width: auto; height: 42px; padding: 5px 8px; }
-    .hero-title { font-size: 1.8rem; letter-spacing: 4px; }
-    .marquee-container-bottom { width: 90%; }
-    .section-header { font-size: 1.5rem; letter-spacing: 2px; }
-}
-    </style>
+    <script src="./assets/js/core.js?v=16.0"></script>
 </head>
 <body>
+    <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
 
-    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
-            <div class="nav-center-container" id="navCenterArea">
-                <ul class="navbar-nav" id="adminNavLinks">
-                    <li><a href="./" class="nav-link">Tạo Album</a></li>
-                    <li><a href="managa" class="nav-link">Quản Lý</a></li>
-                    <li><a href="crm" class="nav-link">Lịch</a></li>
-                    <li><a href="copy_local" class="nav-link">Sao Chép</a></li>
-                    <li><a href="cull" class="nav-link">Lọc Ảnh</a></li>
-                    <li><a href="blog" class="nav-link active">Blog</a></li>
-                    <li><a href="payment" class="nav-link">Gia Hạn</a></li>
-                    <li><a href="lienhe" class="nav-link">Liên Hệ</a></li>
-                    <li><a href="guide" class="nav-link">Hướng Dẫn</a></li>
-                    <li><a href="fedback" class="nav-link">Góp Ý Và Báo Lỗi</a></li>
-                    <li><a href="privacy" class="nav-link">Chính Sách Bảo Mật</a></li>
-                </ul>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="app-navbar fixed-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+
+                <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
+                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                </a>
+
+                <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+                    <ul class="modern-nav-list" id="adminNavLinks">
+                        <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                        <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                        <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                        <li><a href="copy_local" class="modern-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                        <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                        <li><a href="blog" class="modern-nav-link active" data-i18n="nav_blog">Blog</a></li>
+                        <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                        <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                        <li><a href="guide" class="modern-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                        <li><a href="fedback" class="modern-nav-link" data-i18n="nav_feedback">Góp Ý</a></li>
+                        <li><a href="privacy" class="modern-nav-link" data-i18n="nav_privacy">Bảo Mật</a></li>
+                    </ul>
+                </div>
+
+                <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
+                    <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                    </button>
+
+                    <div class="lang-switcher-group" role="group">
+                        <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
+                        <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    </div>
+
+                    <div id="loggedOutNav" style="display: none;">
+                        <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
+                            <i class="fab fa-google"></i>
+                            <span>LOGIN VIP</span>
+                        </button>
+                    </div>
+
+                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                        <div class="user-profile-pill-single">
+                            <div id="avatarPlaceholder" class="user-avatar-box"></div>
+                            <span id="userNameDisplay" class="user-name-text"></span>
+                            <span class="user-divider">•</span>
+                            <span id="userStatusDisplay" class="status-tag-inline">...</span>
+                        </div>
+                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                    </div>
+
+                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
             </div>
+        </div>
     </nav>
 
-    <div class="hero-section">
-        <div class="container">
-            <h1 class="hero-title">Blog & Cộng Đồng</h1>
-            <p class="hero-subtitle" style="color:#94a3b8; font-weight:800; letter-spacing:3px; text-transform: uppercase; font-size: 0.85rem;">KHÁM PHÁ NHỮNG KHOẢNH KHẮC TUYỆT VỜI TẠI CHONANHNHANH.VN</p>
-            <div class="mt-3">
-                <button class="btn-write-post" data-bs-toggle="modal" data-bs-target="#writePostModal">
-                    <span><i class="fas fa-magic me-2"></i>Đăng Bài Chia Sẻ</span>
-                </button>
-            </div>
-            <div class="marquee-container-bottom">
-                <marquee scrollamount="8">🎉 ƯU ĐÃI: CHIA SẺ CẢM NHẬN NGAY ĐỂ NHẬN QUÀ TẶNG VIP TỪ CHONANHNHANH.VN - HỆ THỐNG LỌC ẢNH STUDIO CHUYÊN NGHIỆP 🚀 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🎉 ƯU ĐÃI: CHIA SẺ CẢM NHẬN NGAY ĐỂ NHẬN QUÀ TẶNG VIP TỪ CHONANHNHANH.VN 🚀</marquee>
-            </div>
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
+        <div class="offcanvas-header border-bottom border-subtle">
+            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled d-flex flex-column gap-2">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+                <li><a href="blog" class="mobile-nav-link active" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li class="mt-2 pt-2 border-top border-subtle">
+                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                        <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </div>
 
-    <div class="container py-4">
-        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
-            <div class="carousel-inner" id="carouselInner">
-                <div class="text-center w-100 carousel-item active" id="initialLoading" style="height: 300px; display: flex; align-items: center; justify-content: center;">
-                    <div><i class="fas fa-atom fa-spin fa-4x text-primary mb-3"></i><p class="fw-bold">ĐANG TẢI KHOẢNH KHẮC...</p></div>
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container-fluid px-3 px-xl-5 py-4" style="max-width: 1360px; flex: 1;">
+
+        <!-- CHẾ ĐỘ 1: DANH SÁCH BÀI VIẾT & CỘNG ĐỒNG -->
+        <div id="blogListView">
+            <div class="workspace-header-bar">
+                <div>
+                    <h1 class="supreme-title supreme-title-clean">Blog & Cộng Đồng Nhiếp Ảnh</h1>
+                    <p class="mb-0 mt-1 small text-muted-custom">Chia sẻ kinh nghiệm vận hành Studio, mẹo hậu kỳ và câu chuyện nghề từ cộng đồng CHONANHNHANH.VN.</p>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" class="btn-create-toolbar border-0" data-bs-toggle="modal" data-bs-target="#writePostModal">
+                        <i class="fas fa-pen-nib"></i> <span>Đăng Bài Chia Sẻ</span>
+                    </button>
                 </div>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+
+            <div class="blog-promo-strip">
+                <div class="blog-promo-text">
+                    <i class="fas fa-gift text-emerald"></i>
+                    <span>Chia sẻ bài viết kinh nghiệm thực tế hoặc cảm nhận sử dụng hệ thống để nhận thêm thời hạn gói VIP từ đội ngũ CHONANHNHANH.VN.</span>
+                </div>
+                <a href="fedback" class="btn-vip-ghost text-decoration-none" style="height: 32px; font-size: 0.74rem;">
+                    <i class="far fa-comment-dots"></i> Gửi góp ý
+                </a>
+            </div>
+
+            <!-- Lưới 3 cột bài viết -->
+            <div class="row g-4 mb-5" id="blogGridContainer">
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-circle-notch fa-spin fa-2x text-emerald mb-2"></i>
+                    <p class="small text-muted-custom mb-0">Đang tải danh sách bài viết...</p>
+                </div>
+            </div>
+
+            <!-- Đánh giá từ cộng đồng Studio -->
+            <div class="pt-3 border-top border-subtle">
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                    <div>
+                        <h2 class="h5 fw-bold mb-1" style="color: var(--text-main);">Đánh Giá Từ Cộng Đồng Studio</h2>
+                        <p class="small text-muted-custom mb-0">Phản hồi thực tế từ các nhiếp ảnh gia và chủ studio đang vận hành hằng ngày.</p>
+                    </div>
+                </div>
+                <div class="row g-3" id="reviewGrid"></div>
+            </div>
         </div>
 
-        <div class="mt-3 pt-4" id="reviews-section">
-            <h2 class="section-header">Khách Hàng Nói Gì?</h2>
-            <div class="row g-4" id="reviewGrid"></div>
+        <!-- CHẾ ĐỘ 2: ĐỌC CHI TIẾT BÀI VIẾT & BÌNH LUẬN (GỘP TỪ POST.HTML) -->
+        <div id="postDetailView" style="display: none;">
+            <div id="postContainer" class="article-reader-shell"></div>
         </div>
 
-        <div class="text-center mt-5">
-            <a href="fedback" class="btn-fedback-link"><i class="fas fa-comment-dots me-2"></i> Gửi Góp Ý Ngay</a>
-        </div>
-    </div>
+    </main>
 
-    <div class="footer">© 2025 CHONANHNHANH.VN - TRẢI NGHIỆM ĐẲNG CẤP STUDIO 4.0</div>
-
+    <!-- ==================== MODAL: ĐĂNG BÀI CHIA SẺ ==================== -->
     <div class="modal fade" id="writePostModal" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-0 p-4 pb-0">
-                    <h5 class="modal-title fw-bold text-primary"><i class="fas fa-feather-alt me-2"></i>CHIA SẺ CÂU CHUYỆN CỦA BẠN</h5>
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-bottom border-subtle py-3 px-4">
+                    <h5 class="modal-title fw-bold" style="font-size: 1rem;"><i class="fas fa-pen-nib text-emerald me-2"></i>Chia Sẻ Bài Viết Mới</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4 pt-4">
+                <div class="modal-body p-4">
                     <form id="postForm" onsubmit="submitPost(event)">
                         <div class="row mb-3">
-                            <div class="col-md-6"><label class="fw-bold mb-2">Họ & Tên</label><input type="text" id="postAuthor" class="form-control" placeholder="Tên hiển thị..." required></div>
-                            <div class="col-md-6"><label class="fw-bold mb-2">Email</label><input type="email" id="postEmail" class="form-control" placeholder="Để nhận quà tặng ưu đãi..." required></div>
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label class="modern-label small mb-1">Họ & Tên hiển thị</label>
+                                <input type="text" id="postAuthor" class="form-control" placeholder="VD: Minh Tuấn Studio" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="modern-label small mb-1">Email liên hệ</label>
+                                <input type="email" id="postEmail" class="form-control" placeholder="Để nhận thông báo khi bài được duyệt..." required>
+                            </div>
                         </div>
                         <div class="mb-3">
-                            <label class="fw-bold mb-2">Hình ảnh khoảnh khắc</label>
+                            <label class="modern-label small mb-1">Ảnh bìa minh họa</label>
                             <input type="file" id="postImageFile" class="form-control" accept="image/*" onchange="processImage()">
-                            <div id="imagePreviewContainer" class="mt-3" style="display:none; border-radius: 20px; overflow: hidden; border: 2px solid var(--primary);"><img id="imgPreview" style="width: 100%; height: 250px; object-fit: cover;"></div>
-                            <input type="hidden" id="postImageBase64"><input type="hidden" id="postImageName">
+                            <div id="imagePreviewContainer" class="mt-3" style="display:none; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-primary);">
+                                <img id="imgPreview" style="width: 100%; height: 240px; object-fit: cover;">
+                            </div>
+                            <input type="hidden" id="postImageBase64">
+                            <input type="hidden" id="postImageName">
                         </div>
-                        <div class="mb-3"><label class="fw-bold mb-2">Tiêu đề bài viết</label><input type="text" id="postTitle" class="form-control" placeholder="Nhập tiêu đề ấn tượng nhất..." required></div>
-                        <div class="mb-3"><label class="fw-bold mb-2">Nội dung chia sẻ</label><textarea id="postContent" class="form-control" rows="5" placeholder="Câu chuyện của bạn là gì? (Tối thiểu 20 chữ)" required></textarea></div>
-                        <div class="text-end"><button type="submit" id="btnSubmitPost" class="btn btn-primary fw-900 px-5 py-3 rounded-pill text-black">GỬI DUYỆT NGAY</button></div>
+                        <div class="mb-3">
+                            <label class="modern-label small mb-1">Tiêu đề bài viết</label>
+                            <input type="text" id="postTitle" class="form-control" placeholder="Nhập tiêu đề bài viết..." required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="modern-label small mb-1">Nội dung chia sẻ</label>
+                            <textarea id="postContent" class="form-control" rows="6" placeholder="Chia sẻ kinh nghiệm chụp ảnh, quy trình làm việc hoặc cảm nhận của bạn..." required></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn-vip-ghost" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" id="btnSubmitPost" class="btn-create-toolbar border-0 px-4">Gửi Duyệt Bài Viết</button>
+                        </div>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
+                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
+            </p>
+            <p class="mb-0 footer-desc">
+                Photography workflow community, client gallery delivery, and studio management insights.
+            </p>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const N8N_GET_BLOGS = 'https://wsm.congtubaclieu.com.vn/webhook/get-blogs';    
-        const N8N_SUBMIT_BLOG = 'https://wsm.congtubaclieu.com.vn/webhook/submit-blog';  
-        let currentBlogs = [];
+        const N8N_GET_BLOGS = 'https://wsm.congtubaclieu.com.vn/webhook/get-blogs';
+        const N8N_SUBMIT_BLOG = 'https://wsm.congtubaclieu.com.vn/webhook/submit-blog';
+        const N8N_GET_POST_DETAIL = 'https://wsm.congtubaclieu.com.vn/webhook/get-post-detail';
+        const N8N_GET_COMMENTS = 'https://wsm.congtubaclieu.com.vn/webhook/get-comments';
+        const N8N_SUBMIT_COMMENT = 'https://wsm.congtubaclieu.com.vn/webhook/submit-comment';
+        const MAX_CONTENT_HEIGHT = 450;
 
-        function renderMainCarousel(blogs) {
-    const carouselInner = document.getElementById('carouselInner');
-    if (!carouselInner) return;
-    document.getElementById('initialLoading')?.remove();
-    
-    let slides = [];
-    for (let i = 0; i < blogs.length; i += 3) {
-        const group = blogs.slice(i, i + 3);
-        let groupHtml = group.map((blog) => {
-            const uniqueId = blog.post_id || blog.id;
-            if (!uniqueId && uniqueId !== 0) return '<div class="col-md-4"></div>';
-            let imageUrl = blog.image || 'https://via.placeholder.com/500x300';
-            if (imageUrl.includes('drive.google.com')) {
-                let match = imageUrl.match(/(?:id=|[\/]?d\/)([a-zA-Z0-9_-]{25,})/);
-                if (match && match[1]) {
-                    imageUrl = `https://drive.google.com/thumbnail?id=${match[1]}&sz=w800`;
+        /* 3 Bài viết minh họa chuẩn Studio với 3 ảnh chụp thực tế sắc nét */
+        const demoBlogs = [
+            {
+                id: "DEMO1",
+                category: "Cẩm nang cưới",
+                author: "Ban Biên Tập Studio",
+                date: "2026-12-08",
+                title: "Kinh nghiệm chọn khung giờ vàng & góc máy ngoại cảnh cưới tự nhiên",
+                content: "Ánh sáng tự nhiên vào khoảng 15h30 đến 17h15 luôn mang lại độ chuyển vùng sáng tối mềm mại nhất cho ảnh cưới ngoại cảnh.\n\nThay vì yêu cầu cô dâu chú rể tạo dáng cứng nhắc, nhiếp ảnh gia nên gợi ý các tương tác chuyển động nhẹ như cùng bước đi, trò chuyện hoặc chỉnh lại khăn voan để bắt trọn cảm xúc chân thật.\n\nSau buổi chụp, việc gửi link chọn ảnh trực tuyến ngay trong tối cùng ngày giúp khách hàng giữ trọn cảm xúc và phản hồi danh sách ảnh chỉnh sửa nhanh gấp 3 lần cách gửi file nén truyền thống.",
+                image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: "DEMO2",
+                category: "Quy trình hậu kỳ",
+                author: "Minh Khôi Photographer",
+                date: "2026-12-05",
+                title: "Tối ưu quy trình lọc 2.000 file RAW sau tiệc cưới chỉ trong 15 phút",
+                content: "Với các tiệc cưới phóng sự chụp liên tục 2.000 đến 3.000 tấm, khâu tốn thời gian nhất không phải là chỉnh màu mà là ngồi loại bỏ ảnh nhắm mắt, out nét và các góc chụp trùng lặp.\n\nKhi kết hợp công cụ CullPro để tự động gom nhóm burst, lọc ảnh nhắm mắt rồi xuất trực tiếp tệp XMP sang Lightroom, bạn có thể rút ngắn thời gian chọn lọc xuống còn 15 phút.\n\nSau khi xuất ảnh JPEG xem trước lên Google Drive và tạo album trên CHONANHNHANH.VN, khách hàng chỉ cần chạm chọn trực tiếp trên điện thoại và hệ thống sẽ tự động nhặt đúng file RAW gốc trên ổ cứng cho bạn.",
+                image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80"
+            },
+            {
+                id: "DEMO3",
+                category: "Vận hành Studio",
+                author: "Thanh Trúc Bridal",
+                date: "2026-12-01",
+                title: "Cách quản lý lịch chụp Âm - Dương và công nợ hợp đồng không bao giờ sót lịch",
+                content: "Đặc thù của ngành cưới hỏi tại Việt Nam là khách hàng thường chốt ngày ăn hỏi, rước dâu theo Lịch Âm nhưng ekip chụp ảnh và Google Calendar lại vận hành theo Lịch Dương.\n\nViệc sử dụng bảng quản lý hợp đồng tích hợp sẵn bộ quy đổi Âm - Dương tự động và đồng bộ thẳng lên Google Calendar giúp toàn bộ thợ chụp, make-up và tư vấn viên nắm chính xác giờ giấc từng buổi chụp.\n\nĐồng thời, theo dõi rõ ràng tiền cọc, chi phí phát sinh trang phục và công nợ còn lại trên từng hợp đồng giúp dòng tiền của Studio luôn minh bạch.",
+                image: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80"
+            }
+        ];
+
+        let allLoadedBlogs = [...demoBlogs];
+
+        /* Đồng bộ Header tài khoản */
+        function getExpiryTimestamp() {
+            let raw = localStorage.getItem('admin_expiry');
+            if (!raw) return 0;
+            if (raw.includes('/')) {
+                let parts = raw.split(/[\s/:]+/);
+                if (parts.length >= 3) {
+                    return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
                 }
             }
+            return parseInt(raw) || 0;
+        }
 
-            let cleanTitle = stripHtml(blog.title || '');
-            let cleanContent = stripHtml(blog.content || '');
-            let shortDesc = cleanContent.length > 110 ? cleanContent.substring(0, 110) + '...' : cleanContent;
+        function updateHeaderUI() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getExpiryTimestamp();
+            const name = localStorage.getItem('admin_name') || 'Anh/Chị';
+            const isVIP = (status === 'active' && expiry > Date.now());
 
-            return `
-                <div class="col-md-4">
-                    <div class="blog-card h-100" onclick="window.location.href='post?id=${uniqueId}'">
-                        <img src="${imageUrl}" class="blog-img" onerror="this.src='https://via.placeholder.com/500x300'">
-                        <div class="blog-body">
-                            <div class="blog-title">${cleanTitle}</div>
-                            <div class="blog-desc">${shortDesc}</div>
-                            <button class="btn-read">Xem thêm <i class="fas fa-arrow-right ms-2"></i></button>
-                        </div>
+            const navLinks = document.getElementById('adminNavLinks');
+            const loggedInNav = document.getElementById('loggedInNav');
+            const loggedOutNav = document.getElementById('loggedOutNav');
+
+            if (isLoggedIn) {
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+
+                const nameEl = document.getElementById('userNameDisplay');
+                if (nameEl) nameEl.innerText = name;
+
+                const av = localStorage.getItem('admin_avatar');
+                const avatarEl = document.getElementById('avatarPlaceholder');
+                if (avatarEl) {
+                    avatarEl.innerHTML = av && av !== 'null'
+                        ? `<img src="${av}" alt="Avatar">`
+                        : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+                }
+
+                const statusEl = document.getElementById('userStatusDisplay');
+                if (statusEl) {
+                    if (isVIP) {
+                        statusEl.className = 'status-tag-inline';
+                        statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                    } else {
+                        statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                    }
+                }
+            } else {
+                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.clear();
+            window.location.href = 'index';
+        }
+
+        function stripHtml(html) {
+            if (!html) return '';
+            let tmp = document.createElement('DIV');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function resolveBlogImage(rawImg, fallbackIndex = 0) {
+            const fallbacks = [
+                "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80",
+                "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80",
+                "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80"
+            ];
+            if (!rawImg) return fallbacks[fallbackIndex % fallbacks.length];
+            if (rawImg.includes('drive.google.com')) {
+                let match = rawImg.match(/(?:id=|[\/]?d\/)([a-zA-Z0-9_-]{25,})/);
+                if (match && match[1]) {
+                    return `https://lh3.googleusercontent.com/d/${match[1]}=w1000`;
+                }
+            }
+            return rawImg;
+        }
+
+        /* Hiển thị lưới 3 cột bài viết */
+        function renderBlogGrid(blogs) {
+            const grid = document.getElementById('blogGridContainer');
+            if (!grid) return;
+
+            grid.innerHTML = blogs.map((blog, idx) => {
+                const uniqueId = blog.post_id || blog.id;
+                const imageUrl = resolveBlogImage(blog.image, idx);
+                const cleanTitle = stripHtml(blog.title || '');
+                const cleanContent = stripHtml(blog.content || '');
+                const shortDesc = cleanContent.length > 130 ? cleanContent.substring(0, 130) + '...' : cleanContent;
+                const dateDisplay = blog.date ? String(blog.date).substring(0, 10) : 'Mới cập nhật';
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <article class="editorial-blog-card" onclick="openArticle('${uniqueId}')">
+                            <div class="editorial-blog-cover">
+                                <img src="${imageUrl}" alt="${cleanTitle}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80'">
+                                <span class="editorial-blog-tag">${blog.category || 'Kinh nghiệm Studio'}</span>
+                            </div>
+                            <div class="editorial-blog-body">
+                                <div class="editorial-blog-meta">
+                                    <span><i class="far fa-user me-1"></i>${blog.author || 'Thành viên'}</span>
+                                    <span>•</span>
+                                    <span>${dateDisplay}</span>
+                                </div>
+                                <h3 class="editorial-blog-title">${cleanTitle}</h3>
+                                <p class="editorial-blog-excerpt">${shortDesc}</p>
+                                <span class="editorial-read-link">Đọc bài viết <i class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </article>
                     </div>
-                </div>`;
-        }).join('');
-        
-        slides.push(`<div class="carousel-item ${i === 0 ? 'active' : ''}"><div class="row g-4">${groupHtml}</div></div>`);
-    }
-    
-    carouselInner.innerHTML = slides.join('');
-    new bootstrap.Carousel(document.getElementById('mainCarousel'), { interval: 6000, ride: 'carousel' });
-}
-function stripHtml(html) {
-    if (!html) return '';
-    let tmp = document.createElement('DIV');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
-}
+                `;
+            }).join('');
+        }
+
         async function loadBlogs() {
-    try {
-        const response = await fetch(N8N_GET_BLOGS);
-        const data = await response.json();
-        
-        let realBlogs = [];
-        if (Array.isArray(data)) {
-            realBlogs = data;
-        } else if (data.blogs && Array.isArray(data.blogs)) {
-            realBlogs = data.blogs;
-        } else if (data.data && Array.isArray(data.data)) {
-            realBlogs = data.data;
+            try {
+                const response = await fetch(N8N_GET_BLOGS);
+                const data = await response.json();
+                let realBlogs = Array.isArray(data) ? data : (data.blogs || data.data || []);
+                const approvedBlogs = realBlogs
+                    .filter(b => String(b.status || '').trim() === 'Approved')
+                    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                allLoadedBlogs = approvedBlogs.length > 0 ? [...approvedBlogs, ...demoBlogs] : [...demoBlogs];
+                renderBlogGrid(allLoadedBlogs);
+            } catch (e) {
+                allLoadedBlogs = [...demoBlogs];
+                renderBlogGrid(allLoadedBlogs);
+            }
         }
-
-        const approvedBlogs = realBlogs.filter(b => {
-            let stt = String(b.status || '').trim();
-            return stt === 'Approved';
-        });
-
-        console.log("Danh sách bài viết duyệt hiển thị:", approvedBlogs);
-        if (approvedBlogs.length > 0) {
-            currentBlogs = [...approvedBlogs.sort((a,b) => new Date(b.date)-new Date(a.date))];
-            renderMainCarousel(currentBlogs);
-        } else {
-            renderMainCarousel(demoBlogs);
-        }
-    } catch (e) { 
-        console.error("Lỗi tải blog:", e);
-        renderMainCarousel(demoBlogs); 
-    }
-}
-
-        const demoBlogs = [
-            { id: "DEMO1", title: "Cẩm nang chụp ảnh cưới Bạc Liêu 2025", content: "Chia sẻ những địa điểm check-in cực chất dành cho các cặp đôi muốn lưu giữ khoảnh khắc hạnh phúc nhất...", image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=600" },
-            { id: "DEMO2", title: "Bí kíp tạo dáng tự nhiên trước ống kính", content: "Đừng lo nếu bạn là người hướng nội, chúng tôi có cách giúp bạn tỏa sáng một cách tự nhiên nhất trước ống kính...", image: "https://images.unsplash.com/photo-1555939029-768a86a07672?w=600" },
-            { id: "DEMO3", title: "Review hệ thống lọc ảnh tự động 4.0", content: "Tiết kiệm 80% thời gian làm việc cho Studio của bạn với quy trình hiện đại, chính xác tuyệt đối 100%...", image: "https://images.unsplash.com/photo-1517705191242-b05421c97a8d?w=600" }
-        ];
 
         function renderReviews() {
             const container = document.getElementById('reviewGrid');
             const demoReviews = [
-                { name: "Khánh Linh", avatar: "L", stars: 5, content: "Hệ thống lọc ảnh quá nhanh, giao diện blog cũng rất đẹp và dễ sử dụng!" },
-                { name: "Tuấn Anh", avatar: "A", stars: 5, content: "Đã đăng bài chia sẻ và được admin duyệt rất nhanh. Xứng đáng 10 sao." },
-                { name: "Minh Thư", avatar: "T", stars: 5, content: "Thợ chụp ở đây rất có tâm, ảnh lọc ra bộ nào cũng ưng ý hết trơn." },
-                { name: "Hoàng Nam", avatar: "N", stars: 4, content: "Dịch vụ chuyên nghiệp, hy vọng hệ thống sẽ cập nhật thêm nhiều tính năng mới." }
+                { name: "Khánh Linh Studio", role: "Wedding Photographer", avatar: "L", stars: 5, content: "Tốc độ lọc ảnh và gửi link cho khách chọn nhanh hơn hẳn. Khách tự chọn trên điện thoại rất tiện, studio đỡ phải nhắn tin đối chiếu từng mã ảnh." },
+                { name: "Tuấn Anh Bridal", role: "Chủ Studio Cưới", avatar: "A", stars: 5, content: "Tính năng lịch Âm - Dương đồng bộ Google Calendar và tự nhặt file RAW trên ổ cứng giúp ekip tiết kiệm được rất nhiều thời gian mùa cao điểm." },
+                { name: "Minh Thư", role: "Freelance Photographer", avatar: "T", stars: 5, content: "Giao diện sáng tối dễ nhìn, khách hàng mở link chọn ảnh khen chuyên nghiệp hơn hẳn việc gửi link Drive thô như trước." },
+                { name: "Hoàng Nam", role: "Event & Media", avatar: "N", stars: 5, content: "Dùng CullPro lọc ảnh sự kiện 1.500 tấm xong đẩy thẳng lên tạo album giao khách trong một buổi chiều, rất mượt." }
             ];
-            container.innerHTML = demoReviews.map(review => {
-                let starHtml = '<i class="fas fa-star"></i>'.repeat(review.stars) + '<i class="far fa-star"></i>'.repeat(5 - review.stars);
-                return `<div class="col-md-6"><div class="review-card"><div class="d-flex align-items-center gap-3 mb-3"><div class="user-avatar">${review.avatar}</div><div><h5 class="m-0 fw-bold">${review.name}</h5><div class="stars">${starHtml}</div></div></div><div class="review-text">"${review.content}"</div></div></div>`;
+            container.innerHTML = demoReviews.map(r => {
+                let starHtml = '<i class="fas fa-star"></i>'.repeat(r.stars);
+                return `
+                    <div class="col-md-6">
+                        <div class="editorial-review-card">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="review-avatar-circle">${r.avatar}</div>
+                                    <div>
+                                        <div class="fw-bold small" style="color: var(--text-main);">${r.name}</div>
+                                        <div class="text-muted-custom" style="font-size: 0.72rem;">${r.role}</div>
+                                    </div>
+                                </div>
+                                <div class="text-amber small">${starHtml}</div>
+                            </div>
+                            <p class="mb-0 small" style="color: var(--text-secondary); line-height: 1.65;">"${r.content}"</p>
+                        </div>
+                    </div>
+                `;
             }).join('');
         }
 
+        /* ==================== CHẾ ĐỘ ĐỌC CHI TIẾT BÀI VIẾT (GỘP POST.HTML) ==================== */
+        async function openArticle(postId, pushUrl = true) {
+            document.getElementById('blogListView').style.display = 'none';
+            document.getElementById('postDetailView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (pushUrl) {
+                const newUrl = `${window.location.pathname}?id=${encodeURIComponent(postId)}`;
+                window.history.pushState({ postId }, '', newUrl);
+            }
+
+            const container = document.getElementById('postContainer');
+            // Kiểm tra nếu là bài mẫu demo có sẵn
+            const localPost = allLoadedBlogs.find(b => String(b.post_id || b.id) === String(postId));
+            if (String(postId).startsWith('DEMO') && localPost) {
+                renderPostDetail(localPost, true);
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-circle-notch fa-spin fa-2x text-emerald mb-2"></i>
+                    <p class="small text-muted-custom mb-0">Đang tải nội dung bài viết...</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`${N8N_GET_POST_DETAIL}?id=${encodeURIComponent(postId)}`);
+                const data = await response.json();
+                const blog = (Array.isArray(data) ? data : (data.data || []))[0] || localPost;
+                if (blog) {
+                    renderPostDetail(blog, false);
+                    loadComments(postId);
+                } else {
+                    container.innerHTML = `<div class="text-center py-5"><p class="text-muted-custom">Không tìm thấy bài viết.</p><button class="btn-vip-ghost" onclick="closeArticle()">Quay lại danh sách</button></div>`;
+                }
+            } catch (e) {
+                if (localPost) renderPostDetail(localPost, true);
+            }
+        }
+
+        function closeArticle(pushUrl = true) {
+            document.getElementById('postDetailView').style.display = 'none';
+            document.getElementById('blogListView').style.display = 'block';
+            document.getElementById('pageTitle').innerText = 'CHONANHNHANH.VN - BLOG & CỘNG ĐỒNG STUDIO';
+            if (pushUrl) {
+                window.history.pushState({}, '', window.location.pathname);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleReadMore() {
+            const wrapper = document.getElementById('postContentWrapper');
+            const btn = document.getElementById('readMoreBtn');
+            const actualHeight = document.getElementById('postContentActual').scrollHeight;
+            if (wrapper.classList.contains('collapsed')) {
+                wrapper.classList.remove('collapsed');
+                wrapper.style.maxHeight = (actualHeight + 60) + 'px';
+                btn.innerHTML = 'Thu gọn <i class="fas fa-chevron-up ms-1"></i>';
+            } else {
+                wrapper.classList.add('collapsed');
+                wrapper.style.maxHeight = MAX_CONTENT_HEIGHT + 'px';
+                btn.innerHTML = 'Đọc tiếp <i class="fas fa-chevron-down ms-1"></i>';
+            }
+        }
+
+        function renderPostDetail(blog, isDemo = false) {
+            const postId = blog.post_id || blog.id;
+            const imageUrl = resolveBlogImage(blog.image, 0);
+            const wrappedContent = `<p>${(blog.content || '').replace(/\n/g, '</p><p>')}</p>`;
+            const requiresCollapse = blog.content && blog.content.length > 900;
+
+            document.getElementById('pageTitle').innerText = `${blog.title} - CHONANHNHANH.VN`;
+
+            document.getElementById('postContainer').innerHTML = `
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pb-3 border-bottom border-subtle">
+                    <button type="button" class="btn-vip-ghost" style="height:34px;" onclick="closeArticle()">
+                        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                    </button>
+                    <span class="small text-muted-custom fw-semibold"><i class="far fa-calendar-alt me-1 text-emerald"></i>${blog.date || 'Mới cập nhật'}</span>
+                </div>
+
+                <h1 class="article-reader-title">${blog.title}</h1>
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="review-avatar-circle">${(blog.author || 'A').charAt(0).toUpperCase()}</div>
+                    <div>
+                        <div class="fw-bold small" style="color: var(--text-main);">${blog.author || 'Thành viên'}</div>
+                        <div class="text-muted-custom" style="font-size: 0.74rem;">Biên tập viên • CHONANHNHANH.VN</div>
+                    </div>
+                </div>
+
+                <img src="${imageUrl}" alt="${blog.title}" class="article-cover-frame" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80'">
+
+                <div id="postContentWrapper" class="${requiresCollapse ? 'collapsed' : ''}" style="${requiresCollapse ? `max-height: ${MAX_CONTENT_HEIGHT}px;` : 'max-height: none;'} transition: max-height 0.4s ease; overflow: hidden;">
+                    <div class="article-body-text" id="postContentActual">${wrappedContent}</div>
+                </div>
+
+                <button type="button" id="readMoreBtn" class="btn-vip-ghost mt-2" onclick="toggleReadMore()" style="display: ${requiresCollapse ? 'inline-flex' : 'none'};">
+                    Đọc tiếp <i class="fas fa-chevron-down ms-1"></i>
+                </button>
+
+                <div id="commentSectionContainer" class="mt-4 pt-4 border-top border-subtle"></div>
+            `;
+
+            if (isDemo) {
+                document.getElementById('commentSectionContainer').innerHTML = `
+                    <div class="p-3 rounded-3 text-center" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                        <p class="small text-muted-custom mb-0">Đây là bài viết hướng dẫn mẫu từ hệ thống. Hãy đăng bài chia sẻ thực tế của bạn để thảo luận cùng cộng đồng!</p>
+                    </div>
+                `;
+            } else {
+                renderCommentSection(postId);
+            }
+        }
+
+        function getLoggedInUser() {
+            return {
+                name: localStorage.getItem('admin_name'),
+                email: localStorage.getItem('admin_email'),
+                isLoggedIn: !!localStorage.getItem('admin_email')
+            };
+        }
+
+        function getVietnamTime() {
+            const now = new Date();
+            const vnTime = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+            return vnTime.toISOString().replace('T', ' ').substring(0, 19);
+        }
+
+        function renderCommentSection(postId) {
+            const user = getLoggedInUser();
+            const isDisabled = !user.isLoggedIn;
+            document.getElementById('commentSectionContainer').innerHTML = `
+                <div id="commentSection">
+                    <h5 class="fw-bold mb-3" style="font-size: 0.98rem;"><i class="far fa-comments text-emerald me-2"></i>Thảo luận cộng đồng</h5>
+                    <div id="commentsList" class="mb-4"></div>
+                    <div id="commentFormContainer" class="p-3 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                        <div class="small fw-semibold mb-2 text-muted-custom" id="commentAsUser">
+                            ${user.isLoggedIn ? `<i class="fas fa-user-check me-1 text-emerald"></i>Bình luận với tên: <strong style="color:var(--text-main);">${user.name}</strong>` : `<i class="fas fa-lock me-1 text-amber"></i>Vui lòng đăng nhập tài khoản Studio để tham gia bình luận.`}
+                        </div>
+                        <form id="commentForm" onsubmit="submitComment(event)">
+                            <input type="hidden" id="commentPostId" value="${postId}">
+                            <input type="hidden" id="commentParentId" value="">
+                            <div class="mb-2">
+                                <textarea id="commentContent" class="form-control" rows="3" placeholder="Viết bình luận của bạn..." required ${isDisabled ? 'disabled' : ''}></textarea>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" id="btnSubmitComment" class="btn-create-toolbar border-0 px-4" ${isDisabled ? 'disabled' : ''}>Gửi bình luận</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleReply(commentId, authorName) {
+            const form = document.getElementById('commentFormContainer');
+            const placeholder = document.getElementById(`reply-placeholder-${commentId}`);
+            document.getElementById('commentParentId').value = commentId;
+            placeholder.appendChild(form);
+            document.getElementById('commentAsUser').innerHTML = `<i class="fas fa-reply me-1 text-amber"></i>Đang trả lời <strong>${authorName}</strong> <button type="button" class="btn btn-sm text-danger p-0 ms-2 fw-bold" onclick="resetForm()">Hủy</button>`;
+            const box = document.getElementById('commentContent');
+            box.focus();
+            box.value = `@${authorName} `;
+        }
+
+        function resetForm() {
+            document.getElementById('commentSection').appendChild(document.getElementById('commentFormContainer'));
+            document.getElementById('commentParentId').value = '';
+            document.getElementById('commentContent').value = '';
+            const user = getLoggedInUser();
+            document.getElementById('commentAsUser').innerHTML = user.isLoggedIn ? `<i class="fas fa-user-check me-1 text-emerald"></i>Bình luận với tên: <strong style="color:var(--text-main);">${user.name}</strong>` : `<i class="fas fa-lock me-1 text-amber"></i>Đăng nhập để bình luận.`;
+        }
+
+        function nestComments(comments) {
+            const map = {};
+            const roots = [];
+            comments.forEach(c => { if (c.id) map[c.id] = { ...c, children: [] }; });
+            Object.values(map).forEach(c => {
+                if (c.parent_comment_id && map[c.parent_comment_id]) map[c.parent_comment_id].children.push(c);
+                else roots.push(c);
+            });
+            return roots.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+
+        function renderComments(data) {
+            const list = document.getElementById('commentsList');
+            const nested = nestComments(Array.isArray(data) ? data : (data.data || []));
+            if (nested.length === 0) {
+                list.innerHTML = '<p class="small text-muted-custom">Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ ý kiến!</p>';
+                return;
+            }
+
+            function getHtml(c) {
+                return `
+                    <div class="comment-box-item">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="review-avatar-circle" style="width:34px; height:34px; font-size:0.82rem;">${(c.author || '?').charAt(0).toUpperCase()}</div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold small" style="color: var(--text-main);">${c.author}</span>
+                                    <span class="text-muted-custom" style="font-size: 0.72rem;">${c.date || 'Vừa xong'}</span>
+                                </div>
+                                <div class="small mt-1" style="color: var(--text-secondary); line-height: 1.55;">${c.content}</div>
+                                ${localStorage.getItem('admin_email') ? `<button type="button" class="btn btn-link p-0 mt-1 text-emerald text-decoration-none fw-bold" style="font-size: 0.74rem;" onclick="handleReply('${c.id}', '${c.author}')">Trả lời</button>` : ''}
+                                <div id="reply-placeholder-${c.id}" class="mt-2"></div>
+                            </div>
+                        </div>
+                        ${c.children.map(child => getHtml(child)).join('')}
+                    </div>
+                `;
+            }
+            list.innerHTML = nested.map(c => getHtml(c)).join('');
+        }
+
+        async function loadComments(postId) {
+            try {
+                const response = await fetch(`${N8N_GET_COMMENTS}?post_id=${encodeURIComponent(postId)}`);
+                renderComments(await response.json());
+            } catch (e) { console.error(e); }
+        }
+
+        async function submitComment(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitComment');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+            try {
+                const response = await fetch(N8N_SUBMIT_COMMENT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        post_id: document.getElementById('commentPostId').value,
+                        author: localStorage.getItem('admin_name'),
+                        email: localStorage.getItem('admin_email'),
+                        content: document.getElementById('commentContent').value,
+                        date: getVietnamTime(),
+                        parent_comment_id: document.getElementById('commentParentId').value || null
+                    })
+                });
+                if (response.ok) {
+                    resetForm();
+                    loadComments(document.getElementById('commentPostId').value);
+                }
+            } catch (e) {
+                alert("Lỗi gửi bình luận!");
+            } finally {
+                btn.innerHTML = 'Gửi bình luận';
+                btn.disabled = false;
+            }
+        }
+
+        /* Gửi bài viết mới */
         function processImage() {
             const file = document.getElementById('postImageFile').files[0];
             if (file) {
@@ -396,26 +708,49 @@ function stripHtml(html) {
         async function submitPost(e) {
             e.preventDefault();
             const btn = document.getElementById('btnSubmitPost');
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>ĐANG GỬI...'; btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang gửi...';
+            btn.disabled = true;
             try {
                 const response = await fetch(N8N_SUBMIT_BLOG, {
-                    method: 'POST', 
-                    headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify({ 
-                        author: document.getElementById('postAuthor').value, 
-                        email: document.getElementById('postEmail').value, // <-- BỔ SUNG DÒNG NÀY ĐỂ TRUYỀN EMAIL LÊN WEBHOOK
-                        title: document.getElementById('postTitle').value, 
-                        content: document.getElementById('postContent').value, 
-                        image_data: document.getElementById('postImageBase64').value, 
-                        image_name: document.getElementById('postImageName').value, 
-                        date: new Date().toISOString() 
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        author: document.getElementById('postAuthor').value,
+                        email: document.getElementById('postEmail').value,
+                        title: document.getElementById('postTitle').value,
+                        content: document.getElementById('postContent').value,
+                        image_data: document.getElementById('postImageBase64').value,
+                        image_name: document.getElementById('postImageName').value,
+                        date: new Date().toISOString()
                     })
                 });
-                if (response.ok) { alert("✅ Đã gửi bài duyệt! Cảm ơn bạn."); location.reload(); }
-            } catch (e) { alert("Lỗi kết nối."); } finally { btn.innerHTML = 'GỬI DUYỆT NGAY'; btn.disabled = false; }
+                if (response.ok) {
+                    alert("Đã gửi bài viết thành công! Quản trị viên sẽ duyệt hiển thị trong thời gian sớm nhất.");
+                    location.reload();
+                }
+            } catch (e) {
+                alert("Lỗi kết nối máy chủ.");
+            } finally {
+                btn.innerHTML = 'Gửi Duyệt Bài Viết';
+                btn.disabled = false;
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', () => { loadBlogs(); renderReviews(); });
+        /* Hỗ trợ nút Back/Forward của trình duyệt */
+        window.addEventListener('popstate', () => {
+            const pid = new URLSearchParams(window.location.search).get('id');
+            if (pid) openArticle(pid, false);
+            else closeArticle(false);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderUI();
+            renderReviews();
+            loadBlogs().then(() => {
+                const pid = new URLSearchParams(window.location.search).get('id');
+                if (pid) openArticle(pid, false);
+            });
+        });
     </script>
 </body>
 </html>
