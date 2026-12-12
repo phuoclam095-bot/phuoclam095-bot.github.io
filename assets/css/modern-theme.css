@@ -2071,3 +2071,119 @@ body {
 .btn-agenda-detail:hover i {
     transform: translateX(3px);
 }
+/* ==========================================================================
+   TỐI ƯU GIAO DIỆN MOBILE (IPHONE / ANDROID) CHO TOÀN BỘ CÁC TRANG
+   ========================================================================== */
+
+/* 1. Khắc phục lỗi các ô ảnh trong Modal Đổi Ảnh Bìa bị ép dẹt trên iOS Safari */
+.cover-grid-box {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    max-height: 62vh !important;
+    overflow-y: auto !important;
+    padding: 10px !important;
+    align-content: start !important;
+}
+
+.cover-picker-item {
+    position: relative !important;
+    width: 100% !important;
+    height: 110px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+}
+
+.cover-picker-item img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+@media (max-width: 991.98px) {
+    /* 2. Thu gọn thanh Navbar trên điện thoại để luôn thấy rõ nút 3 gạch mở Tab */
+    .app-navbar .container-fluid {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .brand-text {
+        font-size: 0.86rem !important;
+    }
+
+    .brand-logo-img {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .control-icon-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.78rem !important;
+    }
+
+    .lang-switcher-group {
+        height: 32px !important;
+        padding: 2px !important;
+    }
+
+    .lang-btn {
+        height: 26px !important;
+        padding: 0 7px !important;
+        font-size: 0.62rem !important;
+    }
+
+    /* Thu gọn khung tài khoản trên điện thoại chỉ hiện Avatar (bấm hoặc mở menu để xem chi tiết) */
+    .user-profile-pill-single {
+        padding: 2px !important;
+        height: 32px !important;
+        gap: 0 !important;
+    }
+
+    .user-profile-pill-single .user-name-text,
+    .user-profile-pill-single .user-divider,
+    .user-profile-pill-single .status-tag-inline {
+        display: none !important;
+    }
+
+    /* Ép nút 3 gạch mở danh sách Tab luôn hiển thị rõ ràng góc phải */
+    button[data-bs-target="#mobileNavDrawer"] {
+        display: inline-flex !important;
+        background: var(--primary-soft) !important;
+        border-color: var(--border-primary) !important;
+        color: var(--primary) !important;
+    }
+
+    /* 3. Tách riêng tầng hiển thị của Banner Cài App và Bong bóng Chat AI */
+    .chat-support-wrapper {
+        bottom: 16px !important;
+        right: 14px !important;
+        z-index: 9992 !important;
+    }
+
+    .ai-suggestion-bubble {
+        max-width: 195px !important;
+        font-size: 0.72rem !important;
+        padding: 8px 12px !important;
+    }
+
+    .chat-trigger {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.25rem !important;
+    }
+
+    .pwa-install-banner {
+        bottom: 82px !important;
+        left: 14px !important;
+        right: 14px !important;
+        width: auto !important;
+        max-width: none !important;
+        z-index: 9985 !important;
+        padding: 10px 12px !important;
+    }
+}
