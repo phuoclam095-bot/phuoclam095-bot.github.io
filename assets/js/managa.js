@@ -617,8 +617,7 @@ async function openDirectCoverModal(folderId, albumName) {
             const item = document.createElement('div');
             item.className = 'cover-picker-item';
             item.innerHTML = `
-                <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" width="400" height="400"
-                     style="width: 100%; height: auto; display: block;" alt="${p.name || ''}"
+                <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${p.name || ''}"
                      onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1000);}">
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
