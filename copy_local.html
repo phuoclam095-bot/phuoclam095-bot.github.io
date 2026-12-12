@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -9,398 +9,274 @@
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root { --primary: #00ebb0; --bg-deep: #050a14; --neon: 0 0 20px rgba(0, 235, 176, 0.4); --rainbow: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff0000); }
-        .copy-card, .supreme-title, .alert-mini, #statusLog {
-            user-select: none !important;
-            -webkit-user-select: none !important;
-            cursor: default;
-        }
-        @media (min-width: 992px) {
-            .nav-center-container {  
-                position: absolute !important;  
-                left: 50% !important;  
-                top: 50% !important;
-                transform: translate(-50%, -50%) !important;  
-                display: flex !important;  
-                align-items: center !important;  
-                justify-content: center !important;  
-                width: max-content !important;  
-                z-index: 5;  
-            }
-            .nav-link {
-                position: relative !important;
-            }
-            .nav-link.active::after { 
-                content: '' !important; 
-                position: absolute !important; 
-                width: 50% !important; 
-                height: 2px !important; 
-                bottom: 8px !important; 
-                left: 25% !important; 
-                background: var(--primary) !important; 
-                box-shadow: 0 0 10px var(--primary) !important; 
-                transform: none !important;
-            }
-        }
-            
-        body { background-color: var(--bg-deep); background-image: linear-gradient(to bottom, rgba(5, 10, 20, 0.8), rgba(5, 10, 20, 0.95)), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; font-family: 'Montserrat', sans-serif; height: 100vh; overflow: hidden; padding-top: 105px; }
-        #loadOverlay { position: fixed; inset: 0; background: #050a14; z-index: 20000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .load-logo { font-weight: 900; font-size: 2.5rem; color: var(--primary); text-shadow: var(--neon); letter-spacing: 5px; animation: floating 3s ease-in-out infinite; }
-        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-        .pulse-shadow { width: 100px; height: 10px; background: rgba(0,235,176,0.2); border-radius: 50%; margin-top: 20px; animation: shadow-pulse 3s ease-in-out infinite; }
-        @keyframes shadow-pulse { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.5); opacity: 0.1; } }
-        .navbar { background: rgba(5, 10, 20, 0.95); backdrop-filter: blur(25px); border-bottom: 1px solid rgba(255,255,255,0.05); height: 95px; }
-        .navbar-brand { font-weight: 900; color: var(--primary) !important; text-shadow: var(--neon); font-size: 1.4rem; }
-        .nav-link { color: #94a3b8 !important; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; padding: 10px 15px !important; transition: 0.3s ease; position: relative; }
-        .nav-link:hover { color: #fff !important; }
-        .nav-link.active { color: var(--primary) !important; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 5px; left: 50%; background: var(--primary); transition: 0.3s ease; transform: translateX(-50%); }
-        .nav-link:hover::after, .nav-link.active::after { width: 60%; box-shadow: var(--neon); }
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=13.0">
 
-        .user-status-box { background: rgba(255,255,255,0.05); padding: 5px 20px; border-radius: 50px; display: flex; align-items: center; gap: 12px; border: 1.5px solid var(--primary); height: 55px; min-width: 240px; }
-        #avatarPlaceholder { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--primary); background: #000; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        #avatarPlaceholder img { width: 100%; height: 100%; object-fit: cover; }
-        .status-tag { font-size: 0.6rem; padding: 2px 8px; border-radius: 4px; font-weight: 900; text-transform: uppercase; line-height: 1; }
-        #userExpiryText { font-size: 0.75rem !important; color: #fff !important; font-weight: 800 !important; margin-left: 5px; }
-
-        .supreme-title { 
-            font-weight: 900; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 5px; text-align: center; margin-bottom: 20px;
-            background: linear-gradient(90deg, #fff, var(--primary), #fff);
-            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            animation: text-shine 4s linear infinite;
-        }
-        @keyframes text-shine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
-
-        .main-grid { display: grid; grid-template-columns: 7fr 3fr; gap: 20px; height: calc(100vh - 200px); max-width: 1550px; margin: 0 auto; padding: 0 20px; }
-        .rainbow-wrap { position: relative; padding: 3px; border-radius: 30px; background: var(--rainbow); background-size: 200% auto; animation: rainbow-run 4s linear infinite; height: 100%; }
-        @keyframes rainbow-run { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-
-        .copy-card { background: #080d1a; border-radius: 27px; padding: 25px; display: flex; flex-direction: column; height: 100%; }
-
-        .alert-mini { background: rgba(0, 235, 176, 0.05); border: 1px solid rgba(0, 235, 176, 0.2); border-radius: 15px; padding: 10px 15px; margin-bottom: 15px; font-size: 0.8rem; color: #fff; font-weight: 700; text-align: center; }
-
-        .dir-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
-        .dir-box { background: rgba(255,255,255,0.02); border: 1.5px dashed rgba(255,255,255,0.1); border-radius: 20px; padding: 12px; text-align: center; transition: 0.3s; cursor: pointer; }
-        .dir-box:hover { border-color: var(--primary); background: rgba(0, 235, 176, 0.05); transform: translateY(-3px); }
-        .dir-box.success { border-color: var(--primary); background: rgba(0, 235, 176, 0.1); border-style: solid; box-shadow: var(--neon); }
-
-        .btn-select { background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 50px; font-weight: 700; font-size: 0.75rem; transition: 0.3s; }
-        .btn-select:hover { background: var(--primary); color: #000; }
-
-        textarea { flex: 1; width: 100%; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; color: #fff; font-size: 0.85rem; font-family: monospace; outline: none; resize: none; transition: 0.3s; }
-        textarea:focus { border-color: var(--primary); background: rgba(0,0,0,0.6); }
-
-        .btn-action { background: var(--primary); color: #000; border: none; padding: 15px; font-size: 1.1rem; border-radius: 50px; width: 100%; font-weight: 900; text-transform: uppercase; margin-top: 15px; box-shadow: var(--neon); transition: 0.3s; }
-        .btn-action:hover { transform: scale(1.02); filter: brightness(1.1); }
-        .btn-action:disabled { background: #334155 !important; opacity: 0.4 !important; cursor: not-allowed; }
-
-        .log-panel { background: #020617; border-radius: 30px; border: 1px solid rgba(255,255,255,0.08); padding: 20px; height: 100%; display: flex; flex-direction: column; }
-        #statusLog { flex: 1; overflow-y: auto; font-family: 'Consolas', monospace; font-size: 0.8rem; padding-right: 10px; }
-        #statusLog::-webkit-scrollbar { width: 5px; }
-        #statusLog::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
-        
-        .log-info { color: #3b82f6; font-weight: 800; margin-bottom: 10px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; }
-        .log-success { color: var(--primary); padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.02); }
-        .log-error { color: #ff4757; padding: 4px 0; }
-
-        #toastNotice { position: fixed; top: 110px; right: 30px; background: var(--primary); color: #000; padding: 10px 25px; border-radius: 10px; z-index: 10000; font-weight: 900; display: none; }
-        #mobileBlockNotice { display: none; }
-        @media (max-width: 991.98px) {
-            body { padding-top: 150px; }
-            .navbar { padding: 10px 0; min-height: auto; }
-            
-            .navbar-brand { display: none !important; }
-            .btn-back-mobile { 
-                display: flex !important; 
-                align-items: center; 
-                justify-content: center;
-                background: rgba(255, 255, 255, 0.1); 
-                border: 1px solid rgba(0, 235, 176, 0.3);
-                color: var(--primary) !important; 
-                width: 38px; 
-                height: 38px; 
-                border-radius: 50%; 
-                text-decoration: none !important;
-                font-size: 0.9rem;
-                z-index: 10;
-            }
-
-            .nav-center-container {
-                position: static !important;
-                transform: none !important;
-                width: 100% !important;
-                margin-top: 12px !important;
-                order: 3; 
-                display: flex !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch;
-                justify-content: flex-start !important; 
-                align-items: center !important;
-                padding: 0 15px !important;
-            }
-            .nav-center-container::-webkit-scrollbar { display: none !important; }
-
-            .navbar-nav {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-                gap: 8px !important;
-                width: max-content !important;
-                justify-content: flex-start !important;
-                margin: 0 !important;
-            }
-
-            .nav-link {
-                font-size: 0.72rem !important;
-                padding: 8px 14px !important;
-                background: rgba(255, 255, 255, 0.05) !important;
-                border-radius: 10px !important;
-                border: 1px solid rgba(0, 235, 176, 0.15) !important;
-                display: flex !important;
-                align-items: center !important;
-                height: 34px !important;
-                line-height: 1 !important;
-            }
-            .nav-link.active {
-                background: rgba(0, 235, 176, 0.15) !important;
-                border-color: var(--primary) !important;
-            }
-            .nav-link.active::after { display: none !important; }
-
-            #authControl { padding-right: 8px; }
-            .user-status-box { padding: 5px 8px; gap: 8px; height: 42px; min-width: auto; }
-            #avatarPlaceholder { width: 28px; height: 28px; }
-            #userNameDisplay { font-size: 0.7rem !important; }
-            #userExpiryText { font-size: 0.65rem !important; }
-
-            .supreme-title { font-size: 1.8rem; letter-spacing: 4px; }
-            
-            .main-grid { display: none !important; }
-            
-            #mobileBlockNotice {
-                display: block !important;
-                max-width: 90%;
-                margin: 40px auto 0;
-                background: rgba(255, 71, 87, 0.1);
-                border: 1.5px dashed #ff4757;
-                border-radius: 24px;
-                padding: 40px 20px;
-                text-align: center;
-                box-shadow: 0 10px 30px rgba(255, 71, 87, 0.1);
-            }
-        }
-        .user-pill { 
-            background: rgba(255,255,255,0.05); 
-            padding: 5px 15px; 
-            border-radius: 50px; 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            height: 48px; 
-        }
-
-
-        #loggedInNav {
-    border: 1.5px solid var(--primary);
-    border-radius: 50px;
-    padding-right: 10px;
-    background: rgba(0, 0, 0, 0.2);
-}
-        .navbar-brand-left {
-    font-weight: 900;
-    color: var(--primary) !important;
-    font-size: 1.2rem;
-    text-decoration: none;
-    text-shadow: 0 0 20px rgba(0, 235, 176, 0.4);
-    z-index: 10;
-    white-space: nowrap;
-}
-        @media (max-width: 991.98px) {
-    body { padding-top: 150px; }
-    .navbar { min-height: auto; padding: 10px 0; }
-    .nav-center-container { 
-        position: static !important; transform: none !important; width: 100% !important; margin-top: 12px !important; order: 3; display: flex !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; justify-content: flex-start !important; padding: 0 15px !important; 
-    }
-    .nav-center-container::-webkit-scrollbar { display: none !important; }
-    .navbar-nav { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px !important; width: max-content !important; justify-content: flex-start !important; margin: 0 !important; }
-    .nav-link { font-size: 0.72rem !important; padding: 8px 14px !important; background: rgba(255, 255, 255, 0.05) !important; border-radius: 10px !important; border: 1px solid rgba(0, 235, 176, 0.15) !important; }
-    .nav-link.active { background: rgba(0, 235, 176, 0.15) !important; border-color: var(--primary) !important; }
-    .nav-link.active::after { display: none !important; }
-    #loggedInNav { padding-right: 8px; }
-    .user-pill { min-width: auto; height: 42px; padding: 5px 8px; }
-}
-    </style>
+    <script src="./assets/js/core.js?v=13.0"></script>
 </head>
 <body>
+    <div class="bg-ambient-glow"></div>
+    <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
 
-    <div id="toastNotice"></div>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="app-navbar fixed-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 74px;">
 
-    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
-    <div class="container-fluid px-3 px-lg-5 d-flex flex-wrap align-items-center justify-content-between">
-        <a class="navbar-brand-left m-0" href="index">CHONANHNHANH<span style="color:#f0c300">.VN</span></a>
-        
-        <div class="d-flex align-items-center ms-auto order-lg-3">
-            <div id="loggedOutNav" style="display: none;">
-                <div class="btn-login-rainbow" onclick="startGoogleLogin()">
-                    <span>LOGIN VIP</span>
+                <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="36" height="36" class="brand-logo-img">
+                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                </a>
+
+                <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+                    <ul class="modern-nav-list" id="adminNavLinks">
+                        <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                        <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                        <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                        <li><a href="copy_local" class="modern-nav-link active" data-i18n="nav_copy">Sao Chép</a></li>
+                        <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                        <li><a href="blog" class="modern-nav-link" data-i18n="nav_blog">Blog</a></li>
+                        <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                        <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                        <li><a href="guide" class="modern-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                        <li><a href="fedback" class="modern-nav-link" data-i18n="nav_feedback">Góp Ý</a></li>
+                        <li><a href="privacy" class="modern-nav-link" data-i18n="nav_privacy">Bảo Mật</a></li>
+                    </ul>
                 </div>
-            </div>
-            <div id="loggedInNav" class="d-flex align-items-center" style="display: none;">
-                <div class="user-pill">
-                    <div id="avatarPlaceholder"></div>
-                    <div class="d-flex flex-column overflow-hidden">
-                        <span id="userNameDisplay" style="font-weight:900; font-size:0.75rem; line-height:1"></span>
-                        <div id="userStatusDisplay"></div>
+
+                <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
+                    <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                    </button>
+
+                    <div class="lang-switcher-group" role="group">
+                        <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
+                        <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
                     </div>
+
+                    <div id="loggedOutNav" style="display: none;">
+                        <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
+                            <i class="fab fa-google"></i>
+                            <span>LOGIN VIP</span>
+                        </button>
+                    </div>
+
+                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                        <div class="user-profile-pill-single">
+                            <div id="avatarPlaceholder" class="user-avatar-box"></div>
+                            <span id="userNameDisplay" class="user-name-text"></span>
+                            <span class="user-divider">•</span>
+                            <span id="userStatusDisplay" class="status-tag-inline">...</span>
+                        </div>
+                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                    </div>
+
+                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
                 </div>
-                <button class="btn btn-link text-danger p-0 ms-2" onclick="logoutAdmin()" style="cursor:pointer" title="Đăng xuất">
-                    <i class="fas fa-power-off"></i>
-                </button>
+
             </div>
         </div>
+    </nav>
 
-        <div class="nav-center-container" id="navCenterArea">
-            <ul class="navbar-nav" id="adminNavLinks">
-                <li><a href="index" class="nav-link">Tạo Album</a></li>
-                <li><a href="managa" class="nav-link">Quản Lý</a></li>
-                <li><a href="crm" class="nav-link">Lịch</a></li>
-                <li><a href="copy_local" class="nav-link active">Sao Chép</a></li>
-                <li><a href="blog" class="nav-link">Blog</a></li>
-                <li><a href="payment" class="nav-link">Gia Hạn</a></li>
-                <li><a href="lienhe" class="nav-link">Liên Hệ</a></li>
-                <li><a href="guide" class="nav-link">Hướng Dẫn</a></li>
-                <li><a href="fedback" class="nav-link">Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="nav-link">Chính Sách Bảo Mật</a></li>
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
+        <div class="offcanvas-header border-bottom border-subtle">
+            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled d-flex flex-column gap-2">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link active" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li class="mt-2 pt-2 border-top border-subtle">
+                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                        <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>
-</nav>
 
-    <div class="container-fluid">
-        <div class="text-center"><h1 class="supreme-title">Sao Chép Ảnh</h1></div>
-        <div id="mobileBlockNotice">
-            <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
-            <h4 class="fw-bold text-white mb-2">KHÔNG HỖ TRỢ ĐIỆN THOẠI</h4>
-            <p class="text-secondary small m-0" style="line-height: 1.6;">
-                Tính năng sao chép tệp tin cục bộ yêu cầu công nghệ <b class="text-white">File System Access API</b> của máy tính. Vui lòng đăng nhập hệ thống bằng <b style="color: var(--primary);">Máy tính (PC/Laptop)</b> để sử dụng chức năng này ạ!
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container-fluid px-3 px-xl-5 py-4" style="position: relative; z-index: 1; flex: 1;">
+
+        <!-- Header Bar -->
+        <div class="workspace-header-bar">
+            <div>
+                <h1 class="supreme-title supreme-title-clean" data-i18n="copy_page_title">Sao Chép Ảnh Siêu Tốc</h1>
+                <p class="mb-0 mt-1 small text-muted-custom">Tự động nhặt và sao chép hàng loạt file RAW / JPG từ ổ cứng theo danh sách khách hàng đã chọn — không tải lên mạng, bảo mật tuyệt đối.</p>
+            </div>
+            <div class="d-none d-lg-flex align-items-center gap-2">
+                <span class="badge-editorial-pill">
+                    <i class="fas fa-bolt text-emerald"></i>
+                    <span>Local File System Access</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Thông báo không hỗ trợ điện thoại -->
+        <div id="mobileBlockNotice" class="d-lg-none" style="max-width: 520px; margin: 30px auto; background: rgba(239, 68, 68, 0.08); border: 1.5px dashed var(--danger); border-radius: 18px; padding: 36px 22px; text-align: center;">
+            <i class="fas fa-laptop fa-3x text-danger mb-3"></i>
+            <h5 class="fw-bold mb-2">CHỈ HỖ TRỢ TRÊN MÁY TÍNH (PC / MAC)</h5>
+            <p class="text-muted-custom small m-0" style="line-height: 1.6;">
+                Tính năng sao chép tệp tin cục bộ trực tiếp trên ổ cứng yêu cầu công nghệ <strong>File System Access API</strong> của trình duyệt máy tính (Chrome / Edge). Vui lòng mở trang này trên máy tính để sử dụng.
             </p>
         </div>
-        <div id="vipExpiredBlockNotice" style="display: none; max-width: 500px; margin: 40px auto 0; background: rgba(255, 71, 87, 0.1); border: 1.5px dashed #ff4757; border-radius: 24px; padding: 40px 20px; text-align: center; box-shadow: 0 10px 30px rgba(255, 71, 87, 0.1);">
+
+        <!-- Thông báo khóa VIP -->
+        <div id="vipExpiredBlockNotice" style="display: none; max-width: 520px; margin: 40px auto; background: rgba(239, 68, 68, 0.08); border: 1.5px dashed var(--danger); border-radius: 18px; padding: 40px 24px; text-align: center;">
             <i class="fas fa-lock fa-3x text-danger mb-3"></i>
-            <h4 class="fw-bold text-white mb-2">TÍNH NĂNG ĐANG BỊ KHÓA</h4>
-            <p class="text-secondary small mb-4" style="line-height: 1.6;">
-                Tài khoản của bạn đã hết hạn dùng thử hoặc chưa nâng cấp lên gói VIP. Vui lòng gia hạn để tiếp tục sử dụng công nghệ sao chép siêu tốc.
+            <h5 class="fw-bold mb-2" data-i18n="vip_locked_title">TÍNH NĂNG ĐANG BỊ KHÓA</h5>
+            <p class="text-muted-custom small mb-4" style="line-height: 1.6;" data-i18n="vip_locked_desc">
+                Tài khoản của bạn đã hết hạn dùng thử hoặc chưa kích hoạt gói VIP. Vui lòng gia hạn để tiếp tục sử dụng công cụ sao chép siêu tốc.
             </p>
-            <a href="payment" class="btn btn-primary fw-900 px-4 py-2 rounded-pill text-black text-uppercase" style="background: var(--primary); border: none; font-size: 0.85rem; text-decoration: none;">Gia Hạn VIP Ngay</a>
+            <a href="payment" class="btn-primary-gradient d-inline-block text-decoration-none px-4 py-2" data-i18n="vip_renew_btn">Gia Hạn VIP Ngay</a>
         </div>
-        <div id="mainWorkGrid" class="main-grid">
 
-            <div class="rainbow-wrap">
-                <div class="copy-card">
-                    <div class="alert-mini">
-                        <i class="fas fa-bolt me-2"></i>Giải phóng sức lao động - Nhanh chóng & Chính xác 100%
-                    </div>
-
-                    <div class="dir-grid">
-                        <div class="dir-box" id="boxSource" onclick="handleSelectSource()">
-                            <button class="btn-select">CHỌN NGUỒN</button>
-                            <div id="lblSource" style="font-size:0.65rem; opacity:0.6;">Thư mục gốc</div>
-                        </div>
-                        <div class="dir-box" id="boxDest" onclick="handleSelectDest()">
-                            <button class="btn-select">CHỌN ĐÍCH</button>
-                            <div id="lblDest" style="font-size:0.65rem; opacity:0.6;">Thư mục lưu mới</div>
+        <!-- Khu vực làm việc chính trên PC -->
+        <div id="mainWorkGrid" class="copy-workspace-grid">
+            <!-- Cột trái: Thao tác chọn thư mục & danh sách -->
+            <div class="copy-main-card">
+                <div class="copy-dir-grid">
+                    <div class="copy-dir-card" id="boxSource" onclick="handleSelectSource()">
+                        <div class="copy-dir-icon"><i class="fas fa-folder-open"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold small" style="color: var(--text-main);">1. Chọn Thư Mục Nguồn</div>
+                            <div id="lblSource" class="text-muted-custom small text-truncate">Chưa chọn thư mục chứa ảnh gốc</div>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <label style="margin:0; font-size:0.75rem; font-weight:900; color:var(--primary); text-transform:uppercase;"><i class="fas fa-list-ul me-2"></i>Danh sách file:</label>
-                        <input type="text" id="targetExt" style="width:65px; background:rgba(0,0,0,0.6); border:1px solid var(--primary); border-radius:10px; color:var(--primary); text-align:center; font-weight:900; font-size:0.8rem; outline:none;" placeholder="JPG" oninput="applyExtension()">
-                    </div>
-                    
-                    <textarea id="txtFiles" placeholder="Dán danh sách tên file cần sao chép vào đây..." oninput="storeOriginal()"></textarea>
-
-                    <button id="btnCopy" class="btn-action" onclick="runCopyProcess()" disabled>BẮT ĐẦU SAO CHÉP NGAY</button>
-                    
-                    <div class="mt-4 text-center" style="color:var(--primary); font-weight:900; font-size:0.85rem; letter-spacing:0.5px;">
-                        <i class="fas fa-microchip me-2"></i>Công nghệ sao chép siêu tốc - Bảo mật tuyệt đối
-                    </div>
-
-                    <div id="noticeVIP" class="mt-2 text-center" style="display:none; font-weight:700; color:#ff4757; font-size: 0.75rem;">
-                        Vui lòng <a href="payment" style="color:var(--primary); text-decoration:underline;">Gia hạn VIP</a> để sử dụng.
+                    <div class="copy-dir-card" id="boxDest" onclick="handleSelectDest()">
+                        <div class="copy-dir-icon"><i class="fas fa-folder-plus"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold small" style="color: var(--text-main);">2. Chọn Thư Mục Đích</div>
+                            <div id="lblDest" class="text-muted-custom small text-truncate">Chưa chọn thư mục lưu ảnh chọn</div>
+                        </div>
                     </div>
                 </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold small" style="color: var(--text-main);"><i class="fas fa-list-ul text-emerald me-1"></i> 3. Danh sách tên file (<span id="fileCountLabel" class="text-emerald">0</span> file):</span>
+                        <button type="button" class="btn-vip-ghost" style="height:28px; padding:0 10px; font-size:0.72rem;" onclick="pasteFromClipboard()">
+                            <i class="far fa-clipboard"></i> Dán nhanh
+                        </button>
+                        <button type="button" class="btn-vip-ghost" style="height:28px; padding:0 10px; font-size:0.72rem;" onclick="clearFileList()">
+                            <i class="fas fa-eraser"></i> Xóa
+                        </button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="small text-muted-custom fw-semibold">Đổi đuôi file:</span>
+                        <input type="text" id="targetExt" class="copy-ext-input" placeholder="VD: CR3" oninput="applyExtension()">
+                    </div>
+                </div>
+
+                <textarea id="txtFiles" class="copy-textarea" placeholder="Dán danh sách tên file khách hàng đã chọn vào đây (mỗi file 1 dòng hoặc cách nhau bằng dấu phẩy)..." oninput="storeOriginal()"></textarea>
+
+                <button id="btnCopy" class="btn-primary-gradient w-100 py-3 mt-3" onclick="runCopyProcess()" disabled>
+                    <i class="fas fa-copy me-2"></i> BẮT ĐẦU SAO CHÉP NGAY
+                </button>
             </div>
 
-            <div class="log-panel">
-                <span style="font-size:0.7rem; color:var(--primary); font-weight:900; margin-bottom:15px; display:block; text-transform:uppercase;">Nhật ký tiến trình:</span>
-                <div id="statusLog">
-                    <div class="log-info">>> Hệ thống sẵn sàng. Chọn thư mục và nhập danh sách.</div>
+            <!-- Cột phải: Nhật ký & Tiến độ -->
+            <div class="copy-log-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold small text-uppercase" style="color: var(--text-main);">
+                        <i class="fas fa-terminal text-emerald me-1"></i> Nhật Ký Tiến Trình
+                    </span>
+                    <span id="copyProgressBadge" class="badge-editorial-pill" style="font-size: 0.72rem;">Sẵn sàng</span>
+                </div>
+
+                <div class="progress mb-3" style="height: 6px; background: var(--bg-input); border-radius: 6px;">
+                    <div id="copyProgressBar" class="progress-bar" role="progressbar" style="width: 0%; background: var(--primary); transition: width 0.2s;"></div>
+                </div>
+
+                <div id="statusLog" class="copy-log-console">
+                    <div class="log-info">>> Hệ thống sẵn sàng. Hãy chọn thư mục nguồn, thư mục đích và dán danh sách tên file.</div>
                 </div>
             </div>
-            
-        </div> 
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.78rem; letter-spacing: 0.5px;">
+                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
+            </p>
+            <p class="mb-0 footer-desc">
+                This platform is strictly designed for professional photography studios to manage local workflows and client photo selections securely.
+            </p>
+        </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        let baseContent = ""; 
-        function storeOriginal() { baseContent = document.getElementById('txtFiles').value; }
-        function applyExtension() {
-            const textarea = document.getElementById('txtFiles');
-            const targetExt = document.getElementById('targetExt').value;
-            if (!baseContent) baseContent = textarea.value; 
-            if (!targetExt) { textarea.value = baseContent; return; }
-            textarea.value = baseContent.replace(/\.[a-zA-Z0-9]+/g, "." + targetExt);
-        }
-
+        let baseContent = "";
         let isVIP = false, dirHandleSource = null, dirHandleDest = null;
 
-       function updateHeaderUI() {
-    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-    const status = localStorage.getItem('admin_status') || 'new';
-    const expiry = getExpiryTimestamp();
-    const name = localStorage.getItem('admin_name') || 'Anh/Chị';
-    isVIP = (status === 'active' && expiry > Date.now());
+        function updateFileCount() {
+            const val = document.getElementById('txtFiles').value.trim();
+            const count = val ? val.split(/[\n,]+/).map(s => s.trim()).filter(s => s.length > 0).length : 0;
+            const countEl = document.getElementById('fileCountLabel');
+            if (countEl) countEl.innerText = count;
+        }
 
-    const navLinks = document.getElementById('adminNavLinks');
-    const loggedInNav = document.getElementById('loggedInNav');
-    const loggedOutNav = document.getElementById('loggedOutNav');
-    const mainWorkGrid = document.getElementById('mainWorkGrid');
-    const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+        function storeOriginal() {
+            baseContent = document.getElementById('txtFiles').value;
+            updateFileCount();
+        }
 
-    if (isLoggedIn) {
-        if(navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-        if(loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-        if(loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
-        
-        document.getElementById('userNameDisplay').innerText = name;
-        const av = localStorage.getItem('admin_avatar');
-        document.getElementById('avatarPlaceholder').innerHTML = av && av !== 'null' ? `<img src="${av}">` : `<i class="fas fa-user-circle" style="font-size:30px; color:var(--primary)"></i>`;
-        
-        const statusEl = document.getElementById('userStatusDisplay');
-        if (statusEl) {
-            if (isVIP) {
-                statusEl.innerHTML = `<span class="status-tag tag-active">ACTIVE - Hạn: ${new Date(expiry).toLocaleDateString('vi-VN')}</span>`;
-                if (window.innerWidth > 991.98 && mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
-                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                if (document.getElementById('noticeVIP')) document.getElementById('noticeVIP').style.display = 'none';
+        function applyExtension() {
+            const textarea = document.getElementById('txtFiles');
+            const targetExt = document.getElementById('targetExt').value.trim().replace(/^\./, '');
+            if (!baseContent) baseContent = textarea.value;
+            if (!targetExt) {
+                textarea.value = baseContent;
             } else {
-                statusEl.innerHTML = `<span class="status-tag ${status === 'new' ? 'tag-new' : 'tag-expired'}">${status === 'new' ? 'MỚI' : 'EXPIRED'}</span>`;
-                if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+                textarea.value = baseContent.replace(/\.[a-zA-Z0-9]+/g, "." + targetExt);
+            }
+            updateFileCount();
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    document.getElementById('txtFiles').value = text;
+                    storeOriginal();
+                    applyExtension();
+                }
+            } catch (err) {
+                alert("Trình duyệt chưa cấp quyền đọc bộ nhớ tạm, bạn vui lòng bấm Ctrl + V vào ô danh sách.");
             }
         }
-    } else { 
-        if(navLinks) navLinks.style.setProperty('display', 'none', 'important');
-        if(loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-        if(loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-        if(mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-        if(vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-    }
-}
+
+        function clearFileList() {
+            document.getElementById('txtFiles').value = '';
+            baseContent = '';
+            updateFileCount();
+        }
+
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw) return 0;
@@ -412,32 +288,99 @@
             }
             return parseInt(raw) || 0;
         }
+
+        function updateHeaderUI() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getExpiryTimestamp();
+            const name = localStorage.getItem('admin_name') || 'Anh/Chị';
+            isVIP = (status === 'active' && expiry > Date.now());
+
+            const navLinks = document.getElementById('adminNavLinks');
+            const loggedInNav = document.getElementById('loggedInNav');
+            const loggedOutNav = document.getElementById('loggedOutNav');
+            const mainWorkGrid = document.getElementById('mainWorkGrid');
+            const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+
+            if (isLoggedIn) {
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+
+                const nameEl = document.getElementById('userNameDisplay');
+                if (nameEl) nameEl.innerText = name;
+
+                const av = localStorage.getItem('admin_avatar');
+                const avatarEl = document.getElementById('avatarPlaceholder');
+                if (avatarEl) {
+                    avatarEl.innerHTML = av && av !== 'null'
+                        ? `<img src="${av}" alt="Avatar">`
+                        : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+                }
+
+                const statusEl = document.getElementById('userStatusDisplay');
+                if (statusEl) {
+                    if (isVIP) {
+                        statusEl.className = 'status-tag-inline';
+                        statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                        if (window.innerWidth > 991.98 && mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
+                        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                    } else {
+                        statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+                    }
+                }
+            } else {
+                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+                if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+            }
+        }
+
         async function handleSelectSource() {
             if (!isVIP) return;
             try {
                 dirHandleSource = await window.showDirectoryPicker();
-                document.getElementById('lblSource').innerHTML = `<span style="color:var(--primary)">✔ ${dirHandleSource.name}</span>`;
+                document.getElementById('lblSource').innerHTML = `<span class="text-emerald fw-bold">✔ ${dirHandleSource.name}</span>`;
                 document.getElementById('boxSource').classList.add('success');
-                log(`📂 Nguồn: ${dirHandleSource.name}`, 'success'); checkReady();
+                log(`📂 Đã chọn thư mục nguồn: ${dirHandleSource.name}`, 'success');
+                checkReady();
             } catch (err) {}
         }
+
         async function handleSelectDest() {
             if (!isVIP) return;
             try {
                 dirHandleDest = await window.showDirectoryPicker({ mode: 'readwrite' });
-                document.getElementById('lblDest').innerHTML = `<span style="color:var(--primary)">✔ ${dirHandleDest.name}</span>`;
+                document.getElementById('lblDest').innerHTML = `<span class="text-emerald fw-bold">✔ ${dirHandleDest.name}</span>`;
                 document.getElementById('boxDest').classList.add('success');
-                log(`📁 Đích: ${dirHandleDest.name}`, 'success'); checkReady();
+                log(`📁 Đã chọn thư mục đích: ${dirHandleDest.name}`, 'success');
+                checkReady();
             } catch (err) {}
         }
-        function checkReady() { if (isVIP && dirHandleSource && dirHandleDest) document.getElementById('btnCopy').disabled = false; }
+
+        function checkReady() {
+            if (isVIP && dirHandleSource && dirHandleDest) {
+                document.getElementById('btnCopy').disabled = false;
+            }
+        }
 
         async function runCopyProcess() {
             const txtFiles = document.getElementById('txtFiles').value;
             if (!txtFiles.trim()) return;
             const fileList = txtFiles.split(/[\n,]+/).map(s => s.trim()).filter(s => s.length > 0);
-            const btn = document.getElementById('btnCopy'); btn.disabled = true; btn.innerHTML = 'ĐANG XỬ LÝ...';
+            const btn = document.getElementById('btnCopy');
+            const progressBar = document.getElementById('copyProgressBar');
+            const progressBadge = document.getElementById('copyProgressBadge');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> ĐANG SAO CHÉP...';
             let success = 0;
+
             log(`🚀 Khởi tạo sao chép ${fileList.length} tệp...`, 'info');
             for (let i = 0; i < fileList.length; i++) {
                 try {
@@ -445,21 +388,40 @@
                     const fileData = await fileHandle.getFile();
                     const newFileHandle = await dirHandleDest.getFileHandle(fileList[i], { create: true });
                     const writable = await newFileHandle.createWritable();
-                    await writable.write(fileData); await writable.close();
-                    success++; log(`[${i+1}] ✅ ${fileList[i]}`, 'success');
-                } catch (e) { log(`[${i+1}] ❌ Lỗi: ${fileList[i]}`, 'error'); }
+                    await writable.write(fileData);
+                    await writable.close();
+                    success++;
+                    log(`[${i + 1}] ✔ ${fileList[i]}`, 'success');
+                } catch (e) {
+                    log(`[${i + 1}] ✖ Không tìm thấy hoặc lỗi: ${fileList[i]}`, 'error');
+                }
+                const pct = Math.round(((i + 1) / fileList.length) * 100);
+                if (progressBar) progressBar.style.width = `${pct}%`;
+                if (progressBadge) progressBadge.innerText = `${success}/${fileList.length} (${pct}%)`;
             }
-            btn.disabled = false; btn.innerHTML = 'BẮT ĐẦU SAO CHÉP NGAY';
-            alert(`Hoàn tất: ${success}/${fileList.length} ảnh.`);
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-copy me-2"></i> BẮT ĐẦU SAO CHÉP NGAY';
+            alert(`Hoàn tất sao chép: ${success}/${fileList.length} ảnh.`);
         }
 
         function log(msg, type) {
-            const logBox = document.getElementById('statusLog'); const div = document.createElement('div');
-            div.className = `log-${type}`; div.innerText = msg; logBox.appendChild(div); logBox.scrollTop = logBox.scrollHeight;
+            const logBox = document.getElementById('statusLog');
+            const div = document.createElement('div');
+            div.className = `log-${type}`;
+            div.innerText = msg;
+            logBox.appendChild(div);
+            logBox.scrollTop = logBox.scrollHeight;
         }
 
-        function logoutAdmin() { localStorage.clear(); window.location.href = 'index'; }
-        document.addEventListener('DOMContentLoaded', () => { updateHeaderUI(); setTimeout(() => { document.getElementById('loadOverlay').style.display = 'none'; }, 1500); });
+        function logoutAdmin() {
+            localStorage.clear();
+            window.location.href = 'index';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderUI();
+        });
     </script>
 </body>
 </html>
