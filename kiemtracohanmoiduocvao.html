@@ -571,9 +571,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const PATHS = {
-            GET_CONTRACTS: 'https://wsm.congtubaclieu.com.vn/webhook/get-contracts',
-            SAVE_CONTRACT: 'https://wsm.congtubaclieu.com.vn/webhook/save-contract',
-            SETTLE_CONTRACT: 'https://wsm.congtubaclieu.com.vn/webhook/settle-contract'
+            GET_CONTRACTS: '/api/get-contracts',
+            SAVE_CONTRACT: '/api/save-contract',
+            SETTLE_CONTRACT: '/api/settle-contract'
         };
 
         function getExpiryTimestamp() {
@@ -865,7 +865,7 @@ function getExpiryTimestamp() {
             const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
             const currentEmail = localStorage.getItem('admin_email') || '';
             try {
-                const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/hide-contract', {
+                const res = await fetch('/api/hide-contract', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ id: id, is_hidden: hideStatus, studio_slug: currentSlug,admin_email: currentEmail })
@@ -1102,7 +1102,7 @@ async function printContract(c) {
 
     try {
         const adminEmail = localStorage.getItem('admin_email') || '';
-        const res = await fetch(`https://wsm.congtubaclieu.com.vn/webhook/get-studio-info?studio_slug=${studioSlug}&admin_email=${encodeURIComponent(adminEmail)}`);
+        const res = await fetch(`/api/get-studio-info?studio_slug=${studioSlug}&admin_email=${encodeURIComponent(adminEmail)}`);
         let data = await res.json();
         let info = Array.isArray(data) ? data[0] : (data.data || data);
         
@@ -1171,7 +1171,7 @@ async function printContract(c) {
             const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
             const currentEmail = localStorage.getItem('admin_email') || '';
             try {
-                const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/delete-contract', {
+                const res = await fetch('/api/delete-contract', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ 
@@ -1352,7 +1352,7 @@ function previewEditLunarSolarEventDate() {
             showToast("Đang cập nhật hợp đồng...");
         
             try {
-                const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/update-contract', {
+                const res = await fetch('/api/update-contract', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
@@ -1462,7 +1462,7 @@ function previewEditLunarSolarEventDate() {
         showToast("Đang xử lý hợp đồng...");
         
         try {
-            const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/save-contract', {
+            const res = await fetch('/api/save-contract', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
@@ -1487,7 +1487,7 @@ function previewEditLunarSolarEventDate() {
         function connectGoogleCalendar() {
             const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
             // Redirect về một webhook riêng trên n8n để chuyên lưu refresh_token calendar
-            const redirectUri = 'https://wsm.congtubaclieu.com.vn/webhook/save-calendar-token'; 
+            const redirectUri = '/api/save-calendar-token'; 
             
             // Scope chuyên dụng để xin quyền quản lý lịch
             const scope = 'https://www.googleapis.com/auth/calendar.events';
@@ -1499,7 +1499,7 @@ function previewEditLunarSolarEventDate() {
         }
         function requestCalendarPermission() {
             const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
-            const redirectUri = 'https://wsm.congtubaclieu.com.vn/webhook/save-calendar-token'; 
+            const redirectUri = '/api/save-calendar-token'; 
             const scope = 'https://www.googleapis.com/auth/calendar.events';
             
             // Lấy email hiện tại của chủ studio đang đăng nhập
