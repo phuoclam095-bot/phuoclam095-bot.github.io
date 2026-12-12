@@ -369,7 +369,7 @@
             document.getElementById('qrContent').style.display = 'none';
 
             try {
-                const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/save-pending', {
+                const res = await fetch('/api/save-pending', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -402,7 +402,7 @@
         async function verifyTransactionStatus(code, isManual = false) {
             if (!code || !userEmail) return;
             try {
-                const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/google-oauth-callback', {
+                const res = await fetch('/api/google-oauth-callback', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
