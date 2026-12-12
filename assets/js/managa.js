@@ -608,18 +608,8 @@ async function openDirectCoverModal(folderId, albumName) {
             grid.innerHTML = `<div class="text-muted-custom text-center py-4 w-100">Album chưa có ảnh nào.</div>`;
             return;
         }
-
-        // Chia 2 cột trên điện thoại, 4 cột trên máy tính để cuộn dọc 100%
-        const colCount = window.innerWidth < 576 ? 2 : (window.innerWidth < 992 ? 3 : 4);
-        const columns = [];
-        for (let i = 0; i < colCount; i++) {
-            const col = document.createElement('div');
-            col.className = 'cover-masonry-col';
-            columns.push(col);
-            grid.appendChild(col);
-        }
-
-        photos.forEach((p, idx) => {
+        
+        photos.forEach((p) => {
             const cleanId = String(p.id).trim();
             const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
             const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
@@ -627,12 +617,13 @@ async function openDirectCoverModal(folderId, albumName) {
             const item = document.createElement('div');
             item.className = 'cover-picker-item';
             item.innerHTML = `
-                <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" width="400" height="400" alt="${p.name || ''}"
+                <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" width="400" height="400"
+                     style="width: 100%; height: auto; display: block;" alt="${p.name || ''}"
                      onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1000);}">
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
             item.onclick = () => selectThisAsCover(cleanId);
-            columns[idx % colCount].appendChild(item);
+            grid.appendChild(item);
         });
     } catch (e) {
         console.error("Lỗi tải ảnh:", e);
