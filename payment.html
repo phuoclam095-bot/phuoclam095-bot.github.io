@@ -117,7 +117,7 @@
     <!-- ==================== MAIN CONTENT ==================== -->
     <main class="container-fluid px-3 px-xl-5 py-4" style="max-width: 1420px; flex: 1;">
 
-        <!-- CHẾ ĐỘ 1: CHỌN GÓI DỊCH VỤ -->
+       <!-- CHẾ ĐỘ 1: CHỌN GÓI DỊCH VỤ -->
         <div id="selectionMode">
             <div class="workspace-header-bar">
                 <div>
@@ -127,18 +127,24 @@
                 <div class="d-flex align-items-center gap-2">
                     <span class="badge-editorial-pill">
                         <i class="fas fa-bolt text-emerald"></i>
-                        <span>Kích hoạt tự động 24/7 qua VietQR</span>
+                        <span>Kích hoạt tự động 24/7</span>
                     </span>
                 </div>
             </div>
-
+        
             <div class="pricing-grid-4">
-                <!-- Gói 1 -->
+                <!-- Gói 1: 50.000đ -->
                 <div class="pricing-tier-card" onclick="selectPkg(this, {months: 1, price: 50000, name: 'Gói Dùng Thử'})">
-                    <div class="pricing-tier-name">Gói Dùng Thử</div>
-                    <div class="pricing-amount-row">
-                        <span class="pricing-amount-num">50.000đ</span>
-                        <span class="pricing-amount-unit">/ 1 tháng</span>
+                    <div class="pricing-tier-header">
+                        <span class="pricing-tier-name">Dùng Thử</span>
+                        <span class="pricing-duration-chip">1 Tháng</span>
+                    </div>
+                    <div class="pricing-price-block">
+                        <div class="pricing-amount-row">
+                            <span class="pricing-amount-num">50.000đ</span>
+                            <span class="pricing-amount-unit">/ tháng</span>
+                        </div>
+                        <div class="pricing-sub-note">Trải nghiệm đầy đủ tính năng</div>
                     </div>
                     <ul class="pricing-perks">
                         <li><i class="fas fa-check"></i><span>Tạo album chọn ảnh không giới hạn</span></li>
@@ -147,15 +153,21 @@
                         <li><i class="fas fa-check"></i><span>Cho phép khách tải ảnh gốc & gắn Logo</span></li>
                         <li><i class="fas fa-check"></i><span>Hỗ trợ kỹ thuật qua Zalo giờ hành chính</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><span>Chọn gói này</span></div>
+                    <div class="pricing-select-indicator"><span>Chọn gói 1 tháng</span></div>
                 </div>
-
-                <!-- Gói 2 -->
+        
+                <!-- Gói 2: 140.000đ -->
                 <div class="pricing-tier-card" onclick="selectPkg(this, {months: 3, price: 140000, name: 'Gói Cơ Bản'})">
-                    <div class="pricing-tier-name">Gói Cơ Bản</div>
-                    <div class="pricing-amount-row">
-                        <span class="pricing-amount-num">140.000đ</span>
-                        <span class="pricing-amount-unit">/ 3 tháng</span>
+                    <div class="pricing-tier-header">
+                        <span class="pricing-tier-name">Cơ Bản</span>
+                        <span class="pricing-duration-chip">3 Tháng</span>
+                    </div>
+                    <div class="pricing-price-block">
+                        <div class="pricing-amount-row">
+                            <span class="pricing-amount-num">140.000đ</span>
+                            <span class="pricing-amount-unit">/ 3 tháng</span>
+                        </div>
+                        <div class="pricing-sub-note">~46.600đ / tháng (Tiết kiệm 10.000đ)</div>
                     </div>
                     <ul class="pricing-perks">
                         <li><i class="fas fa-check"></i><span>Đầy đủ toàn bộ tính năng của Gói Dùng Thử</span></li>
@@ -164,15 +176,21 @@
                         <li><i class="fas fa-check"></i><span>Đóng dấu bản quyền Logo Studio tự động</span></li>
                         <li><i class="fas fa-check"></i><span>Hỗ trợ kỹ thuật ưu tiên qua Zalo</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><span>Chọn gói này</span></div>
+                    <div class="pricing-select-indicator"><span>Chọn gói 3 tháng</span></div>
                 </div>
-
-                <!-- Gói 3 -->
+        
+                <!-- Gói 3: 270.000đ -->
                 <div class="pricing-tier-card" onclick="selectPkg(this, {months: 6, price: 270000, name: 'Gói Pro'})">
-                    <div class="pricing-tier-name">Gói Pro</div>
-                    <div class="pricing-amount-row">
-                        <span class="pricing-amount-num">270.000đ</span>
-                        <span class="pricing-amount-unit">/ 6 tháng</span>
+                    <div class="pricing-tier-header">
+                        <span class="pricing-tier-name">Studio Pro</span>
+                        <span class="pricing-duration-chip">6 Tháng</span>
+                    </div>
+                    <div class="pricing-price-block">
+                        <div class="pricing-amount-row">
+                            <span class="pricing-amount-num">270.000đ</span>
+                            <span class="pricing-amount-unit">/ 6 tháng</span>
+                        </div>
+                        <div class="pricing-sub-note">45.000đ / tháng (Tiết kiệm 30.000đ)</div>
                     </div>
                     <ul class="pricing-perks">
                         <li><i class="fas fa-check"></i><span>Trọn bộ công cụ vận hành Studio 6 tháng</span></li>
@@ -181,38 +199,49 @@
                         <li><i class="fas fa-check"></i><span>Tùy chỉnh cấu hình bảo mật từng album</span></li>
                         <li><i class="fas fa-check"></i><span>Hỗ trợ kỹ thuật ưu tiên 24/7</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><span>Chọn gói này</span></div>
+                    <div class="pricing-select-indicator"><span>Chọn gói 6 tháng</span></div>
                 </div>
-
-                <!-- Gói 4 -->
+        
+                <!-- Gói 4: 500.000đ (NỔI BẬT NHẤT) -->
                 <div class="pricing-tier-card is-flagship selected" onclick="selectPkg(this, {months: 12, price: 500000, name: 'Gói UNLIMITED'})">
-                    <span class="pricing-best-pill">Tiết kiệm nhất</span>
-                    <div class="pricing-tier-name">UNLIMITED VIP</div>
-                    <div class="pricing-amount-row">
-                        <span class="pricing-amount-num">500.000đ</span>
-                        <span class="pricing-amount-unit">/ 12 tháng</span>
+                    <span class="pricing-flagship-ribbon"><i class="fas fa-crown"></i> Phổ biến nhất • Tiết kiệm 100K</span>
+                    <div class="pricing-tier-header">
+                        <span class="pricing-tier-name">UNLIMITED VIP</span>
+                        <span class="pricing-duration-chip">12 Tháng</span>
+                    </div>
+                    <div class="pricing-price-block">
+                        <div class="pricing-amount-row">
+                            <span class="pricing-amount-num">500.000đ</span>
+                            <span class="pricing-amount-unit">/ năm</span>
+                        </div>
+                        <div class="pricing-sub-note">Chỉ ~41.600đ / tháng (Tặng thêm 2 tháng)</div>
                     </div>
                     <ul class="pricing-perks">
-                        <li><i class="fas fa-check"></i><span>Sử dụng trọn vẹn hệ thống suốt 365 ngày</span></li>
-                        <li><i class="fas fa-check"></i><span>Ưu tiên cập nhật các công cụ AI mới nhất</span></li>
-                        <li><i class="fas fa-check"></i><span>Đề xuất tính năng riêng theo quy trình Studio</span></li>
-                        <li><i class="fas fa-check"></i><span>Hỗ trợ chuyển đổi tài khoản miễn phí trọn đời</span></li>
-                        <li><i class="fas fa-check"></i><span>Chăm sóc trực tiếp 1-1 từ đội ngũ kỹ thuật</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Sử dụng trọn vẹn hệ thống suốt 365 ngày</strong></span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Ưu tiên cập nhật các công cụ AI mới nhất</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Đề xuất tính năng riêng theo quy trình Studio</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Hỗ trợ chuyển đổi tài khoản miễn phí trọn đời</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Chăm sóc trực tiếp 1-1 từ đội ngũ kỹ thuật</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><i class="fas fa-check-circle"></i><span>Đang chọn gói này</span></div>
+                    <div class="pricing-select-indicator"><i class="fas fa-check-circle"></i><span>Đang chọn gói 12 tháng</span></div>
                 </div>
             </div>
-
-            <div class="text-center">
-                <button type="button" id="btnContinue" class="btn-primary-gradient px-5 py-3" style="min-width: 280px;" onclick="processPayment()">
+        
+            <!-- Thanh xác nhận thanh toán -->
+            <div class="checkout-action-bar">
+                <div>
+                    <div class="small text-muted-custom fw-semibold">Gói dịch vụ đang chọn:</div>
+                    <div class="fw-bold" style="font-size: 0.96rem; color: var(--text-main);" id="checkoutPkgLabel">Gói UNLIMITED (12 tháng) — 500.000 VNĐ</div>
+                </div>
+                <button type="button" id="btnContinue" class="btn-primary-gradient px-4 py-2" style="height: 44px; min-width: 230px;" onclick="processPayment()">
                     Thanh Toán 500.000 VNĐ
                 </button>
-                <p class="small text-muted-custom mt-2 mb-0">
-                    <i class="fas fa-shield-alt text-emerald me-1"></i> Thời hạn mới sẽ tự động cộng dồn nếu tài khoản của bạn vẫn còn hạn sử dụng.
-                </p>
             </div>
+        
+            <p class="small text-muted-custom text-center mt-3 mb-0">
+                <i class="fas fa-shield-alt text-emerald me-1"></i> Thời hạn mới sẽ tự động cộng dồn nếu tài khoản của bạn vẫn còn hạn sử dụng.
+            </p>
         </div>
-
         <!-- CHẾ ĐỘ 2: QUÉT MÃ QR & TỰ ĐỘNG KÍCH HOẠT -->
         <div id="paymentPollingMode" style="display: none;">
             <div class="qr-checkout-shell">
@@ -303,14 +332,19 @@
             document.querySelectorAll('.pricing-tier-card').forEach(card => {
                 card.classList.remove('selected');
                 const ind = card.querySelector('.pricing-select-indicator');
-                if (ind) ind.innerHTML = '<span>Chọn gói này</span>';
+                const chip = card.querySelector('.pricing-duration-chip');
+                if (ind && chip) ind.innerHTML = `<span>Chọn gói ${chip.innerText.toLowerCase()}</span>`;
             });
-
+        
             el.classList.add('selected');
             const activeInd = el.querySelector('.pricing-select-indicator');
-            if (activeInd) activeInd.innerHTML = '<i class="fas fa-check-circle"></i><span>Đang chọn gói này</span>';
-
+            if (activeInd) activeInd.innerHTML = `<i class="fas fa-check-circle"></i><span>Đang chọn gói ${data.months} tháng</span>`;
+        
             selectedPkgData = data;
+            const summaryLabel = document.getElementById('checkoutPkgLabel');
+            if (summaryLabel) {
+                summaryLabel.innerText = `${data.name} (${data.months} tháng) — ${data.price.toLocaleString('vi-VN')} VNĐ`;
+            }
             document.getElementById('btnContinue').innerText = `Thanh Toán ${data.price.toLocaleString('vi-VN')} VNĐ`;
         }
 
