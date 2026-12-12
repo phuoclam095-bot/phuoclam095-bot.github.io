@@ -1102,10 +1102,11 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
         handleDayCellClick(year, month, day);
     };
 
+    // Định dạng ngày âm luôn có 2 chữ số: 01, 02, 03...
     let formattedLunarDay = String(lunarDay).padStart(2, '0');
     let formattedLunarMonth = String(lunarMonth).padStart(2, '0') + (isLeap ? 'n' : '');
     let lunarTextDesktop = isFirstLunarDay ? `01/${formattedLunarMonth}` : `${formattedLunarDay}/${formattedLunarMonth}`;
-    let lunarTextMobile = isFirstLunarDay ? `1/${lunarMonth}` : `${lunarDay}`;
+    let lunarTextMobile = isFirstLunarDay ? `01/${formattedLunarMonth}` : `${formattedLunarDay}`;
 
     let eventsHtml = '';
     matchingContracts.forEach(c => {
@@ -1123,7 +1124,6 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
         `;
     });
 
-    // Chấm chỉ báo gọn gàng cho điện thoại
     let mobileDotsHtml = '';
     if (matchingContracts.length > 0) {
         const dotCount = Math.min(matchingContracts.length, 3);
@@ -1133,8 +1133,8 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
     cell.innerHTML = `
         <div class="lunar-cell-top">
             <span class="solar-num">${day}</span>
-            <span class="lunar-num desktop-only" style="color: ${isFirstLunarDay ? 'var(--accent-amber)' : 'var(--primary)'};">${lunarTextDesktop}</span>
-            <span class="lunar-num mobile-only" style="color: ${isFirstLunarDay ? 'var(--accent-amber)' : 'var(--text-muted)'};">${lunarTextMobile}</span>
+            <span class="lunar-num desktop-only ${isFirstLunarDay ? 'lunar-first' : 'lunar-regular'}">${lunarTextDesktop}</span>
+            <span class="lunar-num mobile-only ${isFirstLunarDay ? 'lunar-first' : 'lunar-regular'}">${lunarTextMobile}</span>
         </div>
         <div class="flex-grow-1 overflow-y-auto desktop-events-wrap" style="max-height: 75px;">
             ${eventsHtml}
@@ -1142,7 +1142,6 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
         ${mobileDotsHtml}
     `;
 
-    // Tự động hiển thị chi tiết ngày hôm nay khi mới mở modal trên điện thoại
     if (isToday && !isOtherMonth && window.innerWidth < 768) {
         setTimeout(() => selectMobileCalendarDay(year, month, day), 50);
     }
