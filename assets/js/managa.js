@@ -618,9 +618,8 @@ async function openDirectCoverModal(folderId, albumName) {
             grid.appendChild(col);
         }
 
-        // Chỉ render từng đợt nhỏ (40 ảnh/lần) để Google Drive không chặn 429
         let idx = 0;
-        const batchSize = 40;
+        const batchSize = 24;
 
         function renderNextBatch() {
             const slice = photos.slice(idx, idx + batchSize);
@@ -633,12 +632,11 @@ async function openDirectCoverModal(folderId, albumName) {
                 item.className = 'cover-picker-item';
                 item.innerHTML = `
                     <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${p.name || ''}"
-                         onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1500);}">
+                         onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1200);}">
                     <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
                 `;
                 item.onclick = () => selectThisAsCover(cleanId);
 
-                // Tìm cột có chiều cao thực tế ngắn nhất để thả ảnh vào
                 let shortest = columns[0];
                 for (let i = 1; i < columns.length; i++) {
                     if (columns[i].scrollHeight < shortest.scrollHeight) {
@@ -652,7 +650,6 @@ async function openDirectCoverModal(folderId, albumName) {
 
         renderNextBatch();
 
-        // Khi cuộn gần cuối modal mới tải tiếp 40 ảnh nữa
         grid.onscroll = () => {
             if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 250 && idx < photos.length) {
                 renderNextBatch();
