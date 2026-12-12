@@ -15,21 +15,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=14.0">
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=15.0">
 
-    <script src="./assets/js/core.js?v=14.0"></script>
+    <script src="./assets/js/core.js?v=15.0"></script>
 </head>
 <body>
-    <div class="bg-ambient-glow"></div>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
 
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 74px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
-                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="36" height="36" class="brand-logo-img">
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
                     <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
                 </a>
 
@@ -115,120 +114,142 @@
         </div>
     </div>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <div class="container-fluid px-3 px-xl-5 py-4 cull-workspace" style="position: relative; z-index: 1; flex: 1;">
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="container-fluid px-3 px-xl-4 py-3 cull-pro-shell" style="flex: 1;">
 
-        <div class="cull-header-bar">
-            <div class="cull-logo-badge"><i class="fas fa-camera-retro"></i></div>
-            <div>
-                <h1>CullPro AI</h1>
-                <small>Lọc ảnh mờ, nhắm mắt, trùng góc bằng AI trực tiếp trên máy bạn — hỗ trợ cả RAW & JPG</small>
+        <!-- Thanh công cụ đầu trang -->
+        <div class="cull-toolbar">
+            <div class="cull-title-group">
+                <div class="cull-mark"><i class="fas fa-sliders-h"></i></div>
+                <div>
+                    <h1>CullPro Studio</h1>
+                    <p>Phân loại ảnh mờ, nhắm mắt và trùng góc trực tiếp trên trình duyệt — hỗ trợ RAW & JPEG</p>
+                </div>
             </div>
-            <div class="pills" id="pills"></div>
-            <button class="p" id="bF"><i class="fas fa-plus me-1"></i> Thêm ảnh</button>
-            <button id="bD"><i class="fas fa-folder-open me-1"></i> Thư mục</button>
-            <input id="fF" type="file" accept="image/*" multiple hidden>
-            <input id="fD" type="file" webkitdirectory multiple hidden>
+
+            <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
+                <div class="cull-metrics" id="pills"></div>
+                <button type="button" class="cull-btn cull-btn-primary" id="bF"><i class="fas fa-plus"></i> Thêm ảnh</button>
+                <button type="button" class="cull-btn" id="bD"><i class="fas fa-folder-open"></i> Mở thư mục</button>
+                <input id="fF" type="file" accept="image/*" multiple hidden>
+                <input id="fD" type="file" webkitdirectory multiple hidden>
+            </div>
         </div>
 
-        <div class="lay">
-            <aside>
-                <div class="bx">
-                    <label>🎬 Preset theo thể loại</label>
-                    <select id="pr">
-                        <option value="">Tùy chỉnh</option>
-                        <option value="wed">💍 Đám cưới</option>
-                        <option value="evt">🎤 Sự kiện</option>
-                        <option value="spo">🏃 Thể thao / Action</option>
-                        <option value="por">🧑 Chân dung</option>
-                        <option value="pro">📦 Sản phẩm / Phong cảnh</option>
+        <div class="cull-layout">
+            <!-- Cột Inspector bên trái -->
+            <aside class="cull-inspector">
+                <div class="cull-control-row">
+                    <label>Chế độ chụp (Preset)</label>
+                    <select id="pr" class="mt-1">
+                        <option value="">Tùy chỉnh thông số</option>
+                        <option value="wed">Tiệc cưới / Phóng sự</option>
+                        <option value="evt">Sự kiện / Hội nghị</option>
+                        <option value="spo">Thể thao / Chuyển động</option>
+                        <option value="por">Chân dung Studio</option>
+                        <option value="pro">Sản phẩm / Phong cảnh</option>
                     </select>
                 </div>
 
-                <h3>⚙ Ngưỡng lọc thông minh</h3>
-                <div class="bx">
-                    <label>Độ nhạy mờ <b id="vB">30</b></label>
+                <div class="cull-sec-title">Ngưỡng phân tích</div>
+
+                <div class="cull-control-row">
+                    <label><span>Độ nhạy phát hiện mờ</span><b id="vB">30</b></label>
                     <input type="range" id="sB" min="5" max="200" value="30">
-                    <p>Ảnh có độ nét thấp hơn mức này sẽ bị đưa vào tab Mờ.</p>
+                    <p class="cull-hint">Ảnh có điểm nét thấp hơn ngưỡng này sẽ chuyển sang mục Mờ.</p>
                 </div>
-                <div class="bx">
-                    <label>Độ nhạy trùng <b id="vS">20</b></label>
+
+                <div class="cull-control-row">
+                    <label><span>Độ nhạy gom trùng</span><b id="vS">20</b></label>
                     <input type="range" id="sS" min="2" max="50" value="20">
-                    <p>Càng cao càng gom nhiều ảnh giống nhau vào một nhóm burst.</p>
+                    <p class="cull-hint">Tăng giá trị để gom nhiều khung hình giống nhau thành 1 nhóm.</p>
                 </div>
-                <div class="bx">
-                    <label>Phạm vi so sánh <b id="vW">30</b></label>
+
+                <div class="cull-control-row">
+                    <label><span>Phạm vi đối chiếu</span><b id="vW">30</b></label>
                     <input type="range" id="sW" min="5" max="100" value="30">
-                    <p>Số ảnh liền kề được so khi tìm ảnh trùng.</p>
+                    <p class="cull-hint">Số lượng ảnh liền kề được quét để tìm khung hình trùng.</p>
                 </div>
-                <div class="bx">
-                    <label>Số luồng xử lý <b id="vT">4</b></label>
+
+                <div class="cull-control-row">
+                    <label><span>Luồng xử lý CPU</span><b id="vT">4</b></label>
                     <input type="range" id="sT" min="1" max="16" value="4">
-                    <p id="tn">Áp dụng cho lần phân tích tiếp theo.</p>
+                    <p class="cull-hint" id="tn">Áp dụng cho lượt nạp ảnh tiếp theo.</p>
                 </div>
-                <div class="bx">
-                    <label>Burst tối đa <b id="vM">10</b> giây</label>
+
+                <div class="cull-control-row">
+                    <label><span>Khoảng cách Burst (giây)</span><b id="vM">10</b></label>
                     <input type="range" id="sM" min="1" max="60" value="10">
-                    <p>Ảnh giống nhau nhưng chụp cách xa hơn mức này (theo giờ EXIF) sẽ không bị coi là trùng.</p>
-                    <label style="margin-top:10px">Sắp xếp</label>
-                    <select id="so">
-                        <option value="t">Theo giờ chụp (EXIF)</option>
-                        <option value="n">Theo tên file</option>
+                    <p class="cull-hint">Ảnh chụp cách nhau lâu hơn mức này sẽ không tính là trùng.</p>
+                    <label class="mt-2">Thứ tự hiển thị</label>
+                    <select id="so" class="mt-1">
+                        <option value="t">Thời gian chụp (EXIF)</option>
+                        <option value="n">Tên tệp tin (A-Z)</option>
                     </select>
                 </div>
-                <div class="bx">
-                    <div class="sw"><input type="checkbox" id="cE" checked> Loại ảnh cháy sáng / tối đen</div>
-                    <div class="sw"><input type="checkbox" id="cY" checked> Loại ảnh nhắm mắt</div>
-                    <div class="sw"><input type="checkbox" id="cF"> Báo sai điểm nét (thử nghiệm)</div>
-                    <p id="fst">⏳ Đang tải mô hình nhận diện khuôn mặt…</p>
+
+                <div class="cull-control-row">
+                    <label class="cull-check-line"><input type="checkbox" id="cE" checked> Loại ảnh cháy sáng / thiếu sáng</label>
+                    <label class="cull-check-line"><input type="checkbox" id="cY" checked> Loại ảnh nhắm mắt</label>
+                    <label class="cull-check-line"><input type="checkbox" id="cF"> Cảnh báo lệch nét khuôn mặt</label>
+                    <p class="cull-hint mt-1" id="fst">Đang khởi tạo mô hình nhận diện khuôn mặt...</p>
                 </div>
 
-                <h3>Hành động hàng loạt <span id="sc"></span></h3>
-                <button class="p" id="aQ">▶ Duyệt nhanh (P giữ · X loại · 1–5 sao)</button>
-                <button id="aC">⇔ So sánh ảnh đã chọn (2–4)</button>
-                <div class="two">
-                    <button id="aA">Chọn tất cả</button>
-                    <button id="aN">Bỏ chọn</button>
-                    <button id="aK">Giữ ảnh chọn</button>
-                    <button id="aR">Loại ảnh chọn</button>
+                <div class="cull-sec-title">Thao tác nhanh <span id="sc" class="text-emerald"></span></div>
+                <button type="button" class="cull-btn cull-btn-primary w-100" id="aQ"><i class="fas fa-play"></i> Duyệt toàn màn hình (P / X / 1-5)</button>
+                <button type="button" class="cull-btn w-100" id="aC"><i class="fas fa-columns"></i> So sánh song song (2–4 ảnh)</button>
+                <div class="cull-btn-grid-2">
+                    <button type="button" class="cull-btn" id="aA">Chọn tất cả</button>
+                    <button type="button" class="cull-btn" id="aN">Bỏ chọn</button>
+                    <button type="button" class="cull-btn" id="aK">Đánh dấu Giữ</button>
+                    <button type="button" class="cull-btn" id="aR">Đánh dấu Loại</button>
                 </div>
 
-                <h3>Xuất kết quả</h3>
-                <div class="bx">
-                    <label>Phạm vi xuất</label>
-                    <select id="xs">
-                        <option value="r">Ảnh giữ lại (theo kết quả lọc)</option>
-                        <option value="s">Chỉ ảnh đã tick chọn</option>
+                <div class="cull-sec-title">Xuất dữ liệu</div>
+                <div class="cull-control-row">
+                    <label>Phạm vi xuất file</label>
+                    <select id="xs" class="mt-1">
+                        <option value="r">Tất cả ảnh Giữ lại</option>
+                        <option value="s">Chỉ các ảnh đang tick chọn</option>
                     </select>
-                    <p>Áp dụng cho Copy thư mục, danh sách .txt và XMP. Ảnh không thuộc phạm vi sẽ vào Loai_bo / nhãn Reject.</p>
+                    <p class="cull-hint">Áp dụng khi chia thư mục, xuất danh sách .txt và file XMP.</p>
                 </div>
-                <button class="p" id="xC">Copy vào Giu_lai / Loai_bo</button>
-                <button id="xX">Xuất XMP (ZIP) cho Lightroom</button>
-                <div class="two">
-                    <button id="xT">Danh sách .txt</button>
-                    <button id="xV">Báo cáo .csv</button>
+
+                <button type="button" class="cull-btn cull-btn-primary w-100" id="xC"><i class="fas fa-folder-tree"></i> Chia vào Giu_lai / Loai_bo</button>
+                <button type="button" class="cull-btn w-100" id="xX"><i class="fas fa-file-archive"></i> Xuất gói XMP (Lightroom)</button>
+                <div class="cull-btn-grid-2">
+                    <button type="button" class="cull-btn" id="xT">Danh sách .txt</button>
+                    <button type="button" class="cull-btn" id="xV">Báo cáo .csv</button>
                 </div>
-                <button id="xK">Xóa bộ nhớ phiên</button>
-                <p class="note">XMP: giải nén vào cùng thư mục với ảnh (cùng tên file) → Lightroom/Bridge/Capture One đọc sao và nhãn của ảnh RAW. Copy thư mục cần Chrome/Edge máy tính.</p>
+                <button type="button" class="cull-btn w-100" id="xK">Xóa cache phiên làm việc</button>
             </aside>
 
-            <main>
-                <div id="drop">
-                    <big>🗂️</big>
-                    <b>Kéo thả ảnh vào đây để bắt đầu lọc</b>
-                    <p>Hỗ trợ JPG, PNG, WebP và file RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2…) — RAW được phân tích tức thì bằng ảnh xem trước nhúng trong file.</p>
+            <!-- Vùng hiển thị chính -->
+            <main class="min-width-0">
+                <div id="drop" class="cull-dropzone">
+                    <div class="cull-drop-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h2>Kéo thả thư mục hoặc tệp ảnh vào đây</h2>
+                    <p>Hỗ trợ JPEG, PNG, WebP và các định dạng RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2). File RAW được đọc trực tiếp từ ảnh xem trước nhúng bên trong nên xử lý tức thì.</p>
                     <div class="d-flex justify-content-center gap-2 flex-wrap">
-                        <button class="p" id="bF2"><i class="fas fa-images me-1"></i> Chọn ảnh</button>
-                        <button id="bD2"><i class="fas fa-folder-open me-1"></i> Chọn thư mục</button>
+                        <button type="button" class="cull-btn cull-btn-primary" id="bF2"><i class="fas fa-images"></i> Chọn tệp ảnh</button>
+                        <button type="button" class="cull-btn" id="bD2"><i class="fas fa-folder-open"></i> Chọn cả thư mục</button>
                     </div>
                 </div>
-                <div id="prog">
-                    <div id="pt"></div>
-                    <div class="bar"><i id="pb"></i></div>
+
+                <div id="prog" style="display:none; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+                    <div id="pt" class="small fw-semibold"></div>
+                    <div style="height:5px; background:var(--bg-input); border-radius:4px; overflow:hidden; margin-top:8px;">
+                        <i id="pb" style="display:block; height:100%; width:0; background:var(--primary); transition:width 0.15s;"></i>
+                    </div>
                 </div>
+
                 <div id="res" style="display:none">
-                    <div class="tabs" id="tabs"></div>
-                    <div class="bar2"><input type="search" id="q" placeholder="🔍 Tìm tên file…"></div>
+                    <div class="cull-filter-bar">
+                        <div class="cull-tab-strip" id="tabs"></div>
+                        <div style="width: 240px; max-width: 100%;">
+                            <input type="search" id="q" class="cull-search-input" placeholder="Tìm theo tên tệp...">
+                        </div>
+                    </div>
                     <div id="out"></div>
                 </div>
             </main>
@@ -238,9 +259,9 @@
     <!-- Modal So Sánh Ảnh -->
     <div id="cmp">
         <div class="ch">
-            <b>⇔ So sánh · cuộn một ảnh, các ảnh khác chạy theo</b>
-            <button id="cz">Zoom 100%</button>
-            <button id="cx">Đóng</button>
+            <b>So sánh chi tiết — Cuộn đồng bộ tất cả khung hình</b>
+            <button type="button" class="cull-btn" id="cz">Zoom 100%</button>
+            <button type="button" class="cull-btn" id="cx">Đóng</button>
         </div>
         <div id="cg"></div>
     </div>
@@ -249,24 +270,23 @@
     <div id="lb">
         <img id="li" alt="">
         <p id="lt"></p>
-        <p><kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>P</kbd> giữ · <kbd>X</kbd> loại · <kbd>1</kbd>–<kbd>5</kbd> chấm sao · <kbd>Esc</kbd> đóng (P/X/sao tự nhảy ảnh kế)</p>
+        <p><kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>P</kbd> giữ · <kbd>X</kbd> loại · <kbd>1</kbd>–<kbd>5</kbd> chấm sao · <kbd>Esc</kbd> đóng</p>
     </div>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.78rem; letter-spacing: 0.5px;">
+            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
                 CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
             </p>
             <p class="mb-0 footer-desc">
-                This platform is strictly designed for professional photography studios to cull, rate, and manage RAW/JPEG photo sessions locally.
+                Local-first photo culling and RAW preview engine built for professional photography studios.
             </p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        /* Đồng bộ hiển thị tài khoản trên Header */
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw) return 0;
@@ -332,7 +352,7 @@
             updateHeaderUI();
         });
 
-        /* ==================== LÕI XỬ LÝ CULLPRO AI ==================== */
+        /* ==================== LÕI XỬ LÝ CULLPRO STUDIO ==================== */
         const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
         let items=[],groups=[],view='all',cur=-1,filt='',sel=new Set();
         const S={blur:30,sim:20,win:30,gap:10,exp:true,eyes:true,focus:false};let dirty=0;
@@ -412,10 +432,10 @@
          try{
           const m=await import(V+'/+esm'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
           FD.lm=await m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:10,outputFaceBlendshapes:true});
-          FD.mode=2;st.textContent='✅ Nhận diện mặt + nhắm mắt: đã bật.';
+          FD.mode=2;st.textContent='Nhận diện khuôn mặt & nhắm mắt: Sẵn sàng.';
          }catch(e){
           if('FaceDetector' in window){try{FD.nd=new FaceDetector({fastMode:true,maxDetectedFaces:10});FD.mode=1}catch(_){}}
-          st.textContent=FD.mode?'⚠️ Chỉ đếm mặt + chấm nét khuôn mặt (chưa phát hiện nhắm mắt).':'❌ Trang này chặn tải mô hình AI. Mở bằng Chrome/Edge (cần internet) để dùng nhận diện nhắm mắt.';
+          st.textContent=FD.mode?'Chế độ cơ bản: Đếm mặt & đo độ nét khuôn mặt.':'Không tải được mô hình khuôn mặt (kiểm tra kết nối mạng).';
          }
         }
         const initP=initFace();
@@ -468,21 +488,21 @@
           it.st=it.man==null||it.err?s:(it.man?'keep':'man')});
         }
 
-        const tile=(it,i)=>`<div class="t ${it.st}${sel.has(i)?' sel':''}" data-i="${i}" style="flex:${(it.ar||1).toFixed(3)} 1 ${Math.round((it.ar||1)*200)}px"><div class="im"><img src="${it.th}" alt="" data-v="${i}" style="aspect-ratio:${(it.ar||1).toFixed(3)}"><span class="b" style="background:var(${ST[it.st][1]})">${ST[it.st][0]}</span><label class="ck"><input type="checkbox" data-c="${i}"${sel.has(i)?' checked':''}></label>${it.best&&it.gs>1?'<span class="s" title="Đẹp nhất nhóm">★ Best</span>':''}</div><div class="m"><span>Nét ${it.S>900?'–':it.S.toFixed(1)}${it.star?' · '+it.star+'★':''}${it.fc?` · 👤${it.fc}${it.closed?' 😑'+it.closed:''}`:''}</span><span>${it.raw?'RAW · ':''}${(it.file.size/1048576).toFixed(1)} MB</span></div><div class="n"><em>${esc(it.name)}</em>${it.err?'':`<button data-t="${i}">${rej(it)?'↩':'✕'}</button>`}</div></div>`;
+        const tile=(it,i)=>`<div class="t ${it.st}${sel.has(i)?' sel':''}" data-i="${i}" style="flex:${(it.ar||1).toFixed(3)} 1 ${Math.round((it.ar||1)*200)}px"><div class="im"><img src="${it.th}" alt="" data-v="${i}" style="aspect-ratio:${(it.ar||1).toFixed(3)}"><span class="b" style="background:var(${ST[it.st][1]})">${ST[it.st][0]}</span><label class="ck"><input type="checkbox" data-c="${i}"${sel.has(i)?' checked':''}></label>${it.best&&it.gs>1?'<span class="s" title="Ảnh tốt nhất nhóm">★ Best</span>':''}</div><div class="m"><span>Nét ${it.S>900?'–':it.S.toFixed(1)}${it.star?' · '+it.star+'★':''}${it.fc?` · ${it.fc} mặt${it.closed?' ('+it.closed+' nhắm mắt)':''}`:''}</span><span>${it.raw?'RAW · ':''}${(it.file.size/1048576).toFixed(1)} MB</span></div><div class="n"><em>${esc(it.name)}</em>${it.err?'':`<button data-t="${i}">${rej(it)?'↩':'✕'}</button>`}</div></div>`;
         const FLT={all:()=>1,keep:it=>!rej(it)&&!it.err,dup:it=>it.st==='dup',blur:it=>it.st==='blur',exp:it=>it.st==='exp',eyes:it=>it.st==='eyes',focus:it=>it.st==='focus'};
         function render(){
          const c=k=>items.filter(FLT[k]).length,kept=items.filter(FLT.keep).length,gs=groups.filter(m=>m.length>1);
-         $('#pills').innerHTML=[`● ${items.length} ảnh`,`★ ${kept} giữ lại`,`⧉ ${c('dup')} trùng`,`▲ ${c('blur')+c('exp')+c('eyes')+c('focus')} lỗi`].map(t=>`<span class="pill">${t}</span>`).join('');
-         const T=[['all','🖼 Tất cả',c('all')],['keep','⭐ Ảnh đẹp',kept],['dup','⧉ Trùng/Burst',c('dup')],['blur','💧 Mờ',c('blur')],['exp','☀ Sáng/tối',c('exp')],['eyes','😑 Nhắm mắt',c('eyes')],['focus','🎯 Sai nét',c('focus')],['grp','🗂 Theo nhóm',gs.length]];
-         $('#tabs').innerHTML=T.map(([k,l,n])=>`<button class="tb${view===k?' a':''}" data-k="${k}"><span>${l}</span><b>${n}</b></button>`).join('');
+         $('#pills').innerHTML=[`Tổng ${items.length}`,`Giữ ${kept}`,`Trùng ${c('dup')}`,`Lỗi ${c('blur')+c('exp')+c('eyes')+c('focus')}`].map(t=>`<span class="cull-metric-chip">${t}</span>`).join('');
+         const T=[['all','Tất cả',c('all')],['keep','Giữ lại',kept],['dup','Trùng góc',c('dup')],['blur','Mờ nét',c('blur')],['exp','Sáng/tối',c('exp')],['eyes','Nhắm mắt',c('eyes')],['focus','Lệch nét',c('focus')],['grp','Theo nhóm',gs.length]];
+         $('#tabs').innerHTML=T.map(([k,l,n])=>`<button type="button" class="cull-tab-btn${view===k?' a':''}" data-k="${k}"><span>${l}</span><b>${n}</b></button>`).join('');
          let h;
-         if(view==='grp')h=gs.length?gs.map(m=>`<div class="g"><h4>Nhóm ${m.length} ảnh giống nhau · ★ = ảnh đẹp nhất</h4><div class="grid">${m.map(it=>tile(it,items.indexOf(it))).join('')}</div></div>`).join(''):'<p class="note">Không có nhóm trùng.</p>';
-         else{const l=vis();h=`<div class="grid">${l.map(i=>tile(items[i],i)).join('')}</div>`+(l.length?'':'<p class="note">Không có ảnh nào.</p>')}
+         if(view==='grp')h=gs.length?gs.map(m=>`<div class="g"><h4>Nhóm ${m.length} ảnh chụp liên tiếp · ★ = khung hình nét nhất</h4><div class="grid">${m.map(it=>tile(it,items.indexOf(it))).join('')}</div></div>`).join(''):'<p class="cull-hint py-4 text-center">Không phát hiện nhóm ảnh trùng nào.</p>';
+         else{const l=vis();h=`<div class="grid">${l.map(i=>tile(items[i],i)).join('')}</div>`+(l.length?'':'<p class="cull-hint py-4 text-center">Không có tệp ảnh nào trong mục này.</p>')}
          $('#out').innerHTML=h;$('#sc').textContent=sel.size?`(${sel.size})`:'';
         }
         const vis=()=>items.map((it,i)=>i).filter(i=>(FLT[view]||FLT.all)(items[i])&&items[i].name.toLowerCase().includes(filt));
         const toggle=i=>{const it=items[i];it.man=rej(it);evaluate();render();saveMeta();if(cur>=0)showLb()};
-        const bulk=v=>{if(!sel.size)return toast('Hãy tick chọn ảnh trước (hoặc bấm Chọn tất cả).');const n=sel.size;sel.forEach(i=>{if(!items[i].err)items[i].man=v});evaluate();render();saveMeta();toast(`${v?'Đã giữ':'Đã loại'} ${n} ảnh · tổng đang giữ lại: ${items.filter(it=>!rej(it)&&!it.err).length}`)};
+        const bulk=v=>{if(!sel.size)return toast('Vui lòng tick chọn ảnh trước (hoặc bấm Chọn tất cả).');const n=sel.size;sel.forEach(i=>{if(!items[i].err)items[i].man=v});evaluate();render();saveMeta();toast(`${v?'Đã giữ':'Đã loại'} ${n} ảnh · Tổng giữ lại: ${items.filter(it=>!rej(it)&&!it.err).length}`)};
 
         function showLb(){const it=items[cur];$('#lb').style.display='flex';$('#li').src=it.pv||URL.createObjectURL(it.file);$('#lt').innerHTML=`<b style="color:var(${ST[it.st][1]})">${ST[it.st][0]}</b> · ${esc(it.name)} · điểm ${it.score} · nét ${Math.round(it.S)}${it.star?' · '+'★'.repeat(it.star):''}<br>${exifTxt(it.xf||{})} · ${cur+1}/${items.length}`}
         const adv=()=>{if(cur<items.length-1)cur++;showLb()},decide=v=>{items[cur].man=v;dirty=1;evaluate();saveMeta();adv()};
@@ -494,7 +514,7 @@
 
         async function run(list){
          const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|avif|gif|bmp|cr2|cr3|nef|nrw|arw|srf|sr2|dng|raf|orf|rw2|pef|3fr|erf|kdc|mrw|srw)$/i.test(f.name));
-         if(!files.length)return alert('Không tìm thấy file ảnh phù hợp.');
+         if(!files.length)return alert('Không tìm thấy tệp ảnh phù hợp.');
          await initP;meta=(await idb('get','__meta'))||{dec:{}};if(!meta.dec)meta.dec={};hit=0;
          files.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,undefined,{numeric:true}));
          items.forEach(it=>it.th&&it.th.startsWith('blob:')&&URL.revokeObjectURL(it.th));
@@ -503,13 +523,13 @@
          await Promise.all(Array(nT+2).fill().map(async()=>{while(next<files.length){const i=next++;items[i]=await analyze(files[i]);done++;
           $('#pb').style.width=(done/files.length*100)+'%';
           const el=(performance.now()-t0)/1000;
-          $('#pt').textContent=`Đang phân tích ${done}/${files.length} ảnh · ${nT} luồng · ${(done/el).toFixed(1)} ảnh/giây${hit?` · ⚡${hit} từ bộ nhớ`:''} · còn ~${Math.round(el/done*(files.length-done))}s`}}));
+          $('#pt').textContent=`Đang phân tích ${done}/${files.length} ảnh (${nT} luồng · ${(done/el).toFixed(1)} ảnh/s${hit?` · ${hit} từ bộ nhớ đệm`:''} · còn ~${Math.round(el/done*(files.length-done))}s)`}}));
          workers.forEach(w=>w.terminate());workers=[];
          $('#prog').style.display='none';$('#res').style.display='block';view='all';resort(true);
         }
 
         $('#sT').value=Math.min(8,navigator.hardwareConcurrency||4);$('#vT').textContent=$('#sT').value;
-        $('#tn').textContent=`Máy bạn có ${navigator.hardwareConcurrency||'?'} luồng CPU. Áp dụng cho lần phân tích tiếp theo.`;
+        $('#tn').textContent=`Hệ thống có ${navigator.hardwareConcurrency||'?'} luồng CPU.`;
         ['bF','bF2'].forEach(i=>$('#'+i).onclick=()=>$('#fF').click());['bD','bD2'].forEach(i=>$('#'+i).onclick=()=>$('#fD').click());
         $('#fF').onchange=e=>run(e.target.files);$('#fD').onchange=e=>run(e.target.files);
         const dr=document.body;
@@ -554,11 +574,11 @@
         let cmpFit=1;
         function openCmp(){
          const l=[...sel].sort((a,b)=>a-b),g=$('#cg');g.style.gridTemplateColumns=`repeat(${l.length},1fr)`;g.className=cmpFit?'fit':'';
-         g.innerHTML=l.map(i=>{const it=items[i];return `<div class="cp"><div class="cv"><img src="${it.pv||URL.createObjectURL(it.file)}" alt=""></div><div class="cf"><span><b style="color:var(${ST[it.st][1]})">${ST[it.st][0]}</b> ${esc(it.name)} · điểm ${it.score} · nét ${Math.round(it.S)}<br>${exifTxt(it.xf||{})}</span><button data-cd="1" data-i="${i}">Giữ</button><button data-cd="0" data-i="${i}">Loại</button></div></div>`}).join('');
+         g.innerHTML=l.map(i=>{const it=items[i];return `<div class="cp"><div class="cv"><img src="${it.pv||URL.createObjectURL(it.file)}" alt=""></div><div class="cf"><span><b style="color:var(${ST[it.st][1]})">${ST[it.st][0]}</b> ${esc(it.name)} · điểm ${it.score} · nét ${Math.round(it.S)}<br>${exifTxt(it.xf||{})}</span><button type="button" class="cull-btn" data-cd="1" data-i="${i}">Giữ</button><button type="button" class="cull-btn" data-cd="0" data-i="${i}">Loại</button></div></div>`}).join('');
          g.querySelectorAll('.cv img').forEach(im=>im.onload=()=>{const v=im.parentNode;v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2});
          $('#cmp').style.display='flex'}
         const closeCmp=()=>{$('#cmp').style.display='none';if(dirty){dirty=0;render()}};
-        $('#aC').onclick=()=>{if(sel.size<2||sel.size>4)return alert('Hãy tick chọn 2–4 ảnh (ví dụ trong tab Theo nhóm) rồi bấm So sánh.');openCmp()};
+        $('#aC').onclick=()=>{if(sel.size<2||sel.size>4)return alert('Vui lòng tick chọn 2–4 ảnh để so sánh.');openCmp()};
         $('#cx').onclick=closeCmp;$('#cz').onclick=()=>{cmpFit=!cmpFit;$('#cz').textContent=cmpFit?'Zoom 100%':'Vừa khung';openCmp()};
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cmp').style.display==='flex')closeCmp()});
         document.addEventListener('click',e=>{const t=e.target;if(t.dataset.cd===undefined)return;const it=items[+t.dataset.i];it.man=t.dataset.cd==='1';dirty=1;evaluate();saveMeta();const b=t.closest('.cp').querySelector('b');b.textContent=ST[it.st][0];b.style.color=`var(${ST[it.st][1]})`});
@@ -584,7 +604,7 @@
         $('#xK').onclick=async()=>{await idb('clear');meta={dec:{}};alert('Đã xóa bộ nhớ phiên.')};
 
         const KP=()=>items.map((it,i)=>$('#xs').value==='s'?sel.has(i):!rej(it));
-        function toast(m){let t=$('#ts');if(!t){t=document.createElement('div');t.id='ts';t.style.cssText='position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;z-index:99;font-weight:600;max-width:92vw';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)}
+        function toast(m){let t=$('#ts');if(!t){t=document.createElement('div');t.id='ts';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;z-index:1095;font-weight:600;font-size:0.82rem;max-width:92vw';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)}
 
         const dl=(name,txt)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()};
         $('#xT').onclick=()=>dl('anh_giu_lai.txt',(K=>items.filter((it,i)=>K[i]))(KP()).map(it=>it.file.name.replace(/\.[^.]+$/,'')).join(', '));
@@ -593,9 +613,9 @@
          try{
           const d=await showDirectoryPicker({mode:'readwrite'}),k=await d.getDirectoryHandle('Giu_lai',{create:true}),r=await d.getDirectoryHandle('Loai_bo',{create:true});
           $('#xC').disabled=true;let n=0;
-          const K=KP();for(const [ix,it] of items.entries()){const fh=await(K[ix]?k:r).getFileHandle(it.file.name,{create:true}),w=await fh.createWritable();await w.write(it.file);await w.close();$('#xC').textContent=`Đang copy ${++n}/${items.length}…`}
-          $('#xC').textContent='Đã copy xong ✓';
-         }catch(e){$('#xC').disabled=false;$('#xC').textContent='Copy vào Giu_lai / Loai_bo';if(e.name!=='AbortError')alert('Trình duyệt không cho ghi thư mục ở chế độ này. Hãy mở bằng Chrome/Edge máy tính, hoặc dùng “Danh sách .txt”.')}
+          const K=KP();for(const [ix,it] of items.entries()){const fh=await(K[ix]?k:r).getFileHandle(it.file.name,{create:true}),w=await fh.createWritable();await w.write(it.file);await w.close();$('#xC').textContent=`Đang copy ${++n}/${items.length}...`}
+          $('#xC').textContent='Đã chia thư mục xong';
+         }catch(e){$('#xC').disabled=false;$('#xC').textContent='Chia vào Giu_lai / Loai_bo';if(e.name!=='AbortError')alert('Trình duyệt không hỗ trợ ghi trực tiếp. Vui lòng dùng Chrome/Edge trên máy tính hoặc xuất Danh sách .txt.')}
         };
     </script>
 </body>
