@@ -1,231 +1,930 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Hướng Dẫn Sử Dụng - Chonanhnhanh.vn</title>
+    <title>CHONANHNHANH.VN - HƯỚNG DẪN SỬ DỤNG STUDIO</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=21.0">
+
+    <script src="./assets/js/core.js?v=21.0"></script>
+
     <style>
-        :root { --primary: #00ebb0; --accent: #51ff7d; --bg-deep: #050a14; --rainbow: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #0000ff, #8b00ff, #ff0000); }
-        body { margin: 0; font-family: 'Roboto', sans-serif; background-color: var(--bg-deep); background-image: linear-gradient(to bottom, rgba(5, 10, 20, 1) 0%, rgba(5, 10, 20, 0.7) 30%, rgba(5, 10, 20, 0.9) 100%), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; min-height: 100vh; padding-top: 110px; }
-        
-        .navbar { background: linear-gradient(to bottom, rgba(5, 10, 20, 1) 0%, rgba(5, 10, 20, 0.5) 100%); backdrop-filter: blur(25px); border-bottom: 1px solid rgba(255,255,255,0.05); min-height: 95px; position: fixed; width: 100%; top: 0; z-index: 1000; }
-        .nav-center-container { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; width: auto; z-index: 5; }
-        .navbar-nav { display: flex; flex-direction: row; gap: 5px; list-style: none; margin: 0; padding: 0; }
-        .nav-link { color: #94a3b8 !important; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; padding: 10px 12px !important; cursor: pointer; transition: 0.3s; position: relative; white-space: nowrap; text-decoration: none; }
-        .nav-link:hover, .nav-link.active { color: var(--primary) !important; }
-        .nav-link.active::after { content: ''; position: absolute; width: 30%; height: 2px; bottom: 5px; left: 35%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
-
-        .user-pill { background: rgba(255,255,255,0.05); padding: 5px 15px; border-radius: 50px; display: flex; align-items: center; gap: 10px; height: 48px; min-width: 180px; }
-        #avatarPlaceholder { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--primary); background: #000; flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(0, 235, 176, 0.3); }
-        #avatarPlaceholder img { width: 100%; height: 100%; object-fit: cover; }
-        .status-tag { font-size: 0.55rem; padding: 2px 8px; border-radius: 4px; font-weight: 900; text-transform: uppercase; text-align: center; display: block; margin-top: 1px; line-height: 1.2; }
-        .tag-active { background: var(--primary); color: #000; }
-        .tag-new { background: #ff9f43; color: #000; }
-        .tag-expired { background: #ff4757; color: #fff; }
-
-        .btn-login-rainbow { cursor: pointer; background: var(--rainbow); background-size: 200% auto; padding: 2px; border-radius: 50px; animation: rainbow-move 3s linear infinite; transition: transform 0.2s; }
-        .btn-login-rainbow:hover { transform: scale(1.05); }
-        .btn-login-rainbow span { background: #fff; color: #000; font-weight: 900; padding: 8px 25px; border-radius: 50px; display: block; font-size: 0.85rem; }
-        #loggedInNav { border: 1.5px solid var(--primary); border-radius: 50px; padding-right: 10px; background: rgba(0, 0, 0, 0.2); }
-
-        .main-container { padding: 20px; display: flex; flex-direction: column; align-items: center; width: 100%; }
-        .rainbow-border-wrapper { position: relative; padding: 3px; border-radius: 35px; background: var(--rainbow); background-size: 200% auto; animation: rainbow-move 4s linear infinite; max-width: 900px; width: 100%; box-shadow: 0 40px 80px rgba(0,0,0,0.8); }
-        .create-card { background: #080d1a; border-radius: 32px; padding: 40px; }
-        
-        .luxury-title { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900; text-align: center; background: linear-gradient(90deg, #fff, var(--primary), #fff); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: text-shine 5s linear infinite; margin-bottom: 25px; text-transform: uppercase;padding-top: 10px; 
-    line-height: 1.4; }
-
-        .guide-box { margin-bottom: 35px; padding: 25px; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; background: rgba(255,255,255,0.02); }
-        .guide-title { font-size: 1.15rem; color: var(--primary); font-weight: 900; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
-        .guide-desc { color: #cbd5e1; margin-bottom: 20px; font-size: 0.9rem; line-height: 1.6; }
-        .video-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; background: #000; border-radius: 15px; overflow: hidden; border: 1.5px solid rgba(0, 235, 176, 0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-
-        .navbar-brand-left { font-weight: 900; color: var(--primary) !important; font-size: 1.2rem; text-decoration: none; text-shadow: 0 0 20px rgba(0, 235, 176, 0.4); z-index: 10; white-space: nowrap; }
-
-        @keyframes rainbow-move { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-        @keyframes text-shine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
-
-        @media (min-width: 992px) {
-            .nav-center-container { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; display: flex !important; align-items: center !important; justify-content: center !important; width: max-content !important; z-index: 5; }
+        html {
+            scroll-behavior: smooth;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
+        .guide-shell {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 24px;
+            max-width: 1360px;
+            margin: 0 auto;
+            align-items: start;
+        }
         @media (max-width: 991.98px) {
-            body { padding-top: 150px; }
-            .navbar { min-height: auto; padding: 10px 0; }
-            .nav-center-container { position: static !important; transform: none !important; width: 100% !important; margin-top: 12px !important; order: 3; display: flex !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; justify-content: flex-start !important; align-items: center !important; padding: 0 15px !important; }
-            .nav-center-container::-webkit-scrollbar { display: none !important; }
-            .navbar-nav { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px !important; width: max-content !important; justify-content: flex-start !important; margin: 0 !important; }
-            .nav-link { font-size: 0.72rem !important; padding: 8px 14px !important; background: rgba(255, 255, 255, 0.05) !important; border-radius: 10px !important; border: 1px solid rgba(0, 235, 176, 0.15) !important; }
-            .nav-link.active { background: rgba(0, 235, 176, 0.15) !important; border-color: var(--primary) !important; }
-            .nav-link.active::after { display: none !important; }
-            #loggedInNav { padding-right: 8px; }
-            .user-pill { min-width: auto; height: 42px; padding: 5px 8px; }
-            .create-card { padding: 20px; }
+            .guide-shell {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+        }
+
+        /* Cột Mục lục bên trái */
+        .guide-toc-card {
+            position: sticky;
+            top: 90px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-card);
+        }
+        @media (max-width: 991.98px) {
+            .guide-toc-card {
+                position: static;
+                padding: 14px;
+            }
+        }
+
+        .toc-heading {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .toc-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        @media (max-width: 991.98px) {
+            .toc-nav-list {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+            .toc-nav-list::-webkit-scrollbar { display: none; }
+        }
+
+        .toc-link-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .toc-link-item:hover {
+            background: var(--bg-input);
+            color: var(--text-main);
+        }
+        .toc-link-item.active {
+            background: var(--primary-soft);
+            border-color: var(--border-primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .toc-step-num {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+        .toc-link-item.active .toc-step-num {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #04130d;
+        }
+
+        /* Khối nội dung từng bước */
+        .guide-article-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .guide-step-section {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: var(--shadow-card);
+            scroll-margin-top: 92px;
+        }
+        @media (max-width: 767.98px) {
+            .guide-step-section {
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
+        }
+
+        .step-badge-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .step-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-soft);
+            border: 1px solid var(--border-primary);
+            color: var(--primary);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .step-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.015em;
+        }
+
+        .step-lead {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .step-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        @media (max-width: 767.98px) {
+            .step-checklist {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        .step-checklist li {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            line-height: 1.45;
+        }
+        .step-checklist li strong.num-tag {
+            color: var(--primary);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================================================
+           KHUNG MÔ PHỎNG MÀN HÌNH MACBOOK / MACOS WINDOW MOCKUP
+           ========================================================================== */
+        .mac-screen-frame {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-body);
+            box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.35);
+        }
+
+        .mac-titlebar {
+            height: 36px;
+            padding: 0 14px;
+            background: var(--bg-surface-elevated);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .mac-traffic-lights {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .mac-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .mac-dot.red { background: #ff5f56; border: 1px solid rgba(0,0,0,0.12); }
+        .mac-dot.yellow { background: #ffbd2e; border: 1px solid rgba(0,0,0,0.12); }
+        .mac-dot.green { background: #27c93f; border: 1px solid rgba(0,0,0,0.12); }
+
+        .mac-address-bar {
+            flex: 1;
+            max-width: 440px;
+            height: 22px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0 10px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .mac-viewport {
+            padding: 18px;
+            position: relative;
+        }
+        @media (max-width: 575.98px) {
+            .mac-viewport {
+                padding: 12px;
+            }
+        }
+
+        /* Thành phần UI mô phỏng bên trong màn hình Mac */
+        .mock-ui-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .mock-highlight-box {
+            border: 1.5px solid var(--primary) !important;
+            background: var(--primary-soft) !important;
+            position: relative;
+        }
+        .mock-callout-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--primary);
+            color: #04130d;
+            font-size: 0.66rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        .mock-input-bar {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 7px 11px;
+            font-size: 0.75rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .mock-thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+        @media (max-width: 575.98px) {
+            .mock-thumb-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        .mock-photo-tile {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px;
+            font-size: 0.68rem;
+        }
+        .mock-photo-box {
+            height: 54px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(59, 130, 246, 0.16));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            position: relative;
+        }
+        .mock-status-pill {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        .kbd-chip {
+            display: inline-block;
+            padding: 2px 7px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            box-shadow: 0 1px 0 var(--border-color);
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
-        <div class="container-fluid px-3 px-lg-5 d-flex flex-wrap align-items-center justify-content-between">
-            <a class="navbar-brand-left m-0" href="./">CHONANHNHANH<span style="color:#f0c300">.VN</span></a>
-            
-            <div class="d-flex align-items-center ms-auto order-lg-3">
-                <div id="loggedOutNav" style="display: none;">
-                    <div class="btn-login-rainbow" onclick="startGoogleLogin()">
-                        <span>LOGIN VIP</span>
-                    </div>
+    <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="app-navbar fixed-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+
+                <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
+                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                </a>
+
+                <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+                    <ul class="modern-nav-list" id="adminNavLinks">
+                        <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                        <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                        <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                        <li><a href="copy_local" class="modern-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                        <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                        <li><a href="blog" class="modern-nav-link" data-i18n="nav_blog">Blog</a></li>
+                        <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                        <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                        <li><a href="guide" class="modern-nav-link active" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                        <li><a href="fedback" class="modern-nav-link" data-i18n="nav_feedback">Góp Ý</a></li>
+                        <li><a href="privacy" class="modern-nav-link" data-i18n="nav_privacy">Bảo Mật</a></li>
+                    </ul>
                 </div>
-                <div id="loggedInNav" class="d-flex align-items-center" style="display: none;">
-                    <div class="user-pill">
-                        <div id="avatarPlaceholder"></div>
-                        <div class="d-flex flex-column overflow-hidden">
-                            <span id="userNameDisplay" style="font-weight:900; font-size:0.75rem; line-height:1"></span>
-                            <div id="userStatusDisplay"></div>
-                        </div>
+
+                <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
+                    <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                    </button>
+
+                    <div class="lang-switcher-group" role="group">
+                        <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
+                        <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
                     </div>
-                    <button class="btn btn-link text-danger p-0 ms-2" onclick="logoutAdmin()" style="cursor:pointer" title="Đăng xuất">
-                        <i class="fas fa-power-off"></i>
+
+                    <div id="loggedOutNav" style="display: none;">
+                        <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
+                            <i class="fab fa-google"></i>
+                            <span>LOGIN VIP</span>
+                        </button>
+                    </div>
+
+                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                        <div class="user-profile-pill-single">
+                            <div id="avatarPlaceholder" class="user-avatar-box"></div>
+                            <span id="userNameDisplay" class="user-name-text"></span>
+                            <span class="user-divider">•</span>
+                            <span id="userStatusDisplay" class="status-tag-inline">...</span>
+                        </div>
+                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                    </div>
+
+                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
+                        <i class="fas fa-bars"></i>
                     </button>
                 </div>
-            </div>
-            <div class="nav-center-container" id="navCenterArea">
-                <ul class="navbar-nav" id="adminNavLinks" style="display: flex !important;">
-                    <li><a href="./" class="nav-link">Tạo Album</a></li>
-                    <li><a href="managa" class="nav-link">Quản Lý</a></li>
-                    <li><a href="crm" class="nav-link">Lịch</a></li>
-                    <li><a href="copy_local" class="nav-link">Sao Chép</a></li>
-                    <li><a href="blog" class="nav-link">Blog</a></li>
-                    <li><a href="alarm" class="nav-link">Báo Thức</a></li>
-                    <li><a href="payment" class="nav-link">Gia Hạn</a></li>
-                    <li><a href="lienhe" class="nav-link">Liên Hệ</a></li>
-                    <li><a href="guide" class="nav-link active">Hướng Dẫn</a></li>
-                    <li><a href="fedback" class="nav-link">Góp Ý Và Báo Lỗi</a></li>
-                    <li><a href="privacy" class="nav-link">Chính Sách Bảo Mật</a></li>
-                </ul>
+
             </div>
         </div>
     </nav>
-    <div class="main-container">
-        <div class="rainbow-border-wrapper">
-            <div class="create-card">
-                <h1 class="luxury-title">Hướng Dẫn Sử Dụng</h1>
-                <p class="text-center mb-4" style="font-size: 0.95rem; color: #e2e8f0; font-weight: 500; text-shadow: 0 1px 2px rgba(0,0,0,0.8);">
-                    Tổng hợp video hướng dẫn chi tiết giúp studio thao tác mượt mà và khai thác tối đa tính năng hệ thống.
-                </p>
-                
-                <div class="guide-box">
-                    <div class="guide-title">
-                        <i class="fas fa-images"></i> 1. Hướng Dẫn Tạo Album Chọn Ảnh Từ Google Drive
-                    </div>
-                    <div class="guide-desc">
-                        Video hướng dẫn chi tiết các bước thiết lập thông tin studio, kết nối thư mục Google Drive công khai, cấu hình watermark đóng dấu bản quyền, giới hạn số lượng chọn ảnh và xuất link gửi cho khách hàng trải nghiệm.
-                    </div>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/BHSA5hUgrcs?si=LedWZNUBYAmVVrJh" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
+
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
+        <div class="offcanvas-header border-bottom border-subtle">
+            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled d-flex flex-column gap-2">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link active" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li class="mt-2 pt-2 border-top border-subtle">
+                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                        <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container-fluid px-3 px-xl-5 py-4" style="max-width: 1380px; flex: 1;">
+
+        <div class="workspace-header-bar">
+            <div>
+                <h1 class="supreme-title supreme-title-clean">Cẩm Nang Vận Hành Studio Trên macOS & Windows</h1>
+                <p class="mb-0 mt-1 small text-muted-custom">Hướng dẫn trực quan từng bước từ lúc xuất ảnh, gửi link cho khách chọn đến nhặt file RAW gốc tự động.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="lienhe" class="btn-vip-ghost text-decoration-none" style="height: 34px; font-size: 0.76rem;">
+                    <i class="fas fa-headset"></i> Cần hỗ trợ trực tiếp?
+                </a>
+            </div>
+        </div>
+
+        <div class="guide-shell">
+            <!-- Cột Mục lục bên trái -->
+            <aside class="guide-toc-card">
+                <div class="toc-heading">Quy trình 5 bước chuẩn</div>
+                <nav class="toc-nav-list" id="guideTocNav">
+                    <a href="#step-1" class="toc-link-item active">
+                        <span class="toc-step-num">01</span>
+                        <span>Mở quyền Google Drive</span>
+                    </a>
+                    <a href="#step-2" class="toc-link-item">
+                        <span class="toc-step-num">02</span>
+                        <span>Tạo Album gửi khách</span>
+                    </a>
+                    <a href="#step-3" class="toc-link-item">
+                        <span class="toc-step-num">03</span>
+                        <span>Quản lý & Ảnh bìa</span>
+                    </a>
+                    <a href="#step-4" class="toc-link-item">
+                        <span class="toc-step-num">04</span>
+                        <span>Lọc ảnh AI (CullPro)</span>
+                    </a>
+                    <a href="#step-5" class="toc-link-item">
+                        <span class="toc-step-num">05</span>
+                        <span>Sao chép RAW siêu tốc</span>
+                    </a>
+                </nav>
+
+                <div class="mt-3 pt-3 border-top border-subtle d-none d-lg-block">
+                    <div class="small fw-bold mb-1" style="color: var(--text-main);">Mẹo thao tác nhanh trên Mac</div>
+                    <p class="text-muted-custom mb-0" style="font-size: 0.74rem; line-height: 1.5;">
+                        Khuyên dùng trình duyệt <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> trên macOS để sử dụng trọn vẹn tính năng lọc ảnh đa luồng và đọc thư mục ổ cứng cục bộ.
+                    </p>
                 </div>
-                <div class="guide-box" style="margin-bottom: 0;">
-                    <div class="guide-title">
-                        <i class="fas fa-file-contract"></i> 2. Hướng Dẫn Quản Lý Lịch Trình & Hợp Đồng Dịch Vụ
+            </aside>
+
+            <!-- Cột Nội dung chi tiết + Hình minh họa màn hình macOS -->
+            <div class="guide-article-stack">
+
+                <!-- ==================== BƯỚC 1 ==================== -->
+                <section id="step-1" class="guide-step-section">
+                    <div class="step-badge-row">
+                        <span class="step-pill">Bước 01 • Chuẩn bị dữ liệu</span>
+                        <span class="small text-muted-custom fw-semibold">Google Drive trên macOS</span>
                     </div>
-                    <div class="guide-desc">
-                        Video hướng dẫn cách sử dụng lịch trình để quản lý các lịch hẹn chụp, theo dõi thông tin chi tiết khách hàng, ngày sự kiện (Dương lịch & Âm lịch) và kiểm soát tình trạng thanh toán chuyên nghiệp.
+                    <h2 class="step-title">Tải thư mục ảnh lên Google Drive & Cấp quyền truy cập</h2>
+                    <p class="step-lead">
+                        Hệ thống đọc trực tiếp ảnh xem trước từ Google Drive của Studio mà không tốn dung lượng trung gian. Bạn chỉ cần tải thư mục ảnh JPEG đã resize lên Drive và mở quyền xem công khai cho đường link.
+                    </p>
+
+                    <ul class="step-checklist">
+                        <li><strong class="num-tag">1.1</strong><span>Tải thư mục ảnh (khuyên dùng kích thước ngang <strong>2048px</strong>) lên Google Drive.</span></li>
+                        <li><strong class="num-tag">1.2</strong><span>Nhấp chuột phải vào thư mục → chọn <strong>Chia sẻ (Share)</strong>.</span></li>
+                        <li><strong class="num-tag">1.3</strong><span>Đổi Quyền truy cập chung thành <strong>Bất kỳ ai có đường liên kết</strong> (Chế độ <strong>Người xem</strong>).</span></li>
+                        <li><strong class="num-tag">1.4</strong><span>Bấm <strong>Sao chép đường liên kết (Copy link)</strong> để chuyển sang Bước 02.</span></li>
+                    </ul>
+
+                    <!-- Mô phỏng màn hình macOS: Cửa sổ Google Drive Share -->
+                    <div class="mac-screen-frame">
+                        <div class="mac-titlebar">
+                            <div class="mac-traffic-lights">
+                                <span class="mac-dot red"></span>
+                                <span class="mac-dot yellow"></span>
+                                <span class="mac-dot green"></span>
+                            </div>
+                            <div class="mac-address-bar">
+                                <i class="fas fa-lock text-emerald"></i>
+                                <span>drive.google.com/drive/folders/1AbCdEfGhIjKlMnOpQrStUvWxYz</span>
+                            </div>
+                            <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">macOS Chrome</span>
+                        </div>
+                        <div class="mac-viewport">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-md-5">
+                                    <div class="mock-ui-card">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <i class="fas fa-folder text-amber fs-5"></i>
+                                            <div>
+                                                <div class="fw-bold small" style="color: var(--text-main);">Album_Cuoi_Minh_Lan</div>
+                                                <div class="text-muted-custom" style="font-size: 0.7rem;">420 tệp JPEG • Đã đồng bộ</div>
+                                            </div>
+                                        </div>
+                                        <div class="small text-muted-custom pt-2 border-top border-subtle">
+                                            <i class="fas fa-info-circle text-emerald me-1"></i> Giữ nguyên tên file trùng với file RAW gốc trên ổ cứng MacBook để Bước 05 tự động nhặt chính xác.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="mock-ui-card mock-highlight-box">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <span class="fw-bold small" style="color: var(--text-main);">Chia sẻ "Album_Cuoi_Minh_Lan"</span>
+                                            <span class="mock-callout-tag">1. Mở quyền này</span>
+                                        </div>
+                                        <div class="mock-input-bar mb-2">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <i class="fas fa-globe-asia text-emerald"></i>
+                                                <div>
+                                                    <div class="fw-bold" style="font-size: 0.74rem;">Bất kỳ ai có đường liên kết</div>
+                                                    <div class="text-muted-custom" style="font-size: 0.66rem;">Bất kỳ ai trên Internet có đường liên kết đều có thể xem</div>
+                                                </div>
+                                            </div>
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle">Người xem</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center pt-1">
+                                            <span class="mock-callout-tag">2. Bấm Copy link</span>
+                                            <span class="btn-vip-ghost" style="height: 28px; font-size: 0.72rem; pointer-events: none;">
+                                                <i class="fas fa-link"></i> Sao chép đường liên kết
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/w5dvj8LzJpQ?si=iGMwCxivitOblUVv" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </section>
+
+                <!-- ==================== BƯỚC 2 ==================== -->
+                <section id="step-2" class="guide-step-section">
+                    <div class="step-badge-row">
+                        <span class="step-pill">Bước 02 • Khởi tạo link chọn ảnh</span>
+                        <span class="small text-muted-custom fw-semibold">Tab Tạo Album</span>
                     </div>
-                </div>
+                    <h2 class="step-title">Dán link Drive, cấu hình bảo mật & Gửi link cho khách hàng</h2>
+                    <p class="step-lead">
+                        Tại trang chủ <strong>Tạo Album</strong>, dán đường link Google Drive vừa sao chép, thiết lập tên album, mật khẩu (nếu cần) và bật/tắt các quyền cho khách hàng.
+                    </p>
+
+                    <ul class="step-checklist">
+                        <li><strong class="num-tag">2.1</strong><span>Dán link thư mục Google Drive vào ô <strong>Link Thư Mục Ảnh</strong>.</span></li>
+                        <li><strong class="num-tag">2.2</strong><span>Nhập <strong>Tên Album / Tên Khách Hàng</strong> và mật khẩu bảo vệ nếu là album riêng tư.</span></li>
+                        <li><strong class="num-tag">2.3</strong><span>Chọn cho phép khách <strong>Tải ảnh gốc</strong> hoặc bật <strong>Watermark</strong> bảo vệ bản quyền.</span></li>
+                        <li><strong class="num-tag">2.4</strong><span>Nhấn <strong>Tạo Link Chọn Ảnh</strong> và gửi đường link ngắn gọn qua Zalo cho khách.</span></li>
+                    </ul>
+
+                    <!-- Mô phỏng màn hình macOS: Trang Tạo Album -->
+                    <div class="mac-screen-frame">
+                        <div class="mac-titlebar">
+                            <div class="mac-traffic-lights">
+                                <span class="mac-dot red"></span>
+                                <span class="mac-dot yellow"></span>
+                                <span class="mac-dot green"></span>
+                            </div>
+                            <div class="mac-address-bar">
+                                <i class="fas fa-lock text-emerald"></i>
+                                <span>chonanhnhanh.vn</span>
+                            </div>
+                            <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">Tạo Album VIP</span>
+                        </div>
+                        <div class="mac-viewport">
+                            <div class="mock-ui-card">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-7">
+                                        <div class="small fw-bold mb-1 text-muted-custom" style="font-size: 0.68rem;">LINK THƯ MỤC GOOGLE DRIVE</div>
+                                        <div class="mock-input-bar mock-highlight-box">
+                                            <span class="text-truncate">https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp...</span>
+                                            <span class="mock-callout-tag">Dán vào đây</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="small fw-bold mb-1 text-muted-custom" style="font-size: 0.68rem;">TÊN ALBUM HIỂN THỊ</div>
+                                        <div class="mock-input-bar">
+                                            <span>Minh & Lan — Pre-wedding</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-2 border-top border-subtle">
+                                    <div class="d-flex gap-3 small fw-semibold" style="font-size: 0.72rem;">
+                                        <span><i class="fas fa-check-square text-emerald me-1"></i>Cho phép tải ảnh</span>
+                                        <span><i class="fas fa-check-square text-emerald me-1"></i>Đóng dấu Logo Studio</span>
+                                    </div>
+                                    <span class="btn-create-toolbar" style="height: 30px; font-size: 0.72rem; pointer-events: none;">
+                                        <i class="fas fa-magic"></i> Tạo Link Chọn Ảnh
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BƯỚC 3 ==================== -->
+                <section id="step-3" class="guide-step-section">
+                    <div class="step-badge-row">
+                        <span class="step-pill">Bước 03 • Theo dõi & Đổi ảnh bìa</span>
+                        <span class="small text-muted-custom fw-semibold">Tab Quản Lý & Lịch</span>
+                    </div>
+                    <h2 class="step-title">Đổi ảnh bìa trực tiếp & Lấy danh sách mã ảnh khách đã chọn</h2>
+                    <p class="step-lead">
+                        Sau khi khách hàng chạm chọn ảnh trên điện thoại và bấm gửi kết quả, toàn bộ danh sách tên file sẽ tự động cập nhật trong mục <strong>Quản Lý</strong>.
+                    </p>
+
+                    <ul class="step-checklist">
+                        <li><strong class="num-tag">3.1</strong><span>Bấm nút <strong>Đổi Bìa</strong> trên thẻ album để chọn trực tiếp 1 tấm đẹp nhất trong Drive làm ảnh đại diện.</span></li>
+                        <li><strong class="num-tag">3.2</strong><span>Nhấn <strong>Copy Danh Sách</strong> để sao chép toàn bộ tên file khách hàng đã chọn chỉ với 1 cú nhấp.</span></li>
+                        <li><strong class="num-tag">3.3</strong><span>Sử dụng mục <strong>Lịch (CRM)</strong> để quản lý hợp đồng, tiền cọc và quy đổi ngày Âm–Dương.</span></li>
+                        <li><strong class="num-tag">3.4</strong><span>Đồng bộ lịch chụp thẳng lên <strong>Google Calendar</strong> của cả ekip chỉ bằng 1 nút bấm.</span></li>
+                    </ul>
+                </section>
+
+                <!-- ==================== BƯỚC 4 ==================== -->
+                <section id="step-4" class="guide-step-section">
+                    <div class="step-badge-row">
+                        <span class="step-pill">Bước 04 • Lọc ảnh RAW & JPEG bằng AI</span>
+                        <span class="small text-muted-custom fw-semibold">Tab Lọc Ảnh (CullPro)</span>
+                    </div>
+                    <h2 class="step-title">Tự động loại ảnh mờ, nhắm mắt & gom nhóm chụp liên tiếp</h2>
+                    <p class="step-lead">
+                        Trước khi tải ảnh lên cho khách, bạn có thể kéo thả cả thư mục file RAW (<code>.CR3</code>, <code>.NEF</code>, <code>.ARW</code>, <code>.RAF</code>, <code>.DNG</code>...) trên máy Mac vào tab <strong>Lọc Ảnh</strong>. Hệ thống đọc trực tiếp ảnh xem trước nhúng bên trong file RAW nên xử lý cực nhanh.
+                    </p>
+
+                    <ul class="step-checklist">
+                        <li><strong class="num-tag">4.1</strong><span>Chọn Preset thể loại chụp (<strong>Tiệc cưới, Chân dung, Sự kiện</strong>) để tự căn chỉnh ngưỡng nét.</span></li>
+                        <li><strong class="num-tag">4.2</strong><span>Bấm <strong>Duyệt toàn màn hình</strong> và dùng phím tắt <span class="kbd-chip">P</span> giữ, <span class="kbd-chip">X</span> loại, <span class="kbd-chip">1</span>–<span class="kbd-chip">5</span> chấm sao.</span></li>
+                        <li><strong class="num-tag">4.3</strong><span>Tick chọn 2–4 ảnh trong cùng nhóm burst và bấm <strong>So sánh song song</strong> để soi nét khuôn mặt.</span></li>
+                        <li><strong class="num-tag">4.4</strong><span>Bấm <strong>Chia vào Giu_lai / Loai_bo</strong> hoặc <strong>Xuất gói XMP</strong> để mở thẳng sao/nhãn màu trong Lightroom.</span></li>
+                    </ul>
+
+                    <!-- Mô phỏng màn hình macOS: CullPro Studio -->
+                    <div class="mac-screen-frame">
+                        <div class="mac-titlebar">
+                            <div class="mac-traffic-lights">
+                                <span class="mac-dot red"></span>
+                                <span class="mac-dot yellow"></span>
+                                <span class="mac-dot green"></span>
+                            </div>
+                            <div class="mac-address-bar">
+                                <i class="fas fa-lock text-emerald"></i>
+                                <span>chonanhnhanh.vn/cull</span>
+                            </div>
+                            <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">CullPro AI Engine</span>
+                        </div>
+                        <div class="mac-viewport">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <div class="d-flex gap-1 flex-wrap" style="font-size: 0.68rem;">
+                                    <span class="badge bg-success text-dark fw-bold">Giữ lại: 312</span>
+                                    <span class="badge bg-warning text-dark fw-bold">Trùng góc: 68</span>
+                                    <span class="badge bg-danger fw-bold">Nhắm mắt / Mờ: 40</span>
+                                </div>
+                                <span class="mock-callout-tag">Phím tắt: P Giữ • X Loại • 1–5 Sao</span>
+                            </div>
+                            <div class="mock-thumb-grid">
+                                <div class="mock-photo-tile mock-highlight-box">
+                                    <div class="mock-photo-box">
+                                        <span class="mock-status-pill" style="background: #10b981;">GIỮ LẠI</span>
+                                        <i class="fas fa-user-check text-emerald fs-5"></i>
+                                    </div>
+                                    <div class="fw-bold text-truncate">IMG_4012.CR3</div>
+                                    <div class="text-muted-custom">Nét 94.2 • 5★</div>
+                                </div>
+                                <div class="mock-photo-tile" style="opacity: 0.6;">
+                                    <div class="mock-photo-box">
+                                        <span class="mock-status-pill" style="background: #f59e0b;">TRÙNG</span>
+                                        <i class="fas fa-clone text-amber fs-5"></i>
+                                    </div>
+                                    <div class="fw-bold text-truncate">IMG_4013.CR3</div>
+                                    <div class="text-muted-custom">Nét 88.0</div>
+                                </div>
+                                <div class="mock-photo-tile" style="opacity: 0.6;">
+                                    <div class="mock-photo-box">
+                                        <span class="mock-status-pill" style="background: #ef4444;">NHẮM MẮT</span>
+                                        <i class="fas fa-eye-slash text-danger fs-5"></i>
+                                    </div>
+                                    <div class="fw-bold text-truncate">IMG_4014.CR3</div>
+                                    <div class="text-muted-custom">1 nhắm mắt</div>
+                                </div>
+                                <div class="mock-photo-tile mock-highlight-box">
+                                    <div class="mock-photo-box">
+                                        <span class="mock-status-pill" style="background: #10b981;">GIỮ LẠI</span>
+                                        <i class="fas fa-star text-amber fs-5"></i>
+                                    </div>
+                                    <div class="fw-bold text-truncate">IMG_4015.CR3</div>
+                                    <div class="text-muted-custom">Nét 96.8 • Best</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== BƯỚC 5 ==================== -->
+                <section id="step-5" class="guide-step-section">
+                    <div class="step-badge-row">
+                        <span class="step-pill">Bước 05 • Nhặt file RAW trả khách</span>
+                        <span class="small text-muted-custom fw-semibold">Tab Sao Chép (PC / macOS)</span>
+                    </div>
+                    <h2 class="step-title">Tự động sao chép đúng các file RAW khách đã chọn sang thư mục mới</h2>
+                    <p class="step-lead">
+                        Khi khách chọn xong 80 tấm trên link JPEG, bạn không cần ngồi dò từng mã số trên Finder/Explorer nữa. Hãy mở tab <strong>Sao Chép</strong> trên Chrome/Edge của macOS để máy tự nhặt file RAW gốc trong vài giây.
+                    </p>
+
+                    <ul class="step-checklist">
+                        <li><strong class="num-tag">5.1</strong><span>Bấm <strong>1. Chọn Thư Mục Nguồn</strong> và trỏ tới thư mục chứa toàn bộ file RAW gốc trên ổ cứng MacBook.</span></li>
+                        <li><strong class="num-tag">5.2</strong><span>Bấm <strong>2. Chọn Thư Mục Đích</strong> (tạo thư mục trống mới để chứa các file RAW khách chọn).</span></li>
+                        <li><strong class="num-tag">5.3</strong><span>Dán danh sách tên file đã copy ở Bước 03 vào ô danh sách; nhập đuôi <code>CR3</code> / <code>ARW</code> / <code>NEF</code> vào ô <strong>Đổi đuôi file</strong>.</span></li>
+                        <li><strong class="num-tag">5.4</strong><span>Nhấn <strong>Bắt Đầu Sao Chép Ngay</strong> — toàn bộ file được chép trực tiếp nội bộ trên ổ cứng với tốc độ tối đa.</span></li>
+                    </ul>
+
+                    <!-- Mô phỏng màn hình macOS: Copy Local -->
+                    <div class="mac-screen-frame">
+                        <div class="mac-titlebar">
+                            <div class="mac-traffic-lights">
+                                <span class="mac-dot red"></span>
+                                <span class="mac-dot yellow"></span>
+                                <span class="mac-dot green"></span>
+                            </div>
+                            <div class="mac-address-bar">
+                                <i class="fas fa-lock text-emerald"></i>
+                                <span>chonanhnhanh.vn/copy_local</span>
+                            </div>
+                            <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">File System Access</span>
+                        </div>
+                        <div class="mac-viewport">
+                            <div class="row g-2 mb-2">
+                                <div class="col-md-6">
+                                    <div class="mock-input-bar mock-highlight-box">
+                                        <span><i class="fas fa-folder-open text-emerald me-1"></i> Nguồn: <strong>/Volumes/SSD_Studio/RAW_Goc</strong></span>
+                                        <span class="text-emerald fw-bold">✔</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mock-input-bar mock-highlight-box">
+                                        <span><i class="fas fa-folder-plus text-emerald me-1"></i> Đích: <strong>/Desktop/Khach_Chon_RAW</strong></span>
+                                        <span class="text-emerald fw-bold">✔</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mock-ui-card d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                <div class="small">
+                                    <span class="text-muted-custom">Tự động đổi đuôi:</span>
+                                    <span class="kbd-chip ms-1">.JPG</span>
+                                    <i class="fas fa-arrow-right mx-1 text-emerald small"></i>
+                                    <span class="kbd-chip text-emerald">.CR3</span>
+                                </div>
+                                <span class="btn-primary-gradient px-3 py-1" style="font-size: 0.72rem; pointer-events: none;">
+                                    <i class="fas fa-check-circle me-1"></i> Đã sao chép 80/80 tệp (100%)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
             </div>
         </div>
-    </div>
-    <div style="background: rgba(0, 235, 176, 0.05); border-top: 1px solid rgba(0, 235, 176, 0.2); padding: 20px 0; margin-top: 50px; text-align: center; color: #94a3b8; font-size: 0.75rem;">
-        <div class="container">
-            <p class="mb-1" style="font-weight: 700; color: var(--primary);">CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM</p>
-            <p class="mb-0">This platform is strictly designed for professional photography studios to manage schedules, and client photo selections via Google Drive integration.</p>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
+                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
+            </p>
+            <p class="mb-0 footer-desc">
+                Complete documentation and studio workflow guide for macOS and Windows workstations.
+            </p>
         </div>
-    </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-        const name = localStorage.getItem('admin_name') || 'Admin';
-        const av = localStorage.getItem('admin_avatar');
-
-        if (isLoggedIn) {
-            document.getElementById('loggedInNav').style.display = 'flex';
-            document.getElementById('loggedOutNav').style.display = 'none';
-            document.getElementById('userNameDisplay').innerText = name;
-            
-            const avatarPlaceholder = document.getElementById('avatarPlaceholder');
-            if (avatarPlaceholder) {
-                avatarPlaceholder.innerHTML = av && av !== 'null' ? `<img src="${av}">` : `<i class="fas fa-user-circle" style="font-size:30px; color:var(--primary)"></i>`;
-            }
-        } else {
-            document.getElementById('loggedInNav').style.display = 'none';
-            document.getElementById('loggedOutNav').style.display = 'block';
-        }    
-
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw || raw === '0' || raw === 'null' || raw === 'undefined') return 0;
-            if (!isNaN(raw)) return parseInt(raw);
-            let parsed = Date.parse(raw);
-            return !isNaN(parsed) ? parsed : 0;
+            if (raw.includes('/')) {
+                const parts = raw.split(/[\s/:]+/);
+                if (parts.length >= 3) {
+                    return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
+                }
+            }
+            return parseInt(raw) || 0;
         }
-        function updateUI() {
+
+        function updateHeaderUI() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const status = localStorage.getItem('admin_status') || 'new';
-            const expiry = getExpiryTimestamp();
-            const name = localStorage.getItem('admin_name') || 'Admin';
-            const av = localStorage.getItem('admin_avatar');
+            const navLinks = document.getElementById('adminNavLinks');
+            const loggedInNav = document.getElementById('loggedInNav');
+            const loggedOutNav = document.getElementById('loggedOutNav');
 
             if (isLoggedIn) {
-                document.getElementById('loggedInNav').style.display = 'flex';
-                document.getElementById('loggedOutNav').style.display = 'none';
-                document.getElementById('userNameDisplay').innerText = name;
-                
+                const name = localStorage.getItem('admin_name') || 'Admin';
+                const av = localStorage.getItem('admin_avatar');
+                const status = localStorage.getItem('admin_status') || 'new';
+                const expiry = getExpiryTimestamp();
+                const isVIP = (status === 'active' && expiry > Date.now());
+
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+
+                const nameEl = document.getElementById('userNameDisplay');
+                if (nameEl) nameEl.innerText = name;
+
                 const avatarPlaceholder = document.getElementById('avatarPlaceholder');
                 if (avatarPlaceholder) {
-                    avatarPlaceholder.innerHTML = av && av !== 'null' ? `<img src="${av}">` : `<i class="fas fa-user-circle" style="font-size:30px; color:var(--primary)"></i>`;
+                    avatarPlaceholder.innerHTML = av && av !== 'null'
+                        ? `<img src="${av}" alt="Avatar">`
+                        : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
                 }
 
                 const statusEl = document.getElementById('userStatusDisplay');
-                const isVIP = (status === 'active' && expiry > Date.now());
-
-                if (isVIP) {
-                    if(statusEl) statusEl.innerHTML = `<span class="status-tag tag-active">ACTIVE - Hạn: ${new Date(expiry).toLocaleDateString('vi-VN')}</span>`;
-                } else if (status === 'new') {
-                    if(statusEl) statusEl.innerHTML = `<span class="status-tag tag-new">MỚI</span>`;
-                } else {
-                    if(statusEl) statusEl.innerHTML = `<span class="status-tag tag-expired">EXPIRED</span>`;
+                if (statusEl) {
+                    if (isVIP) {
+                        statusEl.className = 'status-tag-inline';
+                        statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                    } else {
+                        statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                    }
                 }
-
             } else {
-                document.getElementById('loggedInNav').style.display = 'none';
-                document.getElementById('loggedOutNav').style.display = 'block';
+                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
             }
-        }
-        function startGoogleLogin() {
-            const CLIENT_ID = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
-            const OAUTH = 'https://wsm.congtubaclieu.com.vn/webhook/google-oauth-callback';
-            window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(OAUTH)}&response_type=code&scope=openid%20profile%20email&access_type=offline&prompt=consent`;
         }
 
         function logoutAdmin() {
             localStorage.clear();
-            window.location.reload();
+            window.location.href = 'index';
         }
-        document.addEventListener('DOMContentLoaded', updateUI);
+
+        /* Đánh dấu mục lục đang xem khi cuộn trang */
+        function initScrollSpyToc() {
+            const sections = document.querySelectorAll('.guide-step-section');
+            const links = document.querySelectorAll('.toc-link-item');
+            if (!sections.length || !links.length) return;
+
+            window.addEventListener('scroll', () => {
+                let currentId = sections[0].id;
+                sections.forEach(sec => {
+                    const top = sec.getBoundingClientRect().top;
+                    if (top <= 150) currentId = sec.id;
+                });
+                links.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+                });
+            }, { passive: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderUI();
+            initScrollSpyToc();
+        });
     </script>
 </body>
 </html>
