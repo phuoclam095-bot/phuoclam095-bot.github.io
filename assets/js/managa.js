@@ -1,4 +1,4 @@
-const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list', DELETE: 'https://wsm.congtubaclieu.com.vn/webhook/delete-album', EXPORT: 'https://wsm.congtubaclieu.com.vn/webhook/export_filenames',SELECTED_PHOTOS: 'https://wsm.congtubaclieu.com.vn/webhook/get-selected-photos', NOTES: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-notes', CLIENT: 'https://chonanhnhanh.vn/' };
+const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT: '/api/export_filenames',SELECTED_PHOTOS: '/api/get-selected-photos', NOTES: '/api/get-album-notes', CLIENT: 'https://chonanhnhanh.vn/' };
         
         let adminEmail = localStorage.getItem('admin_email'), allAlbums = [];
 
@@ -137,7 +137,7 @@ const PATHS = { LIST: 'https://wsm.congtubaclieu.com.vn/webhook/get-album-list',
         </div>`;
     return card;
 }
-    const PATH_ZIP_DOWNLOAD = 'https://wsm.congtubaclieu.com.vn/webhook/download-selected-zip';
+    const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
 
    async function downloadSelectedZip(folderId, albumName, buttonElement) {
     const btn = event ? event.currentTarget : null;
@@ -500,7 +500,7 @@ function closeZipLoading() {
             
             showToast("Đang lưu cấu hình...");
             try {
-                const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/update-album-settings', {
+                const res = await fetch('/api/update-album-settings', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ folderId, limitPhotos, download, comment, watermarkEnabled, watermarkLogo })
@@ -588,7 +588,7 @@ async function openDirectCoverModal(folderId, albumName) {
     new bootstrap.Modal(document.getElementById('directCoverModal')).show();
 
     try {
-        const res = await fetch(`https://wsm.congtubaclieu.com.vn/webhook/get-photos?folderId=${folderId}`);
+        const res = await fetch(`/api/get-photos?folderId=${folderId}`);
         if (!res.ok) throw new Error(`Lỗi máy chủ: ${res.status}`);
 
         const textData = await res.text();
@@ -636,7 +636,7 @@ async function openDirectCoverModal(folderId, albumName) {
 async function selectThisAsCover(photoId) {
     showToast("Đang cập nhật ảnh bìa mới...");
     try {
-        const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/update-album-settings', {
+        const res = await fetch('/api/update-album-settings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
@@ -661,7 +661,7 @@ async function selectThisAsCover(photoId) {
                 const albumSlug = targetAlbum.album_slug || targetAlbum.albumSlug || createSlug(folderName);
                 
                 // === GỌI NGẨM SANG N8N ĐỂ LÀM NÓNG LẠI CACHE KHI ĐỔI ẢNH BÌA ===
-                fetch('https://wsm.congtubaclieu.com.vn/webhook/warmup-cache', {
+                fetch('/api/warmup-cache', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ studioSlug: studioSlug, albumSlug: albumSlug })
