@@ -2123,9 +2123,10 @@ body {
 
 .cover-grid-box,
 #directCoverGrid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
     max-height: 68vh !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -2133,41 +2134,30 @@ body {
     background: var(--bg-surface-elevated);
     border-radius: 14px;
     border: 1px solid var(--border-color);
-    align-content: start !important;
 }
 
-@media (max-width: 991.98px) {
-    .cover-grid-box,
-    #directCoverGrid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .cover-grid-box,
-    #directCoverGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px !important;
-        padding: 8px !important;
-    }
+.cover-masonry-col {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
 }
 
 .cover-picker-item {
     position: relative !important;
     width: 100% !important;
-    aspect-ratio: 1 / 1;
     border-radius: 10px;
     overflow: hidden;
     cursor: pointer;
     border: 2px solid transparent;
     background: var(--bg-input);
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: border-color 0.2s ease;
 }
 
 .cover-picker-item img {
     width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
+    height: auto !important;
     display: block !important;
 }
 
