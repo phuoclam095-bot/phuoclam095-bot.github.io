@@ -583,7 +583,7 @@ async function openDirectCoverModal(folderId, albumName) {
     document.getElementById('directCoverModalInfo').innerText = `Album: ${albumName}`;
 
     const grid = document.getElementById('directCoverGrid');
-    grid.innerHTML = `<div class="text-muted-custom text-center py-4" style="grid-column: 1 / -1;">Đang tải ảnh từ Google Drive...</div>`;
+    grid.innerHTML = `<div class="text-muted-custom text-center py-4 w-100">Đang tải ảnh từ Google Drive...</div>`;
 
     new bootstrap.Modal(document.getElementById('directCoverModal')).show();
 
@@ -599,12 +599,21 @@ async function openDirectCoverModal(folderId, albumName) {
 
         grid.innerHTML = '';
         if (photos.length === 0) {
-            grid.innerHTML = `<div class="text-muted-custom text-center py-4" style="grid-column: 1 / -1;">Album chưa có ảnh nào.</div>`;
+            grid.innerHTML = `<div class="text-muted-custom text-center py-4 w-100">Album chưa có ảnh nào.</div>`;
             return;
         }
 
-        const fragment = document.createDocumentFragment();
-        photos.forEach(p => {
+        // Chia 2 cột trên điện thoại, 4 cột trên máy tính để cuộn dọc 100%
+        const colCount = window.innerWidth < 576 ? 2 : (window.innerWidth < 992 ? 3 : 4);
+        const columns = [];
+        for (let i = 0; i < colCount; i++) {
+            const col = document.createElement('div');
+            col.className = 'cover-masonry-col';
+            columns.push(col);
+            grid.appendChild(col);
+        }
+
+        photos.forEach((p, idx) => {
             const cleanId = String(p.id).trim();
             const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
             const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
@@ -617,12 +626,11 @@ async function openDirectCoverModal(folderId, albumName) {
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
             item.onclick = () => selectThisAsCover(cleanId);
-            fragment.appendChild(item);
+            columns[idx % colCount].appendChild(item);
         });
-        grid.appendChild(fragment);
     } catch (e) {
         console.error("Lỗi tải ảnh:", e);
-        grid.innerHTML = `<div class="text-danger text-center py-4" style="grid-column: 1 / -1;">Không thể tải danh sách ảnh (${e.message})</div>`;
+        grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
     }
 }
 async function selectThisAsCover(photoId) {
