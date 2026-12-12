@@ -1141,8 +1141,9 @@ function renderModalAgendaList(year, month) {
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn-vip-ghost" style="height:34px; padding:0 14px;" onclick='openEditModal(${JSON.stringify(c)})'>
-                        <i class="fas fa-pen me-1"></i> Chi Tiết
+                    <button type="button" class="btn-agenda-detail" onclick='openEditModal(${JSON.stringify(c)})'>
+                        <span>Chi tiết</span>
+                        <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
             </div>
