@@ -1497,64 +1497,6 @@ body {
     border-radius: 12px;
 }
 
-.cover-grid-box {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
-    max-height: 65vh;
-    overflow-y: auto;
-    padding: 12px;
-    background: var(--bg-surface-elevated);
-    border-radius: 14px;
-    border: 1px solid var(--border-color);
-}
-
-.cover-picker-item {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 2px solid transparent;
-    background: var(--bg-input);
-    transition: var(--transition);
-}
-
-.cover-picker-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.cover-picker-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(7, 11, 20, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.cover-picker-overlay span {
-    background: var(--primary);
-    color: #04130d;
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 5px 10px;
-    border-radius: 50px;
-}
-
-.cover-picker-item:hover {
-    border-color: var(--primary);
-    transform: scale(1.02);
-}
-
-.cover-picker-item:hover .cover-picker-overlay {
-    opacity: 1;
-}
 
 #fileNamesOutput {
     background: var(--bg-input);
@@ -2071,38 +2013,6 @@ body {
 .btn-agenda-detail:hover i {
     transform: translateX(3px);
 }
-/* ==========================================================================
-   TỐI ƯU GIAO DIỆN MOBILE (IPHONE / ANDROID) CHO TOÀN BỘ CÁC TRANG
-   ========================================================================== */
-
-/* 1. Khắc phục lỗi các ô ảnh trong Modal Đổi Ảnh Bìa bị ép dẹt trên iOS Safari */
-.cover-grid-box {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    max-height: 62vh !important;
-    overflow-y: auto !important;
-    padding: 10px !important;
-    align-content: start !important;
-}
-
-.cover-picker-item {
-    position: relative !important;
-    width: 100% !important;
-    height: 110px !important;
-    aspect-ratio: 1 / 1 !important;
-    border-radius: 10px !important;
-    overflow: hidden !important;
-    flex-shrink: 0 !important;
-}
-
-.cover-picker-item img {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-}
 
 @media (max-width: 991.98px) {
     .app-navbar .container-fluid {
@@ -2205,4 +2115,98 @@ body {
         z-index: 9985 !important;
         padding: 10px 12px !important;
     }
+}
+
+/* ==========================================================================
+   MODAL ĐỔI ẢNH BÌA - MASONRY TỶ LỆ GỐC (NGANG RA NGANG, ĐỨNG RA ĐỨNG)
+   ========================================================================== */
+
+.cover-grid-box {
+    display: block !important;
+    column-count: 4;
+    column-gap: 12px;
+    max-height: 68vh;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--bg-surface-elevated);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+}
+
+@media (max-width: 991.98px) {
+    .cover-grid-box {
+        column-count: 3;
+        column-gap: 10px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cover-grid-box {
+        column-count: 2;
+        column-gap: 8px;
+        padding: 8px;
+    }
+}
+
+.cover-picker-item {
+    position: relative !important;
+    display: inline-block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    margin-bottom: 12px !important;
+    break-inside: avoid !important;
+    -webkit-column-break-inside: avoid !important;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: var(--bg-input);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 575.98px) {
+    .cover-picker-item {
+        margin-bottom: 8px !important;
+        border-radius: 10px;
+    }
+}
+
+.cover-picker-item img {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+}
+
+.cover-picker-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 11, 20, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.cover-picker-overlay span {
+    background: var(--primary);
+    color: #04130d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.cover-picker-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+
+.cover-picker-item:hover .cover-picker-overlay {
+    opacity: 1;
 }
