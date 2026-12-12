@@ -1,9 +1,9 @@
 const PATHS = {
     CLIENT_ID: '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com',
-    OAUTH: 'https://wsm.congtubaclieu.com.vn/webhook/google-oauth-callback',
-    CREATE: 'https://wsm.congtubaclieu.com.vn/webhook/create-album-auto',
-    INFO: 'https://wsm.congtubaclieu.com.vn/webhook/get-folder-info',
-    CHAT: 'https://wsm.congtubaclieu.com.vn/webhook/chat-admin'
+    OAUTH: '/api/google-oauth-callback',
+    CREATE: '/api/create-album-auto',
+    INFO: '/api/get-folder-info',
+    CHAT: '/api/chat-admin'
 };
 
 let isVIP = false;
@@ -356,7 +356,7 @@ async function activateFreeTrial() {
             btn.innerText = "ĐANG KÍCH HOẠT...";
             btn.disabled = true;
         }
-        const res = await fetch('https://wsm.congtubaclieu.com.vn/webhook/activate-free-trial', {
+        const res = await fetch('/api/activate-free-trial', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: userEmail, days: 30 })
@@ -406,7 +406,7 @@ async function saveStudioConfig() {
     if (modalInstance) modalInstance.hide();
 
     try {
-        await fetch('https://wsm.congtubaclieu.com.vn/webhook/update-admin-studio', {
+        await fetch('/api/update-admin-studio', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -518,7 +518,7 @@ async function handleCreateAlbum() {
         document.getElementById('resultBox').style.display = 'block';
 
         showInlineMessage("Khởi tạo Album thành công!", "success");
-        fetch('https://wsm.congtubaclieu.com.vn/webhook/warmup-cache', {
+        fetch('/api/warmup-cache', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ studioSlug: studioSlug, albumSlug: albumSlug })
@@ -628,7 +628,7 @@ async function checkAccountStatusLive() {
     }
 
     try {
-        const res = await fetch(`https://wsm.congtubaclieu.com.vn/webhook/check-account-status?email=${encodeURIComponent(email)}`);
+        const res = await fetch(`/api/check-account-status?email=${encodeURIComponent(email)}`);
         const data = await res.json();
         const user = Array.isArray(data) ? data[0] : (data.user || data);
 
