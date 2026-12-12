@@ -764,10 +764,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const TRANSACTIONS_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-transactions";
-        const ADMIN_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-data";
-        const CONTRACTS_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-contracts";
-        const BLOGS_API_URL = "https://wsm.congtubaclieu.com.vn/webhook/super-admin-blogs";
+        const TRANSACTIONS_API_URL = "/api/super-admin-transactions";
+        const ADMIN_API_URL = "/api/super-admin-data";
+        const CONTRACTS_API_URL = "/api/super-admin-contracts";
+        const BLOGS_API_URL = "/api/super-admin-blogs";
 
         function escapeHtml(str) {
             return String(str ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
