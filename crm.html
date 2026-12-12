@@ -342,17 +342,18 @@
                     <button type="button" class="btn-close position-absolute end-0 me-4" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
-                <div class="modal-body p-4">
-                    <div class="lunar-cal-toolbar d-flex justify-content-between align-items-center mb-3 flex-nowrap gap-3 overflow-x-auto">
-                        <!-- Cụm trái -->
-                        <div class="d-flex align-items-center gap-3 flex-shrink-0">
-                            <button type="button" class="btn-today-quick px-3 py-1 fw-bold text-uppercase" style="font-size: 0.74rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
+                <div class="modal-body p-2 p-md-4">
+                    <!-- Thanh công cụ tự động xuống dòng gọn gàng trên điện thoại -->
+                    <div class="lunar-cal-toolbar d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <!-- Cụm 1: Hôm nay + Tháng/Năm -->
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" class="btn-today-quick px-3 py-1 fw-bold text-uppercase" style="font-size: 0.72rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
                             <div class="d-flex align-items-center gap-1">
-                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(-1)"><i class="fas fa-chevron-left text-emerald"></i></button>
-                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(1)"><i class="fas fa-chevron-right text-emerald"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:28px; height:28px;" onclick="changeMonthModal(-1)"><i class="fas fa-chevron-left text-emerald"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:28px; height:28px;" onclick="changeMonthModal(1)"><i class="fas fa-chevron-right text-emerald"></i></button>
                             </div>
                             <div class="d-flex align-items-center gap-1 fw-bold">
-                                <select id="modalSelectMonth" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.92rem;" onchange="jumpToMonthModal()">
+                                <select id="modalSelectMonth" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.85rem;" onchange="jumpToMonthModal()">
                                     <option value="0" data-i18n="month_1">Tháng 1</option><option value="1" data-i18n="month_2">Tháng 2</option>
                                     <option value="2" data-i18n="month_3">Tháng 3</option><option value="3" data-i18n="month_4">Tháng 4</option>
                                     <option value="4" data-i18n="month_5">Tháng 5</option><option value="5" data-i18n="month_6">Tháng 6</option>
@@ -360,48 +361,53 @@
                                     <option value="8" data-i18n="month_9">Tháng 9</option><option value="9" data-i18n="month_10">Tháng 10</option>
                                     <option value="10" data-i18n="month_11">Tháng 11</option><option value="11" data-i18n="month_12">Tháng 12</option>
                                 </select>
-                                <select id="modalSelectYear" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.92rem;" onchange="jumpToMonthModal()"></select>
+                                <select id="modalSelectYear" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.85rem;" onchange="jumpToMonthModal()"></select>
                             </div>
                         </div>
-
-                        <!-- Cụm giữa -->
-                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                
+                        <!-- Cụm 3: Chế độ Lưới / Danh sách (đưa lên trên mobile cho dễ bấm) -->
+                        <div class="d-flex align-items-center gap-1 order-md-3" role="group">
+                            <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeGrid" checked onclick="switchCalendarView('grid')">
+                            <label class="btn btn-sm btn-outline-success px-2 px-md-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
+                
+                            <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeList" onclick="switchCalendarView('list')">
+                            <label class="btn btn-sm btn-outline-secondary px-2 px-md-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
+                        </div>
+                
+                        <!-- Cụm 2: Quy đổi Âm/Dương -->
+                        <div class="d-flex align-items-center gap-2 flex-wrap order-md-2 w-100 w-md-auto pt-1 pt-md-0 border-top border-md-0 border-subtle">
                             <div class="btn-group btn-group-sm" role="group">
                                 <input type="radio" class="btn-check" name="convertType" id="typeSolarToLunar" checked onclick="switchConvertMode()">
-                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.74rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương➔Âm</label>
+                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.7rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương➔Âm</label>
                                 <input type="radio" class="btn-check" name="convertType" id="typeLunarToSolar" onclick="switchConvertMode()">
-                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.74rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm➔Dương</label>
+                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.7rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm➔Dương</label>
                             </div>
-                            <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-bold" style="font-size: 0.78rem; width: 135px; padding: 4px 8px;" onchange="performModalConversion()">
-                            <div id="modalConversionResult" class="text-amber fw-bold text-nowrap" style="font-size: 0.78rem;" data-i18n="convert_select_date_hint">
+                            <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-bold" style="font-size: 0.75rem; width: 125px; padding: 3px 6px;" onchange="performModalConversion()">
+                            <div id="modalConversionResult" class="text-amber fw-bold text-nowrap" style="font-size: 0.75rem;" data-i18n="convert_select_date_hint">
                                 ➔ ÂL: Chọn ngày
                             </div>
                         </div>
-
-                        <!-- Cụm phải -->
-                        <div class="d-flex align-items-center gap-2 flex-shrink-0" role="group">
-                            <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeGrid" checked onclick="switchCalendarView('grid')">
-                            <label class="btn btn-sm btn-outline-success px-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
-
-                            <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeList" onclick="switchCalendarView('list')">
-                            <label class="btn btn-sm btn-outline-secondary px-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
-                        </div>
                     </div>
-
+                
+                    <!-- Chế độ Lưới -->
                     <div id="calendarGridViewContainer">
-                        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; margin-bottom: 6px;">
-                            <div class="small fw-bold text-muted-custom" data-i18n="weekday_mon">Thứ 2</div>
-                            <div class="small fw-bold text-muted-custom" data-i18n="weekday_tue">Thứ 3</div>
-                            <div class="small fw-bold text-muted-custom" data-i18n="weekday_wed">Thứ 4</div>
-                            <div class="small fw-bold text-muted-custom" data-i18n="weekday_thu">Thứ 5</div>
-                            <div class="small fw-bold text-muted-custom" data-i18n="weekday_fri">Thứ 6</div>
-                            <div class="small fw-bold text-amber" data-i18n="weekday_sat">Thứ 7</div>
-                            <div class="small fw-bold text-danger" data-i18n="weekday_sun">Chủ Nhật</div>
+                        <div class="lunar-weekdays-row">
+                            <div data-i18n="weekday_mon">T2</div>
+                            <div data-i18n="weekday_tue">T3</div>
+                            <div data-i18n="weekday_wed">T4</div>
+                            <div data-i18n="weekday_thu">T5</div>
+                            <div data-i18n="weekday_fri">T6</div>
+                            <div class="text-amber" data-i18n="weekday_sat">T7</div>
+                            <div class="text-danger" data-i18n="weekday_sun">CN</div>
                         </div>
-                        <div id="modalCalendarDaysContainer" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; min-height: 600px;"></div>
+                        <div id="modalCalendarDaysContainer" class="lunar-days-grid"></div>
+                
+                        <!-- Khung chi tiết lịch chụp của ngày đang chọn trên Điện thoại -->
+                        <div id="mobileSelectedDayPanel" class="d-md-none mt-3"></div>
                     </div>
-
-                    <div id="calendarListViewContainer" style="display: none; height: 600px; overflow-y: auto; padding-right: 5px;">
+                
+                    <!-- Chế độ Danh Sách -->
+                    <div id="calendarListViewContainer" style="display: none; max-height: 65vh; overflow-y: auto; padding-right: 4px;">
                         <div id="modalCalendarAgendaBody"></div>
                     </div>
                 </div>
