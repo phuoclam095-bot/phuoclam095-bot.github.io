@@ -1083,7 +1083,7 @@ function renderModalAgendaList(year, month) {
     monthContracts.sort((a, b) => new Date(a.event_date) - new Date(b.event_date));
 
     if (monthContracts.length === 0) {
-        listBody.innerHTML = `<div class="text-center text-secondary py-5">Không có lịch trình nào trong tháng ${month + 1}/${year}.</div>`;
+        listBody.innerHTML = `<div class="text-center text-muted-custom py-5 fw-semibold">Không có lịch trình nào trong tháng ${month + 1}/${year}.</div>`;
         return;
     }
 
@@ -1113,36 +1113,36 @@ function renderModalAgendaList(year, month) {
         }
 
         listBody.innerHTML += `
-            <div class="p-3 mb-2 rounded-3 d-flex justify-content-between align-items-center flex-wrap gap-3" 
-                 style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);">
+            <div class="agenda-item-card">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="text-center px-3 py-2 rounded-3" style="background: rgba(0,235,176,0.15); border: 1px solid var(--primary); min-width: 75px;">
-                        <div style="font-size: 0.65rem; color: #cbd5e1; font-weight: bold; text-transform: uppercase;">Ngày</div>
-                        <div style="font-size: 1.15rem; color: #fff; font-weight: 900; line-height: 1.1;">${d}/${m}</div>
+                    <div class="agenda-date-box">
+                        <div class="agenda-date-lbl">Ngày</div>
+                        <div class="agenda-date-val">${d}/${m}</div>
                     </div>
                     <div>
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <span class="badge px-2 py-1 fw-bold text-black" style="background-color: var(--primary); font-size: 0.75rem;"><i class="fas fa-clock me-1"></i> ${timePart}</span>
-                            <h6 class="m-0 text-white fw-bold" style="font-size: 0.95rem;">${c.customer_name || 'Khách lẻ'}</h6>
-                            <span class="text-info fw-bold small" style="font-size: 0.8rem;"><i class="fas fa-phone-alt me-1"></i>${c.customer_phone || 'Chưa có SĐT'}</span>
+                        <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                            <span class="agenda-time-badge"><i class="fas fa-clock me-1"></i>${timePart}</span>
+                            <h6 class="agenda-cust-name">${c.customer_name || 'Khách lẻ'}</h6>
+                            <span class="agenda-phone-tag"><i class="fas fa-phone-alt me-1"></i>${c.customer_phone || 'Chưa có SĐT'}</span>
                         </div>
-                        <div class="text-light small mb-1" style="font-size: 0.78rem;">
-                            <i class="fas fa-box me-1 text-info"></i> <b class="text-white">${c.service_package || 'Gói chụp'}</b> | 
-                            <i class="fas fa-map-marker-alt me-1 text-danger ms-1"></i> ${c.event_location || 'Tại studio'}
+                        <div class="agenda-sub-row mb-1">
+                            <span><i class="fas fa-box me-1 text-emerald"></i><strong>${c.service_package || 'Gói chụp'}</strong></span>
+                            <span class="mx-2 opacity-50">•</span>
+                            <span><i class="fas fa-map-marker-alt me-1 text-danger"></i>${c.event_location || 'Tại studio'}</span>
                         </div>
                         <div class="d-flex align-items-center gap-3 flex-wrap">
-                            <div style="font-size: 0.75rem; color: #f0c300; font-weight: 700;">
-                                <i class="fas fa-moon me-1"></i> ${lunarStr}
-                            </div>
-                            <div style="font-size: 0.75rem; color: #38bdf8; font-weight: 700;">
-                                💰 Tổng: ${grandTotal.toLocaleString('vi-VN')}đ | Cọc: ${deposit.toLocaleString('vi-VN')}đ | Còn lại: <span class="text-warning">${remaining.toLocaleString('vi-VN')}đ</span>
-                            </div>
+                            <span class="agenda-lunar-tag">
+                                <i class="fas fa-moon me-1"></i>${lunarStr}
+                            </span>
+                            <span class="agenda-money-tag">
+                                <i class="fas fa-wallet me-1"></i>Tổng: ${grandTotal.toLocaleString('vi-VN')}đ • Cọc: ${deposit.toLocaleString('vi-VN')}đ • Còn lại: <strong class="text-danger">${remaining.toLocaleString('vi-VN')}đ</strong>
+                            </span>
                         </div>
                     </div>
                 </div>
                 <div>
-                    <button class="btn btn-sm btn-outline-info fw-bold text-uppercase px-3 py-1.5" style="font-size: 0.75rem;" onclick='openEditModal(${JSON.stringify(c)})'>
-                        <i class="fas fa-eye me-1"></i> Chi Tiết
+                    <button type="button" class="btn-vip-ghost" style="height:34px; padding:0 14px;" onclick='openEditModal(${JSON.stringify(c)})'>
+                        <i class="fas fa-pen me-1"></i> Chi Tiết
                     </button>
                 </div>
             </div>
