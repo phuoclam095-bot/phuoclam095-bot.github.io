@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Ngăn Google lập chỉ mục trang 404 / trang chuyển hướng -->
+    <meta name="robots" content="noindex, nofollow">
     <title>Chonanhnhanh.vn - Hệ Thống Quản Lý Studio</title>
     
     <!-- CÁC THẺ META CHO BOT MẠNG XÃ HỘI (ZALO, FACEBOOK) -->
@@ -14,24 +16,26 @@
 
     <script>
         const pathSegments = window.location.pathname.split('/').filter(Boolean);
-        
-        if (pathSegments.length === 2) {
-            const studioSlug = pathSegments[0];
-            const albumSlug = pathSegments[1];
-        
-            const ua = navigator.userAgent.toLowerCase();
-            const isBot = /facebookexternalhit|zalo|bot|crawler|spider|robot|whatsapp|telegram|preview/i.test(ua);
+        const ua = navigator.userAgent.toLowerCase();
+        const isBot = /facebookexternalhit|zalo|bot|crawler|spider|robot|whatsapp|telegram|preview/i.test(ua);
 
+        if (pathSegments.length === 2) {
+            // Link dạng /studio/album
             if (!isBot) {
-                window.location.replace(`/`);
+                window.location.replace('/');
             }
-        } else {
+        } else if (!isBot) {
+            // Người dùng gõ sai đường dẫn bất kỳ -> đưa về trang chủ
+            window.location.replace('/');
         }
     </script>
 </head>
 <body>
     <div style="text-align:center; margin-top:20vh; font-family:sans-serif; color:#00ebb0;">
-        <h3>Đang tải không gian Quản Trị Studio...</h3>
+        <h3>Đang chuyển hướng về Chonanhnhanh.vn...</h3>
+        <p style="margin-top:12px;">
+            <a href="/" style="color:#007bff; text-decoration:none;">Bấm vào đây nếu không tự chuyển trang</a>
+        </p>
     </div>
 </body>
 </html>
