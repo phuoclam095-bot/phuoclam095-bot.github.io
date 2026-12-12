@@ -1913,3 +1913,127 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+/* ==========================================================================
+   TĂNG ĐỘ TƯƠNG PHẢN LIGHT MODE & THẺ DANH SÁCH LỊCH (AGENDA VIEW)
+   ========================================================================== */
+
+[data-theme="light"] {
+    --bg-body: #eef2f6;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #e2e8f0;
+    --bg-input: #f8fafc;
+    --bg-navbar: rgba(255, 255, 255, 0.95);
+    --text-main: #0f172a;
+    --text-secondary: #1e293b;
+    --text-muted: #475569;
+    --border-color: rgba(15, 23, 42, 0.14);
+    --border-primary: rgba(5, 150, 105, 0.45);
+    --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.12);
+}
+
+/* Ghi đè các màu vàng/xanh quá chói khi ở Light Mode sang tông đậm sắc nét */
+[data-theme="light"] .text-amber,
+[data-theme="light"] .text-warning {
+    color: #b45309 !important;
+}
+
+[data-theme="light"] .text-info {
+    color: #0369a1 !important;
+}
+
+[data-theme="light"] .text-emerald {
+    color: #047857 !important;
+}
+
+/* Thẻ lịch trình trong tab Danh Sách (Agenda) */
+.agenda-item-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: var(--transition);
+}
+
+.agenda-item-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.agenda-date-box {
+    background: var(--primary-soft);
+    border: 1px solid var(--border-primary);
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+    min-width: 72px;
+}
+
+.agenda-date-lbl {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.agenda-date-val {
+    font-family: var(--font-mono);
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.15;
+}
+
+.agenda-time-badge {
+    background: var(--primary);
+    color: #04130d;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.agenda-cust-name {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.agenda-phone-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0284c7;
+}
+
+[data-theme="dark"] .agenda-phone-tag {
+    color: #38bdf8;
+}
+
+.agenda-sub-row {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.agenda-lunar-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #b45309;
+}
+
+[data-theme="dark"] .agenda-lunar-tag {
+    color: #fbbf24;
+}
+
+.agenda-money-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
