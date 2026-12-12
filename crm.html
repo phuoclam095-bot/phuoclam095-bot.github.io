@@ -232,7 +232,7 @@
     </main>
 
     <!-- ==================== MODAL: THÊM HỢP ĐỒNG ==================== -->
-    <div class="modal fade" id="addContractModal" tabindex="-1">
+    <div class="modal fade" id="addContractModal" tabindex="-1" style="z-index: 1080;">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
@@ -344,10 +344,10 @@
 
                 <div class="modal-body p-2 p-md-4">
                     <!-- Thanh công cụ tự động xuống dòng gọn gàng trên điện thoại -->
-                    <div class="lunar-cal-toolbar d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                        <!-- Cụm 1: Hôm nay + Tháng/Năm -->
-                        <div class="d-flex align-items-center gap-2">
-                            <button type="button" class="btn-today-quick px-3 py-1 fw-bold text-uppercase" style="font-size: 0.72rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
+                    <div class="lunar-cal-toolbar d-flex flex-wrap flex-lg-nowrap justify-content-between align-items-center mb-3 gap-2">
+                        <!-- Cụm 1: Hôm nay + Mũi tên + Tháng/Năm -->
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <button type="button" class="btn-today-quick px-2 px-lg-3 py-1 fw-bold text-uppercase" style="font-size: 0.72rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
                             <div class="d-flex align-items-center gap-1">
                                 <button type="button" class="control-icon-btn" style="width:28px; height:28px;" onclick="changeMonthModal(-1)"><i class="fas fa-chevron-left text-emerald"></i></button>
                                 <button type="button" class="control-icon-btn" style="width:28px; height:28px;" onclick="changeMonthModal(1)"><i class="fas fa-chevron-right text-emerald"></i></button>
@@ -364,26 +364,26 @@
                                 <select id="modalSelectYear" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.85rem;" onchange="jumpToMonthModal()"></select>
                             </div>
                         </div>
-                
-                        <!-- Cụm 3: Chế độ Lưới / Danh sách (đưa lên trên mobile cho dễ bấm) -->
-                        <div class="d-flex align-items-center gap-1 order-md-3" role="group">
+                    
+                        <!-- Cụm 3 (Đưa lên trên khi ở Mobile, về bên phải khi ở Desktop): Lưới / Danh sách -->
+                        <div class="d-flex align-items-center gap-1 flex-shrink-0 order-lg-3" role="group">
                             <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeGrid" checked onclick="switchCalendarView('grid')">
-                            <label class="btn btn-sm btn-outline-success px-2 px-md-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
-                
+                            <label class="btn btn-sm btn-outline-success px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
+                    
                             <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeList" onclick="switchCalendarView('list')">
-                            <label class="btn btn-sm btn-outline-secondary px-2 px-md-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
+                            <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
                         </div>
-                
-                        <!-- Cụm 2: Quy đổi Âm/Dương -->
-                        <div class="d-flex align-items-center gap-2 flex-wrap order-md-2 w-100 w-md-auto pt-1 pt-md-0 border-top border-md-0 border-subtle">
-                            <div class="btn-group btn-group-sm" role="group">
+                    
+                        <!-- Cụm 2: Quy đổi Âm/Dương luôn nằm trọn 1 hàng ngang -->
+                        <div class="lunar-convert-strip d-flex align-items-center gap-1 gap-lg-2 flex-nowrap order-lg-2">
+                            <div class="btn-group btn-group-sm flex-shrink-0" role="group">
                                 <input type="radio" class="btn-check" name="convertType" id="typeSolarToLunar" checked onclick="switchConvertMode()">
-                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.7rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương➔Âm</label>
+                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.68rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương➔Âm</label>
                                 <input type="radio" class="btn-check" name="convertType" id="typeLunarToSolar" onclick="switchConvertMode()">
-                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.7rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm➔Dương</label>
+                                <label class="btn btn-outline-success py-1 px-2 fw-bold" style="font-size:0.68rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm➔Dương</label>
                             </div>
-                            <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-bold" style="font-size: 0.75rem; width: 125px; padding: 3px 6px;" onchange="performModalConversion()">
-                            <div id="modalConversionResult" class="text-amber fw-bold text-nowrap" style="font-size: 0.75rem;" data-i18n="convert_select_date_hint">
+                            <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-bold flex-shrink-0" style="font-size: 0.72rem; width: 112px; padding: 3px 4px;" onchange="performModalConversion()">
+                            <div id="modalConversionResult" class="text-amber fw-bold text-nowrap text-truncate" style="font-size: 0.72rem;" data-i18n="convert_select_date_hint">
                                 ➔ ÂL: Chọn ngày
                             </div>
                         </div>
@@ -416,7 +416,7 @@
     </div>
 
     <!-- ==================== MODAL: CHỈNH SỬA HỢP ĐỒNG ==================== -->
-    <div class="modal fade" id="editContractModal" tabindex="-1">
+    <div class="modal fade" id="editContractModal" tabindex="-1" style="z-index: 1080;">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
