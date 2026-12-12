@@ -81,7 +81,8 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
 
     card.innerHTML = `
         <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Bấm để đổi ảnh bìa">
-            <img src="${img}" alt="${folderName}" loading="lazy" onerror="this.src='https://drive.google.com/thumbnail?id=${coverId}&sz=w600'">
+            <img src="${img}" alt="${folderName}" loading="lazy" referrerpolicy="no-referrer" width="600" height="400"
+             onerror="if(!this.dataset.tried && '${coverId || ''}'){this.dataset.tried='1';this.src='https://drive.google.com/thumbnail?id=${coverId}&sz=w600';}">
             <div class="cover-top-bar">
                 <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
                     <i class="fas fa-heart me-1"></i>${pct}%
@@ -245,15 +246,20 @@ function closeZipLoading() {
             grid.innerHTML = `<div class="text-center text-secondary py-4" style="grid-column: 1 / -1;">Khách hàng chưa chọn bức ảnh nào.</div>`;
         } else {
             currentLightboxPhotos.forEach((p, index) => {
-               const imgUrl = p.url || (p.id ? `https://drive.google.com/thumbnail?id=${p.id}&sz=w400` : '');
-                const imgName = p.name || `Ảnh ${index + 1}`;
-                grid.innerHTML += `
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 8px;">
-                    <img src="${imgUrl}" style="width: 100%; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;" onclick="openClientLightbox(${index})" title="Xem chi tiết">
-                    <span style="font-size: 0.7rem; color: var(--primary); margin-top: 8px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;" title="${imgName}">${imgName}</span>
-                </div>
-            `;
-            });
+                    const cleanId = p.id ? String(p.id).trim() : '';
+                    const imgUrl = p.url || (cleanId ? `https://lh3.googleusercontent.com/d/${cleanId}=w400` : '');
+                    const fallbackUrl = cleanId ? `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400` : '';
+                    const imgName = p.name || `Ảnh ${index + 1}`;
+                    grid.innerHTML += `
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 8px;">
+                        <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer" width="400" height="140"
+                             style="width: 100%; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;"
+                             onerror="if(!this.dataset.tried && '${fallbackUrl}'){this.dataset.tried='1';this.src='${fallbackUrl}';}"
+                             onclick="openClientLightbox(${index})" title="Xem chi tiết" alt="${imgName}">
+                        <span style="font-size: 0.7rem; color: var(--primary); margin-top: 8px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;" title="${imgName}">${imgName}</span>
+                    </div>
+                `;
+                });
         }
         
         const modalEl = document.getElementById('selectedPhotosModal');
@@ -617,12 +623,12 @@ async function openDirectCoverModal(folderId, albumName) {
             const cleanId = String(p.id).trim();
             const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
             const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
-
+        
             const item = document.createElement('div');
             item.className = 'cover-picker-item';
             item.innerHTML = `
-                <img src="${cdnThumbUrl}" loading="lazy" alt="${p.name || ''}"
-                     onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${fallbackUrl}';}">
+                <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" width="400" height="400" alt="${p.name || ''}"
+                     onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1000);}">
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
             item.onclick = () => selectThisAsCover(cleanId);
@@ -678,14 +684,31 @@ async function selectThisAsCover(photoId) {
         alert("Lỗi kết nối máy chủ khi lưu ảnh bìa!");
     }
 }
-        function renderLightboxCurrent() {
+       function renderLightboxCurrent() {
             if (currentLightboxPhotos.length === 0) return;
             const p = currentLightboxPhotos[currentIndex];
-            const imgUrl = p.url || (p.id ? `https://drive.google.com/thumbnail?id=${p.id}&sz=w1600` : '');
+            const cleanId = p.id ? String(p.id).trim() : '';
+            const imgUrl = p.url || (cleanId ? `https://lh3.googleusercontent.com/d/${cleanId}=w1600` : '');
+            const fallbackUrl = cleanId ? `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1600` : '';
             const imgName = p.name || `Ảnh ${currentIndex + 1}`;
             
-            document.getElementById('lightboxMainImage').src = imgUrl;
-            document.getElementById('lightboxPhotoName').innerText = `${imgName}  (${currentIndex + 1} / ${currentLightboxPhotos.length})`;
+            const mainImg = document.getElementById('lightboxMainImage');
+            if (mainImg) {
+                mainImg.referrerPolicy = 'no-referrer';
+                mainImg.dataset.tried = '';
+                mainImg.onerror = function() {
+                    if (!this.dataset.tried && fallbackUrl) {
+                        this.dataset.tried = '1';
+                        this.src = fallbackUrl;
+                    }
+                };
+                mainImg.src = imgUrl;
+            }
+        
+            const nameEl = document.getElementById('lightboxPhotoName');
+            if (nameEl) {
+                nameEl.innerText = `${imgName}  (${currentIndex + 1} / ${currentLightboxPhotos.length})`;
+            }
             
             const thumbBar = document.getElementById('lightboxThumbnailsBar');
             if (!thumbBar) return;
@@ -693,39 +716,45 @@ async function selectThisAsCover(photoId) {
             thumbBar.innerHTML = '';
             
             currentLightboxPhotos.forEach((item, idx) => {
-                const tUrl = item.url || (item.id ? `https://drive.google.com/thumbnail?id=${item.id}&sz=h200` : '');
+                const tCleanId = item.id ? String(item.id).trim() : '';
+                const tUrl = item.url || (tCleanId ? `https://lh3.googleusercontent.com/d/${tCleanId}=w200` : '');
+                const tFallback = tCleanId ? `https://drive.google.com/thumbnail?id=${tCleanId}&sz=w200` : '';
                 const isActive = idx === currentIndex ? 'border: 2px solid var(--primary); transform: scale(1.1);' : 'border: 1px solid rgba(255,255,255,0.2); opacity: 0.6;';
         
                 thumbBar.innerHTML += `
-                    <img src="${tUrl}" onclick="jumpToLightboxIndex(${idx})" style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}" title="${item.name || ''}">
+                    <img src="${tUrl}" referrerpolicy="no-referrer" width="55" height="55"
+                         onerror="if(!this.dataset.tried && '${tFallback}'){this.dataset.tried='1';this.src='${tFallback}';}"
+                         onclick="jumpToLightboxIndex(${idx})" 
+                         style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}" 
+                         title="${item.name || ''}" alt="${item.name || ''}">
                 `;
             });
         }
         
         function changeLightboxImage(direction) {
-    currentIndex += direction;
-    if (currentIndex < 0) {
-        currentIndex = currentLightboxPhotos.length - 1;
-    } else if (currentIndex >= currentLightboxPhotos.length) {
-        currentIndex = 0;
-    }
-    renderLightboxCurrent();
-}
+            currentIndex += direction;
+            if (currentIndex < 0) {
+                currentIndex = currentLightboxPhotos.length - 1;
+            } else if (currentIndex >= currentLightboxPhotos.length) {
+                currentIndex = 0;
+            }
+            renderLightboxCurrent();
+        }
 
         function toSlug(str) {
-    if (!str) return '';
-    return str.toString().toLowerCase()
-        .normalize('NFD') 
-        .replace(/[\u0300-\u036f]/g, '') 
-        .replace(/[đĐ]/g, 'd') 
-        .replace(/([^0-9a-z])/g, '') 
-        .trim();
-}
-
-function jumpToLightboxIndex(idx) {
-    currentIndex = idx;
-    renderLightboxCurrent();
-}
+            if (!str) return '';
+            return str.toString().toLowerCase()
+                .normalize('NFD') 
+                .replace(/[\u0300-\u036f]/g, '') 
+                .replace(/[đĐ]/g, 'd') 
+                .replace(/([^0-9a-z])/g, '') 
+                .trim();
+        }
+        
+        function jumpToLightboxIndex(idx) {
+            currentIndex = idx;
+            renderLightboxCurrent();
+        }
 
         
         function hideLoadOverlay() {
