@@ -203,22 +203,21 @@
                         </button>
                     </div>
 
-                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                    <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
                         <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
                             <span id="userNameDisplay" class="user-name-text"></span>
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn" onclick="openStudioConfigModal()" title="Cấu hình Studio">
-                            <i class="fas fa-cog"></i>
-                        </button>
-                        <button class="control-icon-btn text-danger-hover" onclick="logoutAdmin()" title="Đăng xuất">
+                        <!-- Ẩn nút đăng xuất trên mobile để nhường chỗ cho nút 3 gạch -->
+                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
-
-                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" style="display: none;" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer">
+                    
+                    <!-- Nút 3 gạch mở menu trên điện thoại -->
+                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
                         <i class="fas fa-bars"></i>
                     </button>
                 </div>
