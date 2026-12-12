@@ -608,22 +608,56 @@ async function openDirectCoverModal(folderId, albumName) {
             grid.innerHTML = `<div class="text-muted-custom text-center py-4 w-100">Album chưa có ảnh nào.</div>`;
             return;
         }
-        
-        photos.forEach((p) => {
-            const cleanId = String(p.id).trim();
-            const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
-            const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
-        
-            const item = document.createElement('div');
-            item.className = 'cover-picker-item';
-            item.innerHTML = `
-                <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${p.name || ''}"
-                     onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1000);}">
-                <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
-            `;
-            item.onclick = () => selectThisAsCover(cleanId);
-            grid.appendChild(item);
-        });
+
+        const colCount = window.innerWidth < 576 ? 2 : (window.innerWidth < 992 ? 3 : 4);
+        const columns = [];
+        for (let i = 0; i < colCount; i++) {
+            const col = document.createElement('div');
+            col.className = 'cover-masonry-col';
+            columns.push(col);
+            grid.appendChild(col);
+        }
+
+        // Chỉ render từng đợt nhỏ (40 ảnh/lần) để Google Drive không chặn 429
+        let idx = 0;
+        const batchSize = 40;
+
+        function renderNextBatch() {
+            const slice = photos.slice(idx, idx + batchSize);
+            slice.forEach((p) => {
+                const cleanId = String(p.id).trim();
+                const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
+                const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
+
+                const item = document.createElement('div');
+                item.className = 'cover-picker-item';
+                item.innerHTML = `
+                    <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${p.name || ''}"
+                         onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1500);}">
+                    <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
+                `;
+                item.onclick = () => selectThisAsCover(cleanId);
+
+                // Tìm cột có chiều cao thực tế ngắn nhất để thả ảnh vào
+                let shortest = columns[0];
+                for (let i = 1; i < columns.length; i++) {
+                    if (columns[i].scrollHeight < shortest.scrollHeight) {
+                        shortest = columns[i];
+                    }
+                }
+                shortest.appendChild(item);
+            });
+            idx += batchSize;
+        }
+
+        renderNextBatch();
+
+        // Khi cuộn gần cuối modal mới tải tiếp 40 ảnh nữa
+        grid.onscroll = () => {
+            if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 250 && idx < photos.length) {
+                renderNextBatch();
+            }
+        };
     } catch (e) {
         console.error("Lỗi tải ảnh:", e);
         grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
