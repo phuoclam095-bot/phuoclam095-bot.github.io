@@ -2480,3 +2480,24 @@ body, button, input, select, textarea {
     font-weight: 600 !important;
     letter-spacing: 0 !important;
 }
+/* ==========================================================================
+   BỎ DẤU CHẤM GIỮA SỐ 0 (THAY JETBRAINS MONO BẰNG INTER TABULAR NUMBERS)
+   ========================================================================== */
+
+:root {
+    --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.crm-stat-value,
+.stat-box-num,
+.font-mono-code,
+.agenda-date-val,
+.agenda-time-badge,
+.lunar-result-pill,
+.lunar-num,
+.customer-event-badge .ev-time,
+.count-chip-clean,
+.cover-status-badge {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+}
