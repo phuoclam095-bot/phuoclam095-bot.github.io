@@ -37,6 +37,9 @@ function updateUI() {
     const studioWorkspaceSection = document.getElementById('studioWorkspaceSection');
     const statusBanner = document.getElementById('accountStatusBanner');
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    if (mobileMenuBtn) {
+        mobileMenuBtn.style.removeProperty('display');
+    }
 
     const btnCreate = document.getElementById('btnCreate');
     const marquee = document.getElementById('marqueeContainer');
