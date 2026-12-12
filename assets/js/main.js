@@ -1,6 +1,6 @@
 const PATHS = {
     CLIENT_ID: '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com',
-    OAUTH: '/api/google-oauth-callback',
+    OAUTH: 'https://chonanhnhanh.vn/api/google-oauth-callback',
     CREATE: '/api/create-album-auto',
     INFO: '/api/get-folder-info',
     CHAT: '/api/chat-admin'
