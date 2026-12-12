@@ -772,60 +772,77 @@
             }
         }
 
-        async function askAI() {
-            const input = document.getElementById('aiInput');
-            const chat = document.getElementById('aiChat');
-            const typing = document.getElementById('typingIndicator');
-            const userAvt = localStorage.getItem('admin_avatar');
+        function formatChatMarkdown(rawText) {
+    let safe = String(rawText || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 
-            if (!input.value.trim()) return;
-            const msg = input.value.trim();
-            input.value = '';
+    // Biến **chữ** thành in đậm <strong>chữ</strong>
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-            const userAvtHtml = userAvt && userAvt !== 'null'
-                ? `<img src="${userAvt}" alt="User">`
-                : `<i class="fas fa-user"></i>`;
+    // Biến đầu dòng - hoặc * thành dấu •
+    safe = safe.replace(/^[\-\*]\s+/gm, '• ');
 
-            chat.innerHTML += `
-                <div class="chat-row is-user">
-                    <div class="chat-mini-avt">${userAvtHtml}</div>
-                    <div class="chat-bubble">${escapeHtml(msg)}</div>
-                </div>
-            `;
-            chat.scrollTop = chat.scrollHeight;
-            typing.style.display = 'block';
+    // Giữ nguyên xuống dòng
+    return safe.replace(/\n/g, '<br>');
+}
 
-            try {
-                const res = await fetch(AI_PATH, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: msg,
-                        sessionId: sessionId,
-                        adminEmail: localStorage.getItem('admin_email') || '',
-                        userName: localStorage.getItem('admin_name') || ''
-                    })
-                });
-                const data = await res.json();
-                typing.style.display = 'none';
-                const reply = data.output || data.message || "Cảm ơn bạn đã liên hệ! Đội ngũ kỹ thuật sẽ hỗ trợ bạn ngay.";
-                chat.innerHTML += `
-                    <div class="chat-row is-ai">
-                        <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
-                        <div class="chat-bubble">${reply}</div>
-                    </div>
-                `;
-            } catch (e) {
-                typing.style.display = 'none';
-                chat.innerHTML += `
-                    <div class="chat-row is-ai">
-                        <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
-                        <div class="chat-bubble">Hệ thống đang bận trong giây lát. Bạn có thể nhắn trực tiếp qua Zalo <strong>0879 029 170</strong> để được hỗ trợ ngay nhé!</div>
-                    </div>
-                `;
-            }
-            chat.scrollTop = chat.scrollHeight;
-        }
+async function askAI() {
+    const input = document.getElementById('aiInput');
+    const chat = document.getElementById('aiChat');
+    const typing = document.getElementById('typingIndicator');
+    const userAvt = localStorage.getItem('admin_avatar');
+
+    if (!input.value.trim()) return;
+    const msg = input.value.trim();
+    input.value = '';
+
+    const userAvtHtml = userAvt && userAvt !== 'null'
+        ? `<img src="${userAvt}" alt="User">`
+        : `<i class="fas fa-user"></i>`;
+
+    chat.innerHTML += `
+        <div class="chat-row is-user">
+            <div class="chat-mini-avt">${userAvtHtml}</div>
+            <div class="chat-bubble">${escapeHtml(msg)}</div>
+        </div>
+    `;
+    chat.scrollTop = chat.scrollHeight;
+    typing.style.display = 'block';
+
+    try {
+        const res = await fetch(AI_PATH, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: msg,
+                sessionId: sessionId,
+                adminEmail: localStorage.getItem('admin_email') || '',
+                userName: localStorage.getItem('admin_name') || ''
+            })
+        });
+        const data = await res.json();
+        typing.style.display = 'none';
+        const rawReply = data.reply || data.output || data.message || "Cảm ơn bạn đã liên hệ! Đội ngũ kỹ thuật sẽ hỗ trợ bạn ngay.";
+        const reply = formatChatMarkdown(rawReply); // <-- Xử lý Markdown ở đây
+        chat.innerHTML += `
+            <div class="chat-row is-ai">
+                <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
+                <div class="chat-bubble">${reply}</div>
+            </div>
+        `;
+    } catch (e) {
+        typing.style.display = 'none';
+        chat.innerHTML += `
+            <div class="chat-row is-ai">
+                <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
+                <div class="chat-bubble">Hệ thống đang bận trong giây lát. Bạn có thể nhắn trực tiếp qua Zalo <strong>0879 029 170</strong> để được hỗ trợ ngay nhé!</div>
+            </div>
+        `;
+    }
+    chat.scrollTop = chat.scrollHeight;
+}
 
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
