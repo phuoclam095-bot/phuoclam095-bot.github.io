@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,24 +12,23 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/managa.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=3.2">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.1">
     <script src="./assets/js/core.js"></script>
 </head>
 <body>
-    <div class="bg-ambient-glow"></div>
     <div id="toastNotice"></div>
 
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 74px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
-                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh Logo" width="36" height="36" style="width:36px; height:36px; border-radius:9px; object-fit:contain; background:#ffffff; padding:3px; flex-shrink:0;">
-                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh Logo" width="34" height="34" class="brand-logo-img">
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
@@ -49,7 +48,7 @@
                     </ul>
                 </div>
 
-                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
                     <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
                         <i id="themeIcon" class="fas fa-moon"></i>
                     </button>
@@ -62,7 +61,7 @@
                     <div id="loggedOutNav" style="display: none;">
                         <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
                             <i class="fab fa-google"></i>
-                            <span>LOGIN VIP</span>
+                            <span>Đăng nhập</span>
                         </button>
                     </div>
 
@@ -73,13 +72,11 @@
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <!-- Ẩn nút đăng xuất trên mobile để nhường chỗ cho nút 3 gạch -->
-                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
-                    
-                    <!-- Nút 3 gạch mở menu trên điện thoại -->
+
                     <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
                         <i class="fas fa-bars"></i>
                     </button>
@@ -92,25 +89,25 @@
     <!-- Mobile Offcanvas Drawer -->
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
-            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="list-unstyled d-flex flex-column gap-2">
-                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
-                <li><a href="managa" class="mobile-nav-link active" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
-                <li><a href="copy_local" class="mobile-nav-link" onclick="handleCopyTabClick(event)" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link active" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" onclick="handleCopyTabClick(event)" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
-                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
-                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
-                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
-                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
                 <li class="mt-2 pt-2 border-top border-subtle">
-                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger border-0 bg-transparent w-100 text-start">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
                     </button>
                 </li>
@@ -119,24 +116,24 @@
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-5 py-4" style="position: relative; z-index: 1; flex: 1;">
+    <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 40px; flex: 1;">
 
         <!-- Khối khóa khi hết hạn VIP -->
-        <div id="vipExpiredBlockNotice" style="display: none; max-width: 520px; margin: 40px auto; background: rgba(239, 68, 68, 0.08); border: 1.5px dashed var(--danger); border-radius: 24px; padding: 40px 24px; text-align: center;">
+        <div id="vipExpiredBlockNotice" class="vip-expired-card" style="display: none;">
             <i class="fas fa-lock fa-3x text-danger mb-3"></i>
             <h4 class="fw-bold mb-2" data-i18n="vip_locked_title">TÍNH NĂNG ĐANG BỊ KHÓA</h4>
             <p class="text-muted-custom small mb-4" style="line-height: 1.6;" data-i18n="vip_locked_desc">
                 Tài khoản của bạn đã hết hạn dùng thử hoặc chưa nâng cấp lên gói VIP. Vui lòng gia hạn để tiếp tục sử dụng tính năng quản lý.
             </p>
-            <a href="payment" class="btn-primary-gradient d-inline-block text-decoration-none px-4 py-2 rounded-pill" data-i18n="btn_renew_vip">Gia Hạn VIP Ngay</a>
+            <a href="payment" class="btn-primary-gradient px-4 py-2 rounded-pill" data-i18n="btn_renew_vip">Gia Hạn VIP Ngay</a>
         </div>
 
-        <!-- Khu vực danh sách Album tinh gọn -->
+        <!-- Khu vực danh sách Album -->
         <div id="mainWorkGrid">
             <div class="workspace-header-bar">
                 <div>
                     <h1 class="supreme-title-clean" data-i18n="page_heading">Quản Lý Album</h1>
-                   <p class="mb-0 mt-1 small text-muted-custom" data-i18n="managa_page_sub">Theo dõi tiến độ chọn ảnh, xuất file gốc và tùy chỉnh hiển thị cho từng khách hàng.</p>
+                    <p class="mb-0 mt-1 small text-muted-custom" data-i18n="managa_page_sub">Theo dõi tiến độ chọn ảnh, xuất file gốc và tùy chỉnh hiển thị cho từng khách hàng.</p>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -145,7 +142,7 @@
                         <input type="text" id="albumSearch" data-i18n-placeholder="search_placeholder" placeholder="Tìm kiếm tên album..." oninput="filterAlbums()">
                         <span class="count-chip-clean" id="albumCount">0</span>
                     </div>
-                    <a href="./" class="btn-create-toolbar text-decoration-none">
+                    <a href="./" class="btn-create-toolbar">
                         <i class="fas fa-plus"></i> <span data-i18n="nav_create">Tạo Album</span>
                     </a>
                 </div>
@@ -158,15 +155,14 @@
     <!-- ==================== MODAL: ĐỔI ẢNH BÌA ==================== -->
     <div class="modal fade" id="directCoverModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 1100px; width: 95%;">
-            <div class="modal-content modern-modal" style="border: 1.5px solid var(--primary);">
+            <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-emerald fw-bold" style="font-size: 1rem;" data-i18n="modal_cover_title">ĐỔI ẢNH BÌA ALBUM</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_cover_title">ĐỔI ẢNH BÌA ALBUM</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
                     <div class="alert alert-supreme text-center mb-3" id="directCoverModalInfo" data-i18n="album_placeholder">Album: ...</div>
                     <div class="small text-muted-custom mb-2" data-i18n="modal_cover_desc">Chọn bức ảnh ưng ý nhất bên dưới để làm ảnh bìa cho khách:</div>
-
                     <div id="directCoverGrid" class="cover-grid-box">
                         <div class="text-center text-muted-custom py-4" style="grid-column: 1 / -1;" data-i18n="loading_photos">Đang tải danh sách ảnh...</div>
                     </div>
@@ -180,7 +176,7 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-emerald fw-bold" data-i18n="modal_note_title">GHI CHÚ / BÌNH LUẬN CỦA KHÁCH</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_note_title">GHI CHÚ / BÌNH LUẬN CỦA KHÁCH</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -196,7 +192,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-emerald fw-bold" data-i18n="modal_config_title">CẤU HÌNH ALBUM</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_config_title">CẤU HÌNH ALBUM</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -204,27 +200,27 @@
                     <div class="mb-3">
                         <label class="modern-label small mb-1" data-i18n="lbl_limit_photos">Giới hạn số lượng ảnh tối đa</label>
                         <input type="number" id="editLimitPhotos" class="modern-input" data-i18n-placeholder="plc_limit_photos" placeholder="Nhập 0 nếu không giới hạn">
-                        <div class="form-text text-muted-custom" style="font-size: 0.72rem;" data-i18n="desc_limit_photos">Nhập 0 hoặc để trống nghĩa là khách được chọn thoải mái không giới hạn.</div>
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;" data-i18n="desc_limit_photos">Nhập 0 hoặc để trống nghĩa là khách được chọn thoải mái không giới hạn.</div>
                     </div>
                     <div class="settings-box mb-3">
                         <div class="form-check form-switch mb-3">
                             <input class="form-check-input" type="checkbox" id="editAllowDownload">
-                            <label class="form-check-label fw-bold small" for="editAllowDownload" data-i18n="lbl_allow_download">Cho phép khách tải ảnh gốc</label>
+                            <label class="form-check-label fw-semibold small" for="editAllowDownload" data-i18n="lbl_allow_download">Cho phép khách tải ảnh gốc</label>
                         </div>
                         <div class="form-check form-switch mb-3">
                             <input class="form-check-input" type="checkbox" id="editAllowComment">
-                            <label class="form-check-label fw-bold small" for="editAllowComment" data-i18n="lbl_allow_comment">Cho phép khách viết ghi chú / bình luận</label>
+                            <label class="form-check-label fw-semibold small" for="editAllowComment" data-i18n="lbl_allow_comment">Cho phép khách viết ghi chú / bình luận</label>
                         </div>
                         <div class="form-check form-switch mb-0">
                             <input class="form-check-input" type="checkbox" id="editWatermarkEnabled" onchange="toggleEditWatermarkInput()">
-                            <label class="form-check-label fw-bold small" for="editWatermarkEnabled" data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</label>
+                            <label class="form-check-label fw-semibold small" for="editWatermarkEnabled" data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</label>
                         </div>
                     </div>
 
                     <div class="sub-panel-box mb-3" id="editLogoUploadContainer" style="display: none;">
                         <label class="modern-label small mb-2" data-i18n="lbl_upload_logo">Tải ảnh Logo từ máy tính</label>
                         <input type="file" id="editStudioLogoFile" class="form-control modern-file-input" accept="image/*" onchange="processEditLogoFile(event)">
-                        <div class="form-text text-muted-custom" style="font-size: 0.72rem;" data-i18n="desc_upload_logo">Khuyên dùng định dạng PNG nền trong suốt (Dung lượng &lt;1MB).</div>
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;" data-i18n="desc_upload_logo">Khuyên dùng định dạng PNG nền trong suốt (Dung lượng &lt;1MB).</div>
                         <div class="mt-2">
                             <img id="editLogoPreview" src="" class="logo-preview-thumb" style="max-height: 44px; display: none;">
                         </div>
@@ -240,7 +236,7 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-emerald fw-bold" data-i18n="modal_export_title">DANH SÁCH FILE ĐÃ LỌC</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_export_title">DANH SÁCH FILE ĐÃ LỌC</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -255,9 +251,9 @@
     <!-- ==================== MODAL: ẢNH KHÁCH ĐÃ CHỌN ==================== -->
     <div class="modal fade" id="selectedPhotosModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered" style="max-width: 1100px; width: 95%;">
-            <div class="modal-content modern-modal" style="border: 1.5px solid var(--primary);">
+            <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-emerald fw-bold" data-i18n="modal_selected_title">DANH SÁCH ẢNH KHÁCH ĐÃ CHỌN</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_selected_title">DANH SÁCH ẢNH KHÁCH ĐÃ CHỌN</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -274,8 +270,8 @@
     <div class="modal fade" id="clientLightboxModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-fullscreen">
             <div class="modal-content bg-black text-white border-0 position-relative d-flex flex-column h-100">
-                <div class="d-flex justify-content-between align-items-center p-3 w-100" style="z-index: 10; background: rgba(7, 11, 20, 0.88);">
-                    <div id="lightboxPhotoName" class="fw-bold text-emerald font-mono-code" style="font-size: 0.9rem;">TEN_ANH.JPG</div>
+                <div class="d-flex justify-content-between align-items-center p-3 w-100" style="z-index: 10; background: rgba(15, 17, 23, 0.88);">
+                    <div id="lightboxPhotoName" class="fw-bold text-amber font-mono-code" style="font-size: 0.9rem;">TEN_ANH.JPG</div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="d-flex align-items-center justify-content-center flex-grow-1 position-relative p-2" style="overflow: hidden; padding-bottom: 90px !important;">
@@ -283,7 +279,7 @@
                     <img id="lightboxMainImage" src="" class="img-fluid" style="max-height: 78vh; max-width: 90vw; object-fit: contain; border-radius: 10px;" alt="Chi tiết ảnh">
                     <button class="btn btn-dark position-absolute end-0 me-3 rounded-circle text-white" onclick="changeLightboxImage(1)" style="width: 45px; height: 45px; z-index: 5;"><i class="fas fa-chevron-right"></i></button>
                 </div>
-                <div class="position-absolute bottom-0 start-0 end-0 p-2" style="background: rgba(7, 11, 20, 0.95); z-index: 10;">
+                <div class="position-absolute bottom-0 start-0 end-0 p-2" style="background: rgba(15, 17, 23, 0.95); z-index: 10;">
                     <div id="lightboxThumbnailsBar" class="d-flex align-items-center gap-2 overflow-auto justify-content-center py-1" style="max-width: 100%; white-space: nowrap;"></div>
                 </div>
             </div>
@@ -295,7 +291,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title text-emerald fw-bold" data-i18n="modal_links_title">LIÊN KẾT TRUY CẬP ALBUM</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_links_title">LIÊN KẾT TRUY CẬP ALBUM</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -303,14 +299,14 @@
                     <div class="mb-3">
                         <label class="modern-label small mb-1 text-emerald" data-i18n="lbl_client_link">1. Link gửi khách chọn ảnh (Client)</label>
                         <div class="input-group">
-                            <input type="text" id="inputClientLink" class="form-control modern-input font-mono-code" readonly style="font-size: 0.78rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                            <input type="text" id="inputClientLink" class="form-control modern-input font-mono-code" readonly style="font-size: 0.8rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
                             <button class="btn-copy-action" type="button" onclick="copyLinkText('inputClientLink')"><i class="fas fa-copy me-1"></i><span data-i18n="btn_copy">Sao chép</span></button>
                         </div>
                     </div>
                     <div class="mb-2">
-                        <label class="modern-label small mb-1 text-indigo" data-i18n="lbl_drive_link">2. Link thư mục Google Drive gốc</label>
+                        <label class="modern-label small mb-1" data-i18n="lbl_drive_link">2. Link thư mục Google Drive gốc</label>
                         <div class="input-group">
-                            <input type="text" id="inputDriveLink" class="form-control modern-input font-mono-code" readonly style="font-size: 0.78rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                            <input type="text" id="inputDriveLink" class="form-control modern-input font-mono-code" readonly style="font-size: 0.8rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
                             <button class="btn-copy-action" type="button" onclick="copyLinkText('inputDriveLink')"><i class="fas fa-copy me-1"></i><span data-i18n="btn_copy">Sao chép</span></button>
                         </div>
                     </div>
@@ -320,19 +316,19 @@
     </div>
 
     <!-- ==================== MODAL: ĐÓNG GÓI ZIP ==================== -->
-    <div id="zipLoadingModal" style="display: none; position: fixed; inset: 0; background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center;">
-        <div class="modern-modal p-4 text-center" style="border: 1.5px solid var(--primary); max-width: 420px; width: 92%;">
+    <div id="zipLoadingModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 17, 23, 0.82); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center;">
+        <div class="modern-modal p-4 text-center" style="border: 1.5px solid var(--brand); max-width: 420px; width: 92%;">
             <div class="spinner-border text-emerald mb-3" role="status" style="width: 3rem; height: 3rem;">
                 <span class="visually-hidden">Loading...</span>
             </div>
             <h5 class="fw-bold mb-2" data-i18n="modal_zip_title">Đang chuẩn bị gói ZIP...</h5>
             <p id="zipStatusText" class="text-muted-custom small mb-3" data-i18n="modal_zip_desc">Hệ thống đang tải ảnh từ máy chủ và đóng gói. Quá trình này phụ thuộc vào tốc độ mạng của bạn.</p>
 
-            <div class="zip-tip-box p-3 rounded-3 mb-3 text-start" style="border: 1px dashed var(--accent-amber);">
+            <div class="zip-tip-box p-3 rounded-3 mb-3 text-start">
                 <div class="d-flex align-items-start gap-2">
                     <div class="fs-5">💡</div>
                     <div>
-                        <span class="text-amber fw-bold small" data-i18n="zip_tip_title">Mẹo xử lý nhanh khi mạng chậm:</span>
+                        <span class="text-emerald fw-bold small" data-i18n="zip_tip_title">Mẹo xử lý nhanh khi mạng chậm:</span>
                         <p class="text-muted-custom small mb-0 mt-1" data-i18n="zip_tip_desc">
                             Thay vì đợi hệ thống đóng gói và tải file ZIP nặng, nếu bạn còn file gốc trên máy tính, bạn hãy bấm vào <b>icon COPY Bên Phải</b> của album, sau đó chuyển sang tab <b>SAO CHÉP</b> để lấy danh sách tên file ảnh xuất ra, giúp bạn lọc và trích xuất file gốc trên máy tính một cách nhanh chóng hơn!
                         </p>
@@ -347,9 +343,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.78rem; letter-spacing: 0.5px;">
-                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
-            </p>
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
                 This platform is strictly designed for professional photography studios to manage schedules, CRM, and client photo selections via Google Drive integration.
             </p>
@@ -357,7 +351,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
     <script src="./assets/js/managa.js?v=7.9"></script>
     <script>
     (function syncManagaHeaderExpiry() {
@@ -372,16 +365,16 @@
             }
             return parseInt(raw, 10) || 0;
         }
-    
+
         function updateStatus() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const statusEl = document.getElementById('userStatusDisplay');
             if (!isLoggedIn || !statusEl) return;
-    
+
             const status = localStorage.getItem('admin_status') || 'new';
             const expiry = getExpiryTs();
             const isVIP = (status === 'active' && expiry > Date.now());
-    
+
             if (isVIP) {
                 statusEl.className = 'status-tag-inline';
                 statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
@@ -394,10 +387,10 @@
                 statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
             }
         }
-    
+
         document.addEventListener('DOMContentLoaded', () => {
             updateStatus();
-            setTimeout(updateStatus, 400); // phòng trường hợp managa.js ghi đè sau
+            setTimeout(updateStatus, 400);
         });
     })();
     </script>
