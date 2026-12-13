@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,478 +12,12 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/guide.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=25.0">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.9">
 
     <script src="./assets/js/core.js?v=30.0"></script>
-
-    <style>
-        html { scroll-behavior: smooth; }
-        html, body { max-width: 100%; overflow-x: hidden; }
-
-        .guide-container-wide {
-            max-width: 1760px;
-            margin: 0 auto;
-        }
-
-        .module-overview-grid {
-            display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-        @media (max-width: 1199.98px) {
-            .module-overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        @media (max-width: 639.98px) {
-            .module-overview-grid { grid-template-columns: minmax(0, 1fr); }
-        }
-
-        .module-nav-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 15px 18px;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-        .module-nav-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-        }
-        .module-nav-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            color: var(--primary);
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .guide-shell-3col {
-            display: grid;
-            grid-template-columns: 250px minmax(0, 1fr) 290px;
-            gap: 22px;
-            align-items: start;
-        }
-        @media (max-width: 1399.98px) {
-            .guide-shell-3col {
-                grid-template-columns: 245px minmax(0, 1fr);
-            }
-            .guide-right-rail {
-                display: none;
-            }
-        }
-        @media (max-width: 991.98px) {
-            .guide-shell-3col {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 16px;
-            }
-        }
-
-        .guide-sticky-panel {
-            position: sticky;
-            top: 86px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: var(--shadow-card);
-        }
-        @media (max-width: 991.98px) {
-            .guide-sticky-panel { position: static; padding: 14px; }
-        }
-
-        .toc-group-label {
-            font-size: 0.66rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-            margin: 12px 0 6px;
-        }
-        .toc-group-label:first-child { margin-top: 0; }
-
-        .toc-nav-list {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        @media (max-width: 991.98px) {
-            .toc-nav-list {
-                flex-direction: row;
-                overflow-x: auto;
-                padding-bottom: 4px;
-            }
-            .toc-nav-list::-webkit-scrollbar { display: none; }
-        }
-
-        .toc-link-item {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 8px 11px;
-            border-radius: 9px;
-            text-decoration: none;
-            font-size: 0.79rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            border: 1px solid transparent;
-            transition: var(--transition);
-            white-space: nowrap;
-        }
-        .toc-link-item:hover {
-            background: var(--bg-input);
-            color: var(--text-main);
-        }
-        .toc-link-item.active {
-            background: var(--primary-soft);
-            border-color: var(--border-primary);
-            color: var(--primary);
-            font-weight: 700;
-        }
-        .toc-badge-num {
-            padding: 2px 6px;
-            border-radius: 5px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            font-size: 0.65rem;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-        }
-        .toc-link-item.active .toc-badge-num {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #04130d;
-        }
-
-        .rail-box-item {
-            padding: 12px;
-            border-radius: 10px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            margin-bottom: 10px;
-        }
-        .rail-box-item:last-child { margin-bottom: 0; }
-        .shortcut-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.76rem;
-            padding: 5px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .shortcut-row:last-child { border-bottom: none; padding-bottom: 0; }
-
-        .guide-article-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            min-width: 0;
-        }
-
-        .guide-step-section {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 26px 28px;
-            box-shadow: var(--shadow-card);
-            scroll-margin-top: 88px;
-        }
-        @media (max-width: 767.98px) {
-            .guide-step-section { padding: 18px 16px; border-radius: 14px; }
-        }
-
-        .step-badge-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
-        .step-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            color: var(--primary);
-            font-size: 0.7rem;
-            font-weight: 800;
-            padding: 4px 11px;
-            border-radius: 50px;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-        .step-pill.is-standalone {
-            background: rgba(59, 130, 246, 0.12);
-            border-color: rgba(59, 130, 246, 0.35);
-            color: #3b82f6;
-        }
-
-        .step-title {
-            font-size: 1.18rem;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 8px;
-            letter-spacing: -0.015em;
-        }
-        .step-lead {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
-            margin-bottom: 18px;
-        }
-
-        .step-checklist {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 22px;
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-        @media (max-width: 767.98px) {
-            .step-checklist { grid-template-columns: minmax(0, 1fr); }
-        }
-        .step-checklist li {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 11px 13px;
-            font-size: 0.8rem;
-            color: var(--text-main);
-            display: flex;
-            align-items: flex-start;
-            gap: 9px;
-            line-height: 1.48;
-        }
-        .step-checklist li strong.num-tag {
-            color: var(--primary);
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-            flex-shrink: 0;
-        }
-
-        .macbook-stage {
-            background: linear-gradient(145deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.06) 55%, rgba(15, 23, 42, 0.04) 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px 18px 0;
-            overflow: hidden;
-        }
-        @media (max-width: 575.98px) {
-            .macbook-stage { padding: 12px 10px 0; }
-        }
-
-        .mac-window {
-            border-radius: 12px 12px 0 0;
-            border: 1px solid var(--border-color);
-            border-bottom: none;
-            background: var(--bg-surface);
-            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.35);
-            overflow: hidden;
-        }
-
-        .mac-titlebar {
-            height: 36px;
-            padding: 0 14px;
-            background: var(--bg-surface-elevated);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .mac-dots {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-        .mac-dots span {
-            width: 11px;
-            height: 11px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-        .mac-dots span:nth-child(1) { background: #ff5f56; }
-        .mac-dots span:nth-child(2) { background: #ffbd2e; }
-        .mac-dots span:nth-child(3) { background: #27c93f; }
-
-        .mac-url-pill {
-            flex: 1;
-            max-width: 440px;
-            height: 22px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 0 10px;
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-        }
-
-        .mac-body {
-            padding: 18px;
-            background: var(--bg-body);
-        }
-        @media (max-width: 575.98px) {
-            .mac-body { padding: 12px; }
-        }
-
-        .macbook-chin {
-            height: 14px;
-            margin: 0 -18px;
-            background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
-            border-radius: 0 0 12px 12px;
-            position: relative;
-        }
-        [data-theme="dark"] .macbook-chin {
-            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
-        }
-        .macbook-chin::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90px;
-            height: 4px;
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 0 0 4px 4px;
-        }
-
-        .mock-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px 16px;
-        }
-        .mock-focus-ring {
-            border: 1.5px solid var(--primary) !important;
-            background: var(--primary-soft) !important;
-        }
-        .mock-pointer-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--primary);
-            color: #04130d;
-            font-size: 0.64rem;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 5px;
-            white-space: nowrap;
-        }
-        .mock-real-photo {
-            width: 100%;
-            height: 82px;
-            object-fit: cover;
-            border-radius: 6px;
-            display: block;
-        }
-        .mock-switch-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 8px 10px;
-            border-radius: 8px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            margin-bottom: 6px;
-        }
-        .mock-switch-row:last-child { margin-bottom: 0; }
-        .mock-toggle-pill {
-            width: 32px;
-            height: 18px;
-            border-radius: 50px;
-            background: var(--border-color);
-            position: relative;
-            flex-shrink: 0;
-        }
-        .mock-toggle-pill::after {
-            content: '';
-            position: absolute;
-            top: 2px;
-            left: 2px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #ffffff;
-        }
-        .mock-toggle-pill.on { background: var(--primary); }
-        .mock-toggle-pill.on::after { left: 16px; }
-
-        .mock-cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 5px;
-        }
-        .mock-cal-head {
-            text-align: center;
-            font-size: 0.62rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            padding-bottom: 3px;
-        }
-        .mock-cal-cell {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 7px;
-            padding: 5px 6px;
-            min-height: 54px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .mock-cal-cell.today {
-            border-color: #f59e0b;
-            background: rgba(245, 158, 11, 0.08);
-        }
-        .mock-cal-event {
-            background: var(--primary);
-            color: #04130d;
-            font-size: 0.56rem;
-            font-weight: 800;
-            padding: 1px 4px;
-            border-radius: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .kbd-chip {
-            display: inline-block;
-            padding: 2px 7px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--text-main);
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-        }
-    </style>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -491,11 +25,11 @@
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
                     <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
-                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
@@ -528,18 +62,18 @@
                     <div id="loggedOutNav" style="display: none;">
                         <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
                             <i class="fab fa-google"></i>
-                            <span>LOGIN VIP</span>
+                            <span>Đăng nhập</span>
                         </button>
                     </div>
 
-                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                    <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
                         <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
                             <span id="userNameDisplay" class="user-name-text"></span>
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
@@ -556,43 +90,43 @@
     <!-- Mobile Offcanvas Drawer -->
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
-            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="list-unstyled d-flex flex-column gap-2">
-                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
-                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
-                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
-                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
-                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
-                <li><a href="guide" class="mobile-nav-link active" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
-                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link active" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
                 <li class="mt-2 pt-2 border-top border-subtle">
-                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
-                    </a>
+                    </button>
                 </li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-4 py-4 guide-container-wide" style="flex: 1;">
+    <main class="container-fluid px-3 px-xl-4 guide-container-wide" style="flex: 1;">
 
-        <div class="workspace-header-bar">
+        <div class="guide-hero-banner">
             <div>
-                <h1 class="supreme-title supreme-title-clean" data-i18n="gd_page_title">Hướng Dẫn Sử Dụng Các Tính Năng Studio</h1>
-                <p class="mb-0 mt-1 small text-muted-custom" data-i18n="gd_page_sub">Minh họa trực quan trên màn hình macOS cho từng phân hệ: Lọc Ảnh AI độc lập, Tạo Album Drive, Quản Lý & Tải ZIP, Sao Chép RAW và Lịch CRM.</p>
+                <h1 class="supreme-title-clean" data-i18n="gd_page_title">Hướng Dẫn Sử Dụng Các Tính Năng Studio</h1>
+                <p class="mb-0 mt-1 small text-muted-custom" data-i18n="gd_page_sub">Minh họa trực quan trên màn hình macOS cho từng phân hệ: Lọc Ảnh AI độc lập, Tạo Album Drive, Quản Lý &amp; Tải ZIP, Sao Chép RAW và Lịch CRM.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
-                <a href="lienhe" class="btn-vip-ghost text-decoration-none" style="height: 34px; font-size: 0.76rem;">
-                    <i class="fas fa-headset"></i> <span data-i18n="gd_btn_support">Cần hỗ trợ 1-1?</span>
+                <a href="lienhe" class="btn-vip-ghost" style="height: 36px; font-size: 0.78rem;">
+                    <i class="fas fa-headset text-emerald"></i> <span data-i18n="gd_btn_support">Cần hỗ trợ 1-1?</span>
                 </a>
             </div>
         </div>
@@ -601,43 +135,43 @@
             <a href="#mod-cull" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-sliders-h"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);" data-i18n="gd_nav1_t">1. Lọc Ảnh (CullPro)</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;" data-i18n="gd_nav1_s">Công cụ lọc máy tính độc lập</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--ink);" data-i18n="gd_nav1_t">1. Lọc Ảnh (CullPro)</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.72rem;" data-i18n="gd_nav1_s">Công cụ lọc máy tính độc lập</div>
                 </div>
             </a>
             <a href="#mod-create" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-folder-plus"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);" data-i18n="gd_nav2_t">2. Tạo Album Drive</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;" data-i18n="gd_nav2_s">Gửi link cho khách chọn</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--ink);" data-i18n="gd_nav2_t">2. Tạo Album Drive</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.72rem;" data-i18n="gd_nav2_s">Gửi link cho khách chọn</div>
                 </div>
             </a>
             <a href="#mod-manage" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-layer-group"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);" data-i18n="gd_nav3_t">3. Quản Lý & Tải ZIP</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;" data-i18n="gd_nav3_s">Đổi bìa, Tải ZIP & Copy</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--ink);" data-i18n="gd_nav3_t">3. Quản Lý &amp; Tải ZIP</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.72rem;" data-i18n="gd_nav3_s">Đổi bìa, Tải ZIP &amp; Copy</div>
                 </div>
             </a>
             <a href="#mod-copy" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-copy"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);" data-i18n="gd_nav4_t">4. Sao Chép RAW</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;" data-i18n="gd_nav4_s">Nhặt file trên ổ cứng</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--ink);" data-i18n="gd_nav4_t">4. Sao Chép RAW</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.72rem;" data-i18n="gd_nav4_s">Nhặt file trên ổ cứng</div>
                 </div>
             </a>
             <a href="#mod-crm" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-calendar-alt"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);" data-i18n="gd_nav5_t">5. Lịch & Hợp Đồng</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;" data-i18n="gd_nav5_s">Lịch Vạn Niên & Google</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--ink);" data-i18n="gd_nav5_t">5. Lịch &amp; Hợp Đồng</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.72rem;" data-i18n="gd_nav5_s">Lịch Vạn Niên &amp; Google</div>
                 </div>
             </a>
             <a href="#mod-recovery" class="module-nav-card">
                 <span class="module-nav-icon"><i class="fas fa-sd-card"></i></span>
                 <div class="min-width-0">
-                    <div class="fw-bold small text-truncate" style="color: var(--text-main);" data-i18n="gd_nav6_t">6. Khôi Phục Thẻ</div>
-                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;" data-i18n="gd_nav6_s">Cứu RAW, JPG & Video</div>
+                    <div class="fw-bold small text-truncate" style="color: var(--ink);" data-i18n="gd_nav6_t">6. Khôi Phục Thẻ</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.72rem;" data-i18n="gd_nav6_s">Cứu RAW, JPG &amp; Video</div>
                 </div>
             </a>
         </div>
@@ -654,11 +188,11 @@
                     <div class="toc-group-label" data-i18n="gd_toc_g2">Quy trình giao ảnh Drive</div>
                     <a href="#mod-create" class="toc-link-item">
                         <span class="toc-badge-num">01</span>
-                        <span data-i18n="gd_toc_2">Mở Drive & Tạo Album</span>
+                        <span data-i18n="gd_toc_2">Mở Drive &amp; Tạo Album</span>
                     </a>
                     <a href="#mod-manage" class="toc-link-item">
                         <span class="toc-badge-num">02</span>
-                        <span data-i18n="gd_toc_3">Quản Lý, Tải ZIP & Copy</span>
+                        <span data-i18n="gd_toc_3">Quản Lý, Tải ZIP &amp; Copy</span>
                     </a>
                     <a href="#mod-copy" class="toc-link-item">
                         <span class="toc-badge-num">03</span>
@@ -668,7 +202,7 @@
                     <div class="toc-group-label" data-i18n="gd_toc_g3">Vận hành Studio</div>
                     <a href="#mod-crm" class="toc-link-item">
                         <span class="toc-badge-num">CRM</span>
-                        <span data-i18n="gd_toc_5">Lịch Vạn Niên & Hợp Đồng</span>
+                        <span data-i18n="gd_toc_5">Lịch Vạn Niên &amp; Hợp Đồng</span>
                     </a>
                     <div class="toc-group-label" data-i18n="gd_toc_g4">Phần mềm Windows</div>
                     <a href="#mod-recovery" class="toc-link-item">
@@ -686,7 +220,7 @@
                         <span class="step-pill is-standalone"><i class="fas fa-microchip"></i> <span data-i18n="gd_m1_pill">Công cụ độc lập trên máy tính</span></span>
                         <span class="small text-muted-custom fw-semibold" data-i18n="gd_m1_sub">Tab Lọc Ảnh (Không dùng Google Drive)</span>
                     </div>
-                    <h2 class="step-title" data-i18n="gd_m1_title">CullPro Studio — Lọc ảnh RAW & JPEG trực tiếp từ ổ cứng máy tính</h2>
+                    <h2 class="step-title" data-i18n="gd_m1_title">CullPro Studio — Lọc ảnh RAW &amp; JPEG trực tiếp từ ổ cứng máy tính</h2>
                     <p class="step-lead" data-i18n="gd_m1_lead">
                         <strong>Lọc Ảnh</strong> là công cụ chạy độc lập hoàn toàn trên trình duyệt máy tính (macOS / Windows), <strong>không liên quan đến Google Drive</strong>. Bạn kéo thả trực tiếp thư mục thẻ nhớ hoặc ổ cứng vào web — hệ thống đọc ảnh xem trước nhúng bên trong file RAW (<code>.CR3</code>, <code>.NEF</code>, <code>.ARW</code>, <code>.RAF</code>, <code>.DNG</code>...) để phân loại ảnh mờ, nhắm mắt và trùng góc tức thì.
                     </p>
@@ -695,7 +229,7 @@
                         <li><strong class="num-tag">1.1</strong><span data-i18n="gd_m1_c1">Bấm <strong>Thêm ảnh</strong> hoặc <strong>Mở thư mục</strong> từ ổ cứng MacBook / thẻ nhớ (hỗ trợ cả RAW và JPEG).</span></li>
                         <li><strong class="num-tag">1.2</strong><span data-i18n="gd_m1_c2">Chọn <strong>Preset theo thể loại</strong> (Tiệc cưới, Chân dung, Sự kiện...) hoặc kéo thanh trượt điều chỉnh độ nhạy mờ/trùng.</span></li>
                         <li><strong class="num-tag">1.3</strong><span data-i18n="gd_m1_c3">Bấm <strong>Duyệt toàn màn hình</strong> để lọc nhanh bằng phím tắt: <span class="kbd-chip">P</span> giữ, <span class="kbd-chip">X</span> loại, <span class="kbd-chip">1</span>–<span class="kbd-chip">5</span> chấm sao.</span></li>
-                        <li><strong class="num-tag">1.4</strong><span data-i18n="gd_m1_c4">Bấm <strong>Chia vào Giu_lai / Loai_bo</strong> trên ổ cứng hoặc <strong>Xuất gói XMP</strong> để đưa sao & nhãn màu vào Lightroom.</span></li>
+                        <li><strong class="num-tag">1.4</strong><span data-i18n="gd_m1_c4">Bấm <strong>Chia vào Giu_lai / Loai_bo</strong> trên ổ cứng hoặc <strong>Xuất gói XMP</strong> để đưa sao &amp; nhãn màu vào Lightroom.</span></li>
                     </ul>
 
                     <div class="macbook-stage">
@@ -703,27 +237,27 @@
                             <div class="mac-titlebar">
                                 <div class="mac-dots"><span></span><span></span><span></span></div>
                                 <div class="mac-url-pill"><i class="fas fa-lock text-emerald"></i><span>chonanhnhanh.vn/cull</span></div>
-                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">CullPro Local AI</span>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">CullPro Local AI</span>
                             </div>
                             <div class="mac-body">
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <div class="mock-card p-3 h-100">
                                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                                <span class="fw-bold" style="font-size: 0.72rem;">Chế độ chụp (Preset)</span>
+                                                <span class="fw-bold" style="font-size: 0.74rem;">Chế độ chụp (Preset)</span>
                                                 <span class="mock-pointer-badge">Tùy chỉnh</span>
                                             </div>
-                                            <div class="p-2 rounded-2 mb-2 small fw-semibold" style="background: var(--bg-input); border: 1px solid var(--border-color); font-size: 0.72rem;">
+                                            <div class="p-2 rounded-2 mb-2 small fw-semibold" style="background: var(--soft); border: 1px solid var(--line); font-size: 0.72rem;">
                                                 Tiệc cưới / Phóng sự
                                             </div>
                                             <div class="small text-muted-custom mb-1 d-flex justify-content-between" style="font-size: 0.68rem;">
                                                 <span>Độ nhạy phát hiện mờ</span><strong class="text-emerald">30</strong>
                                             </div>
-                                            <div class="progress mb-2" style="height: 4px;"><div class="progress-bar" style="width: 25%; background: var(--primary);"></div></div>
+                                            <div class="progress mb-2" style="height: 4px;"><div class="progress-bar" style="width: 25%; background: var(--brand);"></div></div>
                                             <div class="small text-muted-custom mb-1 d-flex justify-content-between" style="font-size: 0.68rem;">
                                                 <span>Độ nhạy gom trùng</span><strong class="text-emerald">20</strong>
                                             </div>
-                                            <div class="progress mb-2" style="height: 4px;"><div class="progress-bar" style="width: 40%; background: var(--primary);"></div></div>
+                                            <div class="progress mb-2" style="height: 4px;"><div class="progress-bar" style="width: 40%; background: var(--brand);"></div></div>
                                             <div class="small fw-semibold pt-2 border-top border-subtle" style="font-size: 0.68rem;">
                                                 <div class="mb-1"><i class="fas fa-check-square text-emerald me-1"></i> Loại ảnh cháy sáng / thiếu sáng</div>
                                                 <div><i class="fas fa-check-square text-emerald me-1"></i> Loại ảnh nhắm mắt</div>
@@ -734,9 +268,9 @@
                                     <div class="col-md-8">
                                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
                                             <div class="d-flex gap-1 flex-wrap" style="font-size: 0.68rem;">
-                                                <span class="badge bg-success text-dark fw-bold">Tất cả 291</span>
+                                                <span class="badge bg-warning text-dark fw-bold">Tất cả 291</span>
                                                 <span class="badge bg-secondary">Giữ lại 189</span>
-                                                <span class="badge bg-warning text-dark">Trùng 102</span>
+                                                <span class="badge bg-dark">Trùng 102</span>
                                                 <span class="badge bg-danger">Nhắm mắt 4</span>
                                             </div>
                                             <span class="mock-pointer-badge">Phím tắt: P • X • 1–5 ★</span>
@@ -745,7 +279,7 @@
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2 mock-focus-ring">
                                                     <div class="position-relative mb-1">
-                                                        <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">GIỮ LẠI</span>
+                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
                                                         <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75" alt="Ảnh giữ lại" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4012.CR3</div>
@@ -755,7 +289,7 @@
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2" style="opacity: 0.65;">
                                                     <div class="position-relative mb-1">
-                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">TRÙNG</span>
+                                                        <span class="badge bg-secondary position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">TRÙNG</span>
                                                         <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=75" alt="Ảnh trùng" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4013.CR3</div>
@@ -765,7 +299,7 @@
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2" style="opacity: 0.65;">
                                                     <div class="position-relative mb-1">
-                                                        <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">NHẮM MẮT</span>
+                                                        <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">NHẮM MẮT</span>
                                                         <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=400&q=75" alt="Ảnh nhắm mắt" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4014.CR3</div>
@@ -775,7 +309,7 @@
                                             <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2 mock-focus-ring">
                                                     <div class="position-relative mb-1">
-                                                        <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">GIỮ LẠI</span>
+                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
                                                         <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=75" alt="Ảnh đẹp nhất" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4015.CR3</div>
@@ -797,7 +331,7 @@
                         <span class="step-pill" data-i18n="gd_m2_pill">Quy trình Drive • Bước 01</span>
                         <span class="small text-muted-custom fw-semibold" data-i18n="gd_m2_sub">Tab Tạo Album</span>
                     </div>
-                    <h2 class="step-title" data-i18n="gd_m2_title">Cấp quyền Google Drive & Thiết lập Album VIP gửi khách</h2>
+                    <h2 class="step-title" data-i18n="gd_m2_title">Cấp quyền Google Drive &amp; Thiết lập Album VIP gửi khách</h2>
                     <p class="step-lead" data-i18n="gd_m2_lead">
                         Sau khi tải thư mục ảnh xem trước (JPEG) lên Google Drive và bật quyền <strong>Bất kỳ ai có đường liên kết (Người xem)</strong>, bạn dán link vào trang <strong>Tạo Album</strong> và tùy chỉnh 4 công tắc quyền hạn (không cần mật khẩu, khách mở link là chọn được ngay).
                     </p>
@@ -814,60 +348,60 @@
                             <div class="mac-titlebar">
                                 <div class="mac-dots"><span></span><span></span><span></span></div>
                                 <div class="mac-url-pill"><i class="fas fa-lock text-emerald"></i><span>chonanhnhanh.vn</span></div>
-                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">Tạo Album</span>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">Tạo Album</span>
                             </div>
                             <div class="mac-body">
                                 <div class="mock-card mx-auto" style="max-width: 580px;">
                                     <div class="text-center mb-3">
-                                        <span class="badge-editorial-pill mb-1" style="font-size: 0.65rem;"><i class="fas fa-bolt text-emerald"></i> TỐC ĐỘ CỰC NHANH - CHÍNH XÁC 100%</span>
-                                        <div class="fw-bold" style="font-size: 1rem; color: var(--text-main);">Thiết Lập Album VIP</div>
+                                        <span class="badge-editorial-pill mb-1" style="font-size: 0.66rem;"><i class="fas fa-bolt text-emerald"></i> TỐC ĐỘ CỰC NHANH - CHÍNH XÁC 100%</span>
+                                        <div class="fw-bold" style="font-size: 1.02rem; color: var(--ink);">Thiết Lập Album VIP</div>
                                     </div>
 
                                     <div class="mb-3">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <span class="fw-bold text-muted-custom" style="font-size: 0.66rem;">LINK THƯ MỤC GOOGLE DRIVE</span>
+                                            <span class="fw-bold text-muted-custom" style="font-size: 0.68rem;">LINK THƯ MỤC GOOGLE DRIVE</span>
                                             <span class="mock-pointer-badge">1. Dán link thư mục đã mở quyền</span>
                                         </div>
                                         <div class="p-2 rounded-3 mock-focus-ring d-flex align-items-center gap-2" style="font-size: 0.74rem;">
                                             <i class="fas fa-link text-emerald"></i>
-                                            <span class="text-truncate" style="color: var(--text-main);">https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp...</span>
+                                            <span class="text-truncate" style="color: var(--ink);">https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp...</span>
                                         </div>
                                     </div>
 
                                     <div class="mb-3">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <span class="fw-bold text-muted-custom" style="font-size: 0.66rem;">CẤU HÌNH QUYỀN HẠN & HIỂN THỊ</span>
+                                            <span class="fw-bold text-muted-custom" style="font-size: 0.68rem;">CẤU HÌNH QUYỀN HẠN &amp; HIỂN THỊ</span>
                                             <span class="mock-pointer-badge">2. Gạt bật/tắt 4 công tắc</span>
                                         </div>
 
                                         <div class="mock-switch-row">
                                             <div>
-                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--text-main);">Cho phép tải ảnh</div>
-                                                <div class="text-muted-custom" style="font-size: 0.65rem;">Khách hàng có thể tải trực tiếp file ảnh từ album</div>
+                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--ink);">Cho phép tải ảnh</div>
+                                                <div class="text-muted-custom" style="font-size: 0.66rem;">Khách hàng có thể tải trực tiếp file ảnh từ album</div>
                                             </div>
                                             <span class="mock-toggle-pill"></span>
                                         </div>
 
                                         <div class="mock-switch-row">
                                             <div>
-                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--text-main);">Cho phép bình luận</div>
-                                                <div class="text-muted-custom" style="font-size: 0.65rem;">Khách có thể để lại ghi chú chỉnh sửa trên từng ảnh</div>
+                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--ink);">Cho phép bình luận</div>
+                                                <div class="text-muted-custom" style="font-size: 0.66rem;">Khách có thể để lại ghi chú chỉnh sửa trên từng ảnh</div>
                                             </div>
                                             <span class="mock-toggle-pill on"></span>
                                         </div>
 
                                         <div class="mock-switch-row">
                                             <div>
-                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--text-main);">Giới hạn số ảnh</div>
-                                                <div class="text-muted-custom" style="font-size: 0.65rem;">Khóa số lượng chọn tối đa theo định mức hợp đồng</div>
+                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--ink);">Giới hạn số ảnh</div>
+                                                <div class="text-muted-custom" style="font-size: 0.66rem;">Khóa số lượng chọn tối đa theo định mức hợp đồng</div>
                                             </div>
                                             <span class="mock-toggle-pill"></span>
                                         </div>
 
                                         <div class="mock-switch-row">
                                             <div>
-                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--text-main);">Đóng dấu bản quyền Logo</div>
-                                                <div class="text-muted-custom" style="font-size: 0.65rem;">Tự động lồng ghép logo Studio lên ảnh xem trước</div>
+                                                <div class="fw-bold" style="font-size: 0.74rem; color: var(--ink);">Đóng dấu bản quyền Logo</div>
+                                                <div class="text-muted-custom" style="font-size: 0.66rem;">Tự động lồng ghép logo Studio lên ảnh xem trước</div>
                                             </div>
                                             <span class="mock-toggle-pill"></span>
                                         </div>
@@ -889,16 +423,16 @@
                         <span class="step-pill" data-i18n="gd_m3_pill">Quy trình Drive • Bước 02</span>
                         <span class="small text-muted-custom fw-semibold" data-i18n="gd_m3_sub">Tab Quản Lý</span>
                     </div>
-                    <h2 class="step-title" data-i18n="gd_m3_title">Đổi ảnh bìa, Tải ZIP ảnh khách chọn từ Drive & Copy danh sách mã ảnh</h2>
+                    <h2 class="step-title" data-i18n="gd_m3_title">Đổi ảnh bìa, Tải ZIP ảnh khách chọn từ Drive &amp; Copy danh sách mã ảnh</h2>
                     <p class="step-lead" data-i18n="gd_m3_lead">
                         Tại tab <strong>Quản Lý</strong>, mỗi album hiển thị rõ số ảnh khách <strong>Đã Chọn</strong>, <strong>Tổng</strong> ảnh và số <strong>Ghi Chú</strong> chỉnh sửa. Bạn có thể tải trực tiếp toàn bộ ảnh khách đã chọn từ Google Drive về máy dưới dạng tệp nén <strong>ZIP</strong> hoặc copy danh sách tên file để nhặt RAW.
                     </p>
 
                     <ul class="step-checklist">
-                        <li><strong class="num-tag">3.1</strong><span data-i18n="gd_m3_c1"><strong>Tải ZIP:</strong> Bấm nút xanh <strong>Tải ZIP</strong> để hệ thống tự động gom và tải trọn bộ các ảnh khách đã chọn từ Google Drive về máy tính.</span></li>
+                        <li><strong class="num-tag">3.1</strong><span data-i18n="gd_m3_c1"><strong>Tải ZIP:</strong> Bấm nút <strong>Tải ZIP</strong> để hệ thống tự động gom và tải trọn bộ các ảnh khách đã chọn từ Google Drive về máy tính.</span></li>
                         <li><strong class="num-tag">3.2</strong><span data-i18n="gd_m3_c2"><strong>Copy:</strong> Bấm nút <strong>Copy</strong> để sao chép nhanh danh sách tên file khách chọn dùng cho bước nhặt file RAW gốc.</span></li>
                         <li><strong class="num-tag">3.3</strong><span data-i18n="gd_m3_c3"><strong>Đổi Bìa:</strong> Bấm nút <strong>Đổi Bìa</strong> ở góc phải tên album để chọn 1 tấm đẹp nhất trong Drive làm ảnh đại diện.</span></li>
-                        <li><strong class="num-tag">3.4</strong><span data-i18n="gd_m3_c4"><strong>Link & Sửa:</strong> Bấm <strong>Link</strong> để sao chép đường dẫn gửi khách, hoặc <strong>Sửa</strong> để thay đổi quyền tải/giới hạn số ảnh.</span></li>
+                        <li><strong class="num-tag">3.4</strong><span data-i18n="gd_m3_c4"><strong>Link &amp; Sửa:</strong> Bấm <strong>Link</strong> để sao chép đường dẫn gửi khách, hoặc <strong>Sửa</strong> để thay đổi quyền tải/giới hạn số ảnh.</span></li>
                     </ul>
 
                     <div class="macbook-stage">
@@ -906,7 +440,7 @@
                             <div class="mac-titlebar">
                                 <div class="mac-dots"><span></span><span></span><span></span></div>
                                 <div class="mac-url-pill"><i class="fas fa-lock text-emerald"></i><span>chonanhnhanh.vn/managa</span></div>
-                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">Quản Lý Album</span>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">Quản Lý Album</span>
                             </div>
                             <div class="mac-body">
                                 <div class="row g-3 align-items-center">
@@ -917,24 +451,24 @@
                                                 <span class="badge bg-dark bg-opacity-75 position-absolute top-0 start-0 m-2" style="font-size: 0.62rem;">100%</span>
                                             </div>
                                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                                <span class="fw-bold small" style="color: var(--text-main);">HoangKhuong-BaoTran</span>
+                                                <span class="fw-bold small" style="color: var(--ink);">HoangKhuong-BaoTran</span>
                                                 <span class="mock-pointer-badge"><i class="fas fa-image"></i> Đổi Bìa</span>
                                             </div>
                                             <div class="row g-2 text-center mb-3">
                                                 <div class="col-4">
-                                                    <div class="p-2 rounded-2" style="background: rgba(16, 185, 129, 0.12);">
+                                                    <div class="p-2 rounded-2" style="background: var(--brand-soft);">
                                                         <div class="fw-bold text-emerald small">80</div>
                                                         <div class="text-muted-custom" style="font-size: 0.6rem;">ĐÃ CHỌN</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-4">
-                                                    <div class="p-2 rounded-2" style="background: rgba(59, 130, 246, 0.12);">
-                                                        <div class="fw-bold text-primary small">320</div>
+                                                    <div class="p-2 rounded-2" style="background: var(--soft);">
+                                                        <div class="fw-bold small" style="color: var(--ink);">320</div>
                                                         <div class="text-muted-custom" style="font-size: 0.6rem;">TỔNG</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-4">
-                                                    <div class="p-2 rounded-2" style="background: rgba(245, 158, 11, 0.12);">
+                                                    <div class="p-2 rounded-2" style="background: var(--soft);">
                                                         <div class="fw-bold text-amber small">12</div>
                                                         <div class="text-muted-custom" style="font-size: 0.6rem;">GHI CHÚ</div>
                                                     </div>
@@ -961,7 +495,7 @@
                                             </p>
                                         </div>
                                         <div class="mock-card">
-                                            <div class="fw-bold small mb-1" style="color: var(--text-main);"><i class="far fa-copy text-emerald me-1"></i> Copy danh sách để nhặt file RAW</div>
+                                            <div class="fw-bold small mb-1" style="color: var(--ink);"><i class="far fa-copy text-emerald me-1"></i> Copy danh sách để nhặt file RAW</div>
                                             <p class="small text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.55;">
                                                 Nếu bạn lưu file RAW gốc trên ổ cứng ngoài và chỉ tải JPEG lên Drive, hãy bấm <strong>Copy</strong> lấy danh sách mã số rồi dán sang tab <strong>Sao Chép</strong> ở bước dưới.
                                             </p>
@@ -997,7 +531,7 @@
                             <div class="mac-titlebar">
                                 <div class="mac-dots"><span></span><span></span><span></span></div>
                                 <div class="mac-url-pill"><i class="fas fa-lock text-emerald"></i><span>chonanhnhanh.vn/copy_local</span></div>
-                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">Local File System Access</span>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">Local File System Access</span>
                             </div>
                             <div class="mac-body">
                                 <div class="row g-2 mb-2">
@@ -1037,7 +571,7 @@
                         <span class="step-pill" data-i18n="gd_m5_pill">Vận hành Studio • CRM</span>
                         <span class="small text-muted-custom fw-semibold" data-i18n="gd_m5_sub">Tab Lịch</span>
                     </div>
-                    <h2 class="step-title" data-i18n="gd_m5_title">Quản lý hợp đồng chụp ảnh, Lịch Vạn Niên Âm–Dương & Đồng bộ Google Calendar</h2>
+                    <h2 class="step-title" data-i18n="gd_m5_title">Quản lý hợp đồng chụp ảnh, Lịch Vạn Niên Âm–Dương &amp; Đồng bộ Google Calendar</h2>
                     <p class="step-lead" data-i18n="gd_m5_lead">
                         Tab <strong>Lịch</strong> tích hợp trọn bộ quản lý hợp đồng Studio: tạo hợp đồng mới, theo dõi doanh thu – tiền cọc – công nợ, tra cứu <strong>Lịch Vạn Niên</strong> song song Âm–Dương và đồng bộ thẳng lên <strong>Google Calendar</strong> của cả ekip.
                     </p>
@@ -1054,17 +588,17 @@
                             <div class="mac-titlebar">
                                 <div class="mac-dots"><span></span><span></span><span></span></div>
                                 <div class="mac-url-pill"><i class="fas fa-lock text-emerald"></i><span>chonanhnhanh.vn/crm</span></div>
-                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">CRM & Lịch Vạn Niên</span>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">CRM &amp; Lịch Vạn Niên</span>
                             </div>
                             <div class="mac-body">
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                                    <span class="fw-bold small" style="color: var(--text-main);">QUẢN LÝ LỊCH TRÌNH & HỢP ĐỒNG</span>
+                                    <span class="fw-bold small" style="color: var(--ink);">QUẢN LÝ LỊCH TRÌNH &amp; HỢP ĐỒNG</span>
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
-                                            <i class="fas fa-calendar-alt text-primary"></i> Lịch Vạn Niên
+                                            <i class="fas fa-calendar-alt text-emerald"></i> Lịch Vạn Niên
                                         </span>
                                         <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
-                                            <i class="fab fa-google text-danger"></i> Đồng Bộ Google
+                                            <i class="fab fa-google text-amber"></i> Đồng Bộ Google
                                         </span>
                                         <span class="btn-create-toolbar px-3 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
                                             <i class="fas fa-plus"></i> Thêm Hợp Đồng Mới
@@ -1076,10 +610,10 @@
                                     <div class="col-lg-8">
                                         <div class="mock-card mock-focus-ring p-3 h-100">
                                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2 pb-2 border-bottom border-subtle">
-                                                <span class="fw-bold" style="font-size: 0.75rem; color: var(--text-main);">
+                                                <span class="fw-bold" style="font-size: 0.75rem; color: var(--ink);">
                                                     <i class="fas fa-calendar-check text-emerald me-1"></i> Lịch Vạn Niên Tháng 12/2026
                                                 </span>
-                                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle" style="font-size: 0.64rem;">
+                                                <span class="badge-editorial-pill" style="font-size: 0.64rem;">
                                                     Dương 12/12/2026 ➔ ÂL: 04/11/2026
                                                 </span>
                                             </div>
@@ -1090,30 +624,30 @@
                                                 <div class="mock-cal-head">T4</div>
                                                 <div class="mock-cal-head">T5</div>
                                                 <div class="mock-cal-head">T6</div>
-                                                <div class="mock-cal-head">T7</div>
+                                                <div class="mock-cal-head text-emerald">T7</div>
                                                 <div class="mock-cal-head text-danger">CN</div>
 
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>07</b><span class="text-info">29/10</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>07</b><span class="text-muted-custom">29/10</span></div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>08</b><span class="text-info">30/10</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>08</b><span class="text-muted-custom">30/10</span></div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>09</b><span class="text-warning fw-bold">01/11</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>09</b><span class="text-emerald fw-bold">01/11</span></div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>10</b><span class="text-info">02/11</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>10</b><span class="text-muted-custom">02/11</span></div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>11</b><span class="text-info">03/11</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>11</b><span class="text-muted-custom">03/11</span></div>
                                                 </div>
                                                 <div class="mock-cal-cell today">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>12</b><span class="text-info">04/11</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>12</b><span class="text-emerald">04/11</span></div>
                                                     <div class="mock-cal-event">08:00 Khánh Trần</div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>13</b><span class="text-info">05/11</span></div>
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>13</b><span class="text-muted-custom">05/11</span></div>
                                                     <div class="mock-cal-event">08:30 Ken Nguyen</div>
                                                 </div>
                                             </div>
@@ -1123,11 +657,11 @@
                                     <div class="col-lg-4 d-flex flex-column gap-2">
                                         <div class="mock-card p-3">
                                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                                <span class="fw-bold" style="font-size: 0.74rem; color: var(--text-main);"><i class="fas fa-file-signature text-emerald me-1"></i> + Thêm Hợp Đồng Mới</span>
+                                                <span class="fw-bold" style="font-size: 0.74rem; color: var(--ink);"><i class="fas fa-file-signature text-emerald me-1"></i> + Thêm Hợp Đồng Mới</span>
                                                 <span class="mock-pointer-badge">Nhanh</span>
                                             </div>
-                                            <div class="p-2 rounded-2 mb-1 small" style="background: var(--bg-input); border: 1px solid var(--border-color); font-size: 0.68rem;">
-                                                Khách: <strong>Minh & Thảo Vy</strong> • Gói Pre-wedding
+                                            <div class="p-2 rounded-2 mb-1 small" style="background: var(--soft); border: 1px solid var(--line); font-size: 0.68rem;">
+                                                Khách: <strong>Minh &amp; Thảo Vy</strong> • Gói Pre-wedding
                                             </div>
                                             <div class="d-flex justify-content-between small fw-bold pt-1" style="font-size: 0.68rem;">
                                                 <span class="text-muted-custom">Tổng: 8.500.000đ</span>
@@ -1136,13 +670,13 @@
                                         </div>
 
                                         <div class="mock-card p-3 flex-grow-1">
-                                            <div class="fw-bold mb-1" style="font-size: 0.74rem; color: var(--text-main);">
-                                                <i class="fab fa-google text-danger me-1"></i> Đồng Bộ Google Calendar
+                                            <div class="fw-bold mb-1" style="font-size: 0.74rem; color: var(--ink);">
+                                                <i class="fab fa-google text-emerald me-1"></i> Đồng Bộ Google Calendar
                                             </div>
                                             <p class="text-muted-custom mb-2" style="font-size: 0.68rem; line-height: 1.45;">
                                                 Tự động tạo sự kiện trên Google Calendar kèm địa điểm, SĐT khách và ghi chú gói chụp.
                                             </p>
-                                            <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.64rem;">
+                                            <span class="badge-editorial-pill" style="font-size: 0.64rem;">
                                                 <i class="fas fa-check-circle me-1"></i> Đã đồng bộ 14 lịch chụp
                                             </span>
                                         </div>
@@ -1160,32 +694,32 @@
                         <span class="step-pill is-standalone"><i class="fas fa-sd-card"></i> <span data-i18n="gd_m6_pill">Phần mềm Windows độc lập • v1.0.1</span></span>
                         <span class="small text-muted-custom fw-semibold" data-i18n="gd_m6_sub">Pro Media Recovery Studio (.exe)</span>
                     </div>
-                    <h2 class="step-title" data-i18n="gd_m6_title">Khôi phục ảnh RAW, JPG & Video khi lỡ tay format hoặc xóa nhầm thẻ nhớ</h2>
+                    <h2 class="step-title" data-i18n="gd_m6_title">Khôi phục ảnh RAW, JPG &amp; Video khi lỡ tay format hoặc xóa nhầm thẻ nhớ</h2>
                     <p class="step-lead" data-i18n="gd_m6_lead">
                         <strong>Pro Media Recovery Studio</strong> là phần mềm chạy trực tiếp trên Windows 10/11 (64-bit), quét sâu từng sector trên thẻ nhớ SD, CFexpress, USB và ổ cứng rời. Hỗ trợ xem trước ảnh gốc ngay trong lúc quét, lọc theo ngày chụp và tự động dựng lại cấu trúc file video để mở xem được ngay.
                     </p>
-                
+
                     <ul class="step-checklist">
                         <li><strong class="num-tag">6.1</strong><span data-i18n="gd_m6_c1">Tải file <code>ProMediaRecoveryStudio.exe</code> tại <a href="recovery.html" class="text-emerald fw-bold text-decoration-none">trang tải phần mềm</a>. Nếu Windows hiện thông báo bảo vệ, bấm <strong>More info</strong> → <strong>Run anyway</strong> → <strong>Yes</strong> (quyền Admin).</span></li>
                         <li><strong class="num-tag">6.2</strong><span data-i18n="gd_m6_c2">Cắm thẻ nhớ vào đầu đọc, chọn đúng tên thẻ nhớ ở mục <strong>1. Thẻ nhớ / Ổ đĩa</strong> và chọn <strong>Thư mục lưu</strong> (khác ổ đĩa đang quét).</span></li>
                         <li><strong class="num-tag">6.3</strong><span data-i18n="gd_m6_c3">Tick định dạng cần cứu (<strong>Ảnh RAW</strong>, <strong>JPG/HEIC</strong>, <strong>Video MP4/MOV</strong>) → bấm <strong>▶ Bắt Đầu Quét</strong>.</span></li>
                         <li><strong class="num-tag">6.4</strong><span data-i18n="gd_m6_c4">Xem trước ảnh ở tab <strong>Lưới Xem Trước Thumbnail</strong>, tích chọn những tấm cần lấy rồi bấm <strong>Khôi Phục Đã Tích</strong>.</span></li>
                     </ul>
-                
+
                     <div class="macbook-stage">
                         <div class="mac-window">
                             <div class="mac-titlebar">
                                 <div class="mac-dots"><span></span><span></span><span></span></div>
                                 <div class="mac-url-pill"><i class="fas fa-shield-alt text-emerald"></i><span>chonanhnhanh.vn/recovery</span></div>
-                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">Offline Recovery</span>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">Offline Recovery</span>
                             </div>
                             <div class="mac-body">
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                                    <span class="fw-bold small" style="color: var(--text-main);">
+                                    <span class="fw-bold small" style="color: var(--ink);">
                                         <i class="fas fa-sd-card text-emerald me-1"></i> [Thẻ nhớ/USB] EOS_DIGITAL (E:) - 64.0 GB
                                     </span>
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.64rem;">
+                                        <span class="badge-editorial-pill" style="font-size: 0.64rem;">
                                             Đang quét: 18.4 GB • 112.5 MB/s
                                         </span>
                                         <a href="/download/pmrs" class="btn-primary-gradient px-3 py-1 text-decoration-none" style="font-size: 0.68rem;" download>
@@ -1196,12 +730,12 @@
                                         </a>
                                     </div>
                                 </div>
-                
+
                                 <div class="row g-2 mb-3">
                                     <div class="col-4">
                                         <div class="mock-card p-2 mock-focus-ring">
                                             <div class="position-relative mb-1">
-                                                <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">✓ ARW</span>
+                                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">✓ ARW</span>
                                                 <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75" alt="Recovered ARW" class="mock-real-photo">
                                             </div>
                                             <div class="fw-bold text-truncate" style="font-size: 0.66rem;">12122026_0815_ILCE-7M4.arw</div>
@@ -1211,7 +745,7 @@
                                     <div class="col-4">
                                         <div class="mock-card p-2 mock-focus-ring">
                                             <div class="position-relative mb-1">
-                                                <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">✓ CR3</span>
+                                                <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">✓ CR3</span>
                                                 <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=75" alt="Recovered CR3" class="mock-real-photo">
                                             </div>
                                             <div class="fw-bold text-truncate" style="font-size: 0.66rem;">12122026_0920_EOS_R6.cr3</div>
@@ -1229,8 +763,8 @@
                                         </div>
                                     </div>
                                 </div>
-                
-                                <div class="mock-card p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-input);">
+
+                                <div class="mock-card p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--soft);">
                                     <span class="small text-muted-custom" style="font-size: 0.72rem;">
                                         <i class="fas fa-info-circle text-emerald me-1"></i> Mở phần mềm lần đầu để tự đăng ký giao thức <code>pmrs://</code>, từ lần sau có thể bấm <strong>Mở app</strong> ngay từ web.
                                     </span>
@@ -1249,11 +783,11 @@
                 <div class="toc-group-label" data-i18n="gd_rail_shortcuts">Phím tắt duyệt ảnh CullPro</div>
                 <div class="rail-box-item">
                     <div class="shortcut-row">
-                        <span class="text-muted-custom" data-i18n="gd_sc1">Giữ ảnh & qua ảnh kế</span>
+                        <span class="text-muted-custom" data-i18n="gd_sc1">Giữ ảnh &amp; qua ảnh kế</span>
                         <span class="kbd-chip">P</span>
                     </div>
                     <div class="shortcut-row">
-                        <span class="text-muted-custom" data-i18n="gd_sc2">Loại ảnh & qua ảnh kế</span>
+                        <span class="text-muted-custom" data-i18n="gd_sc2">Loại ảnh &amp; qua ảnh kế</span>
                         <span class="kbd-chip">X</span>
                     </div>
                     <div class="shortcut-row">
@@ -1273,20 +807,20 @@
                 <div class="toc-group-label mt-3" data-i18n="gd_rail_compat">Tương thích thiết bị</div>
                 <div class="rail-box-item">
                     <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="small fw-bold" style="color: var(--text-main);">macOS / Windows</span>
-                        <span class="badge bg-success-subtle text-success" style="font-size: 0.64rem;">Full 100%</span>
+                        <span class="small fw-bold" style="color: var(--ink);">macOS / Windows</span>
+                        <span class="badge-editorial-pill" style="font-size: 0.64rem;">Full 100%</span>
                     </div>
-                    <p class="text-muted-custom mb-0" style="font-size: 0.72rem; line-height: 1.5;" data-i18n="gd_compat_pc">
+                    <p class="text-muted-custom mb-0" style="font-size: 0.74rem; line-height: 1.5;" data-i18n="gd_compat_pc">
                         Khuyên dùng <strong>Chrome</strong> hoặc <strong>Edge</strong> để sử dụng tính năng đọc/ghi thư mục trực tiếp trên ổ cứng.
                     </p>
                 </div>
 
                 <div class="rail-box-item">
                     <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="small fw-bold" style="color: var(--text-main);">iPhone / Android</span>
-                        <span class="badge bg-primary-subtle text-primary" style="font-size: 0.64rem;">Quản lý & Chọn ảnh</span>
+                        <span class="small fw-bold" style="color: var(--ink);">iPhone / Android</span>
+                        <span class="badge-editorial-pill" style="font-size: 0.64rem;">Quản lý &amp; Chọn ảnh</span>
                     </div>
-                    <p class="text-muted-custom mb-0" style="font-size: 0.72rem; line-height: 1.5;" data-i18n="gd_compat_mob">
+                    <p class="text-muted-custom mb-0" style="font-size: 0.74rem; line-height: 1.5;" data-i18n="gd_compat_mob">
                         Hỗ trợ tạo album, đổi ảnh bìa, xem lịch CRM và giao diện chọn ảnh cảm ứng mượt mà cho khách hàng.
                     </p>
                 </div>
@@ -1298,9 +832,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
-                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
-            </p>
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
                 Complete documentation and studio workflow guide for macOS and Windows workstations.
             </p>
@@ -1320,7 +852,7 @@
                     return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
                 }
             }
-            return parseInt(raw) || 0;
+            return parseInt(raw, 10) || 0;
         }
 
         function updateHeaderUI() {
