@@ -17,7 +17,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/modern-theme.css?v=15.0">
 
-    <script src="./assets/js/core.js?v=15.0"></script>
+    <script src="./assets/js/core.js?v=30.0"></script>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -125,14 +125,14 @@
                 <div class="cull-mark"><i class="fas fa-sliders-h"></i></div>
                 <div>
                     <h1>CullPro Studio</h1>
-                    <p>Phân loại ảnh mờ, nhắm mắt và trùng góc trực tiếp trên trình duyệt — hỗ trợ RAW & JPEG</p>
+                    <p data-i18n="cull_subtitle">Phân loại ảnh mờ, nhắm mắt và trùng góc trực tiếp trên trình duyệt — hỗ trợ RAW & JPEG</p>
                 </div>
             </div>
 
             <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
                 <div class="cull-metrics" id="pills"></div>
-                <button type="button" class="cull-btn cull-btn-primary" id="bF"><i class="fas fa-plus"></i> Thêm ảnh</button>
-                <button type="button" class="cull-btn" id="bD"><i class="fas fa-folder-open"></i> Mở thư mục</button>
+                <button type="button" class="cull-btn cull-btn-primary" id="bF"><i class="fas fa-plus"></i> <span data-i18n="cull_btn_add">Thêm ảnh</span></button>
+                <button type="button" class="cull-btn" id="bD"><i class="fas fa-folder-open"></i> <span data-i18n="cull_btn_folder">Mở thư mục</span></button>
                 <input id="fF" type="file" accept="image/*" multiple hidden>
                 <input id="fD" type="file" webkitdirectory multiple hidden>
             </div>
@@ -142,99 +142,99 @@
             <!-- Cột Inspector bên trái -->
             <aside class="cull-inspector">
                 <div class="cull-control-row">
-                    <label>Chế độ chụp (Preset)</label>
+                    <label data-i18n="cull_preset_lbl">Chế độ chụp (Preset)</label>
                     <select id="pr" class="mt-1">
-                        <option value="">Tùy chỉnh thông số</option>
-                        <option value="wed">Tiệc cưới / Phóng sự</option>
-                        <option value="evt">Sự kiện / Hội nghị</option>
-                        <option value="spo">Thể thao / Chuyển động</option>
-                        <option value="por">Chân dung Studio</option>
-                        <option value="pro">Sản phẩm / Phong cảnh</option>
+                        <option value="" data-i18n="cull_preset_custom">Tùy chỉnh thông số</option>
+                        <option value="wed" data-i18n="cull_preset_wed">Tiệc cưới / Phóng sự</option>
+                        <option value="evt" data-i18n="cull_preset_evt">Sự kiện / Hội nghị</option>
+                        <option value="spo" data-i18n="cull_preset_spo">Thể thao / Chuyển động</option>
+                        <option value="por" data-i18n="cull_preset_por">Chân dung Studio</option>
+                        <option value="pro" data-i18n="cull_preset_pro">Sản phẩm / Phong cảnh</option>
                     </select>
                 </div>
 
-                <div class="cull-sec-title">Ngưỡng phân tích</div>
+                <div class="cull-sec-title" data-i18n="cull_sec_threshold">Ngưỡng phân tích</div>
 
                 <div class="cull-control-row">
-                    <label><span>Độ nhạy phát hiện mờ</span><b id="vB">30</b></label>
+                    <label><span data-i18n="cull_blur_lbl">Độ nhạy phát hiện mờ</span><b id="vB">30</b></label>
                     <input type="range" id="sB" min="5" max="200" value="30">
-                    <p class="cull-hint">Ảnh có điểm nét thấp hơn ngưỡng này sẽ chuyển sang mục Mờ.</p>
+                    <p class="cull-hint" data-i18n="cull_blur_hint">Ảnh có điểm nét thấp hơn ngưỡng này sẽ chuyển sang mục Mờ.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span>Độ nhạy gom trùng</span><b id="vS">20</b></label>
+                    <label><span data-i18n="cull_sim_lbl">Độ nhạy gom trùng</span><b id="vS">20</b></label>
                     <input type="range" id="sS" min="2" max="50" value="20">
-                    <p class="cull-hint">Tăng giá trị để gom nhiều khung hình giống nhau thành 1 nhóm.</p>
+                    <p class="cull-hint" data-i18n="cull_sim_hint">Tăng giá trị để gom nhiều khung hình giống nhau thành 1 nhóm.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span>Phạm vi đối chiếu</span><b id="vW">30</b></label>
+                    <label><span data-i18n="cull_win_lbl">Phạm vi đối chiếu</span><b id="vW">30</b></label>
                     <input type="range" id="sW" min="5" max="100" value="30">
-                    <p class="cull-hint">Số lượng ảnh liền kề được quét để tìm khung hình trùng.</p>
+                    <p class="cull-hint" data-i18n="cull_win_hint">Số lượng ảnh liền kề được quét để tìm khung hình trùng.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span>Luồng xử lý CPU</span><b id="vT">4</b></label>
+                    <label><span data-i18n="cull_cpu_lbl">Luồng xử lý CPU</span><b id="vT">4</b></label>
                     <input type="range" id="sT" min="1" max="16" value="4">
-                    <p class="cull-hint" id="tn">Áp dụng cho lượt nạp ảnh tiếp theo.</p>
+                    <p class="cull-hint" id="tn" data-i18n="cull_cpu_hint">Áp dụng cho lượt nạp ảnh tiếp theo.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span>Khoảng cách Burst (giây)</span><b id="vM">10</b></label>
+                    <label><span data-i18n="cull_gap_lbl">Khoảng cách Burst (giây)</span><b id="vM">10</b></label>
                     <input type="range" id="sM" min="1" max="60" value="10">
-                    <p class="cull-hint">Ảnh chụp cách nhau lâu hơn mức này sẽ không tính là trùng.</p>
-                    <label class="mt-2">Thứ tự hiển thị</label>
+                    <p class="cull-hint" data-i18n="cull_gap_hint">Ảnh chụp cách nhau lâu hơn mức này sẽ không tính là trùng.</p>
+                    <label class="mt-2" data-i18n="cull_sort_lbl">Thứ tự hiển thị</label>
                     <select id="so" class="mt-1">
-                        <option value="t">Thời gian chụp (EXIF)</option>
-                        <option value="n">Tên tệp tin (A-Z)</option>
+                        <option value="t" data-i18n="cull_sort_t">Thời gian chụp (EXIF)</option>
+                        <option value="n" data-i18n="cull_sort_n">Tên tệp tin (A-Z)</option>
                     </select>
                 </div>
 
                 <div class="cull-control-row">
-                    <label class="cull-check-line"><input type="checkbox" id="cE" checked> Loại ảnh cháy sáng / thiếu sáng</label>
-                    <label class="cull-check-line"><input type="checkbox" id="cY" checked> Loại ảnh nhắm mắt</label>
-                    <label class="cull-check-line"><input type="checkbox" id="cF"> Cảnh báo lệch nét khuôn mặt</label>
-                    <p class="cull-hint mt-1" id="fst">Đang khởi tạo mô hình nhận diện khuôn mặt...</p>
+                    <label class="cull-check-line"><input type="checkbox" id="cE" checked> <span data-i18n="cull_chk_exp">Loại ảnh cháy sáng / thiếu sáng</span></label>
+                    <label class="cull-check-line"><input type="checkbox" id="cY" checked> <span data-i18n="cull_chk_eyes">Loại ảnh nhắm mắt</span></label>
+                    <label class="cull-check-line"><input type="checkbox" id="cF"> <span data-i18n="cull_chk_focus">Cảnh báo lệch nét khuôn mặt</span></label>
+                    <p class="cull-hint mt-1" id="fst" data-i18n="cull_face_init">Đang khởi tạo mô hình nhận diện khuôn mặt...</p>
                 </div>
 
-                <div class="cull-sec-title">Thao tác nhanh <span id="sc" class="text-emerald"></span></div>
-                <button type="button" class="cull-btn cull-btn-primary w-100" id="aQ"><i class="fas fa-play"></i> Duyệt toàn màn hình (P / X / 1-5)</button>
-                <button type="button" class="cull-btn w-100" id="aC"><i class="fas fa-columns"></i> So sánh song song (2–4 ảnh)</button>
+                <div class="cull-sec-title"><span data-i18n="cull_sec_actions">Thao tác nhanh</span> <span id="sc" class="text-emerald"></span></div>
+                <button type="button" class="cull-btn cull-btn-primary w-100" id="aQ"><i class="fas fa-play"></i> <span data-i18n="cull_btn_quick">Duyệt toàn màn hình (P / X / 1-5)</span></button>
+                <button type="button" class="cull-btn w-100" id="aC"><i class="fas fa-columns"></i> <span data-i18n="cull_btn_compare">So sánh song song (2–4 ảnh)</span></button>
                 <div class="cull-btn-grid-2">
-                    <button type="button" class="cull-btn" id="aA">Chọn tất cả</button>
-                    <button type="button" class="cull-btn" id="aN">Bỏ chọn</button>
-                    <button type="button" class="cull-btn" id="aK">Đánh dấu Giữ</button>
-                    <button type="button" class="cull-btn" id="aR">Đánh dấu Loại</button>
+                    <button type="button" class="cull-btn" id="aA" data-i18n="cull_btn_sel_all">Chọn tất cả</button>
+                    <button type="button" class="cull-btn" id="aN" data-i18n="cull_btn_sel_none">Bỏ chọn</button>
+                    <button type="button" class="cull-btn" id="aK" data-i18n="cull_btn_mark_keep">Đánh dấu Giữ</button>
+                    <button type="button" class="cull-btn" id="aR" data-i18n="cull_btn_mark_rej">Đánh dấu Loại</button>
                 </div>
 
-                <div class="cull-sec-title">Xuất dữ liệu</div>
+                <div class="cull-sec-title" data-i18n="cull_sec_export">Xuất dữ liệu</div>
                 <div class="cull-control-row">
-                    <label>Phạm vi xuất file</label>
+                    <label data-i18n="cull_scope_lbl">Phạm vi xuất file</label>
                     <select id="xs" class="mt-1">
-                        <option value="r">Tất cả ảnh Giữ lại</option>
-                        <option value="s">Chỉ các ảnh đang tick chọn</option>
+                        <option value="r" data-i18n="cull_scope_all">Tất cả ảnh Giữ lại</option>
+                        <option value="s" data-i18n="cull_scope_sel">Chỉ các ảnh đang tick chọn</option>
                     </select>
-                    <p class="cull-hint">Áp dụng khi chia thư mục, xuất danh sách .txt và file XMP.</p>
+                    <p class="cull-hint" data-i18n="cull_scope_hint">Áp dụng khi chia thư mục, xuất danh sách .txt và file XMP.</p>
                 </div>
 
-                <button type="button" class="cull-btn cull-btn-primary w-100" id="xC"><i class="fas fa-folder-tree"></i> Xuất vào Giu_lai / Loai_bo</button>
-                <button type="button" class="cull-btn w-100" id="xX"><i class="fas fa-file-archive"></i> Xuất gói XMP (Lightroom)</button>
+                <button type="button" class="cull-btn cull-btn-primary w-100" id="xC"><i class="fas fa-folder-tree"></i> <span data-i18n="cull_btn_exp_dir">Xuất vào Giu_lai / Loai_bo</span></button>
+                <button type="button" class="cull-btn w-100" id="xX"><i class="fas fa-file-archive"></i> <span data-i18n="cull_btn_exp_xmp">Xuất gói XMP (Lightroom)</span></button>
                 <div class="cull-btn-grid-2">
-                    <button type="button" class="cull-btn" id="xT">Danh sách .txt</button>
-                    <button type="button" class="cull-btn" id="xV">Báo cáo .csv</button>
+                    <button type="button" class="cull-btn" id="xT" data-i18n="cull_btn_exp_txt">Danh sách .txt</button>
+                    <button type="button" class="cull-btn" id="xV" data-i18n="cull_btn_exp_csv">Báo cáo .csv</button>
                 </div>
-                <button type="button" class="cull-btn w-100" id="xK">Xóa cache phiên làm việc</button>
+                <button type="button" class="cull-btn w-100" id="xK" data-i18n="cull_btn_clear_cache">Xóa cache phiên làm việc</button>
             </aside>
 
             <!-- Vùng hiển thị chính -->
             <main class="min-width-0">
                 <div id="drop" class="cull-dropzone">
                     <div class="cull-drop-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-                    <h2>Kéo thả thư mục hoặc tệp ảnh vào đây</h2>
-                    <p>Hỗ trợ JPEG, PNG, WebP và các định dạng RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2). File RAW được đọc trực tiếp từ ảnh xem trước nhúng bên trong nên xử lý tức thì.</p>
+                    <h2 data-i18n="cull_drop_title">Kéo thả thư mục hoặc tệp ảnh vào đây</h2>
+                    <p data-i18n="cull_drop_desc">Hỗ trợ JPEG, PNG, WebP và các định dạng RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2). File RAW được đọc trực tiếp từ ảnh xem trước nhúng bên trong nên xử lý tức thì.</p>
                     <div class="d-flex justify-content-center gap-2 flex-wrap">
-                        <button type="button" class="cull-btn cull-btn-primary" id="bF2"><i class="fas fa-images"></i> Chọn tệp ảnh</button>
-                        <button type="button" class="cull-btn" id="bD2"><i class="fas fa-folder-open"></i> Chọn cả thư mục</button>
+                        <button type="button" class="cull-btn cull-btn-primary" id="bF2"><i class="fas fa-images"></i> <span data-i18n="cull_drop_btn_file">Chọn tệp ảnh</span></button>
+                        <button type="button" class="cull-btn" id="bD2"><i class="fas fa-folder-open"></i> <span data-i18n="cull_drop_btn_dir">Chọn cả thư mục</span></button>
                     </div>
                 </div>
 
@@ -249,7 +249,7 @@
                     <div class="cull-filter-bar">
                         <div class="cull-tab-strip" id="tabs"></div>
                         <div style="width: 240px; max-width: 100%;">
-                            <input type="search" id="q" class="cull-search-input" placeholder="Tìm theo tên tệp...">
+                            <input type="search" id="q" class="cull-search-input" data-i18n-placeholder="cull_search_plc" placeholder="Tìm theo tên tệp...">
                         </div>
                     </div>
                     <div id="out"></div>
@@ -261,9 +261,9 @@
     <!-- Modal So Sánh Ảnh -->
     <div id="cmp">
         <div class="ch">
-            <b>So sánh chi tiết — Cuộn đồng bộ tất cả khung hình</b>
-            <button type="button" class="cull-btn" id="cz">Zoom 100%</button>
-            <button type="button" class="cull-btn" id="cx">Đóng</button>
+            <b data-i18n="cull_cmp_title">So sánh chi tiết — Cuộn đồng bộ tất cả khung hình</b>
+            <button type="button" class="cull-btn" id="cz" data-i18n="cull_cmp_zoom">Zoom 100%</button>
+            <button type="button" class="cull-btn" id="cx" data-i18n="cull_cmp_close">Đóng</button>
         </div>
         <div id="cg"></div>
     </div>
@@ -272,7 +272,7 @@
     <div id="lb">
         <img id="li" alt="">
         <p id="lt"></p>
-        <p><kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>P</kbd> giữ · <kbd>X</kbd> loại · <kbd>1</kbd>–<kbd>5</kbd> chấm sao · <kbd>Esc</kbd> đóng</p>
+        <p data-i18n="cull_lb_hint"><kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>P</kbd> giữ · <kbd>X</kbd> loại · <kbd>1</kbd>–<kbd>5</kbd> chấm sao · <kbd>Esc</kbd> đóng</p>
     </div>
 
     <!-- ==================== FOOTER ==================== -->
@@ -289,6 +289,17 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        function tCull(key, fallback) {
+            const lang = (typeof getActiveLang === 'function') ? getActiveLang() : 'vi';
+            try {
+                const dict = JSON.parse(localStorage.getItem(`i18n_dict_${lang}`) || '{}');
+                return dict[key] || fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+        const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
+
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw) return 0;
@@ -332,10 +343,10 @@
                 if (statusEl) {
                     if (isVIP) {
                         statusEl.className = 'status-tag-inline';
-                        statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                        statusEl.innerText = `${isEnLang() ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
                     } else {
                         statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                        statusEl.innerText = status === 'new' ? (isEnLang() ? 'NEW' : 'MỚI') : (isEnLang() ? 'EXPIRED' : 'HẾT HẠN');
                     }
                 }
             } else {
@@ -358,7 +369,17 @@
         const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
         let items=[],groups=[],view='all',cur=-1,filt='',sel=new Set();
         const S={blur:30,sim:20,win:30,gap:10,exp:true,eyes:true,focus:false};let dirty=0;
-        const ST={keep:['Giữ lại','--ok'],dup:['Trùng','--wa'],blur:['Mờ','--no'],exp:['Sáng/tối','--bl'],eyes:['Nhắm mắt','--no'],focus:['Sai nét','--wa'],man:['Đã loại','--ng'],err:['Không đọc','--ng']};
+        const ST_COLOR={keep:'--ok',dup:'--wa',blur:'--no',exp:'--bl',eyes:'--no',focus:'--wa',man:'--ng',err:'--ng'};
+        const stLabel=k=>({
+            keep:isEnLang()?'Keep':'Giữ lại',
+            dup:isEnLang()?'Duplicate':'Trùng',
+            blur:isEnLang()?'Blurry':'Mờ',
+            exp:isEnLang()?'Exposure':'Sáng/tối',
+            eyes:isEnLang()?'Eyes closed':'Nhắm mắt',
+            focus:isEnLang()?'Soft focus':'Sai nét',
+            man:isEnLang()?'Rejected':'Đã loại',
+            err:isEnLang()?'Unreadable':'Không đọc'
+        }[k]||k);
         const rej=it=>['dup','blur','exp','eyes','focus','man'].includes(it.st);
 
         function core(){
@@ -418,7 +439,7 @@
           const u=URL.createObjectURL(new Blob(['const core='+core+';const P=core();onmessage=async e=>{const r=await P(e.data.file,e.data.big);postMessage({id:e.data.id,r},r.bmp?[r.bmp]:[])}'],{type:'text/javascript'}));
           for(let i=0;i<n;i++){const w=new Worker(u);w.busy=0;
            w.onmessage=e=>{w.busy=0;w.job.res(e.data.r);pump()};
-           w.onerror=()=>{const js=workers.filter(x=>x.busy).map(x=>x.job);workers.forEach(x=>x.terminate());workers=[];q.unshift(...js);$('#tn').textContent='Worker bị chặn → chạy trên luồng chính.';pump()};
+           w.onerror=()=>{const js=workers.filter(x=>x.busy).map(x=>x.job);workers.forEach(x=>x.terminate());workers=[];q.unshift(...js);$('#tn').textContent=isEnLang()?'Worker blocked → running on main thread.':'Worker bị chặn → chạy trên luồng chính.';pump()};
            workers.push(w)}
          }catch(e){workers=[]}
         }
@@ -434,10 +455,10 @@
          try{
           const m=await import(V+'/+esm'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
           FD.lm=await m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:10,outputFaceBlendshapes:true});
-          FD.mode=2;st.textContent='Nhận diện khuôn mặt & nhắm mắt: Sẵn sàng.';
+          FD.mode=2;st.textContent=isEnLang()?'Face & eye-blink detection: Ready.':'Nhận diện khuôn mặt & nhắm mắt: Sẵn sàng.';
          }catch(e){
           if('FaceDetector' in window){try{FD.nd=new FaceDetector({fastMode:true,maxDetectedFaces:10});FD.mode=1}catch(_){}}
-          st.textContent=FD.mode?'Chế độ cơ bản: Đếm mặt & đo độ nét khuôn mặt.':'Không tải được mô hình khuôn mặt (kiểm tra kết nối mạng).';
+          st.textContent=FD.mode?(isEnLang()?'Basic mode: Face count & sharpness.':'Chế độ cơ bản: Đếm mặt & đo độ nét khuôn mặt.'):(isEnLang()?'Could not load face model (check network).':'Không tải được mô hình khuôn mặt (kiểm tra kết nối mạng).');
          }
         }
         const initP=initFace();
@@ -490,23 +511,23 @@
           it.st=it.man==null||it.err?s:(it.man?'keep':'man')});
         }
 
-        const tile=(it,i)=>`<div class="t ${it.st}${sel.has(i)?' sel':''}" data-i="${i}" style="flex:${(it.ar||1).toFixed(3)} 1 ${Math.round((it.ar||1)*200)}px"><div class="im"><img src="${it.th}" alt="" data-v="${i}" style="aspect-ratio:${(it.ar||1).toFixed(3)}"><span class="b" style="background:var(${ST[it.st][1]})">${ST[it.st][0]}</span><label class="ck"><input type="checkbox" data-c="${i}"${sel.has(i)?' checked':''}></label>${it.best&&it.gs>1?'<span class="s" title="Ảnh tốt nhất nhóm">★ Best</span>':''}</div><div class="m"><span>Nét ${it.S>900?'–':it.S.toFixed(1)}${it.star?' · '+it.star+'★':''}${it.fc?` · ${it.fc} mặt${it.closed?' ('+it.closed+' nhắm mắt)':''}`:''}</span><span>${it.raw?'RAW · ':''}${(it.file.size/1048576).toFixed(1)} MB</span></div><div class="n"><em>${esc(it.name)}</em>${it.err?'':`<button data-t="${i}">${rej(it)?'↩':'✕'}</button>`}</div></div>`;
+        const tile=(it,i)=>`<div class="t ${it.st}${sel.has(i)?' sel':''}" data-i="${i}" style="flex:${(it.ar||1).toFixed(3)} 1 ${Math.round((it.ar||1)*200)}px"><div class="im"><img src="${it.th}" alt="" data-v="${i}" style="aspect-ratio:${(it.ar||1).toFixed(3)}"><span class="b" style="background:var(${ST_COLOR[it.st]})">${stLabel(it.st)}</span><label class="ck"><input type="checkbox" data-c="${i}"${sel.has(i)?' checked':''}></label>${it.best&&it.gs>1?`<span class="s" title="${isEnLang()?'Best shot in group':'Ảnh tốt nhất nhóm'}">★ Best</span>`:''}</div><div class="m"><span>${isEnLang()?'Sharp':'Nét'} ${it.S>900?'–':it.S.toFixed(1)}${it.star?' · '+it.star+'★':''}${it.fc?` · ${it.fc} ${isEnLang()?'face':'mặt'}${it.closed?' ('+it.closed+(isEnLang()?' blink':' nhắm mắt')+')':''}`:''}</span><span>${it.raw?'RAW · ':''}${(it.file.size/1048576).toFixed(1)} MB</span></div><div class="n"><em>${esc(it.name)}</em>${it.err?'':`<button data-t="${i}">${rej(it)?'↩':'✕'}</button>`}</div></div>`;
         const FLT={all:()=>1,keep:it=>!rej(it)&&!it.err,dup:it=>it.st==='dup',blur:it=>it.st==='blur',exp:it=>it.st==='exp',eyes:it=>it.st==='eyes',focus:it=>it.st==='focus'};
         function render(){
-         const c=k=>items.filter(FLT[k]).length,kept=items.filter(FLT.keep).length,gs=groups.filter(m=>m.length>1);
-         $('#pills').innerHTML=[`Tổng ${items.length}`,`Giữ ${kept}`,`Trùng ${c('dup')}`,`Lỗi ${c('blur')+c('exp')+c('eyes')+c('focus')}`].map(t=>`<span class="cull-metric-chip">${t}</span>`).join('');
-         const T=[['all','Tất cả',c('all')],['keep','Giữ lại',kept],['dup','Trùng góc',c('dup')],['blur','Mờ nét',c('blur')],['exp','Sáng/tối',c('exp')],['eyes','Nhắm mắt',c('eyes')],['focus','Lệch nét',c('focus')],['grp','Theo nhóm',gs.length]];
+         const c=k=>items.filter(FLT[k]).length,kept=items.filter(FLT.keep).length,gs=groups.filter(m=>m.length>1),en=isEnLang();
+         $('#pills').innerHTML=[`${en?'Total':'Tổng'} ${items.length}`,`${en?'Keep':'Giữ'} ${kept}`,`${en?'Dup':'Trùng'} ${c('dup')}`,`${en?'Issue':'Lỗi'} ${c('blur')+c('exp')+c('eyes')+c('focus')}`].map(t=>`<span class="cull-metric-chip">${t}</span>`).join('');
+         const T=[['all',en?'All':'Tất cả',c('all')],['keep',en?'Keep':'Giữ lại',kept],['dup',en?'Duplicates':'Trùng góc',c('dup')],['blur',en?'Blurry':'Mờ nét',c('blur')],['exp',en?'Exposure':'Sáng/tối',c('exp')],['eyes',en?'Eyes closed':'Nhắm mắt',c('eyes')],['focus',en?'Soft focus':'Lệch nét',c('focus')],['grp',en?'Groups':'Theo nhóm',gs.length]];
          $('#tabs').innerHTML=T.map(([k,l,n])=>`<button type="button" class="cull-tab-btn${view===k?' a':''}" data-k="${k}"><span>${l}</span><b>${n}</b></button>`).join('');
          let h;
-         if(view==='grp')h=gs.length?gs.map(m=>`<div class="g"><h4>Nhóm ${m.length} ảnh chụp liên tiếp · ★ = khung hình nét nhất</h4><div class="grid">${m.map(it=>tile(it,items.indexOf(it))).join('')}</div></div>`).join(''):'<p class="cull-hint py-4 text-center">Không phát hiện nhóm ảnh trùng nào.</p>';
-         else{const l=vis();h=`<div class="grid">${l.map(i=>tile(items[i],i)).join('')}</div>`+(l.length?'':'<p class="cull-hint py-4 text-center">Không có tệp ảnh nào trong mục này.</p>')}
+         if(view==='grp')h=gs.length?gs.map(m=>`<div class="g"><h4>${en?`Burst group of ${m.length} photos · ★ = sharpest frame`:`Nhóm ${m.length} ảnh chụp liên tiếp · ★ = khung hình nét nhất`}</h4><div class="grid">${m.map(it=>tile(it,items.indexOf(it))).join('')}</div></div>`).join(''):`<p class="cull-hint py-4 text-center">${en?'No duplicate photo groups detected.':'Không phát hiện nhóm ảnh trùng nào.'}</p>`;
+         else{const l=vis();h=`<div class="grid">${l.map(i=>tile(items[i],i)).join('')}</div>`+(l.length?'':`<p class="cull-hint py-4 text-center">${en?'No photos in this tab.':'Không có tệp ảnh nào trong mục này.'}</p>`)}
          $('#out').innerHTML=h;$('#sc').textContent=sel.size?`(${sel.size})`:'';
         }
         const vis=()=>items.map((it,i)=>i).filter(i=>(FLT[view]||FLT.all)(items[i])&&items[i].name.toLowerCase().includes(filt));
         const toggle=i=>{const it=items[i];it.man=rej(it);evaluate();render();saveMeta();if(cur>=0)showLb()};
-        const bulk=v=>{if(!sel.size)return toast('Vui lòng tick chọn ảnh trước (hoặc bấm Chọn tất cả).');const n=sel.size;sel.forEach(i=>{if(!items[i].err)items[i].man=v});evaluate();render();saveMeta();toast(`${v?'Đã giữ':'Đã loại'} ${n} ảnh · Tổng giữ lại: ${items.filter(it=>!rej(it)&&!it.err).length}`)};
+        const bulk=v=>{if(!sel.size)return toast(isEnLang()?'Please check photos first (or click Select All).':'Vui lòng tick chọn ảnh trước (hoặc bấm Chọn tất cả).');const n=sel.size;sel.forEach(i=>{if(!items[i].err)items[i].man=v});evaluate();render();saveMeta();toast(isEnLang()?`${v?'Kept':'Rejected'} ${n} photos · Total kept: ${items.filter(it=>!rej(it)&&!it.err).length}`:`${v?'Đã giữ':'Đã loại'} ${n} ảnh · Tổng giữ lại: ${items.filter(it=>!rej(it)&&!it.err).length}`)};
 
-        function showLb(){const it=items[cur];$('#lb').style.display='flex';$('#li').src=it.pv||URL.createObjectURL(it.file);$('#lt').innerHTML=`<b style="color:var(${ST[it.st][1]})">${ST[it.st][0]}</b> · ${esc(it.name)} · điểm ${it.score} · nét ${Math.round(it.S)}${it.star?' · '+'★'.repeat(it.star):''}<br>${exifTxt(it.xf||{})} · ${cur+1}/${items.length}`}
+        function showLb(){const it=items[cur],en=isEnLang();$('#lb').style.display='flex';$('#li').src=it.pv||URL.createObjectURL(it.file);$('#lt').innerHTML=`<b style="color:var(${ST_COLOR[it.st]})">${stLabel(it.st)}</b> · ${esc(it.name)} · ${en?'score':'điểm'} ${it.score} · ${en?'sharp':'nét'} ${Math.round(it.S)}${it.star?' · '+'★'.repeat(it.star):''}<br>${exifTxt(it.xf||{})} · ${cur+1}/${items.length}`}
         const adv=()=>{if(cur<items.length-1)cur++;showLb()},decide=v=>{items[cur].man=v;dirty=1;evaluate();saveMeta();adv()};
         const closeLb=()=>{cur=-1;$('#lb').style.display='none';if(dirty){dirty=0;render()}};
         document.addEventListener('keydown',e=>{if(cur<0)return;const k=e.key.toLowerCase();
@@ -516,7 +537,7 @@
 
         async function run(list){
          const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|avif|gif|bmp|cr2|cr3|nef|nrw|arw|srf|sr2|dng|raf|orf|rw2|pef|3fr|erf|kdc|mrw|srw)$/i.test(f.name));
-         if(!files.length)return alert('Không tìm thấy tệp ảnh phù hợp.');
+         if(!files.length)return alert(isEnLang()?'No supported image files found.':'Không tìm thấy tệp ảnh phù hợp.');
          await initP;meta=(await idb('get','__meta'))||{dec:{}};if(!meta.dec)meta.dec={};hit=0;
          files.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,undefined,{numeric:true}));
          items.forEach(it=>it.th&&it.th.startsWith('blob:')&&URL.revokeObjectURL(it.th));
@@ -524,14 +545,14 @@
          mkPool(nT);$('#drop').style.display='none';$('#res').style.display='none';$('#prog').style.display='block';
          await Promise.all(Array(nT+2).fill().map(async()=>{while(next<files.length){const i=next++;items[i]=await analyze(files[i]);done++;
           $('#pb').style.width=(done/files.length*100)+'%';
-          const el=(performance.now()-t0)/1000;
-          $('#pt').textContent=`Đang phân tích ${done}/${files.length} ảnh (${nT} luồng · ${(done/el).toFixed(1)} ảnh/s${hit?` · ${hit} từ bộ nhớ đệm`:''} · còn ~${Math.round(el/done*(files.length-done))}s)`}}));
+          const el=(performance.now()-t0)/1000,en=isEnLang();
+          $('#pt').textContent=en?`Analyzing ${done}/${files.length} photos (${nT} threads · ${(done/el).toFixed(1)} img/s${hit?` · ${hit} cached`:''} · ~${Math.round(el/done*(files.length-done))}s left)`:`Đang phân tích ${done}/${files.length} ảnh (${nT} luồng · ${(done/el).toFixed(1)} ảnh/s${hit?` · ${hit} từ bộ nhớ đệm`:''} · còn ~${Math.round(el/done*(files.length-done))}s)`}}));
          workers.forEach(w=>w.terminate());workers=[];
          $('#prog').style.display='none';$('#res').style.display='block';view='all';resort(true);
         }
 
         $('#sT').value=Math.min(8,navigator.hardwareConcurrency||4);$('#vT').textContent=$('#sT').value;
-        $('#tn').textContent=`Hệ thống có ${navigator.hardwareConcurrency||'?'} luồng CPU.`;
+        $('#tn').textContent=isEnLang()?`System has ${navigator.hardwareConcurrency||'?'} CPU threads.`:`Hệ thống có ${navigator.hardwareConcurrency||'?'} luồng CPU.`;
         ['bF','bF2'].forEach(i=>$('#'+i).onclick=()=>$('#fF').click());['bD','bD2'].forEach(i=>$('#'+i).onclick=()=>$('#fD').click());
         $('#fF').onchange=e=>run(e.target.files);$('#fD').onchange=e=>run(e.target.files);
         const dr=document.body;
@@ -559,7 +580,7 @@
 
         const hasT=it=>!!(it.xf&&it.xf.dt),tm=it=>{const m=(hasT(it)?it.xf.dt:'').match(/(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)/);return m?Date.UTC(m[1],m[2]-1,m[3],m[4],m[5],m[6]):it.file.lastModified};
         const near=(a,b)=>!(hasT(a)&&hasT(b))||Math.abs(tm(a)-tm(b))<=S.gap*1000;
-        const exifTxt=x=>[x.cam,x.dt&&x.dt.replace(/^(\d+):(\d+):(\d+)/,'$3/$2/$1'),x.iso&&'ISO '+x.iso,x.f&&'f/'+x.f.toFixed(1),x.exp&&(x.exp<1?'1/'+Math.round(1/x.exp):x.exp)+'s',x.fl&&Math.round(x.fl)+'mm'].filter(Boolean).join(' · ')||'Không có EXIF';
+        const exifTxt=x=>[x.cam,x.dt&&x.dt.replace(/^(\d+):(\d+):(\d+)/,'$3/$2/$1'),x.iso&&'ISO '+x.iso,x.f&&'f/'+x.f.toFixed(1),x.exp&&(x.exp<1?'1/'+Math.round(1/x.exp):x.exp)+'s',x.fl&&Math.round(x.fl)+'mm'].filter(Boolean).join(' · ')||(isEnLang()?'No EXIF':'Không có EXIF');
         function resort(first){
          if(first)$('#so').value=items.filter(hasT).length>items.length/2?'t':'n';
          if($('#so').value==='t')items.sort((a,b)=>tm(a)-tm(b));else items.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
@@ -575,15 +596,15 @@
         $('#aQ').onclick=()=>{const l=vis();if(!l.length)return;cur=l[0];showLb()};
         let cmpFit=1;
         function openCmp(){
-         const l=[...sel].sort((a,b)=>a-b),g=$('#cg');g.style.gridTemplateColumns=`repeat(${l.length},1fr)`;g.className=cmpFit?'fit':'';
-         g.innerHTML=l.map(i=>{const it=items[i];return `<div class="cp"><div class="cv"><img src="${it.pv||URL.createObjectURL(it.file)}" alt=""></div><div class="cf"><span><b style="color:var(${ST[it.st][1]})">${ST[it.st][0]}</b> ${esc(it.name)} · điểm ${it.score} · nét ${Math.round(it.S)}<br>${exifTxt(it.xf||{})}</span><button type="button" class="cull-btn" data-cd="1" data-i="${i}">Giữ</button><button type="button" class="cull-btn" data-cd="0" data-i="${i}">Loại</button></div></div>`}).join('');
+         const l=[...sel].sort((a,b)=>a-b),g=$('#cg'),en=isEnLang();g.style.gridTemplateColumns=`repeat(${l.length},1fr)`;g.className=cmpFit?'fit':'';
+         g.innerHTML=l.map(i=>{const it=items[i];return `<div class="cp"><div class="cv"><img src="${it.pv||URL.createObjectURL(it.file)}" alt=""></div><div class="cf"><span><b style="color:var(${ST_COLOR[it.st]})">${stLabel(it.st)}</b> ${esc(it.name)} · ${en?'score':'điểm'} ${it.score} · ${en?'sharp':'nét'} ${Math.round(it.S)}<br>${exifTxt(it.xf||{})}</span><button type="button" class="cull-btn" data-cd="1" data-i="${i}">${en?'Keep':'Giữ'}</button><button type="button" class="cull-btn" data-cd="0" data-i="${i}">${en?'Reject':'Loại'}</button></div></div>`}).join('');
          g.querySelectorAll('.cv img').forEach(im=>im.onload=()=>{const v=im.parentNode;v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2});
          $('#cmp').style.display='flex'}
         const closeCmp=()=>{$('#cmp').style.display='none';if(dirty){dirty=0;render()}};
-        $('#aC').onclick=()=>{if(sel.size<2||sel.size>4)return alert('Vui lòng tick chọn 2–4 ảnh để so sánh.');openCmp()};
-        $('#cx').onclick=closeCmp;$('#cz').onclick=()=>{cmpFit=!cmpFit;$('#cz').textContent=cmpFit?'Zoom 100%':'Vừa khung';openCmp()};
+        $('#aC').onclick=()=>{if(sel.size<2||sel.size>4)return alert(isEnLang()?'Please select 2–4 photos to compare.':'Vui lòng tick chọn 2–4 ảnh để so sánh.');openCmp()};
+        $('#cx').onclick=closeCmp;$('#cz').onclick=()=>{cmpFit=!cmpFit;$('#cz').textContent=cmpFit?'Zoom 100%':(isEnLang()?'Fit':'Vừa khung');openCmp()};
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cmp').style.display==='flex')closeCmp()});
-        document.addEventListener('click',e=>{const t=e.target;if(t.dataset.cd===undefined)return;const it=items[+t.dataset.i];it.man=t.dataset.cd==='1';dirty=1;evaluate();saveMeta();const b=t.closest('.cp').querySelector('b');b.textContent=ST[it.st][0];b.style.color=`var(${ST[it.st][1]})`});
+        document.addEventListener('click',e=>{const t=e.target;if(t.dataset.cd===undefined)return;const it=items[+t.dataset.i];it.man=t.dataset.cd==='1';dirty=1;evaluate();saveMeta();const b=t.closest('.cp').querySelector('b');b.textContent=stLabel(it.st);b.style.color=`var(${ST_COLOR[it.st]})`});
         let lk=0;$('#cg').addEventListener('scroll',e=>{const t=e.target;if(lk||!t.classList.contains('cv'))return;lk=1;const fx=t.scrollLeft/((t.scrollWidth-t.clientWidth)||1),fy=t.scrollTop/((t.scrollHeight-t.clientHeight)||1);$('#cg').querySelectorAll('.cv').forEach(o=>{if(o!==t){o.scrollLeft=fx*(o.scrollWidth-o.clientWidth);o.scrollTop=fy*(o.scrollHeight-o.clientHeight)}});requestAnimationFrame(()=>lk=0)},true);
 
         function zip(files){
@@ -603,22 +624,35 @@
          return `<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmp:Rating="${r}"${l?` xmp:Label="${l}"`:''}/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`}
         $('#xX').onclick=()=>{const K=KP();items.forEach((it,i)=>it.kp=K[i]);const e=new TextEncoder(),seen=new Set(),fl=[];items.forEach(it=>{if(it.err||seen.has(it.base))return;seen.add(it.base);fl.push({name:it.base+'.xmp',data:e.encode(xmp(it))})});
          const a=document.createElement('a');a.href=URL.createObjectURL(zip(fl));a.download='xmp_cullpro.zip';a.click()};
-        $('#xK').onclick=async()=>{await idb('clear');meta={dec:{}};alert('Đã xóa bộ nhớ phiên.')};
+        $('#xK').onclick=async()=>{await idb('clear');meta={dec:{}};alert(isEnLang()?'Session cache cleared.':'Đã xóa bộ nhớ phiên.')};
 
         const KP=()=>items.map((it,i)=>$('#xs').value==='s'?sel.has(i):!rej(it));
         function toast(m){let t=$('#ts');if(!t){t=document.createElement('div');t.id='ts';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;z-index:1095;font-weight:600;font-size:0.82rem;max-width:92vw';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)}
 
         const dl=(name,txt)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()};
         $('#xT').onclick=()=>dl('anh_giu_lai.txt',(K=>items.filter((it,i)=>K[i]))(KP()).map(it=>it.file.name.replace(/\.[^.]+$/,'')).join(', '));
-        $('#xV').onclick=()=>dl('bao_cao_loc_anh.csv','\ufeffTen file,Trang thai,Diem,Do net,Nhom,Sao,Gio chup,ISO,Khau do,Toc do\n'+items.map(it=>[`"${it.name}"`,ST[it.st][0],it.score,Math.round(it.S),it.gs,it.star||'',(it.xf||{}).dt||'',(it.xf||{}).iso||'',(it.xf||{}).f||'',(it.xf||{}).exp||''].join(',')).join('\n'));
+        $('#xV').onclick=()=>dl('bao_cao_loc_anh.csv','\ufeffTen file,Trang thai,Diem,Do net,Nhom,Sao,Gio chup,ISO,Khau do,Toc do\n'+items.map(it=>[`"${it.name}"`,stLabel(it.st),it.score,Math.round(it.S),it.gs,it.star||'',(it.xf||{}).dt||'',(it.xf||{}).iso||'',(it.xf||{}).f||'',(it.xf||{}).exp||''].join(',')).join('\n'));
         $('#xC').onclick=async()=>{
          try{
           const d=await showDirectoryPicker({mode:'readwrite'}),k=await d.getDirectoryHandle('Giu_lai',{create:true}),r=await d.getDirectoryHandle('Loai_bo',{create:true});
           $('#xC').disabled=true;let n=0;
-          const K=KP();for(const [ix,it] of items.entries()){const fh=await(K[ix]?k:r).getFileHandle(it.file.name,{create:true}),w=await fh.createWritable();await w.write(it.file);await w.close();$('#xC').textContent=`Đang copy ${++n}/${items.length}...`}
-          $('#xC').textContent='Đã chia thư mục xong';
-         }catch(e){$('#xC').disabled=false;$('#xC').textContent='Chia vào Giu_lai / Loai_bo';if(e.name!=='AbortError')alert('Trình duyệt không hỗ trợ ghi trực tiếp. Vui lòng dùng Chrome/Edge trên máy tính hoặc xuất Danh sách .txt.')}
+          const K=KP();for(const [ix,it] of items.entries()){const fh=await(K[ix]?k:r).getFileHandle(it.file.name,{create:true}),w=await fh.createWritable();await w.write(it.file);await w.close();$('#xC').textContent=isEnLang()?`Copying ${++n}/${items.length}...`:`Đang copy ${++n}/${items.length}...`}
+          $('#xC').textContent=isEnLang()?'Folders sorted':'Đã chia thư mục xong';
+         }catch(e){$('#xC').disabled=false;$('#xC').textContent=isEnLang()?'Export to Giu_lai / Loai_bo':'Chia vào Giu_lai / Loai_bo';if(e.name!=='AbortError')alert(isEnLang()?'Direct write is not supported by this browser. Use Chrome/Edge on desktop or export the .txt list.':'Trình duyệt không hỗ trợ ghi trực tiếp. Vui lòng dùng Chrome/Edge trên máy tính hoặc xuất Danh sách .txt.')}
         };
+
+        // Tự động cập nhật lại các label JS khi bấm nút VN / EN
+        const _origChangeLangCull = window.changeLanguage;
+        if (typeof _origChangeLangCull === 'function') {
+            window.changeLanguage = async function(lang) {
+                await _origChangeLangCull(lang);
+                updateHeaderUI();
+                $('#tn').textContent = isEnLang()
+                    ? `System has ${navigator.hardwareConcurrency||'?'} CPU threads.`
+                    : `Hệ thống có ${navigator.hardwareConcurrency||'?'} luồng CPU.`;
+                if (items.length) render();
+            };
+        }
     </script>
 </body>
 </html>
