@@ -1236,59 +1236,58 @@
         }
 
         function initGrid() {
-            const grid = document.getElementById('photoGrid');
-            if (!grid) return;
-            grid.innerHTML = '';
+    const grid = document.getElementById('photoGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
 
-            const colCount = getGridColCount();
-            const cols = [];
-            for (let c = 0; c < colCount; c++) {
-                const colDiv = document.createElement('div');
-                colDiv.className = 'grid-col';
-                cols.push(colDiv);
-                grid.appendChild(colDiv);
-            }
+    const colCount = getGridColCount();
+    const cols = [];
+    for (let c = 0; c < colCount; c++) {
+        const colDiv = document.createElement('div');
+        colDiv.className = 'grid-col';
+        cols.push(colDiv);
+        grid.appendChild(colDiv);
+    }
 
-            photos.forEach((p, i) => {
-                const item = document.createElement('div');
-                item.className = 'grid-item';
-                item.id = `item-${i}`;
+    photos.forEach((p, i) => {
+        const item = document.createElement('div');
+        item.className = 'grid-item';
+        item.id = `item-${i}`;
 
-                const isSel = selectedIds.includes(p.id);
+        const isSel = selectedIds.includes(p.id);
 
-                item.innerHTML = `
-                    <img src="${getLink(p.id, 's400')}" alt="${p.name}">
-                    <div class="heart-btn ${isSel ? 'selected' : ''}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <div class="photo-num-tag">#${i + 1}</div>
-                `;
+        item.innerHTML = `
+            <img src="${getLink(p.id, 's400')}" alt="${p.name}">
+            <div class="heart-btn ${isSel ? 'selected' : ''}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
+                <i class="fas fa-heart"></i>
+            </div>
+        `;
 
-                const imgEl = item.querySelector('img');
-                if (imgEl) {
-                    imgEl.addEventListener('load', () => {
-                        clearTimeout(window._rebalanceTimer);
-                        window._rebalanceTimer = setTimeout(() => syncGridUI(), 80);
-                    }, { once: true });
-                }
-
-                let lastTapTime = 0;
-                item.onclick = () => {
-                    const now = Date.now();
-                    cur = i;
-                    syncGridUI();
-                    if (now - lastTapTime < 320) {
-                        lastTapTime = 0;
-                        setView('viewer', false);
-                    } else {
-                        lastTapTime = now;
-                    }
-                };
-                item.ondblclick = () => { cur = i; setView('viewer', false); };
-                cols[i % colCount].appendChild(item);
-            });
-            syncGridUI();
+        const imgEl = item.querySelector('img');
+        if (imgEl) {
+            imgEl.addEventListener('load', () => {
+                clearTimeout(window._rebalanceTimer);
+                window._rebalanceTimer = setTimeout(() => syncGridUI(), 80);
+            }, { once: true });
         }
+
+        let lastTapTime = 0;
+        item.onclick = () => {
+            const now = Date.now();
+            cur = i;
+            syncGridUI();
+            if (now - lastTapTime < 320) {
+                lastTapTime = 0;
+                setView('viewer', false);
+            } else {
+                lastTapTime = now;
+            }
+        };
+        item.ondblclick = () => { cur = i; setView('viewer', false); };
+        cols[i % colCount].appendChild(item);
+    });
+    syncGridUI();
+}
 
         window.addEventListener('resize', () => {
             if (currentView === 'grid' && photos.length > 0) {
@@ -1380,6 +1379,14 @@
         }
 
         function updateInfo() {
+            const validPhotoIdSet = new Set(photos.map(p => String(p.id).trim()));
+            selectedIds = Array.from(new Set(
+                selectedIds
+                    .map(id => String(id).trim())
+                    .filter(id => validPhotoIdSet.has(id))
+            ));
+            localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
+        
             const totalEl = document.getElementById('totalPhotos');
             if (totalEl) totalEl.innerText = selectedIds.length;
         }
@@ -1608,53 +1615,60 @@
         }
 
         function applyServerPhotosState(latestPhotos, mergeLocal = false) {
-            if (!Array.isArray(latestPhotos) || latestPhotos.length === 0) return;
-        
-            const currentNotesMap = new Map(
-                photos.map(item => [String(item.id).trim(), item.note || ''])
-            );
-        
-            const hasExplicitSelectedField = latestPhotos.some(
-                p => p && Object.prototype.hasOwnProperty.call(p, 'selected') && p.selected !== undefined && p.selected !== null
-            );
-        
-            photos = latestPhotos.map(p => {
-                const cleanId = String(p.id).trim();
-                const serverNote = (p.note !== undefined && p.note !== null) ? String(p.note) : '';
-                const isSelectedOnServer = isPhotoSelectedInServerData(p);
-                return {
-                    ...p,
-                    id: cleanId,
-                    selected: isSelectedOnServer,
-                    note: serverNote || currentNotesMap.get(cleanId) || ''
-                };
-            });
-        
-            const serverSelectedIds = photos
-                .filter(p => p.selected === true)
-                .map(p => p.id);
-        
-            const localRaw = localStorage.getItem(getStorageKey());
-            let localSelectedIds = [];
-            if (localRaw) {
-                try {
-                    const parsed = JSON.parse(localRaw);
-                    if (Array.isArray(parsed)) localSelectedIds = parsed.map(x => String(x).trim());
-                } catch (e) {}
+    if (!Array.isArray(latestPhotos) || latestPhotos.length === 0) return;
+
+    const currentNotesMap = new Map(
+        photos.map(item => [String(item.id).trim(), item.note || ''])
+    );
+
+    const hasExplicitSelectedField = latestPhotos.some(
+        p => p && Object.prototype.hasOwnProperty.call(p, 'selected') && p.selected !== undefined && p.selected !== null
+    );
+
+    photos = latestPhotos.map(p => {
+        const cleanId = String(p.id).trim();
+        const serverNote = (p.note !== undefined && p.note !== null) ? String(p.note) : '';
+        const isSelectedOnServer = isPhotoSelectedInServerData(p);
+        return {
+            ...p,
+            id: cleanId,
+            selected: isSelectedOnServer,
+            note: serverNote || currentNotesMap.get(cleanId) || ''
+        };
+    });
+
+    const validPhotoIdSet = new Set(photos.map(p => p.id));
+    const serverSelectedIds = photos
+        .filter(p => p.selected === true)
+        .map(p => p.id);
+
+    const localRaw = localStorage.getItem(getStorageKey());
+    let localSelectedIds = [];
+    if (localRaw) {
+        try {
+            const parsed = JSON.parse(localRaw);
+            if (Array.isArray(parsed)) {
+                localSelectedIds = parsed
+                    .map(x => String(x).trim())
+                    .filter(id => validPhotoIdSet.has(id));
             }
-        
-            if (mergeLocal || !hasExplicitSelectedField || serverSelectedIds.length === 0) {
-                selectedIds = Array.from(new Set([...serverSelectedIds, ...localSelectedIds]));
-            } else {
-                selectedIds = Array.from(new Set(serverSelectedIds));
-            }
-        
-            photos.forEach(p => {
-                p.selected = selectedIds.includes(p.id);
-            });
-        
-            localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
-        }
+        } catch (e) {}
+    }
+
+    if (!hasExplicitSelectedField) {
+        selectedIds = Array.from(new Set([...serverSelectedIds, ...localSelectedIds]));
+    } else if (mergeLocal && serverSelectedIds.length === 0 && localSelectedIds.length > 0) {
+        selectedIds = Array.from(new Set(localSelectedIds));
+    } else {
+        selectedIds = Array.from(new Set(serverSelectedIds));
+    }
+
+    photos.forEach(p => {
+        p.selected = selectedIds.includes(p.id);
+    });
+
+    localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
+}
 
         async function syncLatestSelectionsFromServer() {
             if (isDemoMode || !albumSlug) return;
