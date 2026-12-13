@@ -51,7 +51,7 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
             }
         });
 
-        function getAlbumProgressInfo(album) {
+       function getAlbumProgressInfo(album) {
     const selectedCount = Number(
         album.selected_photos ??
         album.selected_count ??
@@ -62,33 +62,25 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
     const isCompleted =
         album.selection_status === 'completed' ||
         album.is_completed === true ||
+        (typeof album.progress_label === 'string' && album.progress_label.toLowerCase().includes('hoàn thành')) ||
         (typeof album.progress_label === 'string' && album.progress_label.startsWith('Khách đã chọn xong'));
 
-    if (album.progress_label && String(album.progress_label).trim() !== '') {
-        const label = String(album.progress_label).trim();
-        const completed = label.startsWith('Khách đã chọn xong') || isCompleted;
+    if (isCompleted) {
         return {
-            text: label,
-            statusClass: completed ? 'is-completed' : (selectedCount > 0 ? 'is-selecting' : 'is-empty')
-        };
-    }
-
-    if (isCompleted && selectedCount > 0) {
-        return {
-            text: `Khách đã chọn xong (${selectedCount} ảnh)`,
+            text: 'Hoàn thành',
             statusClass: 'is-completed'
         };
     }
 
     if (selectedCount <= 0) {
         return {
-            text: 'Khách chưa chọn ảnh',
+            text: 'Khách đang xem',
             statusClass: 'is-empty'
         };
     }
 
     return {
-        text: `Khách đang chọn ${selectedCount} ảnh`,
+        text: 'Khách đang chọn ảnh',
         statusClass: 'is-selecting'
     };
 }
