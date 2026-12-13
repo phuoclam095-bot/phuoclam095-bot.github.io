@@ -230,43 +230,23 @@ function closeZipLoading() {
         const res = await fetch(`${PATHS.SELECTED_PHOTOS}?folderId=${folderId}`);
         const data = await res.json();
 
-        currentLightboxPhotos = Array.isArray(data) ? data : (data.photos || data.data || data.items || [data]);
-        
+        currentLightboxPhotos = Array.isArray(data) ? data : (data.photos || data.data || data.items || []);
+
         const infoEl = document.getElementById('selectedModalInfo');
         if (infoEl) {
             infoEl.innerText = `Album: ${albumName || 'Chi tiết'} (Đã chọn: ${currentLightboxPhotos.length} ảnh)`;
         }
-        
+
         const grid = document.getElementById('selectedPhotosGrid');
-        if (!grid) return;
-        
-        grid.innerHTML = '';
-        
-        if (currentLightboxPhotos.length === 0 || !currentLightboxPhotos[0].id) {
-            grid.innerHTML = `<div class="text-center text-secondary py-4" style="grid-column: 1 / -1;">Khách hàng chưa chọn bức ảnh nào.</div>`;
-        } else {
-            currentLightboxPhotos.forEach((p, index) => {
-                    const cleanId = p.id ? String(p.id).trim() : '';
-                    const imgUrl = p.url || (cleanId ? `https://lh3.googleusercontent.com/d/${cleanId}=w400` : '');
-                    const fallbackUrl = cleanId ? `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400` : '';
-                    const imgName = p.name || `Ảnh ${index + 1}`;
-                    grid.innerHTML += `
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 8px;">
-                        <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer" width="400" height="140"
-                             style="width: 100%; height: 140px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;"
-                             onerror="if(!this.dataset.tried && '${fallbackUrl}'){this.dataset.tried='1';this.src='${fallbackUrl}';}"
-                             onclick="openClientLightbox(${index})" title="Xem chi tiết" alt="${imgName}">
-                        <span style="font-size: 0.7rem; color: var(--primary); margin-top: 8px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;" title="${imgName}">${imgName}</span>
-                    </div>
-                `;
-                });
+        if (grid) {
+            renderClientMasonry(grid, currentLightboxPhotos, 'selected');
         }
-        
+
         const modalEl = document.getElementById('selectedPhotosModal');
         if (modalEl) {
             new bootstrap.Modal(modalEl).show();
         }
-    } catch(e) {
+    } catch (e) {
         console.error("Lỗi:", e);
         showToast("Không thể tải danh sách ảnh đã chọn!");
     }
@@ -584,6 +564,80 @@ function closeZipLoading() {
 
         let currentCoverFolderId = '';
 
+// Hàm dùng chung để xếp Masonry chuẩn như Client Gallery
+function renderClientMasonry(gridEl, photosList, mode) {
+    gridEl.innerHTML = '';
+    gridEl.className = 'client-masonry-grid';
+
+    if (!photosList || photosList.length === 0 || !photosList[0].id) {
+        gridEl.innerHTML = mode === 'cover'
+            ? `<div class="text-muted-custom text-center py-4 w-100">Album chưa có ảnh nào.</div>`
+            : `<div class="text-muted-custom text-center py-4 w-100">Khách hàng chưa chọn bức ảnh nào.</div>`;
+        return;
+    }
+
+    const colCount = window.innerWidth < 576 ? 2 : (window.innerWidth < 992 ? 3 : 4);
+    const cols = [];
+    for (let c = 0; c < colCount; c++) {
+        const colDiv = document.createElement('div');
+        colDiv.className = 'client-masonry-col';
+        cols.push(colDiv);
+        gridEl.appendChild(colDiv);
+    }
+
+    const items = [];
+
+    function rebalance() {
+        const colHeights = new Array(colCount).fill(0);
+        items.forEach(({ el, img }) => {
+            let minIdx = 0;
+            for (let c = 1; c < colCount; c++) {
+                if (colHeights[c] < colHeights[minIdx]) minIdx = c;
+            }
+            cols[minIdx].appendChild(el);
+            const ratio = (img && img.naturalWidth && img.naturalHeight)
+                ? (img.naturalHeight / img.naturalWidth)
+                : 1.15;
+            colHeights[minIdx] += ratio + 0.04;
+        });
+    }
+
+    photosList.forEach((p, idx) => {
+        const cleanId = String(p.id).trim();
+        const imgUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
+        const imgName = p.name || `Ảnh ${idx + 1}`;
+
+        const item = document.createElement('div');
+        item.className = 'client-masonry-item';
+
+        if (mode === 'cover') {
+            item.innerHTML = `
+                <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${imgName}">
+                <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
+            `;
+            item.onclick = () => selectThisAsCover(cleanId);
+        } else {
+            item.innerHTML = `
+                <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${imgName}">
+                <div class="client-masonry-name" title="${imgName}">${imgName}</div>
+            `;
+            item.onclick = () => openClientLightbox(idx);
+        }
+
+        const imgEl = item.querySelector('img');
+        if (imgEl) {
+            imgEl.addEventListener('load', () => {
+                clearTimeout(gridEl._rebalanceTimer);
+                gridEl._rebalanceTimer = setTimeout(rebalance, 80);
+            }, { once: true });
+        }
+
+        cols[idx % colCount].appendChild(item);
+        items.push({ el: item, img: imgEl });
+    });
+}
+
+// 1. Modal Đổi Ảnh Bìa
 async function openDirectCoverModal(folderId, albumName) {
     currentCoverFolderId = folderId;
     document.getElementById('directCoverModalInfo').innerText = `Album: ${albumName}`;
@@ -603,58 +657,7 @@ async function openDirectCoverModal(folderId, albumName) {
         const data = JSON.parse(textData);
         const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
 
-        grid.innerHTML = '';
-        if (photos.length === 0) {
-            grid.innerHTML = `<div class="text-muted-custom text-center py-4 w-100">Album chưa có ảnh nào.</div>`;
-            return;
-        }
-
-        const colCount = window.innerWidth < 576 ? 2 : (window.innerWidth < 992 ? 3 : 4);
-        const columns = [];
-        for (let i = 0; i < colCount; i++) {
-            const col = document.createElement('div');
-            col.className = 'cover-masonry-col';
-            columns.push(col);
-            grid.appendChild(col);
-        }
-
-        let idx = 0;
-        const batchSize = 24;
-
-        function renderNextBatch() {
-            const slice = photos.slice(idx, idx + batchSize);
-            slice.forEach((p) => {
-                const cleanId = String(p.id).trim();
-                const cdnThumbUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
-                const fallbackUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w400`;
-
-                const item = document.createElement('div');
-                item.className = 'cover-picker-item';
-                item.innerHTML = `
-                    <img src="${cdnThumbUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${p.name || ''}"
-                         onerror="if(!this.dataset.tried){this.dataset.tried='1';setTimeout(()=>{this.src='${fallbackUrl}';},1200);}">
-                    <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
-                `;
-                item.onclick = () => selectThisAsCover(cleanId);
-
-                let shortest = columns[0];
-                for (let i = 1; i < columns.length; i++) {
-                    if (columns[i].scrollHeight < shortest.scrollHeight) {
-                        shortest = columns[i];
-                    }
-                }
-                shortest.appendChild(item);
-            });
-            idx += batchSize;
-        }
-
-        renderNextBatch();
-
-        grid.onscroll = () => {
-            if (grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 250 && idx < photos.length) {
-                renderNextBatch();
-            }
-        };
+        renderClientMasonry(grid, photos, 'cover');
     } catch (e) {
         console.error("Lỗi tải ảnh:", e);
         grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
