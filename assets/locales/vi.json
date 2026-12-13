@@ -764,5 +764,16 @@
   "bl_cmt_plc": "Viết bình luận của bạn...",
   "bl_cmt_submit": "Gửi bình luận",
   "bl_cmt_reply": "Trả lời",
-  "bl_cmt_cancel_reply": "Hủy"
+  "bl_cmt_cancel_reply": "Hủy",
+  "bl_doc_title": "CHONANHNHANH.VN - BLOG & CỘNG ĐỒNG STUDIO",
+  "bl_detail_intro": "Bài viết chia sẻ kinh nghiệm thực tế và quy trình làm việc từ cộng đồng CHONANHNHANH.VN.",
+  "bl_cmt_placeholder_reply": "Viết câu trả lời của bạn...",
+  "bl_rev1_role": "Nhiếp ảnh gia cưới",
+  "bl_rev1_txt": "Tốc độ lọc ảnh và gửi link cho khách chọn nhanh hơn hẳn. Khách tự chọn trên điện thoại rất tiện, studio đỡ phải nhắn tin đối chiếu từng mã ảnh.",
+  "bl_rev2_role": "Chủ Studio Cưới",
+  "bl_rev2_txt": "Tính năng lịch Âm - Dương đồng bộ Google Calendar và tự nhặt file RAW trên ổ cứng giúp ekip tiết kiệm được rất nhiều thời gian mùa cao điểm.",
+  "bl_rev3_role": "Nhiếp ảnh gia tự do",
+  "bl_rev3_txt": "Giao diện sáng tối dễ nhìn, khách hàng mở link chọn ảnh khen chuyên nghiệp hơn hẳn việc gửi link Drive thô như trước.",
+  "bl_rev4_role": "Sự kiện & Media",
+  "bl_rev4_txt": "Dùng CullPro lọc ảnh sự kiện 1.500 tấm xong đẩy thẳng lên tạo album giao khách trong một buổi chiều, rất mượt."
   }
