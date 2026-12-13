@@ -136,7 +136,7 @@
             <div class="workspace-header-bar">
                 <div>
                     <h1 class="supreme-title-clean" data-i18n="page_heading">Quản Lý Album</h1>
-                    <p class="mb-0 mt-1 small text-muted-custom">Theo dõi tiến độ chọn ảnh, xuất file gốc và tùy chỉnh hiển thị cho từng khách hàng.</p>
+                   <p class="mb-0 mt-1 small text-muted-custom" data-i18n="managa_page_sub">Theo dõi tiến độ chọn ảnh, xuất file gốc và tùy chỉnh hiển thị cho từng khách hàng.</p>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -390,7 +390,8 @@
                 statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
             } else {
                 statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang')) === 'en';
+                statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
             }
         }
     
