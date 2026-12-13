@@ -1178,3 +1178,9 @@ input::placeholder,textarea::placeholder,.form-control::placeholder,.modern-inpu
 .qr-detail-panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left}
 .qr-detail-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
 .qr-detail-row + .qr-detail-row{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+/* Nâng cấp tiêu đề Gia Hạn & chống rớt chữ thẻ 500K */
+#selectionMode .workspace-header-bar{background:linear-gradient(110deg,rgba(245,158,11,.11) 0%,var(--soft) 55%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:20px 24px;margin-bottom:20px;align-items:center}
+[data-theme=dark] #selectionMode .workspace-header-bar{background:linear-gradient(110deg,rgba(245,158,11,.15) 0%,var(--soft) 60%,var(--bg) 100%)}
+.pricing-tier-card{padding:1.45rem 1.1rem}
+.pricing-price-block{padding:12px 11px}
+.pricing-sub-note{font-size:.71rem;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
