@@ -431,5 +431,6 @@
   "copy_log_start": "🚀 Starting copy of {n} files...",
   "copy_log_err": "[{i}] ✖ Not found or error: {name}",
   "copy_alert_clipboard": "Clipboard access denied. Please press Ctrl + V inside the list box.",
-  "copy_alert_done": "Copy completed: {ok}/{total} files."
+  "copy_alert_done": "Copy completed: {ok}/{total} files.",
+  "copy_page_sub": "Automatically pick and batch-copy RAW / JPG files from your hard drive based on the client's selection list — zero uploads, complete privacy."
 }
