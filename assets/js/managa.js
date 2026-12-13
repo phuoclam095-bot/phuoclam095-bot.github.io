@@ -604,7 +604,7 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
     photosList.forEach((p, idx) => {
         const cleanId = String(p.id).trim();
-        const imgUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w400`;
+        const imgUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w800`;
         const imgName = p.name || `Ảnh ${idx + 1}`;
 
         const item = document.createElement('div');
@@ -612,15 +612,13 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
         if (mode === 'cover') {
             item.innerHTML = `
-                <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${imgName}">
+                <img src="${imgUrl}" alt="${imgName}">
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
             item.onclick = () => selectThisAsCover(cleanId);
         } else {
-            item.innerHTML = `
-                <img src="${imgUrl}" loading="lazy" referrerpolicy="no-referrer" alt="${imgName}">
-                <div class="client-masonry-name" title="${imgName}">${imgName}</div>
-            `;
+            // Ảnh khách đã chọn: hiển thị sạch như Client, không có tên file đè lên
+            item.innerHTML = `<img src="${imgUrl}" alt="${imgName}">`;
             item.onclick = () => openClientLightbox(idx);
         }
 
@@ -636,7 +634,6 @@ function renderClientMasonry(gridEl, photosList, mode) {
         items.push({ el: item, img: imgEl });
     });
 }
-
 // 1. Modal Đổi Ảnh Bìa
 async function openDirectCoverModal(folderId, albumName) {
     currentCoverFolderId = folderId;
