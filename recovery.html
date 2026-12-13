@@ -1,490 +1,436 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pro Media Recovery Studio v1.0.0 — Khôi phục ảnh RAW, Video & Thẻ nhớ Format | ChonAnhNhanh.vn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CHONANHNHANH.VN - KHÔI PHỤC THẺ NHỚ (PRO MEDIA RECOVERY STUDIO)</title>
   <meta name="description" content="Phần mềm khôi phục ảnh RAW (ARW, CR2, CR3, NEF, RAF, DNG), JPG, HEIC, Video MP4/MOV và tài liệu sau khi lỡ tay Format thẻ nhớ hoặc ổ cứng rời." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="canonical" href="https://chonanhnhanh.vn/recovery.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/modern-theme.css?v=29.0" />
+  <script src="./assets/js/core.js?v=29.0"></script>
+
   <style>
-    :root {
-      --primary: #0052cc;
-      --primary-dark: #003d99;
-      --primary-soft: #eef4ff;
-      --dark: #0f172a;
-      --slate: #475569;
-      --bg: #ffffff;
-      --bg-soft: #f6f8fb;
-      --border: #e2e8f0;
-      --success: #059669;
-      --success-bg: #ecfdf5;
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--dark);
-      line-height: 1.6;
-    }
-
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
+    .pmrs-page-wrap {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      padding: 28px 16px 64px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--dark);
-      font-weight: 800;
-      font-size: 16px;
-    }
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--slate);
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .nav-links a:hover { color: var(--primary); }
-
-    /* BUTTONS */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    .btn-dark {
-      background: var(--dark);
-      color: #fff;
-    }
-    .btn-dark:hover { background: #1e293b; transform: translateY(-1px); }
-    .btn-outline {
-      background: #fff;
-      color: var(--dark);
-      border-color: #cbd5e1;
-    }
-    .btn-outline:hover { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
 
     /* HERO */
-    .hero {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 64px 20px 48px;
+    .pmrs-hero {
       text-align: center;
+      padding: 24px 0 36px;
     }
-    .pill {
+    .pmrs-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      gap: 7px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--primary-soft);
+      border: 1px solid var(--border-primary);
       color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(28px, 4.4vw, 46px);
-      font-weight: 800;
-      line-height: 1.2;
-      max-width: 860px;
-      margin: 0 auto 16px;
-      letter-spacing: -0.02em;
-    }
-    .hero h1 span { color: var(--primary); }
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 28px;
-      color: var(--slate);
-      font-size: 16px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
       margin-bottom: 16px;
     }
-    .version-note {
-      font-size: 13px;
-      color: var(--slate);
-    }
-    .version-note strong { color: var(--success); }
-
-    /* APP MOCKUP FRAME */
-    .preview-wrap {
-      max-width: 1080px;
-      margin: 36px auto 0;
-      padding: 10px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
-    }
-    .preview-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px 10px;
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
-    .dot.r { background: #f87171; }
-    .dot.y { background: #fbbf24; }
-    .dot.g { background: #34d399; }
-    .preview-wrap img {
-      width: 100%;
-      display: block;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    /* SECTIONS */
-    section {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 42px;
-    }
-    .section-head h2 {
-      font-size: clamp(24px, 3vw, 32px);
+    .pmrs-hero h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
       font-weight: 800;
-      margin-bottom: 10px;
+      line-height: 1.22;
+      max-width: 820px;
+      margin: 0 auto 14px;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
     }
-    .section-head p { color: var(--slate); font-size: 15px; }
-
-    /* FEATURES GRID */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .pmrs-hero p.lead-desc {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
     }
-    .card {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-    }
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      margin-bottom: 14px;
-    }
-    .card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: var(--slate);
-      font-size: 14px;
-    }
-
-    /* FORMAT BADGES */
-    .formats-box {
-      background: var(--dark);
-      color: #fff;
-      border-radius: 18px;
-      padding: 40px 32px;
-      text-align: center;
-    }
-    .formats-box h2 { font-size: 24px; margin-bottom: 10px; }
-    .formats-box p { color: #cbd5e1; font-size: 14px; margin-bottom: 24px; }
-    .badge-list {
+    .pmrs-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
+      margin-bottom: 14px;
     }
-    .fmt-badge {
-      padding: 7px 14px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+    .pmrs-version-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .pmrs-version-note strong {
+      color: var(--primary);
+    }
+
+    /* APP MOCKUP FRAME */
+    .pmrs-preview-wrap {
+      max-width: 1040px;
+      margin: 30px auto 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .pmrs-preview-bar {
+      height: 36px;
+      padding: 0 14px;
+      background: var(--bg-surface-elevated);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pmrs-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .pmrs-dot.r { background: #ff5f56; }
+    .pmrs-dot.y { background: #ffbd2e; }
+    .pmrs-dot.g { background: #27c93f; }
+    .pmrs-preview-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    /* SECTION */
+    .pmrs-section {
+      padding: 44px 0 0;
+    }
+    .pmrs-section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 30px;
+    }
+    .pmrs-section-head h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .pmrs-section-head p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* CARDS GRID */
+    .pmrs-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 991.98px) {
+      .pmrs-grid-3 { grid-template-columns: minmax(0, 1fr); }
+    }
+    .pmrs-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .pmrs-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border-primary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+    .pmrs-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .pmrs-card p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* FORMATS */
+    .pmrs-formats-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .pmrs-formats-box h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .pmrs-formats-box p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+    .pmrs-badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pmrs-fmt-badge {
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
     /* STEPS */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .step {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      background: #fff;
-    }
-    .step-num {
+    .pmrs-step-num {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border-primary);
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
-    .step h3 { font-size: 16px; margin-bottom: 6px; }
-    .step p { color: var(--slate); font-size: 14px; }
 
     /* CTA / TRIAL */
-    .cta-box {
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 18px;
-      padding: 42px 28px;
+    .pmrs-cta-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-primary);
+      border-radius: 14px;
+      padding: 34px 24px;
       text-align: center;
     }
-    .cta-box h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
-    .cta-box p { color: var(--slate); max-width: 600px; margin: 0 auto 22px; font-size: 15px; }
-    .key-box {
+    .pmrs-cta-box h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .pmrs-cta-box p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 18px;
+      font-size: 0.9rem;
+    }
+    .pmrs-key-box {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: #fff;
+      gap: 12px;
+      background: var(--bg-input);
       border: 1px dashed var(--primary);
       padding: 10px 16px;
       border-radius: 10px;
-      margin-bottom: 22px;
-      font-family: Consolas, monospace;
+      margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
+      font-size: 0.95rem;
       color: var(--primary);
     }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--slate);
-      font-size: 13px;
-    }
-    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
-
-    @media (max-width: 900px) {
-      .grid-3, .steps { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-/* DARK MODE */
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --bg-soft: #111827;
-  --dark: #f1f5f9;
-  --slate: #94a3b8;
-  --border: #1e293b;
-  --primary-soft: rgba(0, 82, 204, 0.18);
-}
-
-[data-theme="dark"] header {
-  background: rgba(11, 17, 32, 0.9);
-}
-
-[data-theme="dark"] .btn-outline {
-  background: #111827;
-  color: #f1f5f9;
-  border-color: #334155;
-}
-
-[data-theme="dark"] .btn-outline:hover {
-  background: rgba(0, 82, 204, 0.25);
-  color: #60a5fa;
-  border-color: #3b82f6;
-}
-
-[data-theme="dark"] .btn-dark {
-  background: #e2e8f0;
-  color: #0f172a;
-}
-
-[data-theme="dark"] .btn-dark:hover {
-  background: #ffffff;
-}
-
-[data-theme="dark"] .step {
-  background: #111827;
-}
-
-[data-theme="dark"] .formats-box {
-  background: #1e293b;
-}
-
-[data-theme="dark"] .cta-box {
-  border-color: rgba(59, 130, 246, 0.35);
-}
-
-[data-theme="dark"] .key-box {
-  background: #0f172a;
-  color: #60a5fa;
-}
-
-.theme-toggle {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-soft);
-  color: var(--dark);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-size: 16px;
-  transition: all 0.18s ease;
-}
-.theme-toggle:hover {
-  border-color: var(--primary);
-}
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav">
-      <a href="/" class="brand">
-        <div class="logo-badge">PM</div>
-        <span>Pro Media Recovery Studio</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#features">Tính năng</a>
-        <a href="#formats">Định dạng</a>
-        <a href="#guide">Hướng dẫn</a>
-        <a href="#download">Tải về</a>
-        <a href="/managa.html">Về ChonAnhNhanh.vn</a>
-      </nav>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <button id="theme-toggle" class="theme-toggle" type="button" title="Chuyển chế độ Sáng / Tối">🌙</button>
-        <a href="#download" class="btn btn-primary" style="padding:8px 16px;">Tải miễn phí</a>
+  <!-- ==================== NAVBAR (ĐỒNG BỘ TOÀN HỆ THỐNG) ==================== -->
+  <nav class="app-navbar fixed-top">
+    <div class="container-fluid px-3 px-xl-4">
+      <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+
+        <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
+          <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh Logo" width="34" height="34" class="brand-logo-img">
+          <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+        </a>
+
+        <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+          <ul class="modern-nav-list" id="adminNavLinks">
+            <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+            <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+            <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+            <li><a href="copy_local" class="modern-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+            <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+            <li><a href="recovery" class="modern-nav-link active" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
+            <li><a href="blog" class="modern-nav-link" data-i18n="nav_blog">Blog</a></li>
+            <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+            <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+            <li><a href="guide" class="modern-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+            <li><a href="fedback" class="modern-nav-link" data-i18n="nav_feedback">Góp Ý</a></li>
+            <li><a href="privacy" class="modern-nav-link" data-i18n="nav_privacy">Bảo Mật</a></li>
+          </ul>
+        </div>
+
+        <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
+          <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
+            <i id="themeIcon" class="fas fa-moon"></i>
+          </button>
+
+          <div class="lang-switcher-group" role="group">
+            <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
+            <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
+          </div>
+
+          <div id="loggedOutNav" style="display: none;">
+            <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
+              <i class="fab fa-google"></i>
+              <span>LOGIN VIP</span>
+            </button>
+          </div>
+
+          <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+            <div class="user-profile-pill-single">
+              <div id="avatarPlaceholder" class="user-avatar-box"></div>
+              <span id="userNameDisplay" class="user-name-text"></span>
+              <span class="user-divider">•</span>
+              <span id="userStatusDisplay" class="status-tag-inline">...</span>
+            </div>
+            <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+              <i class="fas fa-power-off"></i>
+            </button>
+          </div>
+
+          <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main>
+  <!-- ==================== MOBILE OFFCANVAS DRAWER ==================== -->
+  <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
+    <div class="offcanvas-header border-bottom border-subtle">
+      <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="list-unstyled d-flex flex-column gap-2">
+        <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+        <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+        <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+        <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+        <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+        <li><a href="recovery" class="mobile-nav-link active" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
+        <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+        <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+        <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+        <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+        <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
+        <li class="mt-2 pt-2 border-top border-subtle">
+          <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger border-0 bg-transparent w-100 text-start">
+            <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="pmrs-page-wrap" style="flex: 1;">
     <!-- HERO -->
-    <div class="hero">
-      <div class="pill">✨ Giải pháp cứu dữ liệu chuyên sâu cho Studio & Nhiếp ảnh gia</div>
-      <h1>Lỡ tay Format thẻ nhớ? Khôi phục lại <span>RAW, JPG &amp; Video</span> nguyên vẹn</h1>
-      <p>
+    <div class="pmrs-hero">
+      <div class="pmrs-pill">
+        <i class="fas fa-sd-card"></i>
+        <span>Giải pháp cứu dữ liệu chuyên sâu cho Studio &amp; Nhiếp ảnh gia</span>
+      </div>
+      <h1>Lỡ tay Format thẻ nhớ? Khôi phục lại <span class="text-emerald">RAW, JPG &amp; Video</span> nguyên vẹn</h1>
+      <p class="lead-desc">
         <strong>Pro Media Recovery Studio</strong> quét sâu trực tiếp ở mức sector trên thẻ nhớ SD/CFexpress và ổ cứng rời.
         Xem trước ảnh RAW/Video ngay trong lúc quét, lọc theo ngày chụp và tự động sửa lỗi video thiếu <code>moov</code>.
       </p>
-      <div class="hero-actions">
-        <a id="btn-download-hero" href="/download/pmrs" class="btn btn-primary" download>⬇ Tải xuống cho Windows (.exe)</a>
-        <a href="pmrs://open" class="btn btn-dark">🚀 Mở phần mềm đã cài</a>
-        <a href="#features" class="btn btn-outline">Xem các tính năng</a>
+      <div class="pmrs-actions">
+        <a id="btn-download-hero" href="/download/pmrs" class="btn-primary-gradient px-4 py-2 text-decoration-none" download>
+          <i class="fas fa-download me-2"></i>Tải xuống cho Windows (.exe)
+        </a>
+        <a href="pmrs://open" class="btn-vip-ghost px-4 py-2 text-decoration-none" style="height: auto;">
+          <i class="fas fa-rocket text-emerald"></i>
+          <span>Mở phần mềm đã cài</span>
+        </a>
+        <a href="#features" class="btn-outline-pill text-decoration-none">Xem các tính năng</a>
       </div>
-      <div class="version-note" id="version-status">
-        Phiên bản hiện tại: <strong>v1.0.0</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator
+      <div class="pmrs-version-note" id="version-status">
+        Phiên bản hiện tại: <strong>v1.0.1</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator
       </div>
 
       <!-- ẢNH GIAO DIỆN PHẦN MỀM -->
-      <div class="preview-wrap">
-        <div class="preview-bar">
-          <span class="dot r"></span>
-          <span class="dot y"></span>
-          <span class="dot g"></span>
-          <span style="margin-left:8px;font-size:12px;color:#64748b;font-weight:600;">Giao diện Pro Media Recovery Studio v1.0.0</span>
+      <div class="pmrs-preview-wrap">
+        <div class="pmrs-preview-bar">
+          <span class="pmrs-dot r"></span>
+          <span class="pmrs-dot y"></span>
+          <span class="pmrs-dot g"></span>
+          <span style="margin-left:8px; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Giao diện Pro Media Recovery Studio v1.0.1</span>
         </div>
-        <!-- Thay src bằng ảnh chụp màn hình phần mềm bạn upload lên GitHub, ví dụ: assets/img/pmrs-preview.jpg -->
-        <img src="assets/img/pmrs-preview.jpg" alt="Giao diện Pro Media Recovery Studio v1.0.0" />
+        <img src="assets/img/pmrs-preview.jpg" alt="Giao diện Pro Media Recovery Studio v1.0.1" />
       </div>
     </div>
 
     <!-- FEATURES -->
-    <section id="features">
-      <div class="section-head">
+    <section id="features" class="pmrs-section">
+      <div class="pmrs-section-head">
         <h2>Tính năng chuyên biệt cho dân chụp &amp; quay</h2>
         <p>Tối ưu cho khối lượng lớn file RAW và Video từ Sony, Canon, Nikon, Fujifilm, DJI...</p>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon">🔍</div>
+      <div class="pmrs-grid-3">
+        <div class="pmrs-card">
+          <div class="pmrs-card-icon"><i class="fas fa-search"></i></div>
           <h3>Quét sâu toàn diện từng Sector</h3>
           <p>Đọc trực tiếp từ <code>PhysicalDrive</code> và hỗ trợ cả 2 chế độ: <strong>Quét sâu toàn diện</strong> (không bỏ sót) hoặc <strong>Quét nhanh</strong> (nhảy sector), kèm tùy chọn <em>Skip GB</em> và <em>Dừng ở GB</em> để tiết kiệm thời gian.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">🖼</div>
+        <div class="pmrs-card">
+          <div class="pmrs-card-icon"><i class="fas fa-images"></i></div>
           <h3>Xem trước Thumbnail &amp; EXIF trực tiếp</h3>
           <p>Tự động trích xuất ảnh xem trước nhúng bên trong file RAW, HEIC và cả khung hình Video. Hiển thị đầy đủ <strong>Hãng/Máy, ngày giờ chụp, dung lượng và vị trí byte</strong> trước khi lưu.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">📅</div>
+        <div class="pmrs-card">
+          <div class="pmrs-card-icon"><i class="fas fa-calendar-day"></i></div>
           <h3>Phân loại thông minh &amp; Lọc ngày gần đây</h3>
           <p>Tự gom nhóm theo <strong>Loại tệp (RAW / Ảnh / Video / Tài liệu)</strong>, <strong>Đuôi file</strong> và <strong>Ngày chụp</strong>. Có bộ lọc <em>“Chỉ lấy trong X ngày gần đây”</em>, lọc file rác dưới X KB và chống trùng lặp bằng MD5.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">🎬</div>
+        <div class="pmrs-card">
+          <div class="pmrs-card-icon"><i class="fas fa-film"></i></div>
           <h3>Phát thử Video &amp; Sửa lỗi thiếu moov</h3>
-          <p>Cho phép bấm phát xem thử video ngay trước khi xuất hàng loạt. Với các file MP4/MOV bị thiếu atom <code>moov</code>, phần mềm có thể hỗ trợ remux lại bằng FFmpeg (nếu máy có cài sẵn).</p>
+          <p>Cho phép bấm phát xem thử video ngay trước khi xuất hàng loạt. Với các file MP4/MOV bị thiếu atom <code>moov</code>, phần mềm hỗ trợ remux lại bằng FFmpeg (nếu máy có cài sẵn).</p>
         </div>
-        <div class="card">
-          <div class="card-icon">💾</div>
+        <div class="pmrs-card">
+          <div class="pmrs-card-icon"><i class="fas fa-save"></i></div>
           <h3>Đặt tên kèm Ngày Giờ &amp; Chia thư mục</h3>
           <p>Tự động đặt lại tên tệp theo cấu trúc <code>DDMMYYYY_HHMM_MayAnh_0001</code>, tùy chọn chia riêng thư mục theo từng đuôi file và <strong>chặn ghi đè lên ổ đĩa đang quét</strong> để đảm bảo an toàn.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">📂</div>
+        <div class="pmrs-card">
+          <div class="pmrs-card-icon"><i class="fas fa-sync-alt"></i></div>
           <h3>Lưu / Mở phiên quét &amp; Auto-Update</h3>
           <p>Lưu toàn bộ kết quả quét ra file <code>.json</code> để hôm sau mở lại khôi phục tiếp không cần quét lại từ đầu. Tự động kiểm tra và cập nhật phiên bản mới trực tiếp từ GitHub.</p>
         </div>
@@ -492,45 +438,45 @@
     </section>
 
     <!-- FORMATS -->
-    <section id="formats" style="padding-top: 16px;">
-      <div class="formats-box">
+    <section id="formats" class="pmrs-section">
+      <div class="pmrs-formats-box">
         <h2>Hỗ trợ đa định dạng Ảnh, Video &amp; Tài liệu</h2>
         <p>Tự động nhận diện chữ ký file (file signature) và cắt ranh giới byte chính xác ngay cả khi mất bảng phân vùng.</p>
-        <div class="badge-list">
-          <span class="fmt-badge">SONY ARW</span>
-          <span class="fmt-badge">CANON CR2 / CR3</span>
-          <span class="fmt-badge">NIKON NEF / NRW</span>
-          <span class="fmt-badge">FUJIFILM RAF</span>
-          <span class="fmt-badge">PANASONIC RW2</span>
-          <span class="fmt-badge">OLYMPUS ORF</span>
-          <span class="fmt-badge">DNG / PEF / SRW</span>
-          <span class="fmt-badge">JPG / PNG / HEIC</span>
-          <span class="fmt-badge">MP4 / MOV / MKV</span>
-          <span class="fmt-badge">PDF / DOCX / XLSX</span>
-          <span class="fmt-badge">PPTX / ZIP / RAR</span>
+        <div class="pmrs-badge-list">
+          <span class="pmrs-fmt-badge">SONY ARW</span>
+          <span class="pmrs-fmt-badge">CANON CR2 / CR3</span>
+          <span class="pmrs-fmt-badge">NIKON NEF / NRW</span>
+          <span class="pmrs-fmt-badge">FUJIFILM RAF</span>
+          <span class="pmrs-fmt-badge">PANASONIC RW2</span>
+          <span class="pmrs-fmt-badge">OLYMPUS ORF</span>
+          <span class="pmrs-fmt-badge">DNG / PEF / SRW</span>
+          <span class="pmrs-fmt-badge">JPG / PNG / HEIC</span>
+          <span class="pmrs-fmt-badge">MP4 / MOV / MKV</span>
+          <span class="pmrs-fmt-badge">PDF / DOCX / XLSX</span>
+          <span class="pmrs-fmt-badge">PPTX / ZIP / RAR</span>
         </div>
       </div>
     </section>
 
     <!-- GUIDE -->
-    <section id="guide">
-      <div class="section-head">
+    <section id="guide" class="pmrs-section">
+      <div class="pmrs-section-head">
         <h2>3 bước khôi phục nhanh &amp; an toàn</h2>
         <p>Ngừng chụp hoặc chép thêm dữ liệu mới vào thẻ nhớ ngay khi phát hiện lỡ tay Format.</p>
       </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">BƯỚC 1</span>
+      <div class="pmrs-grid-3">
+        <div class="pmrs-card">
+          <span class="pmrs-step-num">BƯỚC 1</span>
           <h3>Cắm thẻ nhớ &amp; mở quyền Admin</h3>
           <p>Nhấp chuột phải vào phần mềm chọn <strong>Run as administrator</strong> (phần mềm cũng sẽ tự động yêu cầu quyền). Đóng File Explorer nếu đang mở thẻ nhớ đó.</p>
         </div>
-        <div class="step">
-          <span class="step-num">BƯỚC 2</span>
+        <div class="pmrs-card">
+          <span class="pmrs-step-num">BƯỚC 2</span>
           <h3>Chọn ổ đĩa &amp; định dạng cần tìm</h3>
           <p>Chọn đúng thẻ nhớ/USB trong danh sách, tích chọn loại file (RAW, JPG/HEIC, Video, Tài liệu) rồi bấm <strong>▶ Bắt Đầu Quét</strong>.</p>
         </div>
-        <div class="step">
-          <span class="step-num">BƯỚC 3</span>
+        <div class="pmrs-card">
+          <span class="pmrs-step-num">BƯỚC 3</span>
           <h3>Xem trước &amp; xuất sang ổ đĩa khác</h3>
           <p>Duyệt dạng bảng hoặc lưới Thumbnail, tích chọn những ảnh/video cần lấy rồi bấm <strong>Khôi Phục Đã Tích</strong> và chọn thư mục lưu trên ổ cứng khác.</p>
         </div>
@@ -538,98 +484,154 @@
     </section>
 
     <!-- DOWNLOAD & CTA -->
-    <section id="download" style="padding-top: 12px;">
-      <div class="cta-box">
+    <section id="download" class="pmrs-section">
+      <div class="pmrs-cta-box">
         <h2>Tải về &amp; Kích hoạt dùng thử miễn phí</h2>
         <p>Nhập Email và dán Key dùng thử dưới đây ngay trong thanh kích hoạt của phần mềm để mở khóa toàn bộ tính năng quét sâu và khôi phục.</p>
-        <div class="key-box">
+        <div class="pmrs-key-box">
           <span>PMRS-FREE-1Y</span>
-          <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="navigator.clipboard.writeText('PMRS-FREE-1Y');this.textContent='Đã chép ✓';">Copy Key</button>
+          <button type="button" class="btn-copy-action" style="font-size:0.75rem;" onclick="navigator.clipboard.writeText('PMRS-FREE-1Y');this.textContent='Đã chép ✓';">Copy Key</button>
         </div>
-        <div class="hero-actions">
-          <a id="btn-download-bottom" href="/download/pmrs" class="btn btn-primary" download>⬇ Tải bản mới nhất (.exe)</a>
-          <a href="/managa.html" class="btn btn-outline">Quay lại trang Quản lý ChonAnhNhanh</a>
+        <div class="pmrs-actions">
+          <a id="btn-download-bottom" href="/download/pmrs" class="btn-primary-gradient px-4 py-2 text-decoration-none" download>
+            <i class="fas fa-download me-2"></i>Tải bản v1.0.1 (.exe)
+          </a>
+          <a href="managa" class="btn-outline-pill text-decoration-none">Quay lại trang Quản lý ChonAnhNhanh</a>
         </div>
-        <p id="changelog-text" style="margin-top:16px;font-size:13px;color:#475569;"></p>
+        <p id="changelog-text" class="mt-3 mb-0 small text-muted-custom"></p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 <strong>Pro Media Recovery Studio</strong> — Phát triển bởi Lâm Nam Phước · Thuộc hệ sinh thái <a href="https://chonanhnhanh.vn">ChonAnhNhanh.vn</a></p>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer">
+    <div class="container text-center">
+      <p class="mb-1 fw-bold text-emerald" style="font-size: 0.78rem; letter-spacing: 0.5px;">
+        CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
+      </p>
+      <p class="mb-0 footer-desc">
+        © 2026 Pro Media Recovery Studio — Phát triển bởi Lâm Nam Phước · Thuộc hệ sinh thái ChonAnhNhanh.vn
+      </p>
+    </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Tự động lấy phiên bản & link tải mới nhất từ GitHub version.json
     const VERSION_URL = '/api/pmrs-version';
 
-function toDirectDownloadUrl(rawUrl) {
-  if (!rawUrl) return '';
-  // Tự đổi nếu là link xem file Google Drive
-  const m = rawUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([a-zA-Z0-9_-]+)/);
-  if (m && m[1]) {
-    return `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t`;
-  }
-  return rawUrl;
-}
-
-function triggerDirectDownload(url) {
-  if (!url) return;
-  const a = document.createElement('a');
-  a.href = url;
-  a.setAttribute('download', '');
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-}
-
-fetch(VERSION_URL)
-  .then(r => r.json())
-  .then(info => {
-    if (info.version) {
-      document.getElementById('version-status').innerHTML =
-        `Phiên bản mới nhất: <strong>v${info.version}</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator`;
+    function toDirectDownloadUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const m = rawUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) {
+        return `https://drive.usercontent.google.com/download?id=${m[1]}&export=download&confirm=t`;
+      }
+      return rawUrl;
     }
-    if (info.download_url) {
-      const directUrl = toDirectDownloadUrl(info.download_url);
-      const heroBtn = document.getElementById('btn-download-hero');
-      const bottomBtn = document.getElementById('btn-download-bottom');
 
-      [heroBtn, bottomBtn].forEach(btn => {
-        btn.href = directUrl;
-        btn.removeAttribute('target');
-        btn.setAttribute('download', '');
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          triggerDirectDownload(directUrl);
-        });
-      });
-
-      bottomBtn.textContent = `⬇ Tải bản v${info.version || 'mới nhất'} (.exe)`;
+    function triggerDirectDownload(url) {
+      if (!url) return;
+      const a = document.createElement('a');
+      a.href = url;
+      a.setAttribute('download', '');
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
-    if (info.changelog) {
-      document.getElementById('changelog-text').textContent = `Cập nhật mới: ${info.changelog}`;
+
+    fetch(VERSION_URL)
+      .then(r => r.json())
+      .then(info => {
+        if (info.version) {
+          document.getElementById('version-status').innerHTML =
+            `Phiên bản mới nhất: <strong>v${info.version}</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator`;
+        }
+        if (info.download_url) {
+          const directUrl = toDirectDownloadUrl(info.download_url);
+          const heroBtn = document.getElementById('btn-download-hero');
+          const bottomBtn = document.getElementById('btn-download-bottom');
+
+          [heroBtn, bottomBtn].forEach(btn => {
+            btn.href = directUrl;
+            btn.removeAttribute('target');
+            btn.setAttribute('download', '');
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              triggerDirectDownload(directUrl);
+            });
+          });
+
+          bottomBtn.innerHTML = `<i class="fas fa-download me-2"></i>Tải bản v${info.version || 'mới nhất'} (.exe)`;
+        }
+        if (info.changelog) {
+          document.getElementById('changelog-text').textContent = `Cập nhật mới: ${info.changelog}`;
+        }
+      })
+      .catch(() => {});
+
+    function getExpiryTimestamp() {
+      let raw = localStorage.getItem('admin_expiry');
+      if (!raw || raw === '0' || raw === 'null' || raw === 'undefined') return 0;
+      if (raw.includes('/')) {
+        const parts = raw.split(/[\s/:]+/);
+        if (parts.length >= 3) {
+          return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
+        }
+      }
+      return parseInt(raw, 10) || 0;
     }
-  })
-  .catch(() => {});
-    // Đồng bộ Light / Dark mode (mặc định theo localStorage hoặc cài đặt máy)
-const themeBtn = document.getElementById('theme-toggle');
-const savedTheme = localStorage.getItem('theme') ||
-  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-}
+    function updateHeaderUI() {
+      const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+      const navLinks = document.getElementById('adminNavLinks');
+      const loggedInNav = document.getElementById('loggedInNav');
+      const loggedOutNav = document.getElementById('loggedOutNav');
 
-applyTheme(savedTheme);
+      if (isLoggedIn) {
+        const name = localStorage.getItem('admin_name') || 'Admin';
+        const av = localStorage.getItem('admin_avatar');
+        const status = localStorage.getItem('admin_status') || 'new';
+        const expiry = getExpiryTimestamp();
+        const isVIP = (status === 'active' && expiry > Date.now());
 
-themeBtn.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  applyTheme(current === 'dark' ? 'light' : 'dark');
-});
+        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+
+        const nameEl = document.getElementById('userNameDisplay');
+        if (nameEl) nameEl.innerText = name;
+
+        const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+        if (avatarPlaceholder) {
+          avatarPlaceholder.innerHTML = av && av !== 'null'
+            ? `<img src="${av}" alt="Avatar">`
+            : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+        }
+
+        const statusEl = document.getElementById('userStatusDisplay');
+        if (statusEl) {
+          if (isVIP) {
+            statusEl.className = 'status-tag-inline';
+            statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+          } else {
+            statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+            statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+          }
+        }
+      } else {
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+      }
+    }
+
+    function logoutAdmin() {
+      localStorage.clear();
+      window.location.href = 'index';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHeaderUI();
+    });
   </script>
 </body>
 </html>
