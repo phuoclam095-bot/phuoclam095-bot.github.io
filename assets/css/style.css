@@ -1435,3 +1435,10 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .privacy-doc-grid{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;gap:20px!important;align-items:start!important}
 @media(max-width:991.98px){.privacy-doc-grid{grid-template-columns:minmax(0,1fr)!important}}
 .privacy-toc-box,.privacy-article-card{min-width:0!important;max-width:100%!important}
+
+
+/* Nâng cấp khung tiêu đề cho Quản Lý, Lịch, Sao Chép, Lọc Ảnh & Blog */
+.workspace-header-bar{background:linear-gradient(115deg,rgba(245,158,11,.13) 0%,var(--soft) 55%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:18px 24px;margin-bottom:22px;align-items:center}
+[data-theme=dark] .workspace-header-bar{background:linear-gradient(115deg,rgba(245,158,11,.17) 0%,var(--soft) 60%,var(--bg) 100%)}
+.cull-toolbar{background:linear-gradient(115deg,rgba(245,158,11,.13) 0%,var(--soft) 55%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:14px 18px}
+[data-theme=dark] .cull-toolbar{background:linear-gradient(115deg,rgba(245,158,11,.17) 0%,var(--soft) 60%,var(--bg) 100%)}
