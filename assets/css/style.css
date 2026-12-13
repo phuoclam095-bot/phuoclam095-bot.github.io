@@ -1443,5 +1443,6 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .cull-toolbar{background:linear-gradient(115deg,rgba(245,158,11,.13) 0%,var(--soft) 55%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:14px 18px}
 [data-theme=dark] .cull-toolbar{background:linear-gradient(115deg,rgba(245,158,11,.17) 0%,var(--soft) 60%,var(--bg) 100%)}
 /* Chống tràn chữ khi nút xóa album đổi thành "Đang xóa..." */
-.vip-actions-row{flex-wrap:wrap}
-.btn-act-del{width:auto!important;min-width:36px!important;height:36px!important;padding:0 10px!important;max-width:100%!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vip-actions-row.has-deleting-btn .btn-act{flex:0 0 auto!important;padding:0 8px!important;font-size:.72rem!important}
+.btn-act-del.is-deleting{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:86px!important;max-width:100%!important;height:36px!important;padding:0 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;position:relative!important;z-index:2!important}
+.btn-act-del.is-deleting .spinner-border,.btn-act-del.is-deleting i,.btn-act-del.is-deleting span{position:static!important;flex-shrink:0!important;margin:0!important}
