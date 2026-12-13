@@ -1384,3 +1384,48 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .info-step-card:hover{border-color:var(--border-primary)}
 .info-step-card:last-child{margin-bottom:0}
 .info-step-badge{width:32px;height:32px;border-radius:9px;background:var(--brand-soft);border:1px solid var(--border-primary);color:var(--brand);font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+
+/* ==========================================================================
+   TRANG CHÍNH SÁCH BẢO MẬT & QUYỀN RIÊNG TƯ (PRIVACY.HTML)
+   ========================================================================== */
+.privacy-flat-shell{max-width:1320px;margin:0 auto;padding-top:90px;padding-bottom:48px}
+@media(max-width:991.98px){.privacy-flat-shell{padding-top:76px;padding-bottom:36px}}
+.flat-header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:20px 24px;background:linear-gradient(115deg,rgba(245,158,11,.13) 0%,var(--soft) 55%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;margin-bottom:18px}
+[data-theme=dark] .flat-header-bar{background:linear-gradient(115deg,rgba(245,158,11,.17) 0%,var(--soft) 60%,var(--bg) 100%)}
+
+.privacy-pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+@media(max-width:767.98px){.privacy-pillars-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
+.pillar-flat-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:flex;align-items:flex-start;gap:12px;box-shadow:var(--shadow-card);transition:border-color .18s ease}
+.pillar-flat-card:hover{border-color:var(--border-primary)}
+.pillar-flat-icon{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);border:1px solid var(--border-primary);color:var(--brand);font-size:.86rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.privacy-doc-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:991.98px){.privacy-doc-grid{grid-template-columns:minmax(0,1fr);gap:14px}}
+.privacy-toc-box{position:sticky;top:84px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow-card)}
+@media(max-width:991.98px){.privacy-toc-box{position:static;padding:14px}}
+.toc-flat-title{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin-bottom:10px}
+.toc-flat-list{display:flex;flex-direction:column;gap:4px}
+@media(max-width:991.98px){.toc-flat-list{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.toc-flat-list::-webkit-scrollbar{display:none}}
+
+.toc-flat-link{display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;text-decoration:none;font-size:.8rem;font-weight:600;color:var(--ink2);border:1px solid transparent;white-space:nowrap;transition:var(--transition)}
+.toc-flat-link:hover{background:var(--soft);color:var(--ink)}
+.toc-flat-link.active{background:var(--brand-soft);border-color:var(--border-primary);color:var(--brand);font-weight:700}
+.toc-num{font-size:.68rem;font-weight:800;font-variant-numeric:tabular-nums;opacity:.85}
+
+.privacy-article-card{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:18px;padding:28px 32px;box-shadow:var(--shadow-card)}
+@media(max-width:575.98px){.privacy-article-card{padding:18px 16px;border-radius:14px}}
+.policy-section{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line);scroll-margin-top:88px}
+.policy-section:last-of-type{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.policy-section h2{font-size:1.06rem;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.policy-section h2 .sec-idx{color:var(--brand);font-weight:800;font-variant-numeric:tabular-nums}
+.policy-section p,.policy-section li{font-size:.88rem;line-height:1.72;color:var(--ink2)}
+.policy-section p{margin-bottom:10px}
+.policy-section ul{padding-left:18px;margin-bottom:0}
+.policy-section li{margin-bottom:8px}
+.policy-section li:last-child{margin-bottom:0}
+.policy-section strong{color:var(--ink);font-weight:600}
+.policy-section a{color:var(--brand);text-decoration:none;font-weight:600;word-break:break-all}
+.policy-section a:hover{text-decoration:underline}
+
+.google-compliance-callout{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--border-primary);border-left:3px solid var(--brand)}
