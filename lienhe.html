@@ -696,7 +696,9 @@
             <div class="ai-support-card">
                 <div class="ai-support-head">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="ai-badge-bot"><i class="fas fa-robot"></i></div>
+                        <div class="ai-badge-bot" style="padding: 0; overflow: hidden; background: transparent;">
+                            <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
                         <div>
                             <div class="fw-bold small" style="color: var(--text-main);">Trợ Lý Kỹ Thuật AI</div>
                             <div class="text-muted-custom" style="font-size: 0.7rem;">Giải đáp quy trình & hướng dẫn sử dụng</div>
@@ -707,7 +709,7 @@
 
                 <div class="ai-chat-stream" id="aiChat">
                     <div class="chat-row is-ai">
-                        <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
+                        <div class="chat-mini-avt"><img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh"></div>
                         <div class="chat-bubble" id="welcomeMsg">Chào bạn! Tôi là trợ lý hỗ trợ của <strong>CHONANHNHANH.VN</strong>. Bạn cần hướng dẫn tạo album, lọc ảnh hay gia hạn gói VIP?</div>
                     </div>
                 </div>
@@ -828,7 +830,7 @@ async function askAI() {
         const reply = formatChatMarkdown(rawReply); // <-- Xử lý Markdown ở đây
         chat.innerHTML += `
             <div class="chat-row is-ai">
-                <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
+                <div class="chat-mini-avt"><img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh"></div>
                 <div class="chat-bubble">${reply}</div>
             </div>
         `;
@@ -836,7 +838,7 @@ async function askAI() {
         typing.style.display = 'none';
         chat.innerHTML += `
             <div class="chat-row is-ai">
-                <div class="chat-mini-avt"><i class="fas fa-robot"></i></div>
+                <div class="chat-mini-avt"><img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh"></div>
                 <div class="chat-bubble">Hệ thống đang bận trong giây lát. Bạn có thể nhắn trực tiếp qua Zalo <strong>0879 029 170</strong> để được hỗ trợ ngay nhé!</div>
             </div>
         `;
