@@ -17,7 +17,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/modern-theme.css?v=29.0" />
-  <script src="./assets/js/core.js?v=29.0"></script>
+  <script src="./assets/js/core.js?v=30.0"></script>
 
   <style>
     html, body {
@@ -363,22 +363,22 @@
     <div class="pmrs-hero">
       <div class="pmrs-pill">
         <i class="fas fa-sd-card"></i>
-        <span>Giải pháp cứu dữ liệu chuyên sâu cho Studio &amp; Nhiếp ảnh gia</span>
+        <span data-i18n="rec_pill">Giải pháp cứu dữ liệu chuyên sâu cho Studio &amp; Nhiếp ảnh gia</span>
       </div>
-      <h1>Lỡ tay Format thẻ nhớ? Khôi phục lại <span class="text-emerald">RAW, JPG &amp; Video</span> nguyên vẹn</h1>
-      <p class="lead-desc">
+      <h1 data-i18n="rec_hero_title">Lỡ tay Format thẻ nhớ? Khôi phục lại <span class="text-emerald">RAW, JPG &amp; Video</span> nguyên vẹn</h1>
+      <p class="lead-desc" data-i18n="rec_hero_desc">
         <strong>Pro Media Recovery Studio</strong> quét sâu trực tiếp ở mức sector trên thẻ nhớ SD/CFexpress và ổ cứng rời.
         Xem trước ảnh RAW/Video ngay trong lúc quét, lọc theo ngày chụp và tự động sửa lỗi video thiếu <code>moov</code>.
       </p>
       <div class="pmrs-actions">
-        <a id="btn-download-hero" href="/download/pmrs" class="btn-primary-gradient px-4 py-2 text-decoration-none" download>
+        <a id="btn-download-hero" href="/download/pmrs" class="btn-primary-gradient px-4 py-2 text-decoration-none" download data-i18n="rec_btn_download">
           <i class="fas fa-download me-2"></i>Tải xuống cho Windows (.exe)
         </a>
         <a href="pmrs://open" class="btn-vip-ghost px-4 py-2 text-decoration-none" style="height: auto;">
           <i class="fas fa-rocket text-emerald"></i>
-          <span>Mở phần mềm đã cài</span>
+          <span data-i18n="rec_btn_open">Mở phần mềm đã cài</span>
         </a>
-        <a href="#features" class="btn-outline-pill text-decoration-none">Xem các tính năng</a>
+        <a href="#features" class="btn-outline-pill text-decoration-none" data-i18n="rec_btn_features">Xem các tính năng</a>
       </div>
       <div class="pmrs-version-note" id="version-status">
         Phiên bản hiện tại: <strong>v1.0.1</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator
@@ -399,40 +399,40 @@
     <!-- FEATURES -->
     <section id="features" class="pmrs-section">
       <div class="pmrs-section-head">
-        <h2>Tính năng chuyên biệt cho dân chụp &amp; quay</h2>
-        <p>Tối ưu cho khối lượng lớn file RAW và Video từ Sony, Canon, Nikon, Fujifilm, DJI...</p>
+        <h2 data-i18n="rec_feat_heading">Tính năng chuyên biệt cho dân chụp &amp; quay</h2>
+        <p data-i18n="rec_feat_sub">Tối ưu cho khối lượng lớn file RAW và Video từ Sony, Canon, Nikon, Fujifilm, DJI...</p>
       </div>
 
       <div class="pmrs-grid-3">
         <div class="pmrs-card">
           <div class="pmrs-card-icon"><i class="fas fa-search"></i></div>
-          <h3>Quét sâu toàn diện từng Sector</h3>
-          <p>Đọc trực tiếp từ <code>PhysicalDrive</code> và hỗ trợ cả 2 chế độ: <strong>Quét sâu toàn diện</strong> (không bỏ sót) hoặc <strong>Quét nhanh</strong> (nhảy sector), kèm tùy chọn <em>Skip GB</em> và <em>Dừng ở GB</em> để tiết kiệm thời gian.</p>
+          <h3 data-i18n="rec_f1_title">Quét sâu toàn diện từng Sector</h3>
+          <p data-i18n="rec_f1_desc">Đọc trực tiếp từ <code>PhysicalDrive</code> và hỗ trợ cả 2 chế độ: <strong>Quét sâu toàn diện</strong> (không bỏ sót) hoặc <strong>Quét nhanh</strong> (nhảy sector), kèm tùy chọn <em>Skip GB</em> và <em>Dừng ở GB</em> để tiết kiệm thời gian.</p>
         </div>
         <div class="pmrs-card">
           <div class="pmrs-card-icon"><i class="fas fa-images"></i></div>
-          <h3>Xem trước Thumbnail &amp; EXIF trực tiếp</h3>
-          <p>Tự động trích xuất ảnh xem trước nhúng bên trong file RAW, HEIC và cả khung hình Video. Hiển thị đầy đủ <strong>Hãng/Máy, ngày giờ chụp, dung lượng và vị trí byte</strong> trước khi lưu.</p>
+          <h3 data-i18n="rec_f2_title">Xem trước Thumbnail &amp; EXIF trực tiếp</h3>
+          <p data-i18n="rec_f2_desc">Tự động trích xuất ảnh xem trước nhúng bên trong file RAW, HEIC và cả khung hình Video. Hiển thị đầy đủ <strong>Hãng/Máy, ngày giờ chụp, dung lượng và vị trí byte</strong> trước khi lưu.</p>
         </div>
         <div class="pmrs-card">
           <div class="pmrs-card-icon"><i class="fas fa-calendar-day"></i></div>
-          <h3>Phân loại thông minh &amp; Lọc ngày gần đây</h3>
-          <p>Tự gom nhóm theo <strong>Loại tệp (RAW / Ảnh / Video / Tài liệu)</strong>, <strong>Đuôi file</strong> và <strong>Ngày chụp</strong>. Có bộ lọc <em>“Chỉ lấy trong X ngày gần đây”</em>, lọc file rác dưới X KB và chống trùng lặp bằng MD5.</p>
+          <h3 data-i18n="rec_f3_title">Phân loại thông minh &amp; Lọc ngày gần đây</h3>
+          <p data-i18n="rec_f3_desc">Tự gom nhóm theo <strong>Loại tệp (RAW / Ảnh / Video / Tài liệu)</strong>, <strong>Đuôi file</strong> và <strong>Ngày chụp</strong>. Có bộ lọc <em>“Chỉ lấy trong X ngày gần đây”</em>, lọc file rác dưới X KB và chống trùng lặp bằng MD5.</p>
         </div>
         <div class="pmrs-card">
           <div class="pmrs-card-icon"><i class="fas fa-film"></i></div>
-          <h3>Phát thử Video &amp; Sửa lỗi thiếu moov</h3>
-          <p>Cho phép bấm phát xem thử video ngay trước khi xuất hàng loạt. Với các file MP4/MOV bị thiếu atom <code>moov</code>, phần mềm hỗ trợ remux lại bằng FFmpeg (nếu máy có cài sẵn).</p>
+          <h3 data-i18n="rec_f4_title">Phát thử Video &amp; Sửa lỗi thiếu moov</h3>
+          <p data-i18n="rec_f4_desc">Cho phép bấm phát xem thử video ngay trước khi xuất hàng loạt. Với các file MP4/MOV bị thiếu atom <code>moov</code>, phần mềm hỗ trợ remux lại bằng FFmpeg (nếu máy có cài sẵn).</p>
         </div>
         <div class="pmrs-card">
           <div class="pmrs-card-icon"><i class="fas fa-save"></i></div>
-          <h3>Đặt tên kèm Ngày Giờ &amp; Chia thư mục</h3>
-          <p>Tự động đặt lại tên tệp theo cấu trúc <code>DDMMYYYY_HHMM_MayAnh_0001</code>, tùy chọn chia riêng thư mục theo từng đuôi file và <strong>chặn ghi đè lên ổ đĩa đang quét</strong> để đảm bảo an toàn.</p>
+          <h3 data-i18n="rec_f5_title">Đặt tên kèm Ngày Giờ &amp; Chia thư mục</h3>
+          <p data-i18n="rec_f5_desc">Tự động đặt lại tên tệp theo cấu trúc <code>DDMMYYYY_HHMM_MayAnh_0001</code>, tùy chọn chia riêng thư mục theo từng đuôi file và <strong>chặn ghi đè lên ổ đĩa đang quét</strong> để đảm bảo an toàn.</p>
         </div>
         <div class="pmrs-card">
           <div class="pmrs-card-icon"><i class="fas fa-sync-alt"></i></div>
-          <h3>Lưu / Mở phiên quét &amp; Auto-Update</h3>
-          <p>Lưu toàn bộ kết quả quét ra file <code>.json</code> để hôm sau mở lại khôi phục tiếp không cần quét lại từ đầu. Tự động kiểm tra và cập nhật phiên bản mới trực tiếp từ GitHub.</p>
+          <h3 data-i18n="rec_f6_title">Lưu / Mở phiên quét &amp; Auto-Update</h3>
+          <p data-i18n="rec_f6_desc">Lưu toàn bộ kết quả quét ra file <code>.json</code> để hôm sau mở lại khôi phục tiếp không cần quét lại từ đầu. Tự động kiểm tra và cập nhật phiên bản mới trực tiếp từ GitHub.</p>
         </div>
       </div>
     </section>
@@ -440,8 +440,8 @@
     <!-- FORMATS -->
     <section id="formats" class="pmrs-section">
       <div class="pmrs-formats-box">
-        <h2>Hỗ trợ đa định dạng Ảnh, Video &amp; Tài liệu</h2>
-        <p>Tự động nhận diện chữ ký file (file signature) và cắt ranh giới byte chính xác ngay cả khi mất bảng phân vùng.</p>
+        <h2 data-i18n="rec_fmt_heading">Hỗ trợ đa định dạng Ảnh, Video &amp; Tài liệu</h2>
+        <p data-i18n="rec_fmt_sub">Tự động nhận diện chữ ký file (file signature) và cắt ranh giới byte chính xác ngay cả khi mất bảng phân vùng.</p>
         <div class="pmrs-badge-list">
           <span class="pmrs-fmt-badge">SONY ARW</span>
           <span class="pmrs-fmt-badge">CANON CR2 / CR3</span>
@@ -461,24 +461,24 @@
     <!-- GUIDE -->
     <section id="guide" class="pmrs-section">
       <div class="pmrs-section-head">
-        <h2>3 bước khôi phục nhanh &amp; an toàn</h2>
-        <p>Ngừng chụp hoặc chép thêm dữ liệu mới vào thẻ nhớ ngay khi phát hiện lỡ tay Format.</p>
+        <h2 data-i18n="rec_guide_heading">3 bước khôi phục nhanh &amp; an toàn</h2>
+        <p data-i18n="rec_guide_sub">Ngừng chụp hoặc chép thêm dữ liệu mới vào thẻ nhớ ngay khi phát hiện lỡ tay Format.</p>
       </div>
       <div class="pmrs-grid-3">
         <div class="pmrs-card">
-          <span class="pmrs-step-num">BƯỚC 1</span>
-          <h3>Cắm thẻ nhớ &amp; mở quyền Admin</h3>
-          <p>Nhấp chuột phải vào phần mềm chọn <strong>Run as administrator</strong> (phần mềm cũng sẽ tự động yêu cầu quyền). Đóng File Explorer nếu đang mở thẻ nhớ đó.</p>
+          <span class="pmrs-step-num" data-i18n="rec_s1_badge">BƯỚC 1</span>
+          <h3 data-i18n="rec_s1_title">Cắm thẻ nhớ &amp; mở quyền Admin</h3>
+          <p data-i18n="rec_s1_desc">Nhấp chuột phải vào phần mềm chọn <strong>Run as administrator</strong> (phần mềm cũng sẽ tự động yêu cầu quyền). Đóng File Explorer nếu đang mở thẻ nhớ đó.</p>
         </div>
         <div class="pmrs-card">
-          <span class="pmrs-step-num">BƯỚC 2</span>
-          <h3>Chọn ổ đĩa &amp; định dạng cần tìm</h3>
-          <p>Chọn đúng thẻ nhớ/USB trong danh sách, tích chọn loại file (RAW, JPG/HEIC, Video, Tài liệu) rồi bấm <strong>▶ Bắt Đầu Quét</strong>.</p>
+          <span class="pmrs-step-num" data-i18n="rec_s2_badge">BƯỚC 2</span>
+          <h3 data-i18n="rec_s2_title">Chọn ổ đĩa &amp; định dạng cần tìm</h3>
+          <p data-i18n="rec_s2_desc">Chọn đúng thẻ nhớ/USB trong danh sách, tích chọn loại file (RAW, JPG/HEIC, Video, Tài liệu) rồi bấm <strong>▶ Bắt Đầu Quét</strong>.</p>
         </div>
         <div class="pmrs-card">
-          <span class="pmrs-step-num">BƯỚC 3</span>
-          <h3>Xem trước &amp; xuất sang ổ đĩa khác</h3>
-          <p>Duyệt dạng bảng hoặc lưới Thumbnail, tích chọn những ảnh/video cần lấy rồi bấm <strong>Khôi Phục Đã Tích</strong> và chọn thư mục lưu trên ổ cứng khác.</p>
+          <span class="pmrs-step-num" data-i18n="rec_s3_badge">BƯỚC 3</span>
+          <h3 data-i18n="rec_s3_title">Xem trước &amp; xuất sang ổ đĩa khác</h3>
+          <p data-i18n="rec_s3_desc">Duyệt dạng bảng hoặc lưới Thumbnail, tích chọn những ảnh/video cần lấy rồi bấm <strong>Khôi Phục Đã Tích</strong> và chọn thư mục lưu trên ổ cứng khác.</p>
         </div>
       </div>
     </section>
@@ -486,17 +486,17 @@
     <!-- DOWNLOAD & CTA -->
     <section id="download" class="pmrs-section">
       <div class="pmrs-cta-box">
-        <h2>Tải về &amp; Kích hoạt dùng thử miễn phí</h2>
-        <p>Nhập Email và dán Key dùng thử dưới đây ngay trong thanh kích hoạt của phần mềm để mở khóa toàn bộ tính năng quét sâu và khôi phục.</p>
+        <h2 data-i18n="rec_cta_title">Tải về &amp; Kích hoạt dùng thử miễn phí</h2>
+        <p data-i18n="rec_cta_desc">Nhập Email và dán Key dùng thử dưới đây ngay trong thanh kích hoạt của phần mềm để mở khóa toàn bộ tính năng quét sâu và khôi phục.</p>
         <div class="pmrs-key-box">
           <span>PMRS-FREE-1Y</span>
-          <button type="button" class="btn-copy-action" style="font-size:0.75rem;" onclick="navigator.clipboard.writeText('PMRS-FREE-1Y');this.textContent='Đã chép ✓';">Copy Key</button>
+          <button type="button" class="btn-copy-action" style="font-size:0.75rem;" onclick="navigator.clipboard.writeText('PMRS-FREE-1Y');this.textContent=isEnLang()?'Copied ✓':'Đã chép ✓';" data-i18n="rec_btn_copy_key">Copy Key</button>
         </div>
         <div class="pmrs-actions">
           <a id="btn-download-bottom" href="/download/pmrs" class="btn-primary-gradient px-4 py-2 text-decoration-none" download>
             <i class="fas fa-download me-2"></i>Tải bản v1.0.1 (.exe)
           </a>
-          <a href="managa" class="btn-outline-pill text-decoration-none">Quay lại trang Quản lý ChonAnhNhanh</a>
+          <a href="managa" class="btn-outline-pill text-decoration-none" data-i18n="rec_btn_back">Quay lại trang Quản lý ChonAnhNhanh</a>
         </div>
         <p id="changelog-text" class="mt-3 mb-0 small text-muted-custom"></p>
       </div>
@@ -518,6 +518,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const VERSION_URL = '/api/pmrs-version';
+    const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
+    let _pmrsInfo = null;
 
     function toDirectDownloadUrl(rawUrl) {
       if (!rawUrl) return '';
@@ -539,13 +541,37 @@
       document.body.removeChild(a);
     }
 
+    function renderPmrsMeta() {
+      const en = isEnLang();
+      const ver = (_pmrsInfo && _pmrsInfo.version) ? _pmrsInfo.version : '1.0.1';
+      const vsEl = document.getElementById('version-status');
+      if (vsEl) {
+        if (_pmrsInfo && _pmrsInfo.version) {
+          vsEl.innerHTML = en
+            ? `Latest version: <strong>v${ver}</strong> · Windows 10 / 11 (64-bit) · Run as Administrator`
+            : `Phiên bản mới nhất: <strong>v${ver}</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator`;
+        } else {
+          vsEl.innerHTML = en
+            ? `Current version: <strong>v${ver}</strong> · Windows 10 / 11 (64-bit) · Run as Administrator`
+            : `Phiên bản hiện tại: <strong>v${ver}</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator`;
+        }
+      }
+      const bottomBtn = document.getElementById('btn-download-bottom');
+      if (bottomBtn) {
+        bottomBtn.innerHTML = en
+          ? `<i class="fas fa-download me-2"></i>Download v${ver} (.exe)`
+          : `<i class="fas fa-download me-2"></i>Tải bản v${ver} (.exe)`;
+      }
+      const clEl = document.getElementById('changelog-text');
+      if (clEl && _pmrsInfo && _pmrsInfo.changelog) {
+        clEl.textContent = en ? `What's new: ${_pmrsInfo.changelog}` : `Cập nhật mới: ${_pmrsInfo.changelog}`;
+      }
+    }
+
     fetch(VERSION_URL)
       .then(r => r.json())
       .then(info => {
-        if (info.version) {
-          document.getElementById('version-status').innerHTML =
-            `Phiên bản mới nhất: <strong>v${info.version}</strong> · Hỗ trợ Windows 10 / 11 (64-bit) · Chạy quyền Administrator`;
-        }
+        _pmrsInfo = info;
         if (info.download_url) {
           const directUrl = toDirectDownloadUrl(info.download_url);
           const heroBtn = document.getElementById('btn-download-hero');
@@ -560,12 +586,8 @@
               triggerDirectDownload(directUrl);
             });
           });
-
-          bottomBtn.innerHTML = `<i class="fas fa-download me-2"></i>Tải bản v${info.version || 'mới nhất'} (.exe)`;
         }
-        if (info.changelog) {
-          document.getElementById('changelog-text').textContent = `Cập nhật mới: ${info.changelog}`;
-        }
+        renderPmrsMeta();
       })
       .catch(() => {});
 
@@ -586,6 +608,7 @@
       const navLinks = document.getElementById('adminNavLinks');
       const loggedInNav = document.getElementById('loggedInNav');
       const loggedOutNav = document.getElementById('loggedOutNav');
+      const en = isEnLang();
 
       if (isLoggedIn) {
         const name = localStorage.getItem('admin_name') || 'Admin';
@@ -612,10 +635,10 @@
         if (statusEl) {
           if (isVIP) {
             statusEl.className = 'status-tag-inline';
-            statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+            statusEl.innerText = `${en ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
           } else {
             statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-            statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+            statusEl.innerText = status === 'new' ? (en ? 'NEW' : 'MỚI') : (en ? 'EXPIRED' : 'HẾT HẠN');
           }
         }
       } else {
@@ -629,8 +652,18 @@
       window.location.href = 'index';
     }
 
+    const _origChangeLangRec = window.changeLanguage;
+    if (typeof _origChangeLangRec === 'function') {
+      window.changeLanguage = async function(lang) {
+        await _origChangeLangRec(lang);
+        updateHeaderUI();
+        renderPmrsMeta();
+      };
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       updateHeaderUI();
+      renderPmrsMeta();
     });
   </script>
 </body>
