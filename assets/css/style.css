@@ -1429,3 +1429,9 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .policy-section a:hover{text-decoration:underline}
 
 .google-compliance-callout{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--brand-soft);border:1px solid var(--border-primary);border-left:3px solid var(--brand)}
+/* Fix bố cục 3 trụ cột & 2 cột văn bản trang Chính Sách Bảo Mật */
+.privacy-pillars-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+@media(max-width:767.98px){.privacy-pillars-grid{grid-template-columns:minmax(0,1fr)!important}}
+.privacy-doc-grid{display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;gap:20px!important;align-items:start!important}
+@media(max-width:991.98px){.privacy-doc-grid{grid-template-columns:minmax(0,1fr)!important}}
+.privacy-toc-box,.privacy-article-card{min-width:0!important;max-width:100%!important}
