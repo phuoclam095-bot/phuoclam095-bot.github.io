@@ -17,7 +17,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/modern-theme.css?v=26.0">
 
-    <script src="./assets/js/core.js?v=26.0"></script>
+    <script src="./assets/js/core.js?v=30.0"></script>
 
     <style>
         html, body {
@@ -303,12 +303,12 @@
 
         <div class="workspace-header-bar">
             <div>
-                <h1 class="supreme-title supreme-title-clean">Góp Ý & Báo Lỗi Hệ Thống</h1>
-                <p class="mb-0 mt-1 small text-muted-custom">Mọi đề xuất tính năng mới hoặc báo cáo lỗi vận hành của Studio đều được đội ngũ kỹ thuật tiếp nhận và nâng cấp trực tiếp.</p>
+                <h1 class="supreme-title supreme-title-clean" data-i18n="fb_page_title">Góp Ý & Báo Lỗi Hệ Thống</h1>
+                <p class="mb-0 mt-1 small text-muted-custom" data-i18n="fb_page_sub">Mọi đề xuất tính năng mới hoặc báo cáo lỗi vận hành của Studio đều được đội ngũ kỹ thuật tiếp nhận và nâng cấp trực tiếp.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <a href="lienhe" class="btn-vip-ghost text-decoration-none" style="height: 34px; font-size: 0.76rem;">
-                    <i class="fas fa-headset"></i> Cần hỗ trợ gấp?
+                    <i class="fas fa-headset"></i> <span data-i18n="fb_btn_urgent">Cần hỗ trợ gấp?</span>
                 </a>
             </div>
         </div>
@@ -318,52 +318,52 @@
             <div class="feedback-panel">
                 <div id="formContainer">
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <h2 class="h6 fw-bold mb-0" style="color: var(--text-main);">1. Chọn chủ đề phản hồi</h2>
-                        <span class="small text-muted-custom">Phân luồng tự động</span>
+                        <h2 class="h6 fw-bold mb-0" style="color: var(--text-main);" data-i18n="fb_sec1_title">1. Chọn chủ đề phản hồi</h2>
+                        <span class="small text-muted-custom" data-i18n="fb_sec1_badge">Phân luồng tự động</span>
                     </div>
 
                     <div class="topic-pill-grid" id="topicSelector">
                         <button type="button" class="topic-choice-btn active" data-topic="Đề xuất tính năng mới" onclick="selectTopic(this)">
                             <span class="topic-choice-icon"><i class="fas fa-lightbulb"></i></span>
-                            <span>Đề xuất tính năng mới</span>
+                            <span data-i18n="fb_t1">Đề xuất tính năng mới</span>
                         </button>
                         <button type="button" class="topic-choice-btn" data-topic="Báo lỗi kỹ thuật" onclick="selectTopic(this)">
                             <span class="topic-choice-icon"><i class="fas fa-bug"></i></span>
-                            <span>Báo lỗi kỹ thuật</span>
+                            <span data-i18n="fb_t2">Báo lỗi kỹ thuật</span>
                         </button>
                         <button type="button" class="topic-choice-btn" data-topic="Góp ý trải nghiệm & Giao diện" onclick="selectTopic(this)">
                             <span class="topic-choice-icon"><i class="fas fa-sliders-h"></i></span>
-                            <span>Góp ý giao diện & Tốc độ</span>
+                            <span data-i18n="fb_t3">Góp ý giao diện & Tốc độ</span>
                         </button>
                         <button type="button" class="topic-choice-btn" data-topic="Yêu cầu tùy biến riêng cho Studio" onclick="selectTopic(this)">
                             <span class="topic-choice-icon"><i class="fas fa-crown"></i></span>
-                            <span>Tùy biến riêng cho Studio</span>
+                            <span data-i18n="fb_t4">Tùy biến riêng cho Studio</span>
                         </button>
                     </div>
 
                     <form id="feedbackForm" onsubmit="handleSendFeedback(event)">
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label class="fb-label" for="senderName">Tên người gửi / Studio</label>
-                                <input type="text" id="senderName" class="fb-control" placeholder="Nhập tên hiển thị..." required>
+                                <label class="fb-label" for="senderName" data-i18n="fb_lbl_name">Tên người gửi / Studio</label>
+                                <input type="text" id="senderName" class="fb-control" data-i18n-placeholder="fb_plc_name" placeholder="Nhập tên hiển thị..." required>
                             </div>
                             <div class="col-md-6">
-                                <label class="fb-label" for="senderEmail">Email nhận phản hồi</label>
-                                <input type="email" id="senderEmail" class="fb-control" placeholder="Nhập email của bạn..." required>
+                                <label class="fb-label" for="senderEmail" data-i18n="fb_lbl_email">Email nhận phản hồi</label>
+                                <input type="email" id="senderEmail" class="fb-control" data-i18n-placeholder="fb_plc_email" placeholder="Nhập email của bạn..." required>
                             </div>
                         </div>
 
                         <div class="mb-4">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label class="fb-label mb-0" for="content">Nội dung chi tiết <span class="text-danger">*</span></label>
+                                <label class="fb-label mb-0" for="content"><span data-i18n="fb_lbl_content">Nội dung chi tiết</span> <span class="text-danger">*</span></label>
                                 <span id="charCount" class="text-muted-custom" style="font-size: 0.7rem; font-variant-numeric: tabular-nums;">0 ký tự</span>
                             </div>
-                            <textarea id="content" class="fb-control" rows="6" placeholder="Mô tả chi tiết tính năng bạn mong muốn hoặc các bước tái hiện lỗi (tên trình duyệt, thiết bị đang dùng) để đội ngũ kỹ thuật xử lý nhanh nhất..." oninput="updateCharCount()" required></textarea>
+                            <textarea id="content" class="fb-control" rows="6" data-i18n-placeholder="fb_plc_content" placeholder="Mô tả chi tiết tính năng bạn mong muốn hoặc các bước tái hiện lỗi (tên trình duyệt, thiết bị đang dùng) để đội ngũ kỹ thuật xử lý nhanh nhất..." oninput="updateCharCount()" required></textarea>
                         </div>
 
                         <button type="submit" id="btnSubmit" class="btn-primary-gradient w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2" style="height: 44px;">
                             <i class="fas fa-paper-plane"></i>
-                            <span>Gửi Góp Ý Đến Đội Ngũ Kỹ Thuật</span>
+                            <span id="btnSubmitText" data-i18n="fb_btn_submit">Gửi Góp Ý Đến Đội Ngũ Kỹ Thuật</span>
                         </button>
                     </form>
                 </div>
@@ -371,25 +371,25 @@
                 <!-- Thông báo gửi thành công -->
                 <div id="successMessage" class="fb-success-box">
                     <div class="fb-success-icon"><i class="fas fa-check"></i></div>
-                    <h3 class="h5 fw-bold mb-2" style="color: var(--text-main);">Đã Tiếp Nhận Phản Hồi!</h3>
-                    <p class="small text-muted-custom mb-4 mx-auto" style="max-width: 440px; line-height: 1.6;">
+                    <h3 class="h5 fw-bold mb-2" style="color: var(--text-main);" data-i18n="fb_ok_title">Đã Tiếp Nhận Phản Hồi!</h3>
+                    <p class="small text-muted-custom mb-4 mx-auto" style="max-width: 440px; line-height: 1.6;" data-i18n="fb_ok_desc">
                         Cảm ơn bạn đã dành thời gian đóng góp ý kiến giúp <strong>CHONANHNHANH.VN</strong> hoàn thiện hơn. Đội ngũ kỹ thuật sẽ xem xét và phản hồi qua email hoặc Zalo trong thời gian sớm nhất.
                     </p>
                     <button type="button" class="btn-vip-ghost" onclick="resetFeedbackForm()">
-                        <i class="fas fa-plus"></i> Gửi thêm góp ý khác
+                        <i class="fas fa-plus"></i> <span data-i18n="fb_btn_again">Gửi thêm góp ý khác</span>
                     </button>
                 </div>
             </div>
 
             <!-- CỘT PHẢI: THÔNG TIN QUY TRÌNH XỬ LÝ -->
             <aside class="feedback-panel">
-                <h2 class="h6 fw-bold mb-3" style="color: var(--text-main);">Quy Trình Tiếp Nhận & Nâng Cấp</h2>
+                <h2 class="h6 fw-bold mb-3" style="color: var(--text-main);" data-i18n="fb_proc_title">Quy Trình Tiếp Nhận & Nâng Cấp</h2>
 
                 <div class="info-step-card">
                     <span class="info-step-badge"><i class="fas fa-bolt"></i></span>
                     <div>
-                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Xử lý lỗi khẩn cấp trong ngày</div>
-                        <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;">
+                        <div class="fw-bold small mb-1" style="color: var(--text-main);" data-i18n="fb_p1_t">Xử lý lỗi khẩn cấp trong ngày</div>
+                        <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;" data-i18n="fb_p1_d">
                             Các lỗi ảnh hưởng đến quá trình tạo album, tải ảnh hoặc kích hoạt gói VIP đều được ưu tiên kiểm tra và vá lỗi ngay lập tức.
                         </p>
                     </div>
@@ -398,8 +398,8 @@
                 <div class="info-step-card">
                     <span class="info-step-badge"><i class="fas fa-code-branch"></i></span>
                     <div>
-                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Cập nhật tính năng từ thực tế Studio</div>
-                        <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;">
+                        <div class="fw-bold small mb-1" style="color: var(--text-main);" data-i18n="fb_p2_t">Cập nhật tính năng từ thực tế Studio</div>
+                        <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;" data-i18n="fb_p2_d">
                             Nhiều công cụ như Lọc Ảnh CullPro, Lịch Vạn Niên Âm–Dương và Đổi Ảnh Bìa Drive đều được phát triển trực tiếp từ đề xuất của các chủ Studio.
                         </p>
                     </div>
@@ -408,15 +408,15 @@
                 <div class="info-step-card">
                     <span class="info-step-badge"><i class="fas fa-gift"></i></span>
                     <div>
-                        <div class="fw-bold small mb-1" style="color: var(--text-main);">Quà tặng tri ân đóng góp giá trị</div>
-                        <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;">
+                        <div class="fw-bold small mb-1" style="color: var(--text-main);" data-i18n="fb_p3_t">Quà tặng tri ân đóng góp giá trị</div>
+                        <p class="text-muted-custom mb-0" style="font-size: 0.76rem; line-height: 1.5;" data-i18n="fb_p3_d">
                             Các báo cáo lỗi quan trọng hoặc ý tưởng tính năng được đưa vào bản cập nhật chính thức sẽ được tặng thêm thời hạn sử dụng gói VIP.
                         </p>
                     </div>
                 </div>
 
                 <div class="mt-3 pt-3 border-top border-subtle d-flex align-items-center justify-content-between flex-wrap gap-2">
-                    <span class="small text-muted-custom">Hỗ trợ trực tiếp qua Zalo:</span>
+                    <span class="small text-muted-custom" data-i18n="fb_zalo_lbl">Hỗ trợ trực tiếp qua Zalo:</span>
                     <a href="https://zalo.me/0879029170" target="_blank" rel="noopener" class="btn-vip-ghost text-decoration-none" style="height: 30px; font-size: 0.74rem;">
                         <i class="fas fa-comment-dots text-emerald"></i> 0879 029 170
                     </a>
@@ -442,6 +442,7 @@
     <script>
         const WEBHOOK_FEEDBACK_URL = '/api/feedback-form';
         let selectedTopic = 'Đề xuất tính năng mới';
+        const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
 
         function selectTopic(btn) {
             document.querySelectorAll('.topic-choice-btn').forEach(b => b.classList.remove('active'));
@@ -452,7 +453,9 @@
         function updateCharCount() {
             const val = document.getElementById('content').value || '';
             const countEl = document.getElementById('charCount');
-            if (countEl) countEl.innerText = `${val.length} ký tự`;
+            if (countEl) {
+                countEl.innerText = isEnLang() ? `${val.length} chars` : `${val.length} ký tự`;
+            }
         }
 
         function getExpiryTimestamp() {
@@ -474,6 +477,7 @@
             const loggedOutNav = document.getElementById('loggedOutNav');
             const nameInput = document.getElementById('senderName');
             const emailInput = document.getElementById('senderEmail');
+            const en = isEnLang();
 
             if (isLoggedIn) {
                 const name = localStorage.getItem('admin_name') || 'Admin';
@@ -510,10 +514,10 @@
                 if (statusEl) {
                     if (isVIP) {
                         statusEl.className = 'status-tag-inline';
-                        statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                        statusEl.innerText = `${en ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
                     } else {
                         statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                        statusEl.innerText = status === 'new' ? (en ? 'NEW' : 'MỚI') : (en ? 'EXPIRED' : 'HẾT HẠN');
                     }
                 }
             } else {
@@ -528,8 +532,11 @@
             const btn = document.getElementById('btnSubmit');
             const rawContent = document.getElementById('content').value.trim();
             if (!rawContent) return;
+            const en = isEnLang();
 
-            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> <span>Đang gửi phản hồi...</span>';
+            btn.innerHTML = en
+                ? '<i class="fas fa-circle-notch fa-spin"></i> <span>Sending feedback...</span>'
+                : '<i class="fas fa-circle-notch fa-spin"></i> <span>Đang gửi phản hồi...</span>';
             btn.disabled = true;
 
             try {
@@ -549,9 +556,13 @@
                 document.getElementById('formContainer').style.display = 'none';
                 document.getElementById('successMessage').style.display = 'block';
             } catch (error) {
-                alert("Không thể gửi phản hồi lúc này. Vui lòng thử lại hoặc nhắn trực tiếp qua Zalo 0879 029 170.");
+                alert(en
+                    ? "Unable to send feedback right now. Please try again or message us directly via Zalo 0879 029 170."
+                    : "Không thể gửi phản hồi lúc này. Vui lòng thử lại hoặc nhắn trực tiếp qua Zalo 0879 029 170.");
             } finally {
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> <span>Gửi Góp Ý Đến Đội Ngũ Kỹ Thuật</span>';
+                btn.innerHTML = en
+                    ? '<i class="fas fa-paper-plane"></i> <span>Send Feedback to Engineering Team</span>'
+                    : '<i class="fas fa-paper-plane"></i> <span>Gửi Góp Ý Đến Đội Ngũ Kỹ Thuật</span>';
                 btn.disabled = false;
             }
         }
@@ -568,8 +579,18 @@
             window.location.href = 'index';
         }
 
+        const _origChangeLangFb = window.changeLanguage;
+        if (typeof _origChangeLangFb === 'function') {
+            window.changeLanguage = async function(lang) {
+                await _origChangeLangFb(lang);
+                updateHeaderUI();
+                updateCharCount();
+            };
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             updateHeaderUI();
+            updateCharCount();
         });
     </script>
 </body>
