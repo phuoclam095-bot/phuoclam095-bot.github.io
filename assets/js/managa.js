@@ -51,6 +51,48 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
             }
         });
 
+        function getAlbumProgressInfo(album) {
+    const selectedCount = Number(
+        album.selected_photos ??
+        album.selected_count ??
+        album.selectedCount ??
+        0
+    ) || 0;
+
+    const isCompleted =
+        album.selection_status === 'completed' ||
+        album.is_completed === true ||
+        (typeof album.progress_label === 'string' && album.progress_label.startsWith('Khách đã chọn xong'));
+
+    if (album.progress_label && String(album.progress_label).trim() !== '') {
+        const label = String(album.progress_label).trim();
+        const completed = label.startsWith('Khách đã chọn xong') || isCompleted;
+        return {
+            text: label,
+            statusClass: completed ? 'is-completed' : (selectedCount > 0 ? 'is-selecting' : 'is-empty')
+        };
+    }
+
+    if (isCompleted && selectedCount > 0) {
+        return {
+            text: `Khách đã chọn xong (${selectedCount} ảnh)`,
+            statusClass: 'is-completed'
+        };
+    }
+
+    if (selectedCount <= 0) {
+        return {
+            text: 'Khách chưa chọn ảnh',
+            statusClass: 'is-empty'
+        };
+    }
+
+    return {
+        text: `Khách đang chọn ${selectedCount} ảnh`,
+        statusClass: 'is-selecting'
+    };
+}
+
     function createAlbumCard(album) {
     const card = document.createElement('div');
     const id = album.folder_id || album.folderId || album.id;
@@ -69,7 +111,7 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
     const totalCount = Number(album.total_photos || 0);
     const commentCount = Number(album.comments || 0);
     const pct = totalCount > 0 ? Math.min(100, Math.round((selectedCount / totalCount) * 100)) : 0;
-
+    const progress = getAlbumProgressInfo(album);
     const localStudioSlug = localStorage.getItem('admin_studio_slug');
     let rawStudio = localStudioSlug || album.studio_slug || album.studioSlug || album.studio || 'studio';
 
@@ -104,6 +146,17 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
                 </button>
             </div>
 
+             <div class="d-flex align-items-center justify-content-between gap-2">
+                <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
+                <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+            </div>
+            <div class="album-progress-pill ${progress.statusClass}" style="margin: 6px 0 10px; font-size: 0.76rem; font-weight: 700;">
+                ${progress.text}
+            </div>   
+
+                
             <!-- 3 Khối chỉ số có màu sắc & hiệu ứng Hover -->
             <div class="stats-grid-colored">
                 <div class="stat-box-item box-selected" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')" title="Xem danh sách ảnh khách đã chọn">
