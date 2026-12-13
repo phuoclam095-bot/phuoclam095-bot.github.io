@@ -31,7 +31,7 @@
         /* Dải 5 phân hệ chức năng thực tế trải rộng */
         .module-overview-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             gap: 14px;
             margin-bottom: 22px;
         }
@@ -641,6 +641,13 @@
                     <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;">Lịch Vạn Niên & Google</div>
                 </div>
             </a>
+            <a href="#mod-recovery" class="module-nav-card">
+                <span class="module-nav-icon"><i class="fas fa-sd-card"></i></span>
+                <div class="min-width-0">
+                    <div class="fw-bold small text-truncate" style="color: var(--text-main);">6. Khôi Phục Thẻ</div>
+                    <div class="text-muted-custom text-truncate" style="font-size: 0.7rem;">Cứu RAW, JPG & Video</div>
+                </div>
+            </a>
         </div>
 
         <!-- Bố cục 3 cột tràn rộng cân đối -->
@@ -673,6 +680,11 @@
                         <span class="toc-badge-num">CRM</span>
                         <span>Lịch Vạn Niên & Hợp Đồng</span>
                     </a>
+                    <div class="toc-group-label">Phần mềm Windows</div>
+                        <a href="#mod-recovery" class="toc-link-item">
+                            <span class="toc-badge-num">EXE</span>
+                            <span>Khôi Phục Thẻ Nhớ</span>
+                        </a>
                 </nav>
             </aside>
 
@@ -1156,7 +1168,98 @@
                         <div class="macbook-chin"></div>
                     </div>
                 </section>
-
+                <!-- ==================== PHÂN HỆ 6: KHÔI PHỤC THẺ NHỚ (WINDOWS .EXE) ==================== -->
+                <section id="mod-recovery" class="guide-step-section">
+                    <div class="step-badge-row">
+                        <span class="step-pill is-standalone"><i class="fas fa-sd-card"></i> Phần mềm Windows độc lập • v1.0.1</span>
+                        <span class="small text-muted-custom fw-semibold">Pro Media Recovery Studio (.exe)</span>
+                    </div>
+                    <h2 class="step-title">Khôi phục ảnh RAW, JPG & Video khi lỡ tay format hoặc xóa nhầm thẻ nhớ</h2>
+                    <p class="step-lead">
+                        <strong>Pro Media Recovery Studio</strong> là phần mềm chạy trực tiếp trên Windows 10/11 (64-bit), quét sâu từng sector trên thẻ nhớ SD, CFexpress, USB và ổ cứng rời. Hỗ trợ xem trước ảnh gốc ngay trong lúc quét, lọc theo ngày chụp và tự động dựng lại cấu trúc file video để mở xem được ngay.
+                    </p>
+                
+                    <ul class="step-checklist">
+                        <li><strong class="num-tag">6.1</strong><span>Tải file <code>ProMediaRecoveryStudio.exe</code> tại <a href="recovery.html" class="text-emerald fw-bold text-decoration-none">trang tải phần mềm</a>. Nếu Windows hiện thông báo bảo vệ, bấm <strong>More info</strong> → <strong>Run anyway</strong> → <strong>Yes</strong> (quyền Admin).</span></li>
+                        <li><strong class="num-tag">6.2</strong><span>Cắm thẻ nhớ vào đầu đọc, chọn đúng tên thẻ nhớ ở mục <strong>1. Thẻ nhớ / Ổ đĩa</strong> và chọn <strong>Thư mục lưu</strong> (khác ổ đĩa đang quét).</span></li>
+                        <li><strong class="num-tag">6.3</strong><span>Tick định dạng cần cứu (<strong>Ảnh RAW</strong>, <strong>JPG/HEIC</strong>, <strong>Video MP4/MOV</strong>) → bấm <strong>▶ Bắt Đầu Quét</strong>.</span></li>
+                        <li><strong class="num-tag">6.4</strong><span>Xem trước ảnh ở tab <strong>Lưới Xem Trước Thumbnail</strong>, tích chọn những tấm cần lấy rồi bấm <strong>Khôi Phục Đã Tích</strong>.</span></li>
+                    </ul>
+                
+                    <div class="macbook-stage">
+                        <div class="mac-window">
+                            <div class="mac-titlebar">
+                                <div class="mac-dots"><span></span><span></span><span></span></div>
+                                <div class="mac-url-pill"><i class="fas fa-shield-alt text-emerald"></i><span>Pro Media Recovery Studio v1.0.1 — Windows 10/11</span></div>
+                                <span class="small text-muted-custom fw-bold" style="font-size: 0.65rem;">Offline Recovery</span>
+                            </div>
+                            <div class="mac-body">
+                                <!-- Thanh trạng thái mô phỏng -->
+                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                                    <span class="fw-bold small" style="color: var(--text-main);">
+                                        <i class="fas fa-sd-card text-emerald me-1"></i> [Thẻ nhớ/USB] EOS_DIGITAL (E:) - 64.0 GB
+                                    </span>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.64rem;">
+                                            Đang quét: 18.4 GB • 112.5 MB/s
+                                        </span>
+                                        <a href="/download/pmrs" class="btn-primary-gradient px-3 py-1 text-decoration-none" style="font-size: 0.68rem;" download>
+                                            <i class="fas fa-download me-1"></i> Tải .exe
+                                        </a>
+                                        <a href="pmrs://open" class="btn-vip-ghost px-2 py-1 text-decoration-none" style="height: 26px; font-size: 0.68rem;">
+                                            <i class="fas fa-rocket text-emerald me-1"></i> Mở app
+                                        </a>
+                                    </div>
+                                </div>
+                
+                                <!-- 3 ảnh minh họa thumbnail tìm thấy -->
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <div class="mock-card p-2 mock-focus-ring">
+                                            <div class="position-relative mb-1">
+                                                <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">✓ ARW</span>
+                                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=75" alt="Recovered ARW" class="mock-real-photo">
+                                            </div>
+                                            <div class="fw-bold text-truncate" style="font-size: 0.66rem;">12122026_0815_ILCE-7M4.arw</div>
+                                            <div class="text-muted-custom" style="font-size: 0.6rem;">42.8 MB • Nguyên vẹn</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="mock-card p-2 mock-focus-ring">
+                                            <div class="position-relative mb-1">
+                                                <span class="badge bg-success position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;">✓ CR3</span>
+                                                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=75" alt="Recovered CR3" class="mock-real-photo">
+                                            </div>
+                                            <div class="fw-bold text-truncate" style="font-size: 0.66rem;">12122026_0920_EOS_R6.cr3</div>
+                                            <div class="text-muted-custom" style="font-size: 0.6rem;">28.4 MB • Nguyên vẹn</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="mock-card p-2">
+                                            <div class="position-relative mb-1">
+                                                <span class="badge bg-dark position-absolute top-0 start-0 m-1" style="font-size: 0.54rem;"><i class="fas fa-film me-1"></i>MP4</span>
+                                                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=75" alt="Recovered MP4" class="mock-real-photo">
+                                            </div>
+                                            <div class="fw-bold text-truncate" style="font-size: 0.66rem;">12122026_1045_SONY.mp4</div>
+                                            <div class="text-muted-custom" style="font-size: 0.6rem;">1.2 GB • Đã sửa moov</div>
+                                        </div>
+                                    </div>
+                                </div>
+                
+                                <!-- Ghi chú mở nhanh từ web -->
+                                <div class="mock-card p-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-input);">
+                                    <span class="small text-muted-custom" style="font-size: 0.72rem;">
+                                        <i class="fas fa-info-circle text-emerald me-1"></i> Mở phần mềm lần đầu để tự đăng ký giao thức <code>pmrs://</code>, từ lần sau có thể bấm <strong>Mở app</strong> ngay từ web.
+                                    </span>
+                                    <a href="recovery.html" class="small fw-bold text-emerald text-decoration-none" style="font-size: 0.72rem;">
+                                        Xem trang tải chi tiết →
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="macbook-chin"></div>
+                    </div>
+                </section>
             </div>
 
             <!-- CỘT 3: Bảng Phím Tắt & Lưu Ý Nhanh (Lấp đầy cân đối màn hình rộng) -->
