@@ -19,57 +19,61 @@
 
     <style>
         /* ==========================================================================
-           CHONANHNHANH.VN - CLIENT GALLERY DESIGN SYSTEM (DARK & LIGHT MODE)
+           CHONANHNHANH.VN - CLIENT GALLERY LUXURY AMBER EDITION
            ========================================================================== */
         :root {
-            --primary: #10b981;
-            --primary-hover: #059669;
-            --primary-soft: rgba(16, 185, 129, 0.14);
-            --brand-green: #10b981;
-            --select-green: #10b981;
-            --gold: #f59e0b;
-            --gold-soft: rgba(245, 158, 11, 0.15);
+            --primary: #d97706;
+            --primary-hover: #b45309;
+            --primary-bright: #f59e0b;
+            --primary-soft: rgba(245, 158, 11, 0.16);
+            --brand-amber: #f59e0b;
+            --select-amber: #f59e0b;
+            --heart-red: #ef4444;
+            --gold: #fbbf24;
+            --gold-soft: rgba(251, 191, 36, 0.16);
             --danger: #ef4444;
-            --header-h: 58px;
-            --footer-h: 72px;
-            --strip-h: 88px;
+            --header-h: 60px;
+            --footer-h: 74px;
+            --strip-h: 90px;
             --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-serif: 'Cormorant Garamond', Georgia, serif;
             --font-mono: 'JetBrains Mono', monospace;
             --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* DARK THEME (Phòng tối Studio - Làm nổi bật màu sắc ảnh) */
+        /* DARK THEME */
         [data-theme="dark"] {
-            --bg: #070b14;
-            --surface: #0f172a;
-            --surface-elevated: #1e293b;
-            --stage-bg: #05080f;
-            --navbar-bg: rgba(15, 23, 42, 0.9);
-            --text: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.09);
-            --card-bg: #111827;
-            --cover-overlay: rgba(7, 11, 20, 0.68);
+            --bg: #09090b;
+            --surface: #11131a;
+            --surface-elevated: #191c26;
+            --stage-bg: #06070a;
+            --navbar-bg: rgba(15, 17, 23, 0.92);
+            --text: #f4f4f5;
+            --text-secondary: #d4d4d8;
+            --muted: #a1a1aa;
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: #141720;
+            --cover-overlay: rgba(9, 9, 11, 0.72);
+            --cta-ink: #18181b;
         }
 
-        /* LIGHT THEME (Album Cưới Cao Cấp - Thanh lịch, tinh tế) */
+        /* LIGHT THEME */
         [data-theme="light"] {
             --bg: #faf8f5;
             --surface: #ffffff;
             --surface-elevated: #f3efe8;
-            --stage-bg: #f4f1eb;
+            --stage-bg: #f3efe8;
             --navbar-bg: rgba(255, 255, 255, 0.94);
-            --text: #1c1917;
-            --text-secondary: #44403c;
-            --muted: #78716c;
-            --border: #e7e0d4;
-            --card-bg: #f3efe8;
-            --cover-overlay: rgba(250, 248, 245, 0.62);
+            --text: #18181b;
+            --text-secondary: #3f3f46;
+            --muted: #71717a;
+            --border: rgba(24, 24, 27, 0.11);
+            --card-bg: #f4f1ea;
+            --cover-overlay: rgba(250, 248, 245, 0.68);
+            --cta-ink: #ffffff;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
@@ -91,7 +95,7 @@
             flex-direction: column;
             overflow: hidden;
             margin: 0;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         /* ==================== TOP NAVBAR ==================== */
@@ -120,7 +124,7 @@
         #displayFileName {
             font-family: var(--font-mono);
             font-size: 0.66rem;
-            color: var(--primary);
+            color: var(--primary-bright);
             font-weight: 700;
             letter-spacing: 0.5px;
             text-transform: uppercase;
@@ -130,10 +134,14 @@
             gap: 6px;
         }
 
+        [data-theme="light"] #displayFileName {
+            color: var(--primary-hover);
+        }
+
         .album-title {
             font-family: var(--font-serif);
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             color: var(--text);
             letter-spacing: 0.4px;
             text-transform: uppercase;
@@ -150,7 +158,7 @@
             align-items: center;
             background: var(--surface-elevated);
             border: 1px solid var(--border);
-            border-radius: 50px;
+            border-radius: 999px;
             padding: 3px;
             gap: 2px;
             flex-shrink: 0;
@@ -162,9 +170,9 @@
             color: var(--muted);
             font-weight: 800;
             font-size: 0.68rem;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             padding: 5px 12px;
-            border-radius: 50px;
+            border-radius: 999px;
             cursor: pointer;
             transition: var(--transition);
             display: inline-flex;
@@ -173,14 +181,14 @@
         }
 
         .view-tab-btn.active {
-            background: var(--primary);
-            color: #04130d !important;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff !important;
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
         }
 
         .nav-icon-btn {
-            width: 34px;
-            height: 34px;
+            width: 35px;
+            height: 35px;
             border-radius: 50%;
             background: var(--surface-elevated);
             border: 1px solid var(--border);
@@ -195,8 +203,9 @@
         }
 
         .nav-icon-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: var(--primary-bright);
+            color: var(--primary-bright);
+            background: var(--primary-soft);
         }
 
         /* ==================== CONTENT AREA & MASONRY GRID ==================== */
@@ -216,12 +225,12 @@
             width: 100%;
             overflow-y: auto;
             overflow-x: hidden;
-            padding: 8px;
+            padding: 10px;
             display: flex;
             flex-direction: row;
             align-items: flex-start;
-            gap: 8px;
-            padding-bottom: 110px;
+            gap: 10px;
+            padding-bottom: 112px;
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
         }
@@ -231,26 +240,26 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         @media (min-width: 768px) {
             #photoGrid {
-                gap: 12px;
-                padding: 14px;
-                padding-bottom: 110px;
+                gap: 14px;
+                padding: 16px;
+                padding-bottom: 112px;
             }
             .grid-col {
-                gap: 12px;
+                gap: 14px;
             }
         }
 
         .grid-item {
             position: relative;
-            border-radius: 12px;
+            border-radius: 13px;
             overflow: hidden;
             background: var(--card-bg);
-            border: 2px solid transparent;
+            border: 2px solid var(--border);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             display: block;
             width: 100%;
@@ -265,6 +274,10 @@
             transition: transform 0.35s ease, opacity 0.25s ease;
         }
 
+        .grid-item:hover {
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+
         .grid-item:hover img {
             transform: scale(1.015);
         }
@@ -274,21 +287,20 @@
         }
 
         .grid-item.selected {
-            border-color: var(--select-green);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);
+            border-color: var(--primary-bright);
+            box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.32);
         }
 
-        /* Subtle gradient overlay at top-right for heart visibility */
         .grid-item::after {
             content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 46px;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent);
+            height: 48px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.36), transparent);
             pointer-events: none;
-            opacity: 0.75;
+            opacity: 0.8;
         }
 
         .heart-btn {
@@ -297,7 +309,7 @@
             right: 8px;
             width: 34px;
             height: 34px;
-            background: rgba(15, 23, 42, 0.65);
+            background: rgba(15, 17, 23, 0.72);
             backdrop-filter: blur(6px);
             border: 1.5px solid rgba(255, 255, 255, 0.65);
             border-radius: 50%;
@@ -318,20 +330,20 @@
 
         .heart-btn.selected {
             background: #ffffff;
-            color: #ef4444;
-            border-color: var(--select-green);
+            color: var(--heart-red);
+            border-color: var(--primary-bright);
             transform: scale(1.06);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
         }
 
         .note-badge {
             position: absolute;
             bottom: 8px;
             left: 8px;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 17, 23, 0.88);
             backdrop-filter: blur(6px);
             color: var(--gold);
-            border-radius: 50px;
+            border-radius: 999px;
             padding: 3px 9px;
             display: flex;
             align-items: center;
@@ -339,7 +351,7 @@
             font-size: 10px;
             font-weight: 700;
             z-index: 20;
-            border: 1px solid rgba(245, 158, 11, 0.55);
+            border: 1px solid rgba(245, 158, 11, 0.6);
             cursor: pointer;
         }
 
@@ -347,13 +359,13 @@
             position: absolute;
             bottom: 8px;
             right: 8px;
-            background: rgba(15, 23, 42, 0.55);
+            background: rgba(15, 17, 23, 0.62);
             backdrop-filter: blur(4px);
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.9);
             font-family: var(--font-mono);
             font-size: 9.5px;
             font-weight: 600;
-            padding: 2px 6px;
+            padding: 2px 7px;
             border-radius: 6px;
             z-index: 15;
             pointer-events: none;
@@ -393,7 +405,7 @@
             background: var(--surface) !important;
             color: var(--text) !important;
             padding: 5px 12px !important;
-            border-radius: 50px !important;
+            border-radius: 999px !important;
             font-family: var(--font-mono);
             font-weight: 700 !important;
             font-size: 0.72rem !important;
@@ -406,14 +418,14 @@
             top: 12px !important;
             right: 14px !important;
             width: 42px !important;
-            height: 42px !important;
-            background: rgba(15, 23, 42, 0.75) !important;
+            height: 42px;
+            background: rgba(15, 17, 23, 0.78) !important;
             backdrop-filter: blur(8px);
             border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
             border-radius: 50% !important;
             display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+            align-items: center;
+            justify-content: center;
             color: #ffffff !important;
             font-size: 16px !important;
             cursor: pointer !important;
@@ -423,13 +435,12 @@
 
         #viewerHeartBtn.selected {
             background: #ffffff !important;
-            color: #ef4444 !important;
-            border-color: var(--select-green) !important;
+            color: var(--heart-red) !important;
+            border-color: var(--primary-bright) !important;
             transform: scale(1.08);
-            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35) !important;
         }
 
-        /* Stage Navigation Arrows (Desktop & Tablet) */
         .stage-nav-arrow {
             position: absolute;
             top: 50%;
@@ -445,14 +456,14 @@
             justify-content: center;
             cursor: pointer;
             z-index: 5800;
-            opacity: 0.85;
+            opacity: 0.88;
             transition: var(--transition);
         }
 
         .stage-nav-arrow:hover {
             opacity: 1;
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: var(--primary-bright);
+            color: var(--primary-bright);
         }
 
         .stage-nav-prev { left: 14px; }
@@ -462,7 +473,7 @@
             .stage-nav-arrow {
                 width: 34px;
                 height: 34px;
-                opacity: 0.65;
+                opacity: 0.72;
             }
         }
 
@@ -479,13 +490,13 @@
 
         #mainImg {
             max-width: 100%;
-            max-height: calc(100dvh - 175px);
+            max-height: calc(100dvh - 178px);
             width: auto;
             height: auto;
             object-fit: contain;
             display: block;
             margin: auto;
-            border-radius: 8px;
+            border-radius: 10px;
             transform-origin: center center;
             transition: transform 0.22s ease;
             cursor: zoom-in;
@@ -510,10 +521,10 @@
 
         .watermark-badge-demo {
             padding: 8px 18px;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
             border-radius: 8px;
-            background: rgba(0, 0, 0, 0.22);
-            color: rgba(255, 255, 255, 0.65);
+            background: rgba(9, 9, 11, 0.28);
+            color: rgba(255, 255, 255, 0.75);
             font-weight: 800;
             font-size: 0.85rem;
             letter-spacing: 3px;
@@ -525,7 +536,7 @@
         .watermark-overlay img {
             width: 42%;
             max-width: 240px;
-            opacity: 0.4;
+            opacity: 0.42;
             user-select: none;
         }
 
@@ -554,7 +565,7 @@
             flex-shrink: 0;
             overflow: hidden;
             border: 2px solid transparent;
-            opacity: 0.6;
+            opacity: 0.62;
             transition: var(--transition);
             position: relative;
             cursor: pointer;
@@ -574,7 +585,7 @@
         }
 
         .th-vip.sel {
-            border-color: var(--select-green);
+            border-color: var(--primary-bright);
             opacity: 1;
         }
 
@@ -585,7 +596,7 @@
             width: 16px;
             height: 16px;
             background: #ffffff;
-            color: #ef4444;
+            color: var(--heart-red);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -615,24 +626,26 @@
 
         .comment-modern-input:focus {
             outline: none;
-            border-color: var(--primary) !important;
+            border-color: var(--primary-bright) !important;
             box-shadow: none !important;
         }
 
         .btn-save-comment {
-            background: var(--primary);
-            color: #04130d;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #ffffff;
             border: none;
             font-weight: 800;
             font-size: 0.76rem;
-            padding: 0 14px;
+            padding: 0 15px;
             border-radius: 0 10px 10px 0 !important;
         }
 
         /* ==================== BOTTOM ACTION BAR ==================== */
         .bottom-bar {
             height: var(--footer-h);
-            background: var(--surface);
+            background: var(--navbar-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-top: 1px solid var(--border);
             padding: 0 14px;
             display: flex;
@@ -662,8 +675,8 @@
         }
 
         .btn-text {
-            padding: 0 18px;
-            border-radius: 50px;
+            padding: 0 20px;
+            border-radius: 999px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
             gap: 7px;
@@ -677,36 +690,39 @@
         }
 
         .bg-gray:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: var(--primary-bright);
+            color: var(--primary-bright);
+            background: var(--primary-soft);
         }
 
         .bg-primary {
-            background: var(--primary) !important;
-            color: #04130d !important;
-            border: 1px solid var(--primary) !important;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid var(--primary-bright) !important;
         }
 
         .bg-danger-vip {
-            background: var(--surface-elevated);
+            background: rgba(239, 68, 68, 0.1);
             color: var(--danger);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(239, 68, 68, 0.28);
         }
 
         .bg-danger-vip:hover {
-            background: rgba(239, 68, 68, 0.12);
+            background: var(--danger);
+            color: #ffffff;
             border-color: var(--danger);
         }
 
         .bg-gradient-vip {
-            background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
-            color: #04130d;
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+            background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 20px -4px rgba(217, 119, 6, 0.45);
         }
 
         .bg-gradient-vip:hover {
             transform: translateY(-1px);
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 10px 24px -6px rgba(217, 119, 6, 0.6);
+            color: #ffffff;
         }
 
         /* ==================== WELCOME COVER SCREEN ==================== */
@@ -729,7 +745,7 @@
             background-size: cover;
             background-position: center;
             filter: blur(50px) saturate(1.2);
-            opacity: 0.75;
+            opacity: 0.72;
             transform: scale(1.2);
             z-index: 1;
         }
@@ -738,7 +754,7 @@
             position: absolute;
             inset: 0;
             background: var(--cover-overlay);
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             z-index: 1;
         }
 
@@ -746,72 +762,76 @@
             position: relative;
             z-index: 2;
             text-align: center;
-            max-width: 560px;
-            padding: 24px;
+            max-width: 580px;
+            padding: 28px 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
         #coverMainImage {
-            max-height: 50vh;
+            max-height: 48vh;
             max-width: 82vw;
-            border-radius: 26px;
-            border: 3px solid var(--gold);
+            border-radius: 24px;
+            border: 2.5px solid var(--primary-bright);
             object-fit: cover;
             margin-bottom: 22px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.55);
         }
 
         #coverAlbumTitle {
             font-family: var(--font-serif);
             font-weight: 700;
-            font-size: 2.1rem;
-            letter-spacing: 1px;
+            font-size: 2.15rem;
+            letter-spacing: 0.8px;
             color: var(--text);
             text-transform: uppercase;
             margin-bottom: 18px;
-            line-height: 1.2;
+            line-height: 1.18;
         }
 
         .btn-open-album {
-            background: linear-gradient(135deg, var(--primary) 0%, #059669 100%);
-            color: #04130d;
+            background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+            color: #ffffff;
             border: none;
             padding: 13px 34px;
             border-radius: 999px;
             font-weight: 800;
             font-size: 0.8rem;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.4);
+            box-shadow: 0 10px 26px -6px rgba(217, 119, 6, 0.5);
             transition: var(--transition);
         }
 
         .btn-open-album:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 34px rgba(16, 185, 129, 0.55);
+            box-shadow: 0 14px 32px -6px rgba(217, 119, 6, 0.65);
         }
 
         #coverStudioName {
             margin-top: 18px;
             font-size: 0.72rem;
-            color: var(--text);
+            color: var(--primary-bright);
             background: var(--surface);
-            padding: 5px 14px;
+            padding: 6px 16px;
             border-radius: 999px;
-            border: 1px solid var(--border);
+            border: 1px solid rgba(245, 158, 11, 0.35);
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.8px;
+        }
+
+        [data-theme="light"] #coverStudioName {
+            color: var(--primary-hover);
         }
 
         /* ==================== OVERLAY & MODALS ==================== */
         #loadOverlay {
             position: fixed;
             inset: 0;
-            background: #070b14;
+            background: #09090b;
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -835,8 +855,8 @@
 
     <!-- Loading Overlay -->
     <div id="loadOverlay">
-        <div class="spinner-border mb-2" style="color: var(--brand-green);"></div>
-        <div style="font-weight: 900; color: var(--brand-green); font-size: 0.75rem; letter-spacing: 2px;">CHONANHNHANH.VN</div>
+        <div class="spinner-border mb-2" style="color: var(--brand-amber);"></div>
+        <div style="font-weight: 900; color: var(--brand-amber); font-size: 0.75rem; letter-spacing: 2px;">CHONANHNHANH.VN</div>
     </div>
 
     <!-- Error Screen -->
@@ -908,7 +928,7 @@
     <!-- Inline Comment Box -->
     <div id="commentBoxContainer">
         <div class="d-flex align-items-center justify-content-between mb-1">
-            <small class="fw-bold" style="font-size: 0.7rem; color: var(--primary);">
+            <small class="fw-bold" style="font-size: 0.7rem; color: var(--primary-bright);">
                 <i class="fas fa-pen-nib me-1"></i>Ghi chú yêu cầu chỉnh sửa cho ảnh: <span id="commentTargetName"></span>
             </small>
             <button type="button" class="btn-close" style="font-size: 0.65rem;" onclick="document.getElementById('commentBoxContainer').style.display='none'"></button>
@@ -940,7 +960,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modern-modal-content">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold" style="font-size: 0.9rem; color: var(--primary);">
+                    <h5 class="modal-title fw-bold" style="font-size: 0.9rem; color: var(--primary-bright);">
                         <i class="fas fa-comment-alt me-2"></i>GHI CHÚ CHỈNH SỬA ẢNH
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -955,19 +975,19 @@
         </div>
     </div>
 
-    <!-- Confirm Selection Modal (Thay thế confirm() mặc định để UI đẹp & đồng bộ) -->
+    <!-- Confirm Selection Modal -->
     <div class="modal fade" id="confirmCommitModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content modern-modal-content">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold" style="font-size: 0.95rem;">
-                        <i class="fas fa-check-circle me-2 text-success"></i>XÁC NHẬN CHỐT DANH SÁCH ẢNH
+                    <h5 class="modal-title fw-bold" style="font-size: 0.95rem; color: var(--text);">
+                        <i class="fas fa-check-circle me-2" style="color: var(--primary-bright);"></i>XÁC NHẬN CHỐT DANH SÁCH ẢNH
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
                     <p class="small mb-3" style="color: var(--muted);">
-                        Bạn đã chọn <strong style="color: var(--primary); font-size: 1rem;" id="confirmCountText">0</strong> tấm ảnh để gửi về Studio hậu kỳ.
+                        Bạn đã chọn <strong style="color: var(--primary-bright); font-size: 1rem;" id="confirmCountText">0</strong> tấm ảnh để gửi về Studio hậu kỳ.
                     </p>
                     <div id="confirmPreviewList" class="d-flex gap-2 overflow-auto pb-2 mb-3"></div>
                     <div class="d-flex gap-2 justify-content-end">
@@ -1010,7 +1030,6 @@
         let photos = [], cur = 0, currentView = 'grid', selectedIds = [], isFiltering = false;
         let imageCache = {};
 
-        // Bộ ảnh mẫu chất lượng cao (Đứng & Ngang đan xen) dành cho chế độ xem trước
         const DEMO_PHOTOS = [
             { id: 'demo_01', name: 'IMG_0842.JPG', thumb: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85', note: 'Chỉnh da sáng mịn tự nhiên giúp em nhé' },
             { id: 'demo_02', name: 'IMG_0845.JPG', thumb: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85', note: '' },
@@ -1024,7 +1043,6 @@
             { id: 'demo_10', name: 'IMG_0889.JPG', thumb: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=85', note: '' }
         ];
 
-        // Dark / Light Mode Toggle
         function toggleGalleryTheme() {
             const current = document.documentElement.getAttribute('data-theme');
             const next = current === 'light' ? 'dark' : 'light';
@@ -1343,7 +1361,7 @@
             listEl.innerHTML = selectedIds.map(id => {
                 const p = photos.find(x => x.id === id);
                 if (!p) return '';
-                return `<img src="${getLink(p.id, 's100')}" style="width:54px; height:54px; object-fit:cover; border-radius:10px; border:2px solid var(--primary); flex-shrink:0;">`;
+                return `<img src="${getLink(p.id, 's100')}" style="width:54px; height:54px; object-fit:cover; border-radius:10px; border:2px solid var(--primary-bright); flex-shrink:0;">`;
             }).join('');
             new bootstrap.Modal(document.getElementById('confirmCommitModal')).show();
         }
@@ -1377,7 +1395,7 @@
             if (!t) {
                 t = document.createElement('div');
                 t.id = 'toastNotice';
-                t.style.cssText = 'position:fixed; top:68px; left:50%; transform:translateX(-50%); background:#0f172a; color:#f8fafc; padding:9px 18px; border-radius:50px; z-index:10000; font-weight:700; font-size:0.75rem; letter-spacing:0.3px; display:none; border:1px solid #10b981; box-shadow:0 10px 25px rgba(0,0,0,0.4); white-space:nowrap;';
+                t.style.cssText = 'position:fixed; top:68px; left:50%; transform:translateX(-50%); background:#11131a; color:#f4f4f5; padding:9px 18px; border-radius:999px; z-index:10000; font-weight:700; font-size:0.75rem; letter-spacing:0.3px; display:none; border:1px solid #f59e0b; box-shadow:0 12px 26px rgba(0,0,0,0.45); white-space:nowrap;';
                 document.body.appendChild(t);
             }
             t.innerText = msg;
@@ -1482,7 +1500,6 @@
             }, 450);
         }
 
-        // Keyboard shortcuts in Viewer mode
         document.addEventListener('keydown', (e) => {
             if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
             if (currentView === 'viewer') {
@@ -1500,7 +1517,6 @@
 
             try {
                 if (!albumSlug) {
-                    // Chế độ Preview Demo khi chưa truyền tham số ?album=... trên URL
                     isDemoMode = true;
                     photos = DEMO_PHOTOS;
                     fid = 'demo_wedding_album';
@@ -1520,7 +1536,6 @@
                     return;
                 }
 
-                // Kết nối dữ liệu thật từ Webhook n8n / Google Drive
                 const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
                 if (!res.ok) {
                     throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${res.status}). Album có thể không tồn tại.`);
