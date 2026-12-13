@@ -1044,8 +1044,9 @@
             { id: 'demo_10', name: 'IMG_0889.JPG', thumb: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=85', note: '', selected: false }
         ];
 
-        function getStorageKey() {
-            return 'anh_da_chon_cua_khach_' + (window.fid || fid || albumSlug || 'default');
+       function getStorageKey() {
+            const keyPart = albumSlug || window.fid || fid || 'default';
+            return 'anh_da_chon_cua_khach_' + keyPart;
         }
 
         function isPhotoSelectedInServerData(p) {
@@ -1296,34 +1297,38 @@
         });
 
         function quickToggleSel(photoId) {
-            const p = photos.find(x => x.id === photoId);
+            const cleanId = String(photoId).trim();
+            const p = photos.find(x => String(x.id).trim() === cleanId);
             if (!p) return;
-            const idx = selectedIds.indexOf(photoId);
+        
+            const idx = selectedIds.indexOf(cleanId);
             const nextSelected = idx === -1;
-
+        
             if (nextSelected) {
                 if (albumSettings.limitPhotos > 0 && selectedIds.length >= albumSettings.limitPhotos) {
                     return showToast(`Album này giới hạn tối đa ${albumSettings.limitPhotos} ảnh ạ!`);
                 }
-                selectedIds.push(photoId);
+                selectedIds = Array.from(new Set([...selectedIds, cleanId]));
                 p.selected = true;
                 showToast(`Đã chọn ${p.name}`);
             } else {
-                selectedIds.splice(idx, 1);
+                selectedIds = selectedIds.filter(id => id !== cleanId);
                 p.selected = false;
             }
-
-            const activeFolderId = p.folder_id || fid || albumSlug || '';
+        
+            // Lưu ngay lập tức vào localStorage để bấm F5 không bao giờ mất
             localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
             syncGridUI();
             if (currentView === 'viewer') showViewer();
-
+        
             if (!isDemoMode) {
+                const activeFolderId = p.folder_id || window.fid || fid || '';
                 fetch(PATHS.SAVE, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
+                    keepalive: true,
                     body: JSON.stringify({
-                        id: photoId,
+                        id: cleanId,
                         folder_id: activeFolderId,
                         album_slug: albumSlug || '',
                         selected: nextSelected
@@ -1331,7 +1336,6 @@
                 }).catch(() => {});
             }
         }
-
         function togSel() {
             const p = photos[cur];
             if (!p) return;
@@ -1605,11 +1609,15 @@
 
         function applyServerPhotosState(latestPhotos, mergeLocal = false) {
             if (!Array.isArray(latestPhotos) || latestPhotos.length === 0) return;
-
+        
             const currentNotesMap = new Map(
                 photos.map(item => [String(item.id).trim(), item.note || ''])
             );
-
+        
+            const hasExplicitSelectedField = latestPhotos.some(
+                p => p && Object.prototype.hasOwnProperty.call(p, 'selected') && p.selected !== undefined && p.selected !== null
+            );
+        
             photos = latestPhotos.map(p => {
                 const cleanId = String(p.id).trim();
                 const serverNote = (p.note !== undefined && p.note !== null) ? String(p.note) : '';
@@ -1621,29 +1629,30 @@
                     note: serverNote || currentNotesMap.get(cleanId) || ''
                 };
             });
-
+        
             const serverSelectedIds = photos
                 .filter(p => p.selected === true)
                 .map(p => p.id);
-
-            if (mergeLocal) {
-                const localRaw = localStorage.getItem(getStorageKey());
-                let localSelectedIds = [];
-                if (localRaw) {
-                    try {
-                        const parsed = JSON.parse(localRaw);
-                        if (Array.isArray(parsed)) localSelectedIds = parsed.map(x => String(x).trim());
-                    } catch (e) {}
-                }
+        
+            const localRaw = localStorage.getItem(getStorageKey());
+            let localSelectedIds = [];
+            if (localRaw) {
+                try {
+                    const parsed = JSON.parse(localRaw);
+                    if (Array.isArray(parsed)) localSelectedIds = parsed.map(x => String(x).trim());
+                } catch (e) {}
+            }
+        
+            if (mergeLocal || !hasExplicitSelectedField || serverSelectedIds.length === 0) {
                 selectedIds = Array.from(new Set([...serverSelectedIds, ...localSelectedIds]));
             } else {
                 selectedIds = Array.from(new Set(serverSelectedIds));
             }
-
+        
             photos.forEach(p => {
                 p.selected = selectedIds.includes(p.id);
             });
-
+        
             localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
         }
 
