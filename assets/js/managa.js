@@ -333,44 +333,48 @@ function closeZipLoading() {
     if (!confirm(`Bạn có chắc chắn muốn xóa album: "${name}" không?`)) return;
 
     const cardEl = document.getElementById(`card-${id}`);
+    const rowEl = cardEl ? cardEl.querySelector('.vip-actions-row') : null;
     const deleteBtn = cardEl ? cardEl.querySelector('.v-delete') : null;
+    const oldBtnHtml = deleteBtn ? deleteBtn.innerHTML : '';
 
-    const oldBtnText = deleteBtn ? deleteBtn.innerHTML : '';
+    const restoreBtn = () => {
+        if (rowEl) rowEl.classList.remove('has-deleting-btn');
+        if (!deleteBtn) return;
+        deleteBtn.disabled = false;
+        deleteBtn.classList.remove('is-deleting');
+        deleteBtn.innerHTML = oldBtnHtml;
+    };
+
+    if (rowEl) rowEl.classList.add('has-deleting-btn');
     if (deleteBtn) {
         deleteBtn.disabled = true;
-        deleteBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Đang xóa...`;
+        deleteBtn.classList.add('is-deleting');
+        deleteBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span>Đang xóa...</span>`;
     }
 
     showToast(`Đang tiến hành xóa album "${name}"...`);
 
     try {
-        const res = await fetch(PATHS.DELETE, { 
-            method: 'POST', 
-            headers: { 'Content-Type': 'application/json' }, 
-            body: JSON.stringify({ folderId: id, adminEmail: adminEmail }) 
+        const res = await fetch(PATHS.DELETE, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ folderId: id, adminEmail: adminEmail })
         });
         const data = await res.json();
-        
-        if (data.success) { 
+
+        if (data.success) {
             allAlbums = allAlbums.filter(a => (a.folder_id || a.folderId || a.id) !== id);
             sessionStorage.setItem('cache_albums', JSON.stringify(allAlbums));
-            
-            renderAlbums(allAlbums); 
-            showToast("Đã xóa album !"); 
+            renderAlbums(allAlbums);
+            showToast("Đã xóa album !");
         } else {
             alert("Xóa thất bại: " + (data.message || "Lỗi máy chủ"));
-            if (deleteBtn) {
-                deleteBtn.disabled = false;
-                deleteBtn.innerHTML = oldBtnText;
-            }
+            restoreBtn();
         }
     } catch (e) {
         console.error(e);
         showToast("Lỗi kết nối khi xóa album!");
-        if (deleteBtn) {
-            deleteBtn.disabled = false;
-            deleteBtn.innerHTML = oldBtnText;
-        }
+        restoreBtn();
     }
 }
         function updateHeaderUI() {
