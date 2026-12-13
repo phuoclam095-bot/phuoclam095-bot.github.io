@@ -412,7 +412,10 @@
         <a href="#download">Tải về</a>
         <a href="/managa.html">Về ChonAnhNhanh.vn</a>
       </nav>
-      <a href="#download" class="btn btn-primary" style="padding:8px 16px;">Tải miễn phí</a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="theme-toggle" class="theme-toggle" type="button" title="Chuyển chế độ Sáng / Tối">🌙</button>
+        <a href="#download" class="btn btn-primary" style="padding:8px 16px;">Tải miễn phí</a>
+      </div>
     </div>
   </header>
 
@@ -579,6 +582,23 @@
         }
       })
       .catch(() => {});
+    // Đồng bộ Light / Dark mode (mặc định theo localStorage hoặc cài đặt máy)
+const themeBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('theme') ||
+  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+applyTheme(savedTheme);
+
+themeBtn.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
   </script>
 </body>
 </html>
