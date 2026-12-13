@@ -765,5 +765,16 @@
   "bl_cmt_plc": "Write your comment...",
   "bl_cmt_submit": "Post comment",
   "bl_cmt_reply": "Reply",
-  "bl_cmt_cancel_reply": "Cancel"
+  "bl_cmt_cancel_reply": "Cancel",
+  "bl_doc_title": "CHONANHNHANH.VN - STUDIO BLOG & COMMUNITY",
+  "bl_detail_intro": "Practical workflow notes and community insights from CHONANHNHANH.VN.",
+  "bl_cmt_placeholder_reply": "Write your reply...",
+  "bl_rev1_role": "Wedding Photographer",
+  "bl_rev1_txt": "Photo culling and sending client selection links are noticeably faster. Clients pick photos easily on their phones, saving our studio from matching codes back and forth.",
+  "bl_rev2_role": "Bridal Studio Owner",
+  "bl_rev2_txt": "Lunar–Solar calendar sync with Google Calendar and automatic RAW file picking on local drives save our team tons of time during peak season.",
+  "bl_rev3_role": "Freelance Photographer",
+  "bl_rev3_txt": "Clean dark and light modes make the gallery feel far more professional to clients than sending raw Drive links.",
+  "bl_rev4_role": "Events & Media",
+  "bl_rev4_txt": "Culling 1,500 event photos in CullPro and turning them into a client album in one afternoon runs smoothly."
   }
