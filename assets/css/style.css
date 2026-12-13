@@ -719,7 +719,59 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
   .search-box-clean{width:100%}
 }
 
+.album-progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin: 6px 0 10px;
+    line-height: 1.25;
+    transition: all 0.2s ease;
+}
 
+/* Khi chưa chọn ảnh nào (0 ảnh) */
+.album-progress-pill.is-empty {
+    background: rgba(148, 163, 184, 0.14);
+    color: #64748b;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+/* Khi khách đang chọn ảnh (> 0 ảnh, chưa chốt) */
+.album-progress-pill.is-selecting {
+    background: rgba(245, 158, 11, 0.14);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* Khi đã bấm chốt chọn */
+.album-progress-pill.is-completed {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+/* Hỗ trợ dark mode nếu dùng data-theme="dark" */
+[data-theme="dark"] .album-progress-pill.is-empty {
+    background: rgba(148, 163, 184, 0.14);
+    color: #cbd5e1;
+    border-color: rgba(148, 163, 184, 0.25);
+}
+
+[data-theme="dark"] .album-progress-pill.is-selecting {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .album-progress-pill.is-completed {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.35);
+}
 /* ==========================================================================
    TRANG QUẢN LÝ LỊCH TRÌNH & HỢP ĐỒNG (CRM.HTML)
    ========================================================================== */
