@@ -17,7 +17,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/modern-theme.css?v=28.0">
 
-    <script src="./assets/js/core.js?v=28.0"></script>
+    <script src="./assets/js/core.js?v=30.0"></script>
 
     <style>
         html {
@@ -290,7 +290,7 @@
                         <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
                         <li><a href="copy_local" class="modern-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
                         <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
-                        <li><a href="recovery" class="modern-nav-link" data-i18n="nav_recovery>Khôi Phục Thẻ</a></li>
+                        <li><a href="recovery" class="modern-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
                         <li><a href="blog" class="modern-nav-link" data-i18n="nav_blog">Blog</a></li>
                         <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
                         <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
@@ -353,7 +353,6 @@
                 <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
                 <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                
                 <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
                 <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
                 <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
@@ -374,12 +373,12 @@
         <!-- Tiêu đề trang phẳng -->
         <div class="flat-header-bar">
             <div>
-                <h1 class="h5 fw-bold mb-1" style="color: var(--text-main);">Chính Sách Bảo Mật & Quyền Riêng Tư</h1>
-                <p class="mb-0 small text-muted-custom">Cập nhật lần cuối: Tháng 10, 2026 &nbsp;|&nbsp; Last updated: October 2026</p>
+                <h1 class="h5 fw-bold mb-1" style="color: var(--text-main);" data-i18n="pr_page_title">Chính Sách Bảo Mật & Quyền Riêng Tư</h1>
+                <p class="mb-0 small text-muted-custom" data-i18n="pr_page_updated">Cập nhật lần cuối: Tháng 10, 2026 &nbsp;|&nbsp; Last updated: October 2026</p>
             </div>
             <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener" class="flat-btn-outline">
                 <i class="fab fa-google text-emerald"></i>
-                <span>Quản lý quyền Google</span>
+                <span data-i18n="pr_btn_google_perm">Quản lý quyền Google</span>
             </a>
         </div>
 
@@ -388,22 +387,22 @@
             <div class="pillar-flat-card">
                 <span class="pillar-flat-icon"><i class="fas fa-lock"></i></span>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);">Mã hóa & Lưu trữ an toàn</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;">Truyền tải qua HTTPS, lưu trữ bảo mật trên hạ tầng Supabase.</div>
+                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="pr_p1_t">Mã hóa & Lưu trữ an toàn</div>
+                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;" data-i18n="pr_p1_d">Truyền tải qua HTTPS, lưu trữ bảo mật trên hạ tầng Supabase.</div>
                 </div>
             </div>
             <div class="pillar-flat-card">
                 <span class="pillar-flat-icon"><i class="fas fa-user-shield"></i></span>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);">Không chia sẻ bên thứ ba</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;">Tuyệt đối không bán dữ liệu, không quảng cáo, không huấn luyện AI.</div>
+                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="pr_p2_t">Không chia sẻ bên thứ ba</div>
+                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;" data-i18n="pr_p2_d">Tuyệt đối không bán dữ liệu, không quảng cáo, không huấn luyện AI.</div>
                 </div>
             </div>
             <div class="pillar-flat-card">
                 <span class="pillar-flat-icon"><i class="fas fa-check-circle"></i></span>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);">Google API Limited Use</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;">Chỉ đồng bộ lịch trình chụp ảnh vào Google Calendar của Studio.</div>
+                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="pr_p3_t">Google API Limited Use</div>
+                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;" data-i18n="pr_p3_d">Chỉ đồng bộ lịch trình chụp ảnh vào Google Calendar của Studio.</div>
                 </div>
             </div>
         </div>
@@ -412,76 +411,76 @@
         <div class="privacy-doc-grid">
             <!-- Cột trái: Mục lục -->
             <aside class="privacy-toc-box">
-                <div class="toc-flat-title">Nội dung chính sách</div>
+                <div class="toc-flat-title" data-i18n="pr_toc_title">Nội dung chính sách</div>
                 <nav class="toc-flat-list" id="privacyTocNav">
-                    <a href="#sec-1" class="toc-flat-link active"><span class="toc-num">01</span><span>Thông tin thu thập</span></a>
-                    <a href="#sec-2" class="toc-flat-link"><span class="toc-num">02</span><span>Mục đích sử dụng</span></a>
-                    <a href="#sec-3" class="toc-flat-link"><span class="toc-num">03</span><span>Chia sẻ & Bảo mật</span></a>
-                    <a href="#sec-4" class="toc-flat-link"><span class="toc-num">04</span><span>Quyền của bạn</span></a>
-                    <a href="#sec-5" class="toc-flat-link"><span class="toc-num">05</span><span>Thông tin liên hệ</span></a>
-                    <a href="#sec-6" class="toc-flat-link"><span class="toc-num">06</span><span>Google API Limited Use</span></a>
+                    <a href="#sec-1" class="toc-flat-link active"><span class="toc-num">01</span><span data-i18n="pr_toc_1">Thông tin thu thập</span></a>
+                    <a href="#sec-2" class="toc-flat-link"><span class="toc-num">02</span><span data-i18n="pr_toc_2">Mục đích sử dụng</span></a>
+                    <a href="#sec-3" class="toc-flat-link"><span class="toc-num">03</span><span data-i18n="pr_toc_3">Chia sẻ & Bảo mật</span></a>
+                    <a href="#sec-4" class="toc-flat-link"><span class="toc-num">04</span><span data-i18n="pr_toc_4">Quyền của bạn</span></a>
+                    <a href="#sec-5" class="toc-flat-link"><span class="toc-num">05</span><span data-i18n="pr_toc_5">Thông tin liên hệ</span></a>
+                    <a href="#sec-6" class="toc-flat-link"><span class="toc-num">06</span><span data-i18n="pr_toc_6">Google API Limited Use</span></a>
                 </nav>
             </aside>
 
             <!-- Cột phải: Toàn văn chính sách -->
             <article class="privacy-article-card">
-                <p class="small text-muted-custom mb-4 pb-3 border-bottom border-subtle" style="line-height: 1.65;">
+                <p class="small text-muted-custom mb-4 pb-3 border-bottom border-subtle" style="line-height: 1.65;" data-i18n="pr_intro">
                     Chào mừng bạn đến với <strong>ChonAnhNhanh.vn</strong>. Chúng tôi cam kết bảo vệ thông tin cá nhân và quyền riêng tư của bạn khi sử dụng nền tảng quản lý lịch trình, chọn ảnh trực tuyến và các công cụ vận hành Studio của chúng tôi.
                 </p>
 
                 <section id="sec-1" class="policy-section">
-                    <h2><span class="sec-idx">01.</span> Thông tin chúng tôi thu thập (Information We Collect)</h2>
-                    <p>Khi bạn sử dụng hệ thống của chúng tôi (bao gồm cả việc đăng nhập qua tài khoản Google), chúng tôi có thể thu thập các thông tin sau:</p>
+                    <h2><span class="sec-idx">01.</span> <span data-i18n="pr_s1_h">Thông tin chúng tôi thu thập (Information We Collect)</span></h2>
+                    <p data-i18n="pr_s1_p">Khi bạn sử dụng hệ thống của chúng tôi (bao gồm cả việc đăng nhập qua tài khoản Google), chúng tôi có thể thu thập các thông tin sau:</p>
                     <ul>
-                        <li><strong>Thông tin tài khoản Google:</strong> Địa chỉ Email, Tên hiển thị và Ảnh đại diện (Avatar) khi bạn đồng ý đăng nhập xác thực qua Google OAuth.</li>
-                        <li><strong>Dữ liệu dịch vụ & Sự kiện:</strong> Thông tin hợp đồng, ngày giờ sự kiện, tên khách hàng và các ghi chú do bạn hoặc khách hàng của bạn tạo ra trên hệ thống.</li>
-                        <li><strong>Dữ liệu hình ảnh:</strong> Các liên kết hình ảnh được lưu trữ và liên kết từ Google Drive/Cloud để phục vụ cho việc hiển thị album và chọn ảnh.</li>
+                        <li data-i18n="pr_s1_l1"><strong>Thông tin tài khoản Google:</strong> Địa chỉ Email, Tên hiển thị và Ảnh đại diện (Avatar) khi bạn đồng ý đăng nhập xác thực qua Google OAuth.</li>
+                        <li data-i18n="pr_s1_l2"><strong>Dữ liệu dịch vụ & Sự kiện:</strong> Thông tin hợp đồng, ngày giờ sự kiện, tên khách hàng và các ghi chú do bạn hoặc khách hàng của bạn tạo ra trên hệ thống.</li>
+                        <li data-i18n="pr_s1_l3"><strong>Dữ liệu hình ảnh:</strong> Các liên kết hình ảnh được lưu trữ và liên kết từ Google Drive/Cloud để phục vụ cho việc hiển thị album và chọn ảnh.</li>
                     </ul>
                 </section>
 
                 <section id="sec-2" class="policy-section">
-                    <h2><span class="sec-idx">02.</span> Mục đích sử dụng thông tin (How We Use Your Information)</h2>
-                    <p>Thông tin thu thập được sử dụng hoàn toàn cho các mục đích vận hành nội bộ:</p>
+                    <h2><span class="sec-idx">02.</span> <span data-i18n="pr_s2_h">Mục đích sử dụng thông tin (How We Use Your Information)</span></h2>
+                    <p data-i18n="pr_s2_p">Thông tin thu thập được sử dụng hoàn toàn cho các mục đích vận hành nội bộ:</p>
                     <ul>
-                        <li>Xác thực quyền quản trị viên (Admin) và phân quyền truy cập hệ thống, quản lý lịch trình Studio.</li>
-                        <li>Đồng bộ sự kiện trực tiếp vào Google Calendar của bạn (nếu bạn cấp quyền sử dụng Google Calendar API).</li>
-                        <li>Cung cấp giao diện chọn ảnh, ghi chú và quản lý đơn hàng mượt mà cho khách hàng của Studio.</li>
+                        <li data-i18n="pr_s2_l1">Xác thực quyền quản trị viên (Admin) và phân quyền truy cập hệ thống, quản lý lịch trình Studio.</li>
+                        <li data-i18n="pr_s2_l2">Đồng bộ sự kiện trực tiếp vào Google Calendar của bạn (nếu bạn cấp quyền sử dụng Google Calendar API).</li>
+                        <li data-i18n="pr_s2_l3">Cung cấp giao diện chọn ảnh, ghi chú và quản lý đơn hàng mượt mà cho khách hàng của Studio.</li>
                     </ul>
                 </section>
 
                 <section id="sec-3" class="policy-section">
-                    <h2><span class="sec-idx">03.</span> Chia sẻ thông tin và Bảo mật (Data Security & Sharing)</h2>
-                    <p class="mb-0">
+                    <h2><span class="sec-idx">03.</span> <span data-i18n="pr_s3_h">Chia sẻ thông tin và Bảo mật (Data Security & Sharing)</span></h2>
+                    <p class="mb-0" data-i18n="pr_s3_p">
                         Chúng tôi cam kết <strong>không bán, trao đổi hoặc chuyển giao</strong> thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào khác. Dữ liệu của bạn được lưu trữ an toàn trên cơ sở dữ liệu bảo mật (Supabase) và chỉ sử dụng trong phạm vi hoạt động của hệ thống ChonAnhNhanh.vn.
                     </p>
                 </section>
 
                 <section id="sec-4" class="policy-section">
-                    <h2><span class="sec-idx">04.</span> Quyền của bạn đối với dữ liệu (Your Data Rights)</h2>
-                    <p class="mb-0">
+                    <h2><span class="sec-idx">04.</span> <span data-i18n="pr_s4_h">Quyền của bạn đối với dữ liệu (Your Data Rights)</span></h2>
+                    <p class="mb-0" data-i18n="pr_s4_p">
                         Bạn hoàn toàn có quyền thu hồi quyền truy cập ứng dụng của chúng tôi bất cứ lúc nào thông qua trang cài đặt bảo mật tài khoản Google tại: <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">https://myaccount.google.com/permissions</a>. Bạn cũng có thể yêu cầu chúng tôi xóa toàn bộ dữ liệu lưu trữ của Studio bất cứ lúc nào.
                     </p>
                 </section>
 
                 <section id="sec-5" class="policy-section">
-                    <h2><span class="sec-idx">05.</span> Liên hệ (Contact Us)</h2>
-                    <p>Nếu bạn có bất kỳ câu hỏi nào về Chính sách bảo mật này, vui lòng liên hệ với chúng tôi qua:</p>
+                    <h2><span class="sec-idx">05.</span> <span data-i18n="pr_s5_h">Liên hệ (Contact Us)</span></h2>
+                    <p data-i18n="pr_s5_p">Nếu bạn có bất kỳ câu hỏi nào về Chính sách bảo mật này, vui lòng liên hệ với chúng tôi qua:</p>
                     <ul>
-                        <li><strong>Email hỗ trợ:</strong> support@chonanhnhanh.vn</li>
-                        <li><strong>Hotline / Zalo:</strong> 0879 029 170</li>
-                        <li><strong>Địa chỉ hoạt động:</strong> Bạc Liêu - Cà Mau, Việt Nam</li>
+                        <li data-i18n="pr_s5_l1"><strong>Email hỗ trợ:</strong> support@chonanhnhanh.vn</li>
+                        <li data-i18n="pr_s5_l2"><strong>Hotline / Zalo:</strong> 0879 029 170</li>
+                        <li data-i18n="pr_s5_l3"><strong>Địa chỉ hoạt động:</strong> Bạc Liêu - Cà Mau, Việt Nam</li>
                     </ul>
                 </section>
 
                 <section id="sec-6" class="policy-section">
-                    <h2><span class="sec-idx">06.</span> Tuân Thủ Chính Sách API Của Google & Sử Dụng Hạn Chế (Google API Services & Limited Use)</h2>
-                    <p>
+                    <h2><span class="sec-idx">06.</span> <span data-i18n="pr_s6_h">Tuân Thủ Chính Sách API Của Google & Sử Dụng Hạn Chế (Google API Services & Limited Use)</span></h2>
+                    <p data-i18n="pr_s6_p">
                         Việc sử dụng và truyền tải thông tin nhận được từ Google APIs sang bất kỳ ứng dụng nào khác sẽ tuân thủ nghiêm ngặt <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Chính sách về Dữ liệu Người dùng Dịch vụ API Google</a>, bao gồm cả các yêu cầu về <strong>Sử dụng Hạn chế (Limited Use requirements)</strong>.
                     </p>
                     <div class="google-compliance-callout">
                         <ul>
-                            <li><strong>Phạm vi sử dụng dữ liệu lịch:</strong> Quyền truy cập sự kiện (<code>calendar.events</code>) chỉ được sử dụng với mục đích duy nhất là đồng bộ lịch trình, thời gian chụp ảnh và lịch hẹn vào Google Calendar cá nhân của quản trị viên studio nhằm hỗ trợ quản lý công việc tốt hơn.</li>
-                            <li><strong>Bảo mật & Không lạm dụng dữ liệu:</strong> Dữ liệu lịch trình được mã hóa an toàn qua giao thức HTTPS và lưu trữ trên cơ sở dữ liệu Supabase. Chúng tôi tuyệt đối không sử dụng dữ liệu này cho mục đích quảng cáo, không chia sẻ cho bên thứ ba, và không dùng để huấn luyện các mô hình trí tuệ nhân tạo (AI/ML).</li>
+                            <li data-i18n="pr_s6_l1"><strong>Phạm vi sử dụng dữ liệu lịch:</strong> Quyền truy cập sự kiện (<code>calendar.events</code>) chỉ được sử dụng với mục đích duy nhất là đồng bộ lịch trình, thời gian chụp ảnh và lịch hẹn vào Google Calendar cá nhân của quản trị viên studio nhằm hỗ trợ quản lý công việc tốt hơn.</li>
+                            <li data-i18n="pr_s6_l2"><strong>Bảo mật & Không lạm dụng dữ liệu:</strong> Dữ liệu lịch trình được mã hóa an toàn qua giao thức HTTPS và lưu trữ trên cơ sở dữ liệu Supabase. Chúng tôi tuyệt đối không sử dụng dữ liệu này cho mục đích quảng cáo, không chia sẻ cho bên thứ ba, và không dùng để huấn luyện các mô hình trí tuệ nhân tạo (AI/ML).</li>
                         </ul>
                     </div>
                 </section>
@@ -504,6 +503,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
+
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw || raw === '0' || raw === 'null' || raw === 'undefined') return 0;
@@ -521,6 +522,7 @@
             const navLinks = document.getElementById('adminNavLinks');
             const loggedInNav = document.getElementById('loggedInNav');
             const loggedOutNav = document.getElementById('loggedOutNav');
+            const en = isEnLang();
 
             if (isLoggedIn) {
                 const name = localStorage.getItem('admin_name') || 'Admin';
@@ -547,10 +549,10 @@
                 if (statusEl) {
                     if (isVIP) {
                         statusEl.className = 'status-tag-inline';
-                        statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                        statusEl.innerText = `${en ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
                     } else {
                         statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                        statusEl.innerText = status === 'new' ? (en ? 'NEW' : 'MỚI') : (en ? 'EXPIRED' : 'HẾT HẠN');
                     }
                 }
             } else {
@@ -580,6 +582,14 @@
                     link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
                 });
             }, { passive: true });
+        }
+
+        const _origChangeLangPr = window.changeLanguage;
+        if (typeof _origChangeLangPr === 'function') {
+            window.changeLanguage = async function(lang) {
+                await _origChangeLangPr(lang);
+                updateHeaderUI();
+            };
         }
 
         document.addEventListener('DOMContentLoaded', () => {
