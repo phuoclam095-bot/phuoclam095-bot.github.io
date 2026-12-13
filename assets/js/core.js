@@ -37,7 +37,6 @@ function applyTranslations(lang) {
     const activeLang = lang || getActiveLang();
     updateLangUI(activeLang);
 
-    // Nếu là tiếng Việt mặc định (HTML gốc đã viết sẵn tiếng Việt) và chưa cache file vi.json thì không cần ghi đè
     const cacheKey = `i18n_dict_${activeLang}`;
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
@@ -54,6 +53,11 @@ function applyTranslations(lang) {
             document.querySelectorAll('[data-i18n-title]').forEach(el => {
                 const key = el.getAttribute('data-i18n-title');
                 if (translations[key]) el.title = translations[key];
+            });
+            // --- DÁN THÊM VÀO ĐÂY ---
+            document.querySelectorAll('[data-i18n-value]').forEach(el => {
+                const key = el.getAttribute('data-i18n-value');
+                if (translations[key]) el.value = translations[key];
             });
         } catch (e) {}
     }
