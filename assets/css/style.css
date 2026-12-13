@@ -880,3 +880,25 @@ input::placeholder,textarea::placeholder,.form-control::placeholder,.modern-inpu
 .search-box-clean i,.input-icon-group .input-left-icon{left:13px!important;pointer-events:none;z-index:2}
 .search-box-clean input{padding-left:38px!important;padding-right:48px!important}
 .input-icon-group input,.input-icon-group .modern-input{padding-left:38px!important}
+
+/* ==========================================================================
+   TRANG SAO CHÉP SIÊU TỐC (COPY_LOCAL.HTML)
+   ========================================================================== */
+.badge-editorial-pill{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);border:1px solid var(--border-primary);color:var(--brand);font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.copy-workspace-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:stretch}
+@media(max-width:991.98px){.copy-workspace-grid{display:none!important}}
+.copy-main-card,.copy-log-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-card);display:flex;flex-direction:column}
+.copy-dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.copy-dir-card{background:var(--bg-input);border:1.5px dashed var(--line);border-radius:14px;padding:15px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:var(--transition)}
+.copy-dir-card:hover{border-color:var(--brand);background:var(--brand-soft);transform:translateY(-2px)}
+.copy-dir-card.success{border-style:solid;border-color:var(--brand);background:var(--brand-soft)}
+.copy-dir-icon{width:42px;height:42px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.copy-dir-card.success .copy-dir-icon{background:var(--brand);color:#fff;border-color:var(--brand)}
+.copy-ext-input{width:82px;height:32px;background:var(--bg-input);border:1.5px solid var(--line);border-radius:8px;color:var(--brand);text-align:center;font-weight:700;font-size:.8rem;text-transform:uppercase;outline:none;transition:var(--transition)}
+.copy-ext-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.copy-textarea{width:100%;min-height:240px;flex:1;padding:14px;background:var(--bg-input);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);font-size:.86rem;line-height:1.6;outline:none;resize:vertical;transition:var(--transition)}
+.copy-textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.copy-log-console{flex:1;min-height:340px;max-height:460px;overflow-y:auto;background:var(--bg-input);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.82rem;line-height:1.55;font-variant-numeric:tabular-nums}
+.log-info{color:var(--ink2);font-weight:600;margin-bottom:8px}
+.log-success{color:var(--brand);padding:4px 0;border-bottom:1px solid var(--line);font-weight:600}
+.log-error{color:var(--danger);padding:4px 0;border-bottom:1px solid var(--line);font-weight:600}
