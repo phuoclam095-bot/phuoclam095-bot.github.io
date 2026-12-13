@@ -17,7 +17,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/modern-theme.css?v=18.0">
 
-    <script src="./assets/js/core.js?v=17.0"></script>
+    <script src="./assets/js/core.js?v=30.0"></script>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_copied">Đã sao chép vào bộ nhớ tạm!</div>
@@ -123,13 +123,13 @@
         <div id="selectionMode">
             <div class="workspace-header-bar">
                 <div>
-                    <h1 class="supreme-title supreme-title-clean">Gia Hạn & Nâng Cấp Gói Studio</h1>
-                    <p class="mb-0 mt-1 small text-muted-custom">Mở khóa toàn bộ công cụ Tạo Album VIP, Quản Lý Lịch Trình CRM, Lọc Ảnh CullPro và Sao Chép Tốc Độ Cao.</p>
+                    <h1 class="supreme-title supreme-title-clean" data-i18n="pay_page_title">Gia Hạn & Nâng Cấp Gói Studio</h1>
+                    <p class="mb-0 mt-1 small text-muted-custom" data-i18n="pay_page_sub">Mở khóa toàn bộ công cụ Tạo Album VIP, Quản Lý Lịch Trình CRM, Lọc Ảnh CullPro và Sao Chép Tốc Độ Cao.</p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                     <span class="badge-editorial-pill">
                         <i class="fas fa-bolt text-emerald"></i>
-                        <span>Kích hoạt tự động 24/7</span>
+                        <span data-i18n="pay_badge_auto">Kích hoạt tự động 24/7</span>
                     </span>
                 </div>
             </div>
@@ -138,101 +138,101 @@
                 <!-- Gói 1: 50.000đ -->
                 <div class="pricing-tier-card" onclick="selectPkg(this, {months: 1, price: 50000, name: 'Gói Dùng Thử'})">
                     <div class="pricing-tier-header">
-                        <span class="pricing-tier-name">Dùng Thử</span>
-                        <span class="pricing-duration-chip">1 Tháng</span>
+                        <span class="pricing-tier-name" data-i18n="pay_p1_name">Dùng Thử</span>
+                        <span class="pricing-duration-chip" data-i18n="pay_p1_dur">1 Tháng</span>
                     </div>
                     <div class="pricing-price-block">
                         <div class="pricing-amount-row">
                             <span class="pricing-amount-num">50.000đ</span>
-                            <span class="pricing-amount-unit">/ tháng</span>
+                            <span class="pricing-amount-unit" data-i18n="pay_p1_unit">/ tháng</span>
                         </div>
-                        <div class="pricing-sub-note">Trải nghiệm đầy đủ tính năng</div>
+                        <div class="pricing-sub-note" data-i18n="pay_p1_sub">Trải nghiệm đầy đủ tính năng</div>
                     </div>
                     <ul class="pricing-perks">
-                        <li><i class="fas fa-check"></i><span>Tạo album chọn ảnh không giới hạn</span></li>
-                        <li><i class="fas fa-check"></i><span>Sử dụng đầy đủ CRM & Lịch Vạn Niên</span></li>
-                        <li><i class="fas fa-check"></i><span>Lọc ảnh CullPro & Sao chép file cục bộ</span></li>
-                        <li><i class="fas fa-check"></i><span>Cho phép khách tải ảnh gốc & gắn Logo</span></li>
-                        <li><i class="fas fa-check"></i><span>Hỗ trợ kỹ thuật qua Zalo giờ hành chính</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p1_l1">Tạo album chọn ảnh không giới hạn</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p1_l2">Sử dụng đầy đủ CRM & Lịch Vạn Niên</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p1_l3">Lọc ảnh CullPro & Sao chép file cục bộ</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p1_l4">Cho phép khách tải ảnh gốc & gắn Logo</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p1_l5">Hỗ trợ kỹ thuật qua Zalo giờ hành chính</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><span>Chọn gói 1 tháng</span></div>
+                    <div class="pricing-select-indicator"><span data-i18n="pay_p1_btn">Chọn gói 1 tháng</span></div>
                 </div>
         
                 <!-- Gói 2: 140.000đ -->
                 <div class="pricing-tier-card" onclick="selectPkg(this, {months: 3, price: 140000, name: 'Gói Cơ Bản'})">
                     <div class="pricing-tier-header">
-                        <span class="pricing-tier-name">Cơ Bản</span>
-                        <span class="pricing-duration-chip">3 Tháng</span>
+                        <span class="pricing-tier-name" data-i18n="pay_p2_name">Cơ Bản</span>
+                        <span class="pricing-duration-chip" data-i18n="pay_p2_dur">3 Tháng</span>
                     </div>
                     <div class="pricing-price-block">
                         <div class="pricing-amount-row">
                             <span class="pricing-amount-num">140.000đ</span>
-                            <span class="pricing-amount-unit">/ 3 tháng</span>
+                            <span class="pricing-amount-unit" data-i18n="pay_p2_unit">/ 3 tháng</span>
                         </div>
-                        <div class="pricing-sub-note">~46.600đ / tháng (Tiết kiệm 10.000đ)</div>
+                        <div class="pricing-sub-note" data-i18n="pay_p2_sub">~46.600đ / tháng (Tiết kiệm 10.000đ)</div>
                     </div>
                     <ul class="pricing-perks">
-                        <li><i class="fas fa-check"></i><span>Đầy đủ toàn bộ tính năng của Gói Dùng Thử</span></li>
-                        <li><i class="fas fa-check"></i><span>Ưu tiên tốc độ dựng ảnh xem trước</span></li>
-                        <li><i class="fas fa-check"></i><span>Lưu trữ cấu hình Studio ổn định 90 ngày</span></li>
-                        <li><i class="fas fa-check"></i><span>Đóng dấu bản quyền Logo Studio tự động</span></li>
-                        <li><i class="fas fa-check"></i><span>Hỗ trợ kỹ thuật ưu tiên qua Zalo</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p2_l1">Đầy đủ toàn bộ tính năng của Gói Dùng Thử</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p2_l2">Ưu tiên tốc độ dựng ảnh xem trước</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p2_l3">Lưu trữ cấu hình Studio ổn định 90 ngày</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p2_l4">Đóng dấu bản quyền Logo Studio tự động</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p2_l5">Hỗ trợ kỹ thuật ưu tiên qua Zalo</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><span>Chọn gói 3 tháng</span></div>
+                    <div class="pricing-select-indicator"><span data-i18n="pay_p2_btn">Chọn gói 3 tháng</span></div>
                 </div>
         
                 <!-- Gói 3: 270.000đ -->
                 <div class="pricing-tier-card" onclick="selectPkg(this, {months: 6, price: 270000, name: 'Gói Pro'})">
                     <div class="pricing-tier-header">
-                        <span class="pricing-tier-name">Studio Pro</span>
-                        <span class="pricing-duration-chip">6 Tháng</span>
+                        <span class="pricing-tier-name" data-i18n="pay_p3_name">Studio Pro</span>
+                        <span class="pricing-duration-chip" data-i18n="pay_p3_dur">6 Tháng</span>
                     </div>
                     <div class="pricing-price-block">
                         <div class="pricing-amount-row">
                             <span class="pricing-amount-num">270.000đ</span>
-                            <span class="pricing-amount-unit">/ 6 tháng</span>
+                            <span class="pricing-amount-unit" data-i18n="pay_p3_unit">/ 6 tháng</span>
                         </div>
-                        <div class="pricing-sub-note">45.000đ / tháng (Tiết kiệm 30.000đ)</div>
+                        <div class="pricing-sub-note" data-i18n="pay_p3_sub">45.000đ / tháng (Tiết kiệm 30.000đ)</div>
                     </div>
                     <ul class="pricing-perks">
-                        <li><i class="fas fa-check"></i><span>Trọn bộ công cụ vận hành Studio 6 tháng</span></li>
-                        <li><i class="fas fa-check"></i><span>Hỗ trợ chuyển đổi tài khoản quản trị khi cần</span></li>
-                        <li><i class="fas fa-check"></i><span>Đồng bộ Google Calendar hai chiều ổn định</span></li>
-                        <li><i class="fas fa-check"></i><span>Tùy chỉnh cấu hình bảo mật từng album</span></li>
-                        <li><i class="fas fa-check"></i><span>Hỗ trợ kỹ thuật ưu tiên 24/7</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p3_l1">Trọn bộ công cụ vận hành Studio 6 tháng</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p3_l2">Hỗ trợ chuyển đổi tài khoản quản trị khi cần</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p3_l3">Đồng bộ Google Calendar hai chiều ổn định</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p3_l4">Tùy chỉnh cấu hình bảo mật từng album</span></li>
+                        <li><i class="fas fa-check"></i><span data-i18n="pay_p3_l5">Hỗ trợ kỹ thuật ưu tiên 24/7</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><span>Chọn gói 6 tháng</span></div>
+                    <div class="pricing-select-indicator"><span data-i18n="pay_p3_btn">Chọn gói 6 tháng</span></div>
                 </div>
         
                 <!-- Gói 4: 500.000đ (NỔI BẬT NHẤT) -->
                 <div class="pricing-tier-card is-flagship selected" onclick="selectPkg(this, {months: 12, price: 500000, name: 'Gói UNLIMITED'})">
-                    <span class="pricing-flagship-ribbon"><i class="fas fa-crown"></i> Phổ biến nhất • Tiết kiệm 100K</span>
+                    <span class="pricing-flagship-ribbon"><i class="fas fa-crown"></i> <span data-i18n="pay_p4_tag">Phổ biến nhất • Tiết kiệm 100K</span></span>
                     <div class="pricing-tier-header">
                         <span class="pricing-tier-name">UNLIMITED VIP</span>
-                        <span class="pricing-duration-chip">12 Tháng</span>
+                        <span class="pricing-duration-chip" data-i18n="pay_p4_dur">12 Tháng</span>
                     </div>
                     <div class="pricing-price-block">
                         <div class="pricing-amount-row">
                             <span class="pricing-amount-num">500.000đ</span>
-                            <span class="pricing-amount-unit">/ năm</span>
+                            <span class="pricing-amount-unit" data-i18n="pay_p4_unit">/ năm</span>
                         </div>
-                        <div class="pricing-sub-note">Chỉ ~41.600đ / tháng (Tặng thêm 2 tháng)</div>
+                        <div class="pricing-sub-note" data-i18n="pay_p4_sub">Chỉ ~41.600đ / tháng (Tặng thêm 2 tháng)</div>
                     </div>
                     <ul class="pricing-perks">
-                        <li><i class="fas fa-check-circle"></i><span><strong>Sử dụng trọn vẹn hệ thống suốt 365 ngày</strong></span></li>
-                        <li><i class="fas fa-check-circle"></i><span>Ưu tiên cập nhật các công cụ AI mới nhất</span></li>
-                        <li><i class="fas fa-check-circle"></i><span>Đề xuất tính năng riêng theo quy trình Studio</span></li>
-                        <li><i class="fas fa-check-circle"></i><span>Hỗ trợ chuyển đổi tài khoản miễn phí trọn đời</span></li>
-                        <li><i class="fas fa-check-circle"></i><span>Chăm sóc trực tiếp 1-1 từ đội ngũ kỹ thuật</span></li>
+                        <li><i class="fas fa-check-circle"></i><span data-i18n="pay_p4_l1"><strong>Sử dụng trọn vẹn hệ thống suốt 365 ngày</strong></span></li>
+                        <li><i class="fas fa-check-circle"></i><span data-i18n="pay_p4_l2">Ưu tiên cập nhật các công cụ AI mới nhất</span></li>
+                        <li><i class="fas fa-check-circle"></i><span data-i18n="pay_p4_l3">Đề xuất tính năng riêng theo quy trình Studio</span></li>
+                        <li><i class="fas fa-check-circle"></i><span data-i18n="pay_p4_l4">Hỗ trợ chuyển đổi tài khoản miễn phí trọn đời</span></li>
+                        <li><i class="fas fa-check-circle"></i><span data-i18n="pay_p4_l5">Chăm sóc trực tiếp 1-1 từ đội ngũ kỹ thuật</span></li>
                     </ul>
-                    <div class="pricing-select-indicator"><i class="fas fa-check-circle"></i><span>Đang chọn gói 12 tháng</span></div>
+                    <div class="pricing-select-indicator"><i class="fas fa-check-circle"></i><span data-i18n="pay_p4_btn">Đang chọn gói 12 tháng</span></div>
                 </div>
             </div>
         
             <!-- Thanh xác nhận thanh toán -->
             <div class="checkout-action-bar">
                 <div>
-                    <div class="small text-muted-custom fw-semibold">Gói dịch vụ đang chọn:</div>
+                    <div class="small text-muted-custom fw-semibold" data-i18n="pay_selected_lbl">Gói dịch vụ đang chọn:</div>
                     <div class="fw-bold" style="font-size: 0.96rem; color: var(--text-main);" id="checkoutPkgLabel">Gói UNLIMITED (12 tháng) — 500.000 VNĐ</div>
                 </div>
                 <button type="button" id="btnContinue" class="btn-primary-gradient px-4 py-2" style="height: 44px; min-width: 230px;" onclick="processPayment()">
@@ -241,7 +241,7 @@
             </div>
         
             <p class="small text-muted-custom text-center mt-3 mb-0">
-                <i class="fas fa-shield-alt text-emerald me-1"></i> Thời hạn mới sẽ tự động cộng dồn nếu tài khoản của bạn vẫn còn hạn sử dụng.
+                <i class="fas fa-shield-alt text-emerald me-1"></i> <span data-i18n="pay_note_stack">Thời hạn mới sẽ tự động cộng dồn nếu tài khoản của bạn vẫn còn hạn sử dụng.</span>
             </p>
         </div>
         <!-- CHẾ ĐỘ 2: QUÉT MÃ QR & TỰ ĐỘNG KÍCH HOẠT -->
@@ -252,11 +252,11 @@
                     <span class="badge-editorial-pill" style="font-size: 0.7rem;">VietQR 24/7</span>
                 </div>
 
-                <h4 id="paymentTitle" class="fw-bold mb-3" style="font-size: 1.05rem; color: var(--text-main);">Đang khởi tạo mã QR...</h4>
+                <h4 id="paymentTitle" class="fw-bold mb-3" style="font-size: 1.05rem; color: var(--text-main);" data-i18n="pay_qr_init">Đang khởi tạo mã QR...</h4>
 
                 <div id="qrLoading" class="py-5">
                     <i class="fas fa-circle-notch fa-spin fa-2x text-emerald mb-2"></i>
-                    <p class="small text-muted-custom mb-0">Đang kết nối cổng thanh toán tự động...</p>
+                    <p class="small text-muted-custom mb-0" data-i18n="pay_qr_connecting">Đang kết nối cổng thanh toán tự động...</p>
                 </div>
 
                 <div id="qrContent" style="display: none;">
@@ -266,13 +266,13 @@
 
                     <div class="qr-detail-panel mb-3">
                         <div class="qr-detail-row">
-                            <span class="small text-muted-custom fw-semibold">Số tiền cần chuyển:</span>
+                            <span class="small text-muted-custom fw-semibold" data-i18n="pay_qr_amount_lbl">Số tiền cần chuyển:</span>
                             <div class="d-flex align-items-center gap-2">
                                 <strong id="displayAmount" class="text-danger fs-6" style="font-variant-numeric: tabular-nums;"></strong>
                             </div>
                         </div>
                         <div class="qr-detail-row">
-                            <span class="small text-muted-custom fw-semibold">Nội dung bắt buộc:</span>
+                            <span class="small text-muted-custom fw-semibold" data-i18n="pay_qr_code_lbl">Nội dung bắt buộc:</span>
                             <div class="d-flex align-items-center gap-2">
                                 <strong id="displayPaymentCode" class="text-emerald" style="font-size: 0.95rem; font-variant-numeric: tabular-nums; cursor: pointer;" onclick="copyCode()"></strong>
                                 <button type="button" class="btn-vip-ghost" style="height: 28px; padding: 0 10px; font-size: 0.7rem;" onclick="copyCode()">
@@ -284,15 +284,15 @@
 
                     <div class="p-3 rounded-3 mb-3 text-start" style="background: var(--primary-soft); border: 1px solid var(--border-primary);">
                         <div class="small fw-semibold" style="color: var(--text-main);">
-                            <i class="fas fa-sync fa-spin text-emerald me-2"></i><span id="pollingStatusMsg">Hệ thống đang tự động kiểm tra giao dịch mỗi 8 giây...</span>
+                            <i class="fas fa-sync fa-spin text-emerald me-2"></i><span id="pollingStatusMsg" data-i18n="pay_qr_polling">Hệ thống đang tự động kiểm tra giao dịch mỗi 8 giây...</span>
                         </div>
                     </div>
 
                     <div class="d-flex flex-column gap-2">
                         <button type="button" id="btnManualCheck" class="btn-primary-gradient w-100 py-2" onclick="checkPaymentNow()">
-                            <i class="fas fa-check-circle me-1"></i> Tôi Đã Chuyển Khoản (Kiểm Tra Ngay)
+                            <i class="fas fa-check-circle me-1"></i> <span data-i18n="pay_btn_check">Tôi Đã Chuyển Khoản (Kiểm Tra Ngay)</span>
                         </button>
-                        <button type="button" class="btn-vip-ghost w-100" onclick="cancelPayment()">
+                        <button type="button" class="btn-vip-ghost w-100" onclick="cancelPayment()" data-i18n="pay_btn_cancel">
                             Hủy & Chọn Lại Gói Khác
                         </button>
                     </div>
@@ -321,6 +321,53 @@
         let pollingInterval = null;
         let currentPaymentCode = '';
 
+        const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
+        function getPkgDisplayName(data) {
+            if (!isEnLang()) return data.name;
+            if (data.months === 1) return 'Starter Plan';
+            if (data.months === 3) return 'Basic Plan';
+            if (data.months === 6) return 'Studio Pro Plan';
+            return 'UNLIMITED VIP';
+        }
+
+        function refreshDynamicPaymentLabels() {
+            const en = isEnLang();
+            const cards = document.querySelectorAll('.pricing-tier-card');
+            cards.forEach((card, idx) => {
+                const months = [1, 3, 6, 12][idx] || 12;
+                const ind = card.querySelector('.pricing-select-indicator');
+                if (!ind) return;
+                if (card.classList.contains('selected')) {
+                    ind.innerHTML = en
+                        ? `<i class="fas fa-check-circle"></i><span>${months}-month plan selected</span>`
+                        : `<i class="fas fa-check-circle"></i><span>Đang chọn gói ${months} tháng</span>`;
+                } else {
+                    ind.innerHTML = en
+                        ? `<span>Select ${months}-month plan</span>`
+                        : `<span>Chọn gói ${months} tháng</span>`;
+                }
+            });
+
+            const summaryLabel = document.getElementById('checkoutPkgLabel');
+            const pkgName = getPkgDisplayName(selectedPkgData);
+            const priceStr = selectedPkgData.price.toLocaleString('vi-VN');
+            if (summaryLabel) {
+                summaryLabel.innerText = en
+                    ? `${pkgName} (${selectedPkgData.months} months) — ${priceStr} VND`
+                    : `${pkgName} (${selectedPkgData.months} tháng) — ${priceStr} VNĐ`;
+            }
+            const btnContinue = document.getElementById('btnContinue');
+            if (btnContinue) {
+                btnContinue.innerText = en ? `Pay ${priceStr} VND` : `Thanh Toán ${priceStr} VNĐ`;
+            }
+            const pkgSummary = document.getElementById('selectedPkgSummary');
+            if (pkgSummary) {
+                pkgSummary.innerText = en
+                    ? `${pkgName} (${selectedPkgData.months} months)`
+                    : `${pkgName} (${selectedPkgData.months} tháng)`;
+            }
+        }
+
         function showToastMessage(msg) {
             const t = document.getElementById('toastNotice');
             if (!t) return;
@@ -333,26 +380,16 @@
         function selectPkg(el, data) {
             document.querySelectorAll('.pricing-tier-card').forEach(card => {
                 card.classList.remove('selected');
-                const ind = card.querySelector('.pricing-select-indicator');
-                const chip = card.querySelector('.pricing-duration-chip');
-                if (ind && chip) ind.innerHTML = `<span>Chọn gói ${chip.innerText.toLowerCase()}</span>`;
             });
-        
             el.classList.add('selected');
-            const activeInd = el.querySelector('.pricing-select-indicator');
-            if (activeInd) activeInd.innerHTML = `<i class="fas fa-check-circle"></i><span>Đang chọn gói ${data.months} tháng</span>`;
-        
             selectedPkgData = data;
-            const summaryLabel = document.getElementById('checkoutPkgLabel');
-            if (summaryLabel) {
-                summaryLabel.innerText = `${data.name} (${data.months} tháng) — ${data.price.toLocaleString('vi-VN')} VNĐ`;
-            }
-            document.getElementById('btnContinue').innerText = `Thanh Toán ${data.price.toLocaleString('vi-VN')} VNĐ`;
+            refreshDynamicPaymentLabels();
         }
 
         async function processPayment() {
+            const en = isEnLang();
             if (!userEmail) {
-                alert("Vui lòng đăng nhập tài khoản Studio trước khi gia hạn.");
+                alert(en ? "Please sign in to your Studio account before renewing." : "Vui lòng đăng nhập tài khoản Studio trước khi gia hạn.");
                 window.location.href = 'index';
                 return;
             }
@@ -365,8 +402,8 @@
 
             document.getElementById('selectionMode').style.display = 'none';
             document.getElementById('paymentPollingMode').style.display = 'block';
-            document.getElementById('selectedPkgSummary').innerText = `${selectedPkgData.name} (${selectedPkgData.months} tháng)`;
-            document.getElementById('paymentTitle').innerText = "Đang khởi tạo mã QR...";
+            refreshDynamicPaymentLabels();
+            document.getElementById('paymentTitle').innerText = en ? "Generating QR code..." : "Đang khởi tạo mã QR...";
             document.getElementById('qrLoading').style.display = 'block';
             document.getElementById('qrContent').style.display = 'none';
 
@@ -386,23 +423,24 @@
 
                 const data = await res.json();
                 document.getElementById('qrCodeImg').src = data.qrDataURL;
-                document.getElementById('displayAmount').innerText = selectedPkgData.price.toLocaleString('vi-VN') + ' VNĐ';
+                document.getElementById('displayAmount').innerText = selectedPkgData.price.toLocaleString('vi-VN') + (en ? ' VND' : ' VNĐ');
                 document.getElementById('displayPaymentCode').innerText = code;
                 document.getElementById('qrLoading').style.display = 'none';
                 document.getElementById('qrContent').style.display = 'block';
-                document.getElementById('paymentTitle').innerText = "Quét Mã VietQR Để Kích Hoạt";
+                document.getElementById('paymentTitle').innerText = en ? "Scan VietQR to Activate" : "Quét Mã VietQR Để Kích Hoạt";
 
                 btn.disabled = false;
                 startPolling(code);
             } catch (e) {
                 btn.disabled = false;
-                alert("Không thể khởi tạo mã thanh toán lúc này. Vui lòng thử lại sau giây lát!");
+                alert(en ? "Unable to generate payment code right now. Please try again in a moment!" : "Không thể khởi tạo mã thanh toán lúc này. Vui lòng thử lại sau giây lát!");
                 cancelPayment();
             }
         }
 
         async function verifyTransactionStatus(code, isManual = false) {
             if (!code || !userEmail) return;
+            const en = isEnLang();
             try {
                 const res = await fetch('/api/google-oauth-callback', {
                     method: 'POST',
@@ -418,12 +456,12 @@
                     if (pollingInterval) clearInterval(pollingInterval);
                     localStorage.setItem('admin_status', 'active');
                     localStorage.setItem('admin_expiry', data.expiry_timestamp);
-                    showToastMessage("Kích hoạt VIP thành công! Đang chuyển hướng...");
+                    showToastMessage(en ? "VIP activated successfully! Redirecting..." : "Kích hoạt VIP thành công! Đang chuyển hướng...");
                     setTimeout(() => {
                         window.location.href = `index.html?user_status=active&user_expiry=${data.expiry_timestamp}&user_email=${encodeURIComponent(userEmail)}`;
                     }, 800);
                 } else if (isManual) {
-                    showToastMessage("Chưa nhận được tín hiệu ngân hàng, hệ thống vẫn đang tiếp tục theo dõi...");
+                    showToastMessage(en ? "Payment not received yet, still checking automatically..." : "Chưa nhận được tín hiệu ngân hàng, hệ thống vẫn đang tiếp tục theo dõi...");
                 }
             } catch (e) {}
         }
@@ -439,11 +477,12 @@
 
         async function checkPaymentNow() {
             const btn = document.getElementById('btnManualCheck');
+            const en = isEnLang();
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Đang kiểm tra giao dịch...';
+            btn.innerHTML = en ? '<i class="fas fa-spinner fa-spin me-1"></i> Checking transaction...' : '<i class="fas fa-spinner fa-spin me-1"></i> Đang kiểm tra giao dịch...';
             await verifyTransactionStatus(currentPaymentCode, true);
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-check-circle me-1"></i> Tôi Đã Chuyển Khoản (Kiểm Tra Ngay)';
+            btn.innerHTML = en ? '<i class="fas fa-check-circle me-1"></i> I Have Transferred (Check Now)' : '<i class="fas fa-check-circle me-1"></i> Tôi Đã Chuyển Khoản (Kiểm Tra Ngay)';
         }
 
         function cancelPayment() {
@@ -458,7 +497,7 @@
         function copyCode() {
             const codeText = document.getElementById('displayPaymentCode').innerText;
             navigator.clipboard.writeText(codeText);
-            showToastMessage(`Đã sao chép nội dung: ${codeText}`);
+            showToastMessage(isEnLang() ? `Copied transfer note: ${codeText}` : `Đã sao chép nội dung: ${codeText}`);
         }
 
         function getExpiryTimestamp() {
@@ -474,6 +513,7 @@
         }
 
         function updateHeaderUI() {
+            const en = isEnLang();
             if (localStorage.getItem('admin_is_logged_in') === 'true') {
                 const name = localStorage.getItem('admin_name') || 'Anh/Chị';
                 const av = localStorage.getItem('admin_avatar');
@@ -504,10 +544,10 @@
                     if (isVIP) {
                         const dateStr = expiryTimestamp > 0 ? new Date(expiryTimestamp).toLocaleDateString('vi-VN') : '';
                         statusEl.className = 'status-tag-inline';
-                        statusEl.innerText = `HSD: ${dateStr}`;
+                        statusEl.innerText = `${en ? 'EXP' : 'HSD'}: ${dateStr}`;
                     } else {
                         statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                        statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
+                        statusEl.innerText = status === 'new' ? (en ? 'NEW' : 'MỚI') : (en ? 'EXPIRED' : 'HẾT HẠN');
                     }
                 }
             } else {
@@ -520,13 +560,22 @@
             window.location.href = 'index';
         }
 
+        const _origChangeLangPay = window.changeLanguage;
+        if (typeof _origChangeLangPay === 'function') {
+            window.changeLanguage = async function(lang) {
+                await _origChangeLangPay(lang);
+                updateHeaderUI();
+                refreshDynamicPaymentLabels();
+            };
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             updateHeaderUI();
             if (!userEmail) {
                 window.location.href = 'index';
                 return;
             }
-            document.getElementById('btnContinue').innerText = `Thanh Toán ${selectedPkgData.price.toLocaleString('vi-VN')} VNĐ`;
+            refreshDynamicPaymentLabels();
         });
     </script>
 </body>
