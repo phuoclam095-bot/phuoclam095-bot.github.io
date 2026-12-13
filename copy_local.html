@@ -227,10 +227,13 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         let baseContent = "";
         let isVIP = false, dirHandleSource = null, dirHandleDest = null;
+
+        function isMobileView() {
+            return window.innerWidth <= 991.98;
+        }
 
         function parseFileEntries(rawText) {
             if (!rawText || !rawText.trim()) return [];
@@ -249,16 +252,11 @@
             if (!cleanName) return '';
             const ext = String(targetExt || '').trim().replace(/^\.+/, '');
 
+            if (!ext) return cleanName;
             if (hasFileExtension(cleanName)) {
-                if (!ext) return cleanName;
                 return cleanName.replace(/\.[a-zA-Z0-9]{1,8}$/, '.' + ext);
             }
-
-            if (ext) {
-                return `${cleanName}.${ext}`;
-            }
-
-            return cleanName;
+            return `${cleanName}.${ext}`;
         }
 
         function updateFileCount() {
@@ -284,8 +282,13 @@
                 return;
             }
 
-            // Chỉ đổi đuôi các dòng/mục đã có đuôi sẵn, giữ nguyên tên chưa có đuôi để copy mọi đuôi khi chạy
-            textarea.value = baseContent.replace(/(\S+)\.[a-zA-Z0-9]{1,8}(?=\s|,|$)/g, "$1." + targetExt);
+            // Tách giữ nguyên dấu xuống dòng, dấu phẩy và khoảng trắng để tự thêm/đổi đuôi cho từng tên file
+            textarea.value = baseContent.replace(/([^\s,]+)/g, (token) => {
+                if (hasFileExtension(token)) {
+                    return token.replace(/\.[a-zA-Z0-9]{1,8}$/, '.' + targetExt);
+                }
+                return `${token}.${targetExt}`;
+            });
             updateFileCount();
         }
 
@@ -326,12 +329,18 @@
             const expiry = getExpiryTimestamp();
             const name = localStorage.getItem('admin_name') || 'Anh/Chị';
             isVIP = (status === 'active' && expiry > Date.now());
+            const mobile = isMobileView();
 
             const navLinks = document.getElementById('adminNavLinks');
             const loggedInNav = document.getElementById('loggedInNav');
             const loggedOutNav = document.getElementById('loggedOutNav');
             const mainWorkGrid = document.getElementById('mainWorkGrid');
             const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+            const mobileBlockNotice = document.getElementById('mobileBlockNotice');
+
+            if (mainWorkGrid) {
+                mainWorkGrid.style.setProperty('display', 'none', 'important');
+            }
 
             if (isLoggedIn) {
                 if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
@@ -354,12 +363,18 @@
                     if (isVIP) {
                         statusEl.className = 'status-tag-inline';
                         statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-                        if (window.innerWidth > 991.98 && mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
-                        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                        if (mobile) {
+                            if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'block', 'important');
+                            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                        } else {
+                            if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
+                            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                            if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
+                        }
                     } else {
                         statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
                         statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
-                        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                        if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
                         if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
                     }
                 }
@@ -367,13 +382,13 @@
                 if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
                 if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
                 if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-                if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
                 if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
             }
         }
 
         async function handleSelectSource() {
-            if (!isVIP) return;
+            if (!isVIP || isMobileView()) return;
             try {
                 dirHandleSource = await window.showDirectoryPicker();
                 document.getElementById('lblSource').innerHTML = `<span class="text-emerald fw-bold">✔ ${dirHandleSource.name}</span>`;
@@ -384,7 +399,7 @@
         }
 
         async function handleSelectDest() {
-            if (!isVIP) return;
+            if (!isVIP || isMobileView()) return;
             try {
                 dirHandleDest = await window.showDirectoryPicker({ mode: 'readwrite' });
                 document.getElementById('lblDest').innerHTML = `<span class="text-emerald fw-bold">✔ ${dirHandleDest.name}</span>`;
@@ -395,12 +410,11 @@
         }
 
         function checkReady() {
-            if (isVIP && dirHandleSource && dirHandleDest) {
+            if (isVIP && !isMobileView() && dirHandleSource && dirHandleDest) {
                 document.getElementById('btnCopy').disabled = false;
             }
         }
 
-        // Lập chỉ mục các file trong thư mục nguồn theo tên gốc (không đuôi) -> danh sách file có mọi đuôi
         async function buildSourceBaseNameMap(sourceDirHandle) {
             const map = new Map();
             for await (const [entryName, handle] of sourceDirHandle.entries()) {
@@ -424,6 +438,7 @@
         }
 
         async function runCopyProcess() {
+            if (isMobileView()) return;
             const txtFiles = document.getElementById('txtFiles').value;
             const targetExt = document.getElementById('targetExt').value.trim().replace(/^\.+/, '');
             if (!txtFiles.trim()) return;
@@ -448,7 +463,6 @@
 
                 try {
                     if (!hasExt && !targetExt) {
-                        // Không có đuôi + không nhập đổi đuôi => tìm mọi đuôi của tên gốc và copy hết
                         const baseKey = rawItem.toLowerCase();
                         const candidates = sourceMap.get(baseKey) || [];
 
@@ -465,7 +479,6 @@
                             log(`[${i + 1}] ✔ ${rawItem} → copy ${okForItem} file (${candidates.map(c => c.fileName).join(', ')})`, 'success');
                         }
                     } else {
-                        // Có đuôi sẵn (đổi đuôi nếu có targetExt) HOẶC chưa có đuôi nhưng có nhập targetExt (tự thêm .đuôi)
                         const resolvedName = transformSingleName(rawItem, targetExt);
                         const fileHandle = await dirHandleSource.getFileHandle(resolvedName);
                         await writeFileToDest(fileHandle, resolvedName);
@@ -505,6 +518,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             updateHeaderUI();
         });
+        window.addEventListener('resize', updateHeaderUI);
     </script>
 </body>
 </html>
