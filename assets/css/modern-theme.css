@@ -3818,3 +3818,25 @@ body, button, input, select, textarea {
 .client-masonry-item:hover .cover-picker-overlay {
     opacity: 1;
 }
+/* Khối mô phỏng Pro Media Recovery Studio (Flat Pro UI - Không Neon) */
+.pmrs-preview-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.78rem;
+}
+.pmrs-preview-row:last-child {
+    border-bottom: none;
+}
+.pmrs-tag-raw {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
