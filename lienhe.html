@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CHONANHNHANH.VN - LIÊN HỆ & HỖ TRỢ KỸ THUẬT</title>
+    <title>CHONANHNHANH.VN - LIÊN HỆ &amp; HỖ TRỢ KỸ THUẬT</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -12,453 +12,12 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/lienhe.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=20.0">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.8">
 
     <script src="./assets/js/core.js?v=30.0"></script>
-
-    <style>
-        /* Chống tràn ngang tuyệt đối trên điện thoại */
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        /* Dải chỉ số cam kết hỗ trợ (SLA Strip) */
-        .sla-metrics-row {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-            max-width: 1320px;
-            margin: 0 auto 22px;
-        }
-        @media (max-width: 767.98px) {
-            .sla-metrics-row {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 10px;
-                margin-bottom: 16px;
-            }
-            .sla-card {
-                padding: 12px 14px;
-            }
-            .sla-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 1rem;
-            }
-        }
-        .sla-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            box-shadow: var(--shadow-card);
-            min-width: 0;
-        }
-        .sla-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
-            flex-shrink: 0;
-        }
-
-        /* Bố cục 2 cột chính cân đối - Dùng minmax(0, 1fr) để không vỡ trên mobile */
-        .support-layout-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-            gap: 22px;
-            max-width: 1320px;
-            margin: 0 auto;
-            align-items: stretch;
-        }
-        @media (max-width: 991.98px) {
-            .support-layout-grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 16px;
-            }
-        }
-
-        .support-panel-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 28px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-        @media (max-width: 767.98px) {
-            .support-panel-card {
-                padding: 18px 16px;
-                border-radius: 14px;
-            }
-        }
-
-        /* Thẻ kênh liên hệ màu nhận diện thương hiệu */
-        .channel-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 18px;
-        }
-        @media (max-width: 575.98px) {
-            .channel-cards-grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 10px;
-            }
-        }
-
-        .channel-card-item {
-            position: relative;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            text-decoration: none;
-            min-width: 0;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-        .channel-card-item:hover {
-            transform: translateY(-3px);
-            background: var(--bg-surface);
-            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.18);
-        }
-        .channel-card-item.ch-zalo:hover { border-color: #0068ff; }
-        .channel-card-item.ch-mess:hover { border-color: #0084ff; }
-        .channel-card-item.ch-tele:hover { border-color: #26a5e4; }
-        .channel-card-item.ch-mail:hover { border-color: #ea4335; }
-
-        .channel-icon-box {
-            width: 42px;
-            height: 42px;
-            border-radius: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
-            flex-shrink: 0;
-        }
-        .ch-zalo .channel-icon-box { background: rgba(0, 104, 255, 0.12); color: #0068ff; }
-        .ch-mess .channel-icon-box { background: rgba(0, 132, 255, 0.12); color: #0084ff; }
-        .ch-tele .channel-icon-box { background: rgba(38, 165, 228, 0.12); color: #26a5e4; }
-        .ch-mail .channel-icon-box { background: rgba(234, 67, 53, 0.12); color: #ea4335; }
-
-        .channel-meta-label {
-            font-size: 0.66rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-            display: block;
-            margin-bottom: 2px;
-        }
-        .channel-meta-val {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: var(--text-main);
-            display: block;
-            font-variant-numeric: tabular-nums;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .channel-arrow-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.72rem;
-            flex-shrink: 0;
-            transition: var(--transition);
-        }
-        .channel-card-item:hover .channel-arrow-badge {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #04130d;
-        }
-
-        /* FAQ Accordion mini */
-        .faq-mini-list {
-            margin-top: 20px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .faq-mini-item {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 11px 14px;
-            cursor: pointer;
-            transition: border-color 0.2s ease;
-        }
-        .faq-mini-item:hover {
-            border-color: var(--border-primary);
-        }
-        .faq-mini-q {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .faq-mini-a {
-            font-size: 0.77rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-            margin-top: 6px;
-            display: none;
-        }
-        .faq-mini-item.open .faq-mini-a {
-            display: block;
-        }
-        .faq-mini-item.open .faq-chevron {
-            transform: rotate(180deg);
-        }
-
-        .support-hours-strip {
-            margin-top: auto;
-            padding-top: 16px;
-        }
-        .support-hours-inner {
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            border-radius: 12px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        /* KHUNG TRỢ LÝ AI - TỰ ĐỘNG ĐỒNG BỘ SÁNG / TỐI & RESPONSIVE MOBILE */
-        .ai-support-card {
-            background: var(--bg-surface);
-            border: 1.5px solid var(--border-primary);
-            border-radius: 18px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            height: 610px;
-            min-width: 0;
-            max-width: 100%;
-            overflow: hidden;
-            color: var(--text-main);
-        }
-        @media (max-width: 767.98px) {
-            .ai-support-card {
-                height: 480px;
-                border-radius: 14px;
-            }
-        }
-
-        .ai-support-head {
-            padding: 14px 16px;
-            background: linear-gradient(135deg, var(--primary-soft) 0%, var(--bg-surface-elevated) 100%);
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .ai-badge-bot {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--primary);
-            color: #04130d;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-
-        .ai-online-pill {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--primary);
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            padding: 3px 9px;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .ai-status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--primary);
-        }
-
-        .ai-chat-stream {
-            flex: 1;
-            padding: 14px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background: var(--bg-body);
-        }
-
-        .chat-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            max-width: 88%;
-        }
-        .chat-row.is-user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-        .chat-row.is-ai {
-            align-self: flex-start;
-        }
-
-        .chat-mini-avt {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .chat-mini-avt img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .chat-bubble {
-            padding: 10px 13px;
-            border-radius: 13px;
-            font-size: 0.82rem;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-        .chat-row.is-ai .chat-bubble {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            border-top-left-radius: 4px;
-        }
-        .chat-row.is-user .chat-bubble {
-            background: var(--primary);
-            color: #04130d;
-            font-weight: 600;
-            border-top-right-radius: 4px;
-        }
-
-        /* Thanh gợi ý cuộn ngang gọn trong khung, không đẩy rộng trang */
-        .ai-quick-prompts {
-            padding: 8px 12px;
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            width: 100%;
-            max-width: 100%;
-            border-top: 1px solid var(--border-color);
-            background: var(--bg-surface);
-            -webkit-overflow-scrolling: touch;
-        }
-        .ai-quick-prompts::-webkit-scrollbar { display: none; }
-        .quick-chip-btn {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.71rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 50px;
-            white-space: nowrap;
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-        .quick-chip-btn:hover {
-            border-color: var(--primary);
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-
-        .ai-composer-bar {
-            padding: 10px 12px;
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .ai-composer-bar input {
-            flex: 1;
-            min-width: 0;
-            height: 38px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 0 12px;
-            color: var(--text-main);
-            font-size: 0.84rem;
-            outline: none;
-        }
-        .ai-composer-bar input::placeholder {
-            color: var(--text-muted);
-        }
-        .ai-composer-bar input:focus {
-            border-color: var(--primary);
-        }
-        .ai-send-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--primary);
-            color: #04130d;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-    </style>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_copied">Đã sao chép!</div>
@@ -466,11 +25,11 @@
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
                     <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
-                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
@@ -503,18 +62,18 @@
                     <div id="loggedOutNav" style="display: none;">
                         <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
                             <i class="fab fa-google"></i>
-                            <span>LOGIN VIP</span>
+                            <span>Đăng nhập</span>
                         </button>
                     </div>
 
-                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                    <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
                         <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
                             <span id="userNameDisplay" class="user-name-text"></span>
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
@@ -531,43 +90,43 @@
     <!-- Mobile Offcanvas Drawer -->
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
-            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="list-unstyled d-flex flex-column gap-2">
-                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
-                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
-                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
-                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
-                <li><a href="lienhe" class="mobile-nav-link active" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
-                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
-                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link active" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
                 <li class="mt-2 pt-2 border-top border-subtle">
-                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
-                    </a>
+                    </button>
                 </li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-5 py-4" style="max-width: 1360px; flex: 1;">
+    <main class="container-fluid px-3 px-xl-5" style="max-width: 1360px; padding-top: 90px; padding-bottom: 48px; flex: 1;">
 
         <div class="workspace-header-bar">
             <div>
-                <h1 class="supreme-title supreme-title-clean" data-i18n="lh_page_title">Trung Tâm Hỗ Trợ & Tư Vấn Studio</h1>
+                <h1 class="supreme-title-clean" data-i18n="lh_page_title">Trung Tâm Hỗ Trợ &amp; Tư Vấn Studio</h1>
                 <p class="mb-0 mt-1 small text-muted-custom" data-i18n="lh_page_sub">Đồng hành kỹ thuật 1-1 cho quy trình chọn ảnh, quản lý hợp đồng và hậu kỳ Studio.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
                 <span class="badge-editorial-pill">
-                    <i class="fas fa-bolt text-emerald"></i>
+                    <i class="fas fa-bolt"></i>
                     <span data-i18n="lh_sla_badge">Phản hồi trung bình dưới 5 phút</span>
                 </span>
             </div>
@@ -578,22 +137,22 @@
             <div class="sla-card">
                 <div class="sla-icon"><i class="fas fa-headset"></i></div>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="lh_sla1_t">Hỗ Trợ Trực Tiếp 1-1</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem;" data-i18n="lh_sla1_s">Xử lý nhanh qua Zalo, Ultraview & TeamViewer</div>
+                    <div class="fw-bold small" style="color: var(--ink);" data-i18n="lh_sla1_t">Hỗ Trợ Trực Tiếp 1-1</div>
+                    <div class="text-muted-custom" style="font-size: 0.76rem;" data-i18n="lh_sla1_s">Xử lý nhanh qua Zalo, Ultraview &amp; TeamViewer</div>
                 </div>
             </div>
             <div class="sla-card">
                 <div class="sla-icon"><i class="fas fa-sliders-h"></i></div>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="lh_sla2_t">Tùy Biến Quy Trình Studio</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem;" data-i18n="lh_sla2_s">Hỗ trợ gắn logo, cấu hình gói chụp & lịch biểu</div>
+                    <div class="fw-bold small" style="color: var(--ink);" data-i18n="lh_sla2_t">Tùy Biến Quy Trình Studio</div>
+                    <div class="text-muted-custom" style="font-size: 0.76rem;" data-i18n="lh_sla2_s">Hỗ trợ gắn logo, cấu hình gói chụp &amp; lịch biểu</div>
                 </div>
             </div>
             <div class="sla-card">
                 <div class="sla-icon"><i class="fas fa-shield-alt"></i></div>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="lh_sla3_t">Bảo Mật Dữ Liệu Tuyệt Đối</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem;" data-i18n="lh_sla3_s">Ảnh gốc nằm 100% trên Google Drive của Studio</div>
+                    <div class="fw-bold small" style="color: var(--ink);" data-i18n="lh_sla3_t">Bảo Mật Dữ Liệu Tuyệt Đối</div>
+                    <div class="text-muted-custom" style="font-size: 0.76rem;" data-i18n="lh_sla3_s">Ảnh gốc nằm 100% trên Google Drive của Studio</div>
                 </div>
             </div>
         </div>
@@ -604,15 +163,15 @@
             <div class="support-panel-card">
                 <div class="d-flex align-items-center justify-content-between mb-1">
                     <span class="small fw-bold text-uppercase text-emerald" style="letter-spacing: 0.05em;" data-i18n="lh_conn_kicker">Kết Nối Trực Tiếp</span>
-                    <span class="small text-muted-custom fw-semibold">CHONANHNHANH.VN</span>
+                    <span class="small text-muted-custom fw-semibold">ChonAnhNhanh.vn</span>
                 </div>
-                <h2 class="h5 fw-bold mb-2" style="color: var(--text-main);" data-i18n="lh_conn_title">Kênh Hỗ Trợ Kỹ Thuật Chính Thức</h2>
+                <h2 class="h5 fw-bold mb-2" style="color: var(--ink);" data-i18n="lh_conn_title">Kênh Hỗ Trợ Kỹ Thuật Chính Thức</h2>
                 <p class="small text-muted-custom mb-0" style="line-height: 1.6;" data-i18n="lh_conn_desc">
                     Cần kích hoạt nhanh gói VIP, chuyển đổi tài khoản quản trị hoặc hướng dẫn thao tác trên máy tính? Chọn kênh thuận tiện nhất bên dưới:
                 </p>
 
                 <div class="channel-cards-grid">
-                    <a href="https://zalo.me/0879029170" target="_blank" rel="noopener" class="channel-card-item ch-zalo">
+                    <a href="https://zalo.me/0879029170" target="_blank" rel="noopener" class="channel-card-item">
                         <div class="d-flex align-items-center gap-3 overflow-hidden">
                             <div class="channel-icon-box"><i class="fas fa-comment-dots"></i></div>
                             <div class="overflow-hidden">
@@ -623,7 +182,7 @@
                         <span class="channel-arrow-badge"><i class="fas fa-arrow-up-right-from-square"></i></span>
                     </a>
 
-                    <a href="https://m.me/lamnamphuoc95" target="_blank" rel="noopener" class="channel-card-item ch-mess">
+                    <a href="https://m.me/lamnamphuoc95" target="_blank" rel="noopener" class="channel-card-item">
                         <div class="d-flex align-items-center gap-3 overflow-hidden">
                             <div class="channel-icon-box"><i class="fab fa-facebook-messenger"></i></div>
                             <div class="overflow-hidden">
@@ -634,7 +193,7 @@
                         <span class="channel-arrow-badge"><i class="fas fa-arrow-up-right-from-square"></i></span>
                     </a>
 
-                    <a href="https://t.me/david_coby" target="_blank" rel="noopener" class="channel-card-item ch-tele">
+                    <a href="https://t.me/david_coby" target="_blank" rel="noopener" class="channel-card-item">
                         <div class="d-flex align-items-center gap-3 overflow-hidden">
                             <div class="channel-icon-box"><i class="fab fa-telegram-plane"></i></div>
                             <div class="overflow-hidden">
@@ -645,7 +204,7 @@
                         <span class="channel-arrow-badge"><i class="fas fa-arrow-up-right-from-square"></i></span>
                     </a>
 
-                    <a href="mailto:support@chonanhnhanh.vn" class="channel-card-item ch-mail">
+                    <a href="mailto:support@chonanhnhanh.vn" class="channel-card-item">
                         <div class="d-flex align-items-center gap-3 overflow-hidden">
                             <div class="channel-icon-box"><i class="fas fa-envelope"></i></div>
                             <div class="overflow-hidden">
@@ -659,7 +218,7 @@
 
                 <!-- Câu hỏi thường gặp nhanh -->
                 <div class="faq-mini-list">
-                    <div class="small fw-bold text-uppercase text-muted-custom mb-1" style="font-size: 0.7rem; letter-spacing: 0.04em;" data-i18n="lh_faq_title">Câu hỏi thường gặp</div>
+                    <div class="small fw-bold text-uppercase text-muted-custom mb-1" style="font-size: 0.72rem; letter-spacing: 0.04em;" data-i18n="lh_faq_title">Câu hỏi thường gặp</div>
                     <div class="faq-mini-item open" onclick="this.classList.toggle('open')">
                         <div class="faq-mini-q">
                             <span data-i18n="lh_q1">Làm sao để cấp quyền cho thư mục Google Drive khi tạo album?</span>
@@ -685,25 +244,25 @@
                     <div class="support-hours-inner">
                         <div class="d-flex align-items-center gap-2">
                             <i class="far fa-clock text-emerald"></i>
-                            <span class="small fw-semibold" style="color: var(--text-main);" data-i18n="lh_hours_text">Trực tuyến hỗ trợ: <strong>08:00 – 22:00</strong> (Thứ 2 – Chủ Nhật)</span>
+                            <span class="small fw-semibold" style="color: var(--ink);" data-i18n="lh_hours_text">Trực tuyến hỗ trợ: <strong>08:00 – 22:00</strong> (Thứ 2 – Chủ Nhật)</span>
                         </div>
-                        <button type="button" class="btn-vip-ghost" style="height: 30px; font-size: 0.72rem;" onclick="copySupportPhone()">
+                        <button type="button" class="btn-vip-ghost" style="height: 32px; font-size: 0.74rem;" onclick="copySupportPhone()">
                             <i class="far fa-copy"></i> <span data-i18n="lh_btn_copy_zalo">Copy SĐT Zalo</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Cột phải: Trợ lý AI Dark Contrast -->
+            <!-- Cột phải: Trợ lý AI -->
             <div class="ai-support-card">
                 <div class="ai-support-head">
                     <div class="d-flex align-items-center gap-2">
-                        <div class="ai-badge-bot" style="padding: 0; overflow: hidden; background: transparent;">
+                        <div class="ai-badge-bot">
                             <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh" style="width: 100%; height: 100%; object-fit: cover;">
                         </div>
                         <div>
-                            <div class="fw-bold small" style="color: var(--text-main);" data-i18n="lh_ai_title">Trợ Lý Kỹ Thuật AI</div>
-                            <div class="text-muted-custom" style="font-size: 0.7rem;" data-i18n="lh_ai_sub">Giải đáp quy trình & hướng dẫn sử dụng</div>
+                            <div class="fw-bold small" style="color: var(--ink);" data-i18n="lh_ai_title">Trợ Lý Kỹ Thuật AI</div>
+                            <div class="text-muted-custom" style="font-size: 0.72rem;" data-i18n="lh_ai_sub">Giải đáp quy trình &amp; hướng dẫn sử dụng</div>
                         </div>
                     </div>
                     <span class="ai-online-pill"><span class="ai-status-dot"></span> Online 24/7</span>
@@ -712,11 +271,11 @@
                 <div class="ai-chat-stream" id="aiChat">
                     <div class="chat-row is-ai">
                         <div class="chat-mini-avt"><img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh"></div>
-                        <div class="chat-bubble" id="welcomeMsg" data-i18n="lh_ai_welcome">Chào bạn! Tôi là trợ lý hỗ trợ của <strong>CHONANHNHANH.VN</strong>. Bạn cần hướng dẫn tạo album, lọc ảnh hay gia hạn gói VIP?</div>
+                        <div class="chat-bubble" id="welcomeMsg" data-i18n="lh_ai_welcome">Chào bạn! Tôi là trợ lý hỗ trợ của <strong>ChonAnhNhanh.vn</strong>. Bạn cần hướng dẫn tạo album, lọc ảnh hay gia hạn gói VIP?</div>
                     </div>
                 </div>
 
-                <div id="typingIndicator" class="px-3 py-1 small fw-semibold" style="display: none; font-size: 0.74rem; color: #10b981;">
+                <div id="typingIndicator" class="px-3 py-1 small fw-semibold text-emerald" style="display: none; font-size: 0.75rem;">
                     <i class="fas fa-circle-notch fa-spin me-1"></i> <span data-i18n="lh_ai_typing">Trợ lý đang soạn câu trả lời...</span>
                 </div>
 
@@ -740,11 +299,9 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
-                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
-            </p>
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
-                Technical support and customer care portal for photography studios using CHONANHNHANH.VN.
+                Technical support and customer care portal for photography studios using ChonAnhNhanh.vn.
             </p>
         </div>
     </footer>
@@ -784,14 +341,8 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
-
-            // Biến **chữ** thành in đậm <strong>chữ</strong>
             safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-
-            // Biến đầu dòng - hoặc * thành dấu •
             safe = safe.replace(/^[\-\*]\s+/gm, '• ');
-
-            // Giữ nguyên xuống dòng
             return safe.replace(/\n/g, '<br>');
         }
 
@@ -865,7 +416,7 @@
                     return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
                 }
             }
-            return parseInt(raw) || 0;
+            return parseInt(raw, 10) || 0;
         }
 
         function updateHeaderUI() {
@@ -892,8 +443,8 @@
                 const welcomeEl = document.getElementById('welcomeMsg');
                 if (welcomeEl) {
                     welcomeEl.innerHTML = en
-                        ? `Hello <strong>${escapeHtml(name)}</strong>! I'm the support assistant for <strong>CHONANHNHANH.VN</strong>. How can I help you today?`
-                        : `Chào <strong>${escapeHtml(name)}</strong>! Tôi là trợ lý hỗ trợ của <strong>CHONANHNHANH.VN</strong>. Bạn cần hỗ trợ vấn đề gì ạ?`;
+                        ? `Hello <strong>${escapeHtml(name)}</strong>! I'm the support assistant for <strong>ChonAnhNhanh.vn</strong>. How can I help you today?`
+                        : `Chào <strong>${escapeHtml(name)}</strong>! Tôi là trợ lý hỗ trợ của <strong>ChonAnhNhanh.vn</strong>. Bạn cần hỗ trợ vấn đề gì ạ?`;
                 }
 
                 const avatarPlaceholder = document.getElementById('avatarPlaceholder');
