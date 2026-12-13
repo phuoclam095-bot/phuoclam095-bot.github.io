@@ -1589,6 +1589,15 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderDemoGallery();
         });
+        function tIdx(key, fallback) {
+    const lang = (typeof getActiveLang === 'function') ? getActiveLang() : 'vi';
+    try {
+        const dict = JSON.parse(localStorage.getItem(`i18n_dict_${lang}`) || '{}');
+        return dict[key] || fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
     </script>
 </body>
 </html>
