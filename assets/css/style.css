@@ -1256,7 +1256,11 @@ input::placeholder,textarea::placeholder,.form-control::placeholder,.modern-inpu
 .workspace-header-bar:has(.sla-metrics-row){background:linear-gradient(110deg,rgba(245,158,11,.11) 0%,var(--soft) 58%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:20px 24px}
 [data-theme=dark] .workspace-header-bar:has(.sla-metrics-row){background:linear-gradient(110deg,rgba(245,158,11,.15) 0%,var(--soft) 62%,var(--bg) 100%)}
 .support-panel-card{background:linear-gradient(180deg,rgba(245,158,11,.05) 0%,var(--bg) 140px);border-top:3px solid var(--brand)}
-
+/* Làm nổi bật khung tiêu đề trang Liên Hệ */
+.sla-metrics-row{position:relative}
+.support-layout-grid ~ .app-footer,.sla-metrics-row{border-radius:16px}
+main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115deg,rgba(245,158,11,.13) 0%,var(--soft) 55%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:20px 24px}
+[data-theme=dark] main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115deg,rgba(245,158,11,.17) 0%,var(--soft) 60%,var(--bg) 100%)}
 
 /* ==========================================================================
    TRANG HƯỚNG DẪN SỬ DỤNG HỆ THỐNG (GUIDE.HTML) - NÂNG CẤP UI
