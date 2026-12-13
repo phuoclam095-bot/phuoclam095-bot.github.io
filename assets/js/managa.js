@@ -604,7 +604,7 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
     photosList.forEach((p, idx) => {
         const cleanId = String(p.id).trim();
-        const imgUrl = `https://lh3.googleusercontent.com/d/${cleanId}=w800`;
+        const imgUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w800`;
         const imgName = p.name || `Ảnh ${idx + 1}`;
 
         const item = document.createElement('div');
