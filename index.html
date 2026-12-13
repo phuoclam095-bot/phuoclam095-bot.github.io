@@ -240,7 +240,7 @@
             border: 2px solid var(--primary);
         }
         .pr-tier-card.is-vip-500 {
-            background: var(--bg-surface);
+            background: linear-gradient(170deg, rgba(245, 158, 11, 0.1) 0%, var(--bg-surface) 55%);
             border: 2px solid #f59e0b;
         }
         .pr-vip-top-tag {
@@ -305,6 +305,47 @@
         }
         .faq-item-box.open .faq-answer-body { display: block; }
         .faq-item-box.open .faq-chevron { transform: rotate(180deg); color: var(--primary); }
+        /* Bỏ nền xanh lá ở nút LOGIN VIP */
+.btn-vip-login {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    box-shadow: none !important;
+}
+.btn-vip-login:hover {
+    background: var(--bg-input) !important;
+    border-color: var(--text-muted) !important;
+}
+
+/* Bỏ nền xanh lá ở các nút bấm chính & nút copy */
+.btn-primary-gradient,
+.btn-copy-action {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    color: #f8fafc !important;
+    box-shadow: none !important;
+}
+.btn-primary-gradient:hover,
+.btn-copy-action:hover {
+    background: #334155 !important;
+}
+
+/* Giao diện Sáng (Light Mode) cho các nút trên */
+[data-theme="light"] .btn-primary-gradient,
+[data-theme="light"] .btn-copy-action {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* Bỏ nền xanh lá ở các tag nhỏ (kicker tag, badge) */
+.pr-kicker-tag,
+.badge-pill-emerald,
+#backToWorkspaceBar {
+    background: var(--bg-surface-elevated) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
     </style>
 
     <script>
