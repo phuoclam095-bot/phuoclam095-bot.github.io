@@ -430,5 +430,6 @@
   "copy_log_start": "🚀 Khởi tạo sao chép {n} tệp...",
   "copy_log_err": "[{i}] ✖ Không tìm thấy hoặc lỗi: {name}",
   "copy_alert_clipboard": "Trình duyệt chưa cấp quyền đọc bộ nhớ tạm, bạn vui lòng bấm Ctrl + V vào ô danh sách.",
-  "copy_alert_done": "Hoàn tất sao chép: {ok}/{total} ảnh."
+  "copy_alert_done": "Hoàn tất sao chép: {ok}/{total} ảnh.",
+  "copy_page_sub": "Tự động nhặt và sao chép hàng loạt file RAW / JPG từ ổ cứng theo danh sách khách hàng đã chọn — không tải lên mạng, bảo mật tuyệt đối."
 }
