@@ -32,7 +32,17 @@ function updateLangUI(lang) {
     btnVi.classList.toggle('active', lang !== 'en');
     btnEn.classList.toggle('active', lang === 'en');
 }
-
+function getTranslation(key) {
+    const activeLang = getActiveLang();
+    const cached = localStorage.getItem(`i18n_dict_${activeLang}`);
+    if (!cached) return '';
+    try {
+        const dict = JSON.parse(cached);
+        return dict[key] || '';
+    } catch (e) {
+        return '';
+    }
+}
 function applyTranslations(lang) {
     const activeLang = lang || getActiveLang();
     updateLangUI(activeLang);
