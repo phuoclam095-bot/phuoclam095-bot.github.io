@@ -137,8 +137,8 @@
         <!-- Thông báo không hỗ trợ điện thoại -->
         <div id="mobileBlockNotice" class="d-lg-none" style="max-width: 520px; margin: 30px auto; background: rgba(239, 68, 68, 0.08); border: 1.5px dashed var(--danger); border-radius: 18px; padding: 36px 22px; text-align: center;">
             <i class="fas fa-laptop fa-3x text-danger mb-3"></i>
-            <h5 class="fw-bold mb-2">CHỈ HỖ TRỢ TRÊN MÁY TÍNH (PC / MAC)</h5>
-            <p class="text-muted-custom small m-0" style="line-height: 1.6;">
+            <h5 class="fw-bold mb-2" data-i18n="copy_mobile_title">CHỈ HỖ TRỢ TRÊN MÁY TÍNH (PC / MAC)</h5>
+            <p class="text-muted-custom small m-0" style="line-height: 1.6;" data-i18n="copy_mobile_desc">
                 Tính năng sao chép tệp tin cục bộ trực tiếp trên ổ cứng yêu cầu công nghệ <strong>File System Access API</strong> của trình duyệt máy tính (Chrome / Edge). Vui lòng mở trang này trên máy tính để sử dụng.
             </p>
         </div>
@@ -161,51 +161,49 @@
                     <div class="copy-dir-card" id="boxSource" onclick="handleSelectSource()">
                         <div class="copy-dir-icon"><i class="fas fa-folder-open"></i></div>
                         <div class="overflow-hidden">
-                            <div class="fw-bold small" style="color: var(--text-main);">1. Chọn Thư Mục Nguồn</div>
-                            <div id="lblSource" class="text-muted-custom small text-truncate">Chưa chọn thư mục chứa ảnh gốc</div>
+                            <div class="fw-bold small" style="color: var(--text-main);" data-i18n="copy_dir1_title">1. Chọn Thư Mục Nguồn</div>
+                            <div id="lblSource" class="text-muted-custom small text-truncate" data-i18n="copy_dir1_sub">Chưa chọn thư mục chứa ảnh gốc</div>
                         </div>
                     </div>
 
                     <div class="copy-dir-card" id="boxDest" onclick="handleSelectDest()">
                         <div class="copy-dir-icon"><i class="fas fa-folder-plus"></i></div>
                         <div class="overflow-hidden">
-                            <div class="fw-bold small" style="color: var(--text-main);">2. Chọn Thư Mục Đích</div>
-                            <div id="lblDest" class="text-muted-custom small text-truncate">Chưa chọn thư mục lưu ảnh chọn</div>
+                            <div class="fw-bold small" style="color: var(--text-main);" data-i18n="copy_dir2_title">2. Chọn Thư Mục Đích</div>
+                            <div id="lblDest" class="text-muted-custom small text-truncate" data-i18n="copy_dir2_sub">Chưa chọn thư mục lưu ảnh chọn</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="fw-bold small" style="color: var(--text-main);"><i class="fas fa-list-ul text-emerald me-1"></i> 3. Danh sách tên file (<span id="fileCountLabel" class="text-emerald">0</span> file):</span>
+                        <span data-i18n="copy_list_label">3. Danh sách tên file (<span id="fileCountLabel" class="text-emerald">0</span> file):</span>
                         <button type="button" class="btn-vip-ghost" style="height:28px; padding:0 10px; font-size:0.72rem;" onclick="pasteFromClipboard()">
-                            <i class="far fa-clipboard"></i> Dán nhanh
+                            <i class="far fa-clipboard"></i> <span data-i18n="copy_btn_paste">Dán nhanh</span>
                         </button>
                         <button type="button" class="btn-vip-ghost" style="height:28px; padding:0 10px; font-size:0.72rem;" onclick="clearFileList()">
-                            <i class="fas fa-eraser"></i> Xóa
+                            <i class="fas fa-eraser"></i> <span data-i18n="copy_btn_clear">Xóa</span>
                         </button>
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
-                        <span class="small text-muted-custom fw-semibold">Đổi đuôi file:</span>
-                        <input type="text" id="targetExt" class="copy-ext-input" placeholder="VD: CR3" oninput="applyExtension()">
+                        <span class="small text-muted-custom fw-semibold" data-i18n="copy_ext_label">Đổi đuôi file:</span>
+                        <input type="text" id="targetExt" class="copy-ext-input" data-i18n-placeholder="copy_ext_plc" placeholder="VD: CR3" oninput="applyExtension()">
                     </div>
                 </div>
 
-                <textarea id="txtFiles" class="copy-textarea" placeholder="Dán danh sách tên file khách hàng đã chọn vào đây (mỗi file 1 dòng hoặc cách nhau bằng dấu phẩy)..." oninput="storeOriginal()"></textarea>
+                <textarea id="txtFiles" class="copy-textarea" data-i18n-placeholder="copy_textarea_plc" placeholder="Dán danh sách tên file khách hàng đã chọn vào đây (mỗi file 1 dòng hoặc cách nhau bằng dấu phẩy)..." oninput="storeOriginal()"></textarea>
 
-                <button id="btnCopy" class="btn-primary-gradient w-100 py-3 mt-3" onclick="runCopyProcess()" disabled>
-                    <i class="fas fa-copy me-2"></i> BẮT ĐẦU SAO CHÉP NGAY
-                </button>
+                <button id="btnCopy" class="btn-primary-gradient w-100 py-3 mt-3" onclick="runCopyProcess()" disabled><i class="fas fa-copy me-2"></i> <span data-i18n="copy_btn_start">BẮT ĐẦU SAO CHÉP NGAY</span></button>
             </div>
 
             <!-- Cột phải: Nhật ký & Tiến độ -->
             <div class="copy-log-card">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="fw-bold small text-uppercase" style="color: var(--text-main);">
-                        <i class="fas fa-terminal text-emerald me-1"></i> Nhật Ký Tiến Trình
+                        <i class="fas fa-terminal text-emerald me-1"></i> <span data-i18n="copy_log_title">Nhật Ký Tiến Trình</span>
                     </span>
-                    <span id="copyProgressBadge" class="badge-editorial-pill" style="font-size: 0.72rem;">Sẵn sàng</span>
+                    <span id="copyProgressBadge" class="badge-editorial-pill" style="font-size: 0.72rem;" data-i18n="copy_log_ready">Sẵn sàng</span>
                 </div>
 
                 <div class="progress mb-3" style="height: 6px; background: var(--bg-input); border-radius: 6px;">
@@ -213,7 +211,7 @@
                 </div>
 
                 <div id="statusLog" class="copy-log-console">
-                    <div class="log-info">>> Hệ thống sẵn sàng. Hãy chọn thư mục nguồn, thư mục đích và dán danh sách tên file.</div>
+                    <div class="log-info" data-i18n="copy_log_init">>> Hệ thống sẵn sàng. Hãy chọn thư mục nguồn, thư mục đích và dán danh sách tên file.</div>
                 </div>
             </div>
         </div>
