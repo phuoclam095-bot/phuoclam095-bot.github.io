@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title id="pageTitle">CHONANHNHANH.VN - BLOG & CỘNG ĐỒNG STUDIO</title>
+    <title id="pageTitle">CHONANHNHANH.VN - BLOG &amp; CỘNG ĐỒNG STUDIO</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -12,10 +12,10 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/blog.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=16.0">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.7">
 
     <script src="./assets/js/core.js?v=30.0"></script>
 </head>
@@ -25,11 +25,11 @@
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
                     <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
-                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
@@ -62,18 +62,18 @@
                     <div id="loggedOutNav" style="display: none;">
                         <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
                             <i class="fab fa-google"></i>
-                            <span>LOGIN VIP</span>
+                            <span>Đăng nhập</span>
                         </button>
                     </div>
 
-                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                    <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
                         <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
                             <span id="userNameDisplay" class="user-name-text"></span>
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
@@ -90,40 +90,40 @@
     <!-- Mobile Offcanvas Drawer -->
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
-            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="list-unstyled d-flex flex-column gap-2">
-                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
-                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
-                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
-                <li><a href="blog" class="mobile-nav-link active" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
-                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
-                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
-                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li><a href="blog" class="mobile-nav-link active" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
                 <li class="mt-2 pt-2 border-top border-subtle">
-                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
-                    </a>
+                    </button>
                 </li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-5 py-4" style="max-width: 1360px; flex: 1;">
+    <main class="container-fluid px-3 px-xl-5" style="max-width: 1320px; padding-top: 90px; padding-bottom: 48px; flex: 1;">
 
         <!-- CHẾ ĐỘ 1: DANH SÁCH BÀI VIẾT & CỘNG ĐỒNG -->
         <div id="blogListView">
             <div class="workspace-header-bar">
                 <div>
-                    <h1 class="supreme-title supreme-title-clean" data-i18n="bl_page_title">Blog & Cộng Đồng Nhiếp Ảnh</h1>
+                    <h1 class="supreme-title-clean" data-i18n="bl_page_title">Blog &amp; Cộng Đồng Nhiếp Ảnh</h1>
                     <p class="mb-0 mt-1 small text-muted-custom" data-i18n="bl_page_sub">Chia sẻ kinh nghiệm vận hành Studio, mẹo hậu kỳ và câu chuyện nghề từ cộng đồng CHONANHNHANH.VN.</p>
                 </div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -138,7 +138,7 @@
                     <i class="fas fa-gift text-emerald"></i>
                     <span data-i18n="bl_promo_text">Chia sẻ bài viết kinh nghiệm thực tế hoặc cảm nhận sử dụng hệ thống để nhận thêm thời hạn gói VIP từ đội ngũ CHONANHNHANH.VN.</span>
                 </div>
-                <a href="fedback" class="btn-vip-ghost text-decoration-none" style="height: 32px; font-size: 0.74rem;">
+                <a href="fedback" class="btn-vip-ghost" style="height: 34px; font-size: 0.78rem;">
                     <i class="far fa-comment-dots"></i> <span data-i18n="bl_btn_feedback">Gửi góp ý</span>
                 </a>
             </div>
@@ -152,10 +152,10 @@
             </div>
 
             <!-- Đánh giá từ cộng đồng Studio -->
-            <div class="pt-3 border-top border-subtle">
+            <div class="pt-4 border-top border-subtle">
                 <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
                     <div>
-                        <h2 class="h5 fw-bold mb-1" style="color: var(--text-main);" data-i18n="bl_rev_title">Đánh Giá Từ Cộng Đồng Studio</h2>
+                        <h2 class="h5 fw-bold mb-1" style="color: var(--ink);" data-i18n="bl_rev_title">Đánh Giá Từ Cộng Đồng Studio</h2>
                         <p class="small text-muted-custom mb-0" data-i18n="bl_rev_sub">Phản hồi thực tế từ các nhiếp ảnh gia và chủ studio đang vận hành hằng ngày.</p>
                     </div>
                 </div>
@@ -163,7 +163,7 @@
             </div>
         </div>
 
-        <!-- CHẾ ĐỘ 2: ĐỌC CHI TIẾT BÀI VIẾT & BÌNH LUẬN (GỘP TỪ POST.HTML) -->
+        <!-- CHẾ ĐỘ 2: ĐỌC CHI TIẾT BÀI VIẾT & BÌNH LUẬN -->
         <div id="postDetailView" style="display: none;">
             <div id="postContainer" class="article-reader-shell"></div>
         </div>
@@ -175,14 +175,14 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-bottom border-subtle py-3 px-4">
-                    <h5 class="modal-title fw-bold" style="font-size: 1rem;"><i class="fas fa-pen-nib text-emerald me-2"></i><span data-i18n="bl_modal_title">Chia Sẻ Bài Viết Mới</span></h5>
+                    <h5 class="modal-title fw-bold fs-6"><i class="fas fa-pen-nib text-emerald me-2"></i><span data-i18n="bl_modal_title">Chia Sẻ Bài Viết Mới</span></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="postForm" onsubmit="submitPost(event)">
                         <div class="row mb-3">
                             <div class="col-md-6 mb-3 mb-md-0">
-                                <label class="modern-label small mb-1" data-i18n="bl_lbl_author">Họ & Tên hiển thị</label>
+                                <label class="modern-label small mb-1" data-i18n="bl_lbl_author">Họ &amp; Tên hiển thị</label>
                                 <input type="text" id="postAuthor" class="form-control" data-i18n-placeholder="bl_plc_author" placeholder="VD: Minh Tuấn Studio" required>
                             </div>
                             <div class="col-md-6">
@@ -220,9 +220,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
-                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
-            </p>
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
                 Photography workflow community, client gallery delivery, and studio management insights.
             </p>
@@ -246,7 +244,6 @@
             return fallback;
         };
 
-        /* 3 Bài viết minh họa chuẩn Studio với 3 ảnh chụp thực tế sắc nét */
         const demoBlogs = [
             {
                 id: "DEMO1",
@@ -281,7 +278,6 @@
         let activeDetailPost = null;
         let activeDetailIsDemo = false;
 
-        /* Đồng bộ Header tài khoản */
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw) return 0;
@@ -367,7 +363,6 @@
             return rawImg;
         }
 
-        /* Hiển thị lưới 3 cột bài viết (giữ nguyên tiêu đề, tác giả, nội dung bài viết) */
         function renderBlogGrid(blogs) {
             const grid = document.getElementById('blogGridContainer');
             if (!grid) return;
@@ -442,8 +437,8 @@
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="review-avatar-circle">${r.avatar}</div>
                                     <div>
-                                        <div class="fw-bold small" style="color: var(--text-main);">${r.name}</div>
-                                        <div class="text-muted-custom" style="font-size: 0.72rem;">${r.role}</div>
+                                        <div class="fw-bold small" style="color: var(--ink);">${r.name}</div>
+                                        <div class="text-muted-custom" style="font-size: 0.74rem;">${r.role}</div>
                                     </div>
                                 </div>
                                 <div class="text-amber small">${starHtml}</div>
@@ -455,7 +450,6 @@
             }).join('');
         }
 
-        /* ==================== CHẾ ĐỘ ĐỌC CHI TIẾT BÀI VIẾT (GỘP POST.HTML) ==================== */
         async function openArticle(postId, pushUrl = true) {
             document.getElementById('blogListView').style.display = 'none';
             document.getElementById('postDetailView').style.display = 'block';
@@ -534,7 +528,7 @@
 
             document.getElementById('postContainer').innerHTML = `
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pb-3 border-bottom border-subtle">
-                    <button type="button" class="btn-vip-ghost" style="height:34px;" onclick="closeArticle()">
+                    <button type="button" class="btn-vip-ghost" style="height:36px;" onclick="closeArticle()">
                         <i class="fas fa-arrow-left"></i> ${trBl('bl_btn_back', 'Quay lại danh sách')}
                     </button>
                     <span class="small text-muted-custom fw-semibold"><i class="far fa-calendar-alt me-1 text-emerald"></i>${blog.date || trBl('bl_default_date', 'Mới cập nhật')}</span>
@@ -545,8 +539,8 @@
                 <div class="d-flex align-items-center gap-3 mb-3">
                     <div class="review-avatar-circle">${(blog.author || 'A').charAt(0).toUpperCase()}</div>
                     <div>
-                        <div class="fw-bold small" style="color: var(--text-main);">${blog.author || trBl('bl_default_author', 'Thành viên')}</div>
-                        <div class="text-muted-custom" style="font-size: 0.74rem;">${trBl('bl_editor_role', 'Biên tập viên • CHONANHNHANH.VN')}</div>
+                        <div class="fw-bold small" style="color: var(--ink);">${blog.author || trBl('bl_default_author', 'Thành viên')}</div>
+                        <div class="text-muted-custom" style="font-size: 0.76rem;">${trBl('bl_editor_role', 'Biên tập viên • CHONANHNHANH.VN')}</div>
                     </div>
                 </div>
 
@@ -565,7 +559,7 @@
 
             if (isDemo) {
                 document.getElementById('commentSectionContainer').innerHTML = `
-                    <div class="p-3 rounded-3 text-center" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                    <div class="p-3 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
                         <p class="small text-muted-custom mb-0">${trBl('bl_demo_notice', 'Đây là bài viết hướng dẫn mẫu từ hệ thống. Hãy đăng bài chia sẻ thực tế của bạn để thảo luận cùng cộng đồng!')}</p>
                     </div>
                 `;
@@ -594,17 +588,17 @@
             const en = isEnLang();
             const userLabel = user.isLoggedIn
                 ? (en
-                    ? `<i class="fas fa-user-check me-1 text-emerald"></i>Commenting as: <strong style="color:var(--text-main);">${user.name}</strong>`
-                    : `<i class="fas fa-user-check me-1 text-emerald"></i>Bình luận với tên: <strong style="color:var(--text-main);">${user.name}</strong>`)
+                    ? `<i class="fas fa-user-check me-1 text-emerald"></i>Commenting as: <strong style="color:var(--ink);">${user.name}</strong>`
+                    : `<i class="fas fa-user-check me-1 text-emerald"></i>Bình luận với tên: <strong style="color:var(--ink);">${user.name}</strong>`)
                 : (en
                     ? `<i class="fas fa-lock me-1 text-amber"></i>Please sign in to your Studio account to comment.`
                     : `<i class="fas fa-lock me-1 text-amber"></i>Vui lòng đăng nhập tài khoản Studio để tham gia bình luận.`);
 
             document.getElementById('commentSectionContainer').innerHTML = `
                 <div id="commentSection">
-                    <h5 class="fw-bold mb-3" style="font-size: 0.98rem;"><i class="far fa-comments text-emerald me-2"></i>${trBl('bl_cmt_heading', 'Thảo luận cộng đồng')}</h5>
+                    <h5 class="fw-bold mb-3" style="font-size: 1rem;"><i class="far fa-comments text-emerald me-2"></i>${trBl('bl_cmt_heading', 'Thảo luận cộng đồng')}</h5>
                     <div id="commentsList" class="mb-4"></div>
-                    <div id="commentFormContainer" class="p-3 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                    <div id="commentFormContainer" class="p-3 rounded-3" style="background: var(--soft); border: 1px solid var(--line);">
                         <div class="small fw-semibold mb-2 text-muted-custom" id="commentAsUser">${userLabel}</div>
                         <form id="commentForm" onsubmit="submitComment(event)">
                             <input type="hidden" id="commentPostId" value="${postId}">
@@ -643,8 +637,8 @@
             const en = isEnLang();
             document.getElementById('commentAsUser').innerHTML = user.isLoggedIn
                 ? (en
-                    ? `<i class="fas fa-user-check me-1 text-emerald"></i>Commenting as: <strong style="color:var(--text-main);">${user.name}</strong>`
-                    : `<i class="fas fa-user-check me-1 text-emerald"></i>Bình luận với tên: <strong style="color:var(--text-main);">${user.name}</strong>`)
+                    ? `<i class="fas fa-user-check me-1 text-emerald"></i>Commenting as: <strong style="color:var(--ink);">${user.name}</strong>`
+                    : `<i class="fas fa-user-check me-1 text-emerald"></i>Bình luận với tên: <strong style="color:var(--ink);">${user.name}</strong>`)
                 : (en
                     ? `<i class="fas fa-lock me-1 text-amber"></i>Sign in to comment.`
                     : `<i class="fas fa-lock me-1 text-amber"></i>Đăng nhập để bình luận.`);
@@ -679,11 +673,11 @@
                             <div class="review-avatar-circle" style="width:34px; height:34px; font-size:0.82rem;">${(c.author || '?').charAt(0).toUpperCase()}</div>
                             <div class="flex-grow-1">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <span class="fw-bold small" style="color: var(--text-main);">${c.author}</span>
-                                    <span class="text-muted-custom" style="font-size: 0.72rem;">${c.date || justNowText}</span>
+                                    <span class="fw-bold small" style="color: var(--ink);">${c.author}</span>
+                                    <span class="text-muted-custom" style="font-size: 0.74rem;">${c.date || justNowText}</span>
                                 </div>
                                 <div class="small mt-1" style="color: var(--text-secondary); line-height: 1.55;">${c.content}</div>
-                                ${localStorage.getItem('admin_email') ? `<button type="button" class="btn btn-link p-0 mt-1 text-emerald text-decoration-none fw-bold" style="font-size: 0.74rem;" onclick="handleReply('${c.id}', '${c.author}')">${replyText}</button>` : ''}
+                                ${localStorage.getItem('admin_email') ? `<button type="button" class="btn btn-link p-0 mt-1 text-emerald text-decoration-none fw-bold" style="font-size: 0.76rem;" onclick="handleReply('${c.id}', '${c.author}')">${replyText}</button>` : ''}
                                 <div id="reply-placeholder-${c.id}" class="mt-2"></div>
                             </div>
                         </div>
@@ -744,7 +738,6 @@
             }
         }
 
-        /* Gửi bài viết mới */
         function processImage() {
             const file = document.getElementById('postImageFile').files[0];
             if (file) {
@@ -792,7 +785,6 @@
             }
         }
 
-        /* Hỗ trợ nút Back/Forward của trình duyệt */
         window.addEventListener('popstate', () => {
             const pid = new URLSearchParams(window.location.search).get('id');
             if (pid) openArticle(pid, false);
