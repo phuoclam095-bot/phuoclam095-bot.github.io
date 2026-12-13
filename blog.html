@@ -697,8 +697,21 @@
         async function loadComments(postId) {
             try {
                 const response = await fetch(`${N8N_GET_COMMENTS}?post_id=${encodeURIComponent(postId)}`);
-                renderComments(await response.json());
-            } catch (e) { console.error(e); }
+                if (!response.ok) {
+                    renderComments([]);
+                    return;
+                }
+                const rawText = await response.text();
+                if (!rawText || !rawText.trim()) {
+                    renderComments([]);
+                    return;
+                }
+                const parsed = JSON.parse(rawText);
+                renderComments(parsed);
+            } catch (e) {
+                console.warn("Bình luận rỗng hoặc chưa có dữ liệu:", e);
+                renderComments([]);
+            }
         }
 
         async function submitComment(e) {
