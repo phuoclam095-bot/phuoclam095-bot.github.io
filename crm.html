@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,26 +12,25 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/crm.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=6.5">
+    <link rel="stylesheet" href="./assets/css/style.css?v=1.2">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js"></script>
     <script src="./assets/js/core.js?v=6.0"></script>
 </head>
 <body>
-    <div class="bg-ambient-glow"></div>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
 
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 74px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
-                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="36" height="36" class="brand-logo-img">
-                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
@@ -51,7 +50,7 @@
                     </ul>
                 </div>
 
-                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
                     <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
                         <i id="themeIcon" class="fas fa-moon"></i>
                     </button>
@@ -64,11 +63,10 @@
                     <div id="loggedOutNav" style="display: none;">
                         <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
                             <i class="fab fa-google"></i>
-                            <span>LOGIN VIP</span>
+                            <span>Đăng nhập</span>
                         </button>
                     </div>
 
-                    <!-- Trong cụm bên phải của app-navbar -->
                     <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
                         <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
@@ -76,13 +74,11 @@
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <!-- Ẩn nút đăng xuất trên mobile để nhường chỗ cho nút 3 gạch -->
-                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
-                    
-                    <!-- Nút 3 gạch mở menu trên điện thoại -->
+
                     <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
                         <i class="fas fa-bars"></i>
                     </button>
@@ -95,25 +91,25 @@
     <!-- Mobile Offcanvas Drawer -->
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
-            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="list-unstyled d-flex flex-column gap-2">
-                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
-                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link active" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
-                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link active" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
-                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
-                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
-                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
-                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
                 <li class="mt-2 pt-2 border-top border-subtle">
-                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger border-0 bg-transparent w-100 text-start">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
                     </button>
                 </li>
@@ -122,27 +118,27 @@
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-5 py-4" style="position: relative; z-index: 1; flex: 1;">
+    <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 44px; flex: 1;">
 
         <!-- Header Bar -->
         <div class="workspace-header-bar">
             <div>
-                <h1 class="supreme-title supreme-title-clean" data-i18n="crm_schedule_management">QUẢN LÝ LỊCH TRÌNH</h1>
-               <p class="mb-0 mt-1 small text-muted-custom" data-i18n="crm_page_sub">Quản lý hợp đồng chụp ảnh, theo dõi tiền cọc, công nợ và đồng bộ lịch trực tiếp lên Google Calendar.</p>
+                <h1 class="supreme-title-clean" data-i18n="crm_schedule_management">QUẢN LÝ LỊCH TRÌNH</h1>
+                <p class="mb-0 mt-1 small text-muted-custom" data-i18n="crm_page_sub">Quản lý hợp đồng chụp ảnh, theo dõi tiền cọc, công nợ và đồng bộ lịch trực tiếp lên Google Calendar.</p>
             </div>
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button type="button" class="btn-crm-luxury btn-lunar-glass" data-bs-toggle="modal" data-bs-target="#lunarCalendarModal">
+                <button type="button" class="btn-crm-luxury" data-bs-toggle="modal" data-bs-target="#lunarCalendarModal">
                     <span class="btn-icon-badge indigo"><i class="fas fa-moon"></i></span>
                     <span data-i18n="crm_lunar_calendar">Lịch Vạn Niên</span>
                 </button>
-            
-                <button type="button" class="btn-crm-luxury btn-gcal-glass" onclick="triggerSyncAndCheckToken()">
+
+                <button type="button" class="btn-crm-luxury" onclick="triggerSyncAndCheckToken()">
                     <span class="btn-icon-badge google">
                         <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
                     </span>
                     <span data-i18n="crm_sync_calendar">Đồng Bộ Google Calendar</span>
                 </button>
-            
+
                 <button type="button" class="btn-create-toolbar border-0" data-bs-toggle="modal" data-bs-target="#addContractModal">
                     <i class="fas fa-plus"></i> <span data-i18n="crm_add_contract">Thêm Hợp Đồng Mới</span>
                 </button>
@@ -150,13 +146,13 @@
         </div>
 
         <!-- Khối khóa khi hết hạn VIP -->
-        <div id="vipExpiredBlockNotice" style="display: none; max-width: 520px; margin: 40px auto; background: rgba(239, 68, 68, 0.08); border: 1.5px dashed var(--danger); border-radius: 24px; padding: 40px 24px; text-align: center;">
+        <div id="vipExpiredBlockNotice" class="vip-expired-card" style="display: none;">
             <i class="fas fa-lock fa-3x text-danger mb-3"></i>
             <h4 class="fw-bold mb-2" data-i18n="vip_locked_title">TÍNH NĂNG ĐANG BỊ KHÓA</h4>
             <p class="text-muted-custom small mb-4" style="line-height: 1.6;" data-i18n="vip_locked_desc">
                 Tài khoản của bạn đã hết hạn dùng thử hoặc chưa kích hoạt VIP. Vui lòng gia hạn để tiếp tục sử dụng tính năng quản lý lịch trình.
             </p>
-            <a href="payment" class="btn-primary-gradient d-inline-block text-decoration-none px-4 py-2 rounded-pill" data-i18n="vip_renew_btn">Gia Hạn VIP Ngay</a>
+            <a href="payment" class="btn-primary-gradient px-4 py-2 rounded-pill" data-i18n="vip_renew_btn">Gia Hạn VIP Ngay</a>
         </div>
 
         <!-- Khu vực làm việc CRM -->
@@ -176,7 +172,7 @@
                     <div class="crm-stat-card">
                         <div>
                             <span class="small fw-bold text-uppercase text-muted-custom" data-i18n="crm_total_deposit">Tiền Cọc Thực Nhận</span>
-                            <div class="crm-stat-value text-info" id="statTotalDeposit">0 VNĐ</div>
+                            <div class="crm-stat-value" id="statTotalDeposit">0 VNĐ</div>
                         </div>
                         <div class="crm-stat-icon dep"><i class="fas fa-hand-holding-usd"></i></div>
                     </div>
@@ -185,7 +181,7 @@
                     <div class="crm-stat-card">
                         <div>
                             <span class="small fw-bold text-uppercase text-muted-custom" data-i18n="crm_total_remaining">Công Nợ Phải Thu</span>
-                            <div class="crm-stat-value text-amber" id="statTotalRemaining">0 VNĐ</div>
+                            <div class="crm-stat-value text-danger" id="statTotalRemaining">0 VNĐ</div>
                         </div>
                         <div class="crm-stat-icon rem"><i class="fas fa-file-invoice-dollar"></i></div>
                     </div>
@@ -195,14 +191,14 @@
             <!-- Bảng Hợp Đồng -->
             <div class="crm-panel-card">
                 <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-3">
-                    <h5 class="fw-bold mb-0" style="font-size: 0.98rem;" data-i18n="crm_contract_management_title">QUẢN LÝ HỢP ĐỒNG & LỊCH TRÌNH STUDIO</h5>
+                    <h5 class="fw-bold mb-0" style="font-size: 1rem;" data-i18n="crm_contract_management_title">QUẢN LÝ HỢP ĐỒNG & LỊCH TRÌNH STUDIO</h5>
                     <div class="d-flex align-items-center flex-wrap gap-2">
                         <input type="text" id="searchInput" class="form-control crm-toolbar-input" placeholder="Tìm tên, SĐT, ngày..." data-i18n-placeholder="crm_search_placeholder" style="width: 220px;" oninput="filterContracts()">
                         <select id="monthFilter" class="form-select crm-toolbar-select" style="width: 165px;" onchange="filterContracts()">
                             <option value="" data-i18n="crm_all_months">Tất cả các tháng</option>
                         </select>
-                        <button type="button" class="btn btn-sm btn-outline-warning fw-bold" style="height:36px; border-radius:10px; font-size:0.75rem;" id="btnToggleHidden" onclick="toggleShowHidden()">
-                            <i class="fas fa-eye-slash me-1"></i> <span data-i18n="crm_view_hidden">Xem ẩn</span> (<span id="hiddenCount">0</span>)
+                        <button type="button" class="btn-vip-ghost" style="height: 38px;" id="btnToggleHidden" onclick="toggleShowHidden()">
+                            <i class="fas fa-eye-slash"></i> <span data-i18n="crm_view_hidden">Xem ẩn</span> (<span id="hiddenCount">0</span>)
                         </button>
                     </div>
                 </div>
@@ -234,11 +230,11 @@
     </main>
 
     <!-- ==================== MODAL: THÊM HỢP ĐỒNG ==================== -->
-    <div class="modal fade" id="addContractModal" tabindex="-1" style="z-index: 1080;">
+    <div class="modal fade" id="addContractModal" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold text-emerald" style="font-size: 1.05rem;" data-i18n="modal_add_title">THÊM HỢP ĐỒNG & LỊCH TRÌNH MỚI</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_add_title">THÊM HỢP ĐỒNG & LỊCH TRÌNH MỚI</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -269,11 +265,11 @@
                                     <label class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
                                     <div class="form-check form-switch m-0" style="min-height: auto;">
                                         <input class="form-check-input" type="checkbox" id="isLunarEvent" onchange="toggleEventDateInputMode()" style="cursor: pointer;">
-                                        <label class="form-check-label text-amber small fw-bold ms-1" for="isLunarEvent" style="cursor: pointer; font-size: 0.7rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
+                                        <label class="form-check-label text-emerald small fw-bold ms-1" for="isLunarEvent" style="cursor: pointer; font-size: 0.72rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
                                     </div>
                                 </div>
                                 <input type="datetime-local" id="eventDate" class="form-control" lang="vi" step="60" onchange="previewLunarSolarEventDate()" required>
-                                <div id="eventDateNotes" class="form-text text-info fw-bold mt-1" style="font-size: 0.72rem;" data-i18n="note_solar_date">
+                                <div id="eventDateNotes" class="form-text text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="note_solar_date">
                                     📅 Ngày Dương lịch chuẩn cho sự kiện.
                                 </div>
                             </div>
@@ -283,13 +279,13 @@
                             </div>
                         </div>
 
-                        <div class="p-3 rounded-4 mb-3" style="background: var(--primary-soft); border: 1px solid var(--border-primary);">
+                        <div class="p-3 rounded-3 mb-3" style="background: var(--brand-soft); border: 1px solid var(--border-primary);">
                             <div class="form-check d-flex align-items-center m-0 ps-0">
-                                <input class="form-check-input mt-0" type="checkbox" id="syncGoogleCalendar" checked style="width: 22px; height: 22px; min-width: 22px; cursor: pointer; accent-color: var(--primary);">
-                                <label class="form-check-label fw-bold ms-3" for="syncGoogleCalendar" style="cursor: pointer; font-size: 0.84rem;">
+                                <input class="form-check-input mt-0" type="checkbox" id="syncGoogleCalendar" checked style="width: 20px; height: 20px; min-width: 20px; cursor: pointer; accent-color: var(--brand);">
+                                <label class="form-check-label fw-bold ms-3" for="syncGoogleCalendar" style="cursor: pointer; font-size: 0.85rem;">
                                     <i class="fab fa-google text-emerald me-1"></i>
                                     <span class="text-emerald" data-i18n="sync_calendar_text">Tích vào nếu bạn muốn thêm lịch này vào lịch Google</span>
-                                    <div id="syncStatusText" class="text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="sync_status_ready">
+                                    <div id="syncStatusText" class="text-muted-custom fw-semibold mt-1" style="font-size: 0.75rem;" data-i18n="sync_status_ready">
                                         ⚡ Trạng thái: Sẽ tự động đồng bộ lịch khi lưu.
                                     </div>
                                 </label>
@@ -312,16 +308,16 @@
                         </div>
                         <div class="mb-3">
                             <label class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN (TỰ ĐỘNG CẬP NHẬT)</label>
-                            <input type="text" id="paymentStatus" class="form-control text-info fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
+                            <input type="text" id="paymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
                         </div>
                         <div class="mb-3">
                             <label class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ CHI PHÍ / YÊU CẦU PHÁT SINH</label>
                             <textarea id="eventNote" class="form-control" rows="2" placeholder="Ghi chú chi tiết nội dung phát sinh hoặc yêu cầu của khách..." data-i18n-placeholder="placeholder_event_note"></textarea>
                         </div>
-                        <div class="mb-4 p-3 rounded-3" style="background: var(--bg-surface-elevated); border: 1px dashed var(--border-primary);">
+                        <div class="mb-4 p-3 rounded-3" style="background: var(--soft); border: 1px dashed var(--border-primary);">
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="small fw-bold text-muted-custom" data-i18n="label_remaining_debt">CÔNG NỢ CÒN LẠI PHẢI THU:</span>
-                                <span id="remainingPreview" class="text-amber fw-bold fs-5 font-mono-code">0 VNĐ</span>
+                                <span id="remainingPreview" class="text-emerald fw-bold fs-5 font-mono-code">0 VNĐ</span>
                             </div>
                         </div>
                         <button type="button" id="saveContractBtn" class="btn-primary-gradient w-100 py-3" onclick="saveContract()" data-i18n="btn_save_contract">
@@ -336,7 +332,7 @@
     <!-- ==================== MODAL: LỊCH VẠN NIÊN ==================== -->
     <div class="modal fade" id="lunarCalendarModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 95vw; width: 95vw;">
-            <div class="modal-content modern-modal" style="border: 1.5px solid var(--primary);">
+            <div class="modal-content modern-modal">
                 <div class="modal-header border-bottom border-subtle position-relative py-3 px-4">
                     <h5 class="modal-title fw-bold m-0 w-100 text-center" style="font-size: 1.05rem;">
                         <i class="fas fa-calendar-alt text-emerald me-2"></i> <span data-i18n="lunar_modal_title">Lịch Vạn Niên & Lịch Trình Studio</span>
@@ -345,17 +341,15 @@
                 </div>
 
                 <div class="modal-body p-2 p-md-4">
-                    <!-- Thanh công cụ tự động xuống dòng gọn gàng trên điện thoại -->
                     <div class="lunar-cal-toolbar d-flex flex-wrap flex-lg-nowrap justify-content-between align-items-center mb-3 gap-2">
-                        <!-- Cụm 1: Hôm nay + Mũi tên + Tháng/Năm -->
                         <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                            <button type="button" class="btn-today-quick px-2 px-lg-3 py-1 fw-bold text-uppercase" style="font-size: 0.72rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
+                            <button type="button" class="btn-today-quick px-2 px-lg-3 py-1 fw-bold text-uppercase" style="font-size: 0.74rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
                             <div class="d-flex align-items-center gap-1">
-                                <button type="button" class="control-icon-btn" style="width:28px; height:28px;" onclick="changeMonthModal(-1)"><i class="fas fa-chevron-left text-emerald"></i></button>
-                                <button type="button" class="control-icon-btn" style="width:28px; height:28px;" onclick="changeMonthModal(1)"><i class="fas fa-chevron-right text-emerald"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(-1)"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(1)"><i class="fas fa-chevron-right"></i></button>
                             </div>
                             <div class="d-flex align-items-center gap-1 fw-bold">
-                                <select id="modalSelectMonth" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.85rem;" onchange="jumpToMonthModal()">
+                                <select id="modalSelectMonth" class="form-select form-select-sm fw-bold shadow-none py-0" style="width: auto;" onchange="jumpToMonthModal()">
                                     <option value="0" data-i18n="month_1">Tháng 1</option><option value="1" data-i18n="month_2">Tháng 2</option>
                                     <option value="2" data-i18n="month_3">Tháng 3</option><option value="3" data-i18n="month_4">Tháng 4</option>
                                     <option value="4" data-i18n="month_5">Tháng 5</option><option value="5" data-i18n="month_6">Tháng 6</option>
@@ -363,37 +357,34 @@
                                     <option value="8" data-i18n="month_9">Tháng 9</option><option value="9" data-i18n="month_10">Tháng 10</option>
                                     <option value="10" data-i18n="month_11">Tháng 11</option><option value="11" data-i18n="month_12">Tháng 12</option>
                                 </select>
-                                <select id="modalSelectYear" class="form-select form-select-sm border-0 fw-bold shadow-none py-0" style="width: auto; font-size: 0.85rem;" onchange="jumpToMonthModal()"></select>
+                                <select id="modalSelectYear" class="form-select form-select-sm fw-bold shadow-none py-0" style="width: auto;" onchange="jumpToMonthModal()"></select>
                             </div>
                         </div>
-                    
-                        <!-- Cụm 3 (Đưa lên trên khi ở Mobile, về bên phải khi ở Desktop): Lưới / Danh sách -->
+
                         <div class="d-flex align-items-center gap-1 flex-shrink-0 order-lg-3" role="group">
                             <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeGrid" checked onclick="switchCalendarView('grid')">
-                            <label class="btn btn-sm btn-outline-success px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
-                    
+                            <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
+
                             <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeList" onclick="switchCalendarView('list')">
-                            <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.74rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
+                            <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
                         </div>
-                    
-                        <!-- Cụm 2: Quy đổi Âm/Dương luôn nằm trọn 1 hàng ngang -->
+
                         <div class="lunar-convert-strip d-flex flex-wrap flex-lg-nowrap align-items-center gap-2 order-lg-2">
                             <div class="d-flex align-items-center gap-1 flex-nowrap w-100 w-lg-auto">
                                 <div class="btn-group btn-group-sm flex-shrink-0" role="group">
                                     <input type="radio" class="btn-check" name="convertType" id="typeSolarToLunar" checked onclick="switchConvertMode()">
-                                    <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.72rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương ➔ Âm</label>
+                                    <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.74rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương ➔ Âm</label>
                                     <input type="radio" class="btn-check" name="convertType" id="typeLunarToSolar" onclick="switchConvertMode()">
-                                    <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.72rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm ➔ Dương</label>
+                                    <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.74rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm ➔ Dương</label>
                                 </div>
-                                <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-semibold flex-grow-1 flex-lg-grow-0" style="font-size: 0.75rem; min-width: 120px; max-width: 145px; padding: 4px 6px;" onchange="performModalConversion()">
+                                <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-semibold flex-grow-1 flex-lg-grow-0" style="font-size: 0.76rem; min-width: 120px; max-width: 145px; padding: 4px 6px;" onchange="performModalConversion()">
                             </div>
                             <div id="modalConversionResult" class="lunar-result-pill" data-i18n="convert_select_date_hint">
                                 ➔ ÂL: Chọn ngày
                             </div>
                         </div>
                     </div>
-                
-                    <!-- Chế độ Lưới -->
+
                     <div id="calendarGridViewContainer">
                         <div class="lunar-weekdays-row">
                             <div data-i18n="weekday_mon">T2</div>
@@ -401,16 +392,13 @@
                             <div data-i18n="weekday_wed">T4</div>
                             <div data-i18n="weekday_thu">T5</div>
                             <div data-i18n="weekday_fri">T6</div>
-                            <div class="text-amber" data-i18n="weekday_sat">T7</div>
+                            <div class="text-emerald" data-i18n="weekday_sat">T7</div>
                             <div class="text-danger" data-i18n="weekday_sun">CN</div>
                         </div>
                         <div id="modalCalendarDaysContainer" class="lunar-days-grid"></div>
-                
-                        <!-- Khung chi tiết lịch chụp của ngày đang chọn trên Điện thoại -->
                         <div id="mobileSelectedDayPanel" class="d-md-none mt-3"></div>
                     </div>
-                
-                    <!-- Chế độ Danh Sách -->
+
                     <div id="calendarListViewContainer" style="display: none; max-height: 65vh; overflow-y: auto; padding-right: 4px;">
                         <div id="modalCalendarAgendaBody"></div>
                     </div>
@@ -420,11 +408,11 @@
     </div>
 
     <!-- ==================== MODAL: CHỈNH SỬA HỢP ĐỒNG ==================== -->
-    <div class="modal fade" id="editContractModal" tabindex="-1" style="z-index: 1080;">
+    <div class="modal fade" id="editContractModal" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold text-info" style="font-size: 1.05rem;" data-i18n="modal_edit_title">CHỈNH SỬA HỢP ĐỒNG & LỊCH TRÌNH</h5>
+                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_edit_title">CHỈNH SỬA HỢP ĐỒNG & LỊCH TRÌNH</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
@@ -456,11 +444,11 @@
                                     <label class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
                                     <div class="form-check form-switch m-0" style="min-height: auto;">
                                         <input class="form-check-input" type="checkbox" id="editIsLunarEvent" onchange="toggleEditEventDateInputMode()" style="cursor: pointer;">
-                                        <label class="form-check-label text-amber small fw-bold ms-1" for="editIsLunarEvent" style="cursor: pointer; font-size: 0.7rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
+                                        <label class="form-check-label text-emerald small fw-bold ms-1" for="editIsLunarEvent" style="cursor: pointer; font-size: 0.72rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
                                     </div>
                                 </div>
                                 <input type="datetime-local" id="editEventDate" class="form-control" lang="vi" step="60" onchange="previewEditLunarSolarEventDate()" required>
-                                <div id="editEventDateNotes" class="form-text text-info fw-bold mt-1" style="font-size: 0.72rem;" data-i18n="note_solar_date">
+                                <div id="editEventDateNotes" class="form-text text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="note_solar_date">
                                     📅 Ngày Dương lịch chuẩn cho sự kiện.
                                 </div>
                             </div>
@@ -485,16 +473,16 @@
                         </div>
                         <div class="mb-3">
                             <label class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN</label>
-                            <input type="text" id="editPaymentStatus" class="form-control text-info fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
+                            <input type="text" id="editPaymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
                         </div>
                         <div class="mb-3">
                             <label class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ / YÊU CẦU PHÁT SINH</label>
                             <textarea id="editEventNote" class="form-control" rows="2"></textarea>
                         </div>
-                        <div class="mb-4 p-3 rounded-3" style="background: var(--bg-surface-elevated); border: 1px dashed var(--border-primary);">
+                        <div class="mb-4 p-3 rounded-3" style="background: var(--soft); border: 1px dashed var(--border-primary);">
                             <div class="d-flex justify-content-between align-items-center">
                                 <span class="small fw-bold text-muted-custom" data-i18n="label_remaining_debt">CÔNG NỢ CÒN LẠI PHẢI THU:</span>
-                                <span id="editRemainingPreview" class="text-amber fw-bold fs-5 font-mono-code">0 VNĐ</span>
+                                <span id="editRemainingPreview" class="text-emerald fw-bold fs-5 font-mono-code">0 VNĐ</span>
                             </div>
                         </div>
                         <button type="button" class="btn-primary-gradient w-100 py-3" onclick="updateContract()" data-i18n="btn_update_contract">LƯU CẬP NHẬT HỢP ĐỒNG</button>
@@ -507,9 +495,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.78rem; letter-spacing: 0.5px;">
-                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
-            </p>
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
                 This platform is strictly designed for professional photography studios to manage schedules, CRM, and client photo selections via Google Drive integration.
             </p>
