@@ -140,21 +140,16 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
 
         <div class="album-card-body">
             <div class="d-flex align-items-center justify-content-between gap-2">
-                <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
-                <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
-                    <i class="fas fa-sliders-h"></i>
-                </button>
-            </div>
+                    <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
+                    <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+                <div class="album-progress-pill ${progress.statusClass}" style="margin: 6px 0 10px; font-size: 0.76rem; font-weight: 700;">
+                    ${progress.text}
+                </div>
 
-             <div class="d-flex align-items-center justify-content-between gap-2">
-                <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
-                <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
-                    <i class="fas fa-sliders-h"></i>
-                </button>
-            </div>
-            <div class="album-progress-pill ${progress.statusClass}" style="margin: 6px 0 10px; font-size: 0.76rem; font-weight: 700;">
-                ${progress.text}
-            </div>   
+            
 
                 
             <!-- 3 Khối chỉ số có màu sắc & hiệu ứng Hover -->
