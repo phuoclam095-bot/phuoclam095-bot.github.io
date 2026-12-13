@@ -1251,3 +1251,8 @@ input::placeholder,textarea::placeholder,.form-control::placeholder,.modern-inpu
 .ai-composer-bar input:focus{border-color:var(--brand);background:var(--bg)}
 .ai-send-btn{width:38px;height:38px;border-radius:10px;background:var(--brand);color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:var(--transition)}
 .ai-send-btn:hover{background:var(--brand-d)}
+
+/* Làm nổi bật header trang Liên Hệ & khung kênh hỗ trợ */
+.workspace-header-bar:has(.sla-metrics-row){background:linear-gradient(110deg,rgba(245,158,11,.11) 0%,var(--soft) 58%,var(--bg) 100%);border:1px solid var(--border-primary);border-left:4px solid var(--brand);border-radius:16px;padding:20px 24px}
+[data-theme=dark] .workspace-header-bar:has(.sla-metrics-row){background:linear-gradient(110deg,rgba(245,158,11,.15) 0%,var(--soft) 62%,var(--bg) 100%)}
+.support-panel-card{background:linear-gradient(180deg,rgba(245,158,11,.05) 0%,var(--bg) 140px);border-top:3px solid var(--brand)}
