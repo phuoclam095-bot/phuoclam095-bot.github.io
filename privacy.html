@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,263 +12,12 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/privacy.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/modern-theme.css?v=28.0">
+    <link rel="stylesheet" href="./assets/css/style.css?v=10.0">
 
     <script src="./assets/js/core.js?v=30.0"></script>
-
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        .privacy-flat-shell {
-            max-width: 1280px;
-            margin: 0 auto;
-        }
-
-        .flat-header-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 16px 20px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 18px;
-        }
-
-        /* 3 thẻ tóm tắt cam kết bảo mật phẳng */
-        .privacy-pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-        @media (max-width: 767.98px) {
-            .privacy-pillars-grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 10px;
-            }
-        }
-
-        .pillar-flat-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 14px 16px;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-        .pillar-flat-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            background: var(--primary-soft);
-            border: 1px solid var(--border-primary);
-            color: var(--primary);
-            font-size: 0.84rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        /* Layout 2 cột: Mục lục trái + Nội dung văn bản phải */
-        .privacy-doc-grid {
-            display: grid;
-            grid-template-columns: 260px minmax(0, 1fr);
-            gap: 18px;
-            align-items: start;
-        }
-        @media (max-width: 991.98px) {
-            .privacy-doc-grid {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 14px;
-            }
-        }
-
-        .privacy-toc-box {
-            position: sticky;
-            top: 86px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 16px;
-        }
-        @media (max-width: 991.98px) {
-            .privacy-toc-box {
-                position: static;
-                padding: 14px;
-            }
-        }
-
-        .toc-flat-title {
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .toc-flat-list {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        @media (max-width: 991.98px) {
-            .toc-flat-list {
-                flex-direction: row;
-                overflow-x: auto;
-                padding-bottom: 4px;
-            }
-            .toc-flat-list::-webkit-scrollbar { display: none; }
-        }
-
-        .toc-flat-link {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 10px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            border: 1px solid transparent;
-            white-space: nowrap;
-            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-        }
-        .toc-flat-link:hover {
-            background: var(--bg-input);
-            color: var(--text-main);
-        }
-        .toc-flat-link.active {
-            background: var(--primary-soft);
-            border-color: var(--border-primary);
-            color: var(--primary);
-            font-weight: 700;
-        }
-        .toc-num {
-            font-size: 0.68rem;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-            opacity: 0.8;
-        }
-
-        /* Khung nội dung văn bản chính sách phẳng */
-        .privacy-article-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 28px 32px;
-        }
-        @media (max-width: 575.98px) {
-            .privacy-article-card {
-                padding: 18px 16px;
-            }
-        }
-
-        .policy-section {
-            padding-bottom: 22px;
-            margin-bottom: 22px;
-            border-bottom: 1px solid var(--border-color);
-            scroll-margin-top: 90px;
-        }
-        .policy-section:last-of-type {
-            padding-bottom: 0;
-            margin-bottom: 0;
-            border-bottom: none;
-        }
-
-        .policy-section h2 {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .policy-section h2 .sec-idx {
-            color: var(--primary);
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .policy-section p,
-        .policy-section li {
-            font-size: 0.86rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
-        .policy-section p {
-            margin-bottom: 10px;
-        }
-        .policy-section ul {
-            padding-left: 18px;
-            margin-bottom: 0;
-        }
-        .policy-section li {
-            margin-bottom: 8px;
-        }
-        .policy-section li:last-child {
-            margin-bottom: 0;
-        }
-        .policy-section strong {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-        .policy-section a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            word-break: break-all;
-        }
-        .policy-section a:hover {
-            text-decoration: underline;
-        }
-
-        .google-compliance-callout {
-            margin-top: 12px;
-            padding: 14px 16px;
-            border-radius: 6px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--primary);
-        }
-
-        .flat-btn-outline {
-            height: 32px;
-            padding: 0 12px;
-            border-radius: 6px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            font-size: 0.76rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-decoration: none;
-            transition: border-color 0.15s ease;
-        }
-        .flat-btn-outline:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-    </style>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -276,11 +25,11 @@
     <!-- ==================== NAVBAR ==================== -->
     <nav class="app-navbar fixed-top">
         <div class="container-fluid px-3 px-xl-4">
-            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 70px;">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
                 <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
                     <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="Logo" width="34" height="34" class="brand-logo-img">
-                    <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
                 <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
@@ -313,18 +62,18 @@
                     <div id="loggedOutNav" style="display: none;">
                         <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
                             <i class="fab fa-google"></i>
-                            <span>LOGIN VIP</span>
+                            <span>Đăng nhập</span>
                         </button>
                     </div>
 
-                    <div id="loggedInNav" class="align-items-center gap-2" style="display: none;">
+                    <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
                         <div class="user-profile-pill-single">
                             <div id="avatarPlaceholder" class="user-avatar-box"></div>
                             <span id="userNameDisplay" class="user-name-text"></span>
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn text-danger-hover d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
@@ -341,90 +90,88 @@
     <!-- Mobile Offcanvas Drawer -->
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
-            <span class="brand-text">CHONANHNHANH<span class="brand-dot">.VN</span></span>
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="list-unstyled d-flex flex-column gap-2">
-                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create"><i class="fas fa-folder-plus me-2"></i>Tạo Album</a></li>
-                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage"><i class="fas fa-layer-group me-2"></i>Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar"><i class="fas fa-calendar-alt me-2"></i>Lịch</a></li>
-                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy"><i class="fas fa-copy me-2"></i>Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull"><i class="fas fa-filter me-2"></i>Lọc Ảnh</a></li>
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
-                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog"><i class="fas fa-newspaper me-2"></i>Blog</a></li>
-                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment"><i class="fas fa-crown me-2"></i>Gia Hạn</a></li>
-                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact"><i class="fas fa-headset me-2"></i>Liên Hệ</a></li>
-                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide"><i class="fas fa-book me-2"></i>Hướng Dẫn</a></li>
-                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback"><i class="fas fa-comment-alt me-2"></i>Góp Ý Và Báo Lỗi</a></li>
-                <li><a href="privacy" class="mobile-nav-link active" data-i18n="nav_privacy"><i class="fas fa-shield-alt me-2"></i>Chính Sách Bảo Mật</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link active" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
                 <li class="mt-2 pt-2 border-top border-subtle">
-                    <a href="javascript:void(0)" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
-                    </a>
+                    </button>
                 </li>
             </ul>
         </div>
     </div>
 
     <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="container-fluid px-3 px-xl-4 py-4 privacy-flat-shell" style="flex: 1;">
+    <main class="container-fluid px-3 px-xl-4 privacy-flat-shell" style="flex: 1;">
 
-        <!-- Tiêu đề trang phẳng -->
+        <!-- Tiêu đề trang -->
         <div class="flat-header-bar">
             <div>
-                <h1 class="h5 fw-bold mb-1" style="color: var(--text-main);" data-i18n="pr_page_title">Chính Sách Bảo Mật & Quyền Riêng Tư</h1>
-                <p class="mb-0 small text-muted-custom" data-i18n="pr_page_updated">Cập nhật lần cuối: Tháng 10, 2026 &nbsp;|&nbsp; Last updated: October 2026</p>
+                <h1 class="supreme-title-clean" data-i18n="pr_page_title">Chính Sách Bảo Mật &amp; Quyền Riêng Tư</h1>
+                <p class="mb-0 mt-1 small text-muted-custom" data-i18n="pr_page_updated">Cập nhật lần cuối: Tháng 10, 2026 &nbsp;|&nbsp; Last updated: October 2026</p>
             </div>
-            <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener" class="flat-btn-outline">
+            <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener" class="btn-vip-ghost" style="height: 36px; font-size: 0.78rem;">
                 <i class="fab fa-google text-emerald"></i>
                 <span data-i18n="pr_btn_google_perm">Quản lý quyền Google</span>
             </a>
         </div>
 
-        <!-- 3 trụ cột bảo mật phẳng -->
+        <!-- 3 trụ cột bảo mật -->
         <div class="privacy-pillars-grid">
             <div class="pillar-flat-card">
                 <span class="pillar-flat-icon"><i class="fas fa-lock"></i></span>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="pr_p1_t">Mã hóa & Lưu trữ an toàn</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;" data-i18n="pr_p1_d">Truyền tải qua HTTPS, lưu trữ bảo mật trên hạ tầng Supabase.</div>
+                    <div class="fw-bold small" style="color: var(--ink);" data-i18n="pr_p1_t">Mã hóa &amp; Lưu trữ an toàn</div>
+                    <div class="text-muted-custom" style="font-size: 0.76rem; line-height: 1.5;" data-i18n="pr_p1_d">Truyền tải qua HTTPS, lưu trữ bảo mật trên hạ tầng Supabase.</div>
                 </div>
             </div>
             <div class="pillar-flat-card">
                 <span class="pillar-flat-icon"><i class="fas fa-user-shield"></i></span>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="pr_p2_t">Không chia sẻ bên thứ ba</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;" data-i18n="pr_p2_d">Tuyệt đối không bán dữ liệu, không quảng cáo, không huấn luyện AI.</div>
+                    <div class="fw-bold small" style="color: var(--ink);" data-i18n="pr_p2_t">Không chia sẻ bên thứ ba</div>
+                    <div class="text-muted-custom" style="font-size: 0.76rem; line-height: 1.5;" data-i18n="pr_p2_d">Tuyệt đối không bán dữ liệu, không quảng cáo, không huấn luyện AI.</div>
                 </div>
             </div>
             <div class="pillar-flat-card">
                 <span class="pillar-flat-icon"><i class="fas fa-check-circle"></i></span>
                 <div>
-                    <div class="fw-bold small" style="color: var(--text-main);" data-i18n="pr_p3_t">Google API Limited Use</div>
-                    <div class="text-muted-custom" style="font-size: 0.74rem; line-height: 1.45;" data-i18n="pr_p3_d">Chỉ đồng bộ lịch trình chụp ảnh vào Google Calendar của Studio.</div>
+                    <div class="fw-bold small" style="color: var(--ink);" data-i18n="pr_p3_t">Google API Limited Use</div>
+                    <div class="text-muted-custom" style="font-size: 0.76rem; line-height: 1.5;" data-i18n="pr_p3_d">Chỉ đồng bộ lịch trình chụp ảnh vào Google Calendar của Studio.</div>
                 </div>
             </div>
         </div>
 
         <!-- Lưới 2 cột: Mục lục + Văn bản chi tiết -->
         <div class="privacy-doc-grid">
-            <!-- Cột trái: Mục lục -->
             <aside class="privacy-toc-box">
                 <div class="toc-flat-title" data-i18n="pr_toc_title">Nội dung chính sách</div>
                 <nav class="toc-flat-list" id="privacyTocNav">
                     <a href="#sec-1" class="toc-flat-link active"><span class="toc-num">01</span><span data-i18n="pr_toc_1">Thông tin thu thập</span></a>
                     <a href="#sec-2" class="toc-flat-link"><span class="toc-num">02</span><span data-i18n="pr_toc_2">Mục đích sử dụng</span></a>
-                    <a href="#sec-3" class="toc-flat-link"><span class="toc-num">03</span><span data-i18n="pr_toc_3">Chia sẻ & Bảo mật</span></a>
+                    <a href="#sec-3" class="toc-flat-link"><span class="toc-num">03</span><span data-i18n="pr_toc_3">Chia sẻ &amp; Bảo mật</span></a>
                     <a href="#sec-4" class="toc-flat-link"><span class="toc-num">04</span><span data-i18n="pr_toc_4">Quyền của bạn</span></a>
                     <a href="#sec-5" class="toc-flat-link"><span class="toc-num">05</span><span data-i18n="pr_toc_5">Thông tin liên hệ</span></a>
                     <a href="#sec-6" class="toc-flat-link"><span class="toc-num">06</span><span data-i18n="pr_toc_6">Google API Limited Use</span></a>
                 </nav>
             </aside>
 
-            <!-- Cột phải: Toàn văn chính sách -->
             <article class="privacy-article-card">
-                <p class="small text-muted-custom mb-4 pb-3 border-bottom border-subtle" style="line-height: 1.65;" data-i18n="pr_intro">
+                <p class="small text-muted-custom mb-4 pb-3 border-bottom border-subtle" style="line-height: 1.68;" data-i18n="pr_intro">
                     Chào mừng bạn đến với <strong>ChonAnhNhanh.vn</strong>. Chúng tôi cam kết bảo vệ thông tin cá nhân và quyền riêng tư của bạn khi sử dụng nền tảng quản lý lịch trình, chọn ảnh trực tuyến và các công cụ vận hành Studio của chúng tôi.
                 </p>
 
@@ -433,7 +180,7 @@
                     <p data-i18n="pr_s1_p">Khi bạn sử dụng hệ thống của chúng tôi (bao gồm cả việc đăng nhập qua tài khoản Google), chúng tôi có thể thu thập các thông tin sau:</p>
                     <ul>
                         <li data-i18n="pr_s1_l1"><strong>Thông tin tài khoản Google:</strong> Địa chỉ Email, Tên hiển thị và Ảnh đại diện (Avatar) khi bạn đồng ý đăng nhập xác thực qua Google OAuth.</li>
-                        <li data-i18n="pr_s1_l2"><strong>Dữ liệu dịch vụ & Sự kiện:</strong> Thông tin hợp đồng, ngày giờ sự kiện, tên khách hàng và các ghi chú do bạn hoặc khách hàng của bạn tạo ra trên hệ thống.</li>
+                        <li data-i18n="pr_s1_l2"><strong>Dữ liệu dịch vụ &amp; Sự kiện:</strong> Thông tin hợp đồng, ngày giờ sự kiện, tên khách hàng và các ghi chú do bạn hoặc khách hàng của bạn tạo ra trên hệ thống.</li>
                         <li data-i18n="pr_s1_l3"><strong>Dữ liệu hình ảnh:</strong> Các liên kết hình ảnh được lưu trữ và liên kết từ Google Drive/Cloud để phục vụ cho việc hiển thị album và chọn ảnh.</li>
                     </ul>
                 </section>
@@ -449,7 +196,7 @@
                 </section>
 
                 <section id="sec-3" class="policy-section">
-                    <h2><span class="sec-idx">03.</span> <span data-i18n="pr_s3_h">Chia sẻ thông tin và Bảo mật (Data Security & Sharing)</span></h2>
+                    <h2><span class="sec-idx">03.</span> <span data-i18n="pr_s3_h">Chia sẻ thông tin và Bảo mật (Data Security &amp; Sharing)</span></h2>
                     <p class="mb-0" data-i18n="pr_s3_p">
                         Chúng tôi cam kết <strong>không bán, trao đổi hoặc chuyển giao</strong> thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào khác. Dữ liệu của bạn được lưu trữ an toàn trên cơ sở dữ liệu bảo mật (Supabase) và chỉ sử dụng trong phạm vi hoạt động của hệ thống ChonAnhNhanh.vn.
                     </p>
@@ -473,14 +220,14 @@
                 </section>
 
                 <section id="sec-6" class="policy-section">
-                    <h2><span class="sec-idx">06.</span> <span data-i18n="pr_s6_h">Tuân Thủ Chính Sách API Của Google & Sử Dụng Hạn Chế (Google API Services & Limited Use)</span></h2>
+                    <h2><span class="sec-idx">06.</span> <span data-i18n="pr_s6_h">Tuân Thủ Chính Sách API Của Google &amp; Sử Dụng Hạn Chế (Google API Services &amp; Limited Use)</span></h2>
                     <p data-i18n="pr_s6_p">
                         Việc sử dụng và truyền tải thông tin nhận được từ Google APIs sang bất kỳ ứng dụng nào khác sẽ tuân thủ nghiêm ngặt <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Chính sách về Dữ liệu Người dùng Dịch vụ API Google</a>, bao gồm cả các yêu cầu về <strong>Sử dụng Hạn chế (Limited Use requirements)</strong>.
                     </p>
                     <div class="google-compliance-callout">
                         <ul>
                             <li data-i18n="pr_s6_l1"><strong>Phạm vi sử dụng dữ liệu lịch:</strong> Quyền truy cập sự kiện (<code>calendar.events</code>) chỉ được sử dụng với mục đích duy nhất là đồng bộ lịch trình, thời gian chụp ảnh và lịch hẹn vào Google Calendar cá nhân của quản trị viên studio nhằm hỗ trợ quản lý công việc tốt hơn.</li>
-                            <li data-i18n="pr_s6_l2"><strong>Bảo mật & Không lạm dụng dữ liệu:</strong> Dữ liệu lịch trình được mã hóa an toàn qua giao thức HTTPS và lưu trữ trên cơ sở dữ liệu Supabase. Chúng tôi tuyệt đối không sử dụng dữ liệu này cho mục đích quảng cáo, không chia sẻ cho bên thứ ba, và không dùng để huấn luyện các mô hình trí tuệ nhân tạo (AI/ML).</li>
+                            <li data-i18n="pr_s6_l2"><strong>Bảo mật &amp; Không lạm dụng dữ liệu:</strong> Dữ liệu lịch trình được mã hóa an toàn qua giao thức HTTPS và lưu trữ trên cơ sở dữ liệu Supabase. Chúng tôi tuyệt đối không sử dụng dữ liệu này cho mục đích quảng cáo, không chia sẻ cho bên thứ ba, và không dùng để huấn luyện các mô hình trí tuệ nhân tạo (AI/ML).</li>
                         </ul>
                     </div>
                 </section>
@@ -492,9 +239,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
-            <p class="mb-1 fw-bold text-emerald" style="font-size: 0.76rem; letter-spacing: 0.4px;">
-                CHONANHNHANH.VN - STUDIO WORKFLOW MANAGEMENT PLATFORM
-            </p>
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
                 This platform is strictly designed for professional photography studios to manage schedules, and client photo selections via Google Drive integration. We do not generate, process, or store any artificial intelligence non-consensual intimate imagery (AI NCII) or unauthorized synthetic media.
             </p>
@@ -514,7 +259,7 @@
                     return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
                 }
             }
-            return parseInt(raw) || 0;
+            return parseInt(raw, 10) || 0;
         }
 
         function updateHeaderUI() {
