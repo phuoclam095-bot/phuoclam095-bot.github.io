@@ -2121,73 +2121,7 @@ body {
    MODAL ĐỔI ẢNH BÌA - MASONRY TỶ LỆ GỐC (NGANG RA NGANG, ĐỨNG RA ĐỨNG)
    ========================================================================== */
 
-.cover-grid-box,
-#directCoverGrid {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-    max-height: 68vh !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    padding: 12px !important;
-    background: var(--bg-surface-elevated);
-    border-radius: 14px;
-    border: 1px solid var(--border-color);
-}
 
-.cover-masonry-col {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-}
-
-.cover-picker-item {
-    position: relative !important;
-    width: 100% !important;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 2px solid transparent;
-    background: var(--bg-input);
-    transition: border-color 0.2s ease;
-}
-
-.cover-picker-item img {
-    width: 100% !important;
-    height: auto !important;
-    display: block !important;
-}
-
-.cover-picker-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(7, 11, 20, 0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: var(--transition);
-}
-
-.cover-picker-overlay span {
-    background: var(--primary);
-    color: #04130d;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 50px;
-}
-
-.cover-picker-item:hover {
-    border-color: var(--primary);
-}
-
-.cover-picker-item:hover .cover-picker-overlay {
-    opacity: 1;
-}
 /* ==========================================================================
    LỊCH VẠN NIÊN RESPONSIVE (DESKTOP 7 CỘT RỘNG & MOBILE INTERACTIVE SHEET)
    ========================================================================== */
@@ -3794,4 +3728,93 @@ body, button, input, select, textarea {
     border-top: 1px solid var(--border-color);
     margin-top: 6px;
     padding-top: 10px;
+}
+/* ==========================================================================
+   MASONRY CHUẨN CLIENT GALLERY CHO MODAL ĐỔI BÌA & ẢNH KHÁCH CHỌN
+   ========================================================================== */
+.client-masonry-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    max-height: 68vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 12px !important;
+    background: var(--bg-surface-elevated);
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    -webkit-overflow-scrolling: touch;
+}
+
+.client-masonry-col {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+.client-masonry-item {
+    position: relative !important;
+    width: 100% !important;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: var(--bg-input);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.client-masonry-item:hover {
+    border-color: var(--primary);
+}
+
+.client-masonry-item img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+}
+
+.client-masonry-name {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    background: rgba(7, 11, 20, 0.72);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+.cover-picker-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 11, 20, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.cover-picker-overlay span {
+    background: var(--primary);
+    color: #04130d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 50px;
+}
+
+.client-masonry-item:hover .cover-picker-overlay {
+    opacity: 1;
 }
