@@ -799,82 +799,51 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
 #addContractModal,#editContractModal{z-index:1085!important}
 
 /* Lịch Vạn Niên */
-.lunar-cal-toolbar{
-  background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
-}
-.lunar-cal-toolbar .form-select{
-  background-color:var(--bg)!important;color:var(--ink)!important;
-  border:1px solid var(--line)!important;border-radius:8px!important;
-  padding:4px 26px 4px 10px!important;font-size:.84rem!important;
-}
-.btn-today-quick{
-  background:var(--brand-soft);color:var(--brand);border:1px solid var(--border-primary);
-  border-radius:8px;cursor:pointer;transition:var(--transition);
-}
-.btn-today-quick:hover{background:var(--brand);color:#fff}
-.lunar-result-pill{
-  display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);
-  border:1px solid var(--border-primary);color:var(--brand);font-size:.78rem;
-  font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-.lunar-weekdays-row{
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;
-  text-align:center;margin-bottom:6px;font-size:.78rem;font-weight:800;color:var(--ink2);
-}
+/* Lịch Vạn Niên */
+#lunarCalendarModal .modal-content{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lunar-cal-toolbar{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.lunar-cal-toolbar .form-select,.lunar-cal-toolbar input[type="date"]{background-color:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;font-size:.82rem!important;height:32px}
+.lunar-cal-toolbar .form-select{padding:4px 26px 4px 10px!important}
+.lunar-cal-toolbar .btn-outline-secondary{border-color:var(--line)!important;color:var(--ink2)!important;background:var(--bg)}
+.lunar-cal-toolbar .btn-check:checked + .btn-outline-secondary{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.btn-today-quick{background:var(--brand);color:#fff;border:0;border-radius:8px;height:32px;cursor:pointer;transition:var(--transition)}
+.btn-today-quick:hover{background:var(--brand-d)}
+.lunar-result-pill{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);border:1px solid var(--border-primary);color:var(--brand);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lunar-weekdays-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-bottom:8px;padding:8px 0;background:var(--soft);border:1px solid var(--line);border-radius:10px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
 .lunar-days-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.lunar-day-cell{
-  background:var(--bg);border:1px solid var(--line);border-radius:11px;
-  height:112px;padding:8px;display:flex;flex-direction:column;justify-content:flex-start;
-  cursor:pointer;overflow:hidden;transition:var(--transition);
-}
-.lunar-day-cell:hover{border-color:var(--brand);background:var(--brand-soft)}
-.lunar-day-cell.is-today{background:var(--brand-soft);border:1.5px solid var(--brand)}
-.lunar-cell-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px}
-.solar-num{font-size:.94rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
-.lunar-num{font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
-.lunar-num.lunar-regular{color:var(--ink2)!important}
-.lunar-num.lunar-first{color:var(--brand)!important;background:var(--brand-soft);padding:0 5px;border-radius:5px;font-weight:800}
-
-.customer-event-badge{
-  display:flex;align-items:center;gap:5px;background:var(--ink);color:var(--bg);
-  border-left:3px solid var(--brand-bright);padding:3px 7px;margin-bottom:4px;
-  border-radius:6px;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  transition:var(--transition);
-}
-.customer-event-badge:hover{background:var(--brand);color:#fff;transform:translateX(2px)}
-.customer-event-badge .ev-time{color:#fbbf24;font-weight:800;flex-shrink:0;font-variant-numeric:tabular-nums}
-.customer-event-badge .ev-name{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lunar-day-cell{background:var(--bg);border:1px solid var(--line);border-radius:12px;height:118px;padding:8px;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;overflow:hidden;transition:border-color .18s ease,background-color .18s ease}
+.lunar-day-cell:hover{border-color:var(--brand);background:var(--soft)}
+.lunar-day-cell.is-today{background:var(--brand-soft);border:2px solid var(--brand)}
+.lunar-day-cell.is-today .solar-num{background:var(--brand);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem}
+.lunar-cell-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:6px}
+.solar-num{font-size:.95rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.lunar-num{font-size:.7rem;font-weight:600;font-variant-numeric:tabular-nums}
+.lunar-num.lunar-regular{color:var(--ink2)!important;opacity:.85}
+.lunar-num.lunar-first{color:var(--brand)!important;background:var(--brand-soft);border:1px solid var(--border-primary);padding:1px 6px;border-radius:999px;font-weight:800}
+.customer-event-badge{display:flex;align-items:center;gap:5px;background:rgba(180,83,9,.1);color:var(--ink);border:1px solid rgba(180,83,9,.22);border-left:3px solid var(--brand);padding:4px 7px;margin-bottom:4px;border-radius:6px;font-size:.73rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:var(--transition)}
+[data-theme=dark] .customer-event-badge{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.28);border-left-color:#f59e0b;color:#f4f4f5}
+.customer-event-badge:hover{background:var(--brand);border-color:var(--brand);color:#fff;transform:translateX(2px)}
+.customer-event-badge .ev-time{color:var(--brand);font-weight:800;flex-shrink:0;font-variant-numeric:tabular-nums}
+[data-theme=dark] .customer-event-badge .ev-time{color:#fbbf24}
+.customer-event-badge:hover .ev-time{color:#fff}
+.customer-event-badge .ev-name{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 
 /* Agenda View (Danh sách lịch) */
-.agenda-item-card{
-  background:var(--bg);border:1px solid var(--line);border-radius:14px;
-  padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;
-  justify-content:space-between;flex-wrap:wrap;gap:12px;transition:var(--transition);
-}
+.agenda-item-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;transition:var(--transition)}
 .agenda-item-card:hover{border-color:var(--brand);transform:translateY(-1px)}
-.agenda-date-box{
-  background:var(--brand-soft);border:1px solid var(--border-primary);
-  border-radius:10px;padding:8px 12px;text-align:center;min-width:74px;
-}
+.agenda-date-box{background:var(--brand-soft);border:1px solid var(--border-primary);border-radius:10px;padding:8px 12px;text-align:center;min-width:74px}
 .agenda-date-lbl{font-size:.64rem;font-weight:800;text-transform:uppercase;color:var(--ink2)}
 .agenda-date-val{font-size:1.12rem;font-weight:800;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
-.agenda-time-badge{
-  background:var(--ink);color:var(--bg);font-size:.74rem;font-weight:700;
-  padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums;
-}
+.agenda-time-badge{background:var(--brand-soft);color:var(--brand);border:1px solid var(--border-primary);font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
 .agenda-cust-name{margin:0;font-size:.96rem;font-weight:800;color:var(--ink)}
 .agenda-phone-tag{font-size:.8rem;font-weight:700;color:var(--brand)}
 .agenda-sub-row{font-size:.82rem;color:var(--ink2)}
 .agenda-lunar-tag{font-size:.76rem;font-weight:700;color:var(--brand)}
 .agenda-money-tag{font-size:.76rem;font-weight:700;color:var(--ink2)}
-.btn-agenda-detail{
-  height:34px;padding:0 14px;border-radius:999px;background:var(--brand-soft);
-  color:var(--brand);border:1px solid var(--border-primary);font-size:.76rem;
-  font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:var(--transition);
-}
+.btn-agenda-detail{height:34px;padding:0 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand);border:1px solid var(--border-primary);font-size:.76rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:var(--transition)}
 .btn-agenda-detail:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
 
+/* Mobile Lịch Vạn Niên */
 .mobile-only,.mobile-event-dots{display:none}
 @media(max-width:991.98px){
   .lunar-convert-strip{width:100%;padding-top:8px;border-top:1px solid var(--line)}
@@ -895,10 +864,6 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
   .mobile-event-dots{display:flex!important;align-items:center;justify-content:center;gap:3px;height:6px}
   .mobile-event-dots .ev-dot{width:5px;height:5px;border-radius:50%;background:var(--brand)}
   .mobile-day-sheet{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px}
-  .mobile-day-event-row{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    background:var(--bg);border:1px solid var(--line);border-radius:10px;
-    padding:9px 12px;margin-bottom:6px;cursor:pointer;
-  }
+  .mobile-day-event-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
   .mobile-day-event-row:last-child{margin-bottom:0}
 }
