@@ -1029,19 +1029,29 @@
         };
         let photos = [], cur = 0, currentView = 'grid', selectedIds = [], isFiltering = false;
         let imageCache = {};
+        let resolvedStudioLabel = 'Studio';
 
         const DEMO_PHOTOS = [
-            { id: 'demo_01', name: 'IMG_0842.JPG', thumb: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85', note: 'Chỉnh da sáng mịn tự nhiên giúp em nhé' },
-            { id: 'demo_02', name: 'IMG_0845.JPG', thumb: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_03', name: 'IMG_0849.JPG', thumb: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_04', name: 'IMG_0853.JPG', thumb: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_05', name: 'IMG_0858.JPG', thumb: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_06', name: 'IMG_0864.JPG', thumb: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85', note: 'In phóng lớn 60x90 tấm này' },
-            { id: 'demo_07', name: 'IMG_0871.JPG', thumb: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_08', name: 'IMG_0876.JPG', thumb: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_09', name: 'IMG_0882.JPG', thumb: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1400&q=85', note: '' },
-            { id: 'demo_10', name: 'IMG_0889.JPG', thumb: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=85', note: '' }
+            { id: 'demo_01', name: 'IMG_0842.JPG', thumb: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=85', note: 'Chỉnh da sáng mịn tự nhiên giúp em nhé', selected: true },
+            { id: 'demo_02', name: 'IMG_0845.JPG', thumb: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=85', note: '', selected: false },
+            { id: 'demo_03', name: 'IMG_0849.JPG', thumb: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1400&q=85', note: '', selected: true },
+            { id: 'demo_04', name: 'IMG_0853.JPG', thumb: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85', note: '', selected: false },
+            { id: 'demo_05', name: 'IMG_0858.JPG', thumb: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=85', note: '', selected: false },
+            { id: 'demo_06', name: 'IMG_0864.JPG', thumb: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1400&q=85', note: 'In phóng lớn 60x90 tấm này', selected: true },
+            { id: 'demo_07', name: 'IMG_0871.JPG', thumb: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85', note: '', selected: false },
+            { id: 'demo_08', name: 'IMG_0876.JPG', thumb: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1400&q=85', note: '', selected: false },
+            { id: 'demo_09', name: 'IMG_0882.JPG', thumb: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1400&q=85', note: '', selected: false },
+            { id: 'demo_10', name: 'IMG_0889.JPG', thumb: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80', full: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1400&q=85', note: '', selected: false }
         ];
+
+        function getStorageKey() {
+            return 'anh_da_chon_cua_khach_' + (window.fid || fid || albumSlug || 'default');
+        }
+
+        function isPhotoSelectedInServerData(p) {
+            if (!p) return false;
+            return p.selected === true || String(p.selected).toLowerCase() === 'true' || p.selected === 1;
+        }
 
         function toggleGalleryTheme() {
             const current = document.documentElement.getAttribute('data-theme');
@@ -1096,6 +1106,7 @@
             }
         }
 
+        // Giữ nguyên thứ tự ảnh gốc theo mảng photos (không đưa ảnh đã chọn xuống cuối)
         function syncGridUI() {
             if (currentView !== 'grid') return;
             const pCurrent = photos[cur];
@@ -1288,22 +1299,36 @@
             const p = photos.find(x => x.id === photoId);
             if (!p) return;
             const idx = selectedIds.indexOf(photoId);
+            const nextSelected = idx === -1;
 
-            if (idx === -1) {
+            if (nextSelected) {
                 if (albumSettings.limitPhotos > 0 && selectedIds.length >= albumSettings.limitPhotos) {
                     return showToast(`Album này giới hạn tối đa ${albumSettings.limitPhotos} ảnh ạ!`);
                 }
                 selectedIds.push(photoId);
+                p.selected = true;
                 showToast(`Đã chọn ${p.name}`);
             } else {
                 selectedIds.splice(idx, 1);
+                p.selected = false;
             }
 
-            localStorage.setItem('anh_da_chon_cua_khach_' + fid, JSON.stringify(selectedIds));
+            const activeFolderId = p.folder_id || fid || albumSlug || '';
+            localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
             syncGridUI();
             if (currentView === 'viewer') showViewer();
+
             if (!isDemoMode) {
-                fetch(PATHS.SAVE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: photoId, selected: idx === -1 }) }).catch(() => {});
+                fetch(PATHS.SAVE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: photoId,
+                        folder_id: activeFolderId,
+                        album_slug: albumSlug || '',
+                        selected: nextSelected
+                    })
+                }).catch(() => {});
             }
         }
 
@@ -1341,7 +1366,8 @@
         function clearAll() {
             if (selectedIds.length === 0) return showToast("Danh sách chọn đang trống!");
             selectedIds = [];
-            localStorage.setItem('anh_da_chon_cua_khach_' + fid, "[]");
+            photos.forEach(p => { p.selected = false; });
+            localStorage.setItem(getStorageKey(), "[]");
             isFiltering = false;
             document.getElementById('btnFilter').classList.remove('bg-primary');
             syncGridUI();
@@ -1366,12 +1392,14 @@
             }).join('');
             new bootstrap.Modal(document.getElementById('confirmCommitModal')).show();
         }
-        
+
         async function executeFinalSend() {
             const btn = document.getElementById('btnConfirmSendFinal');
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Đang gửi...';
-        
+
+            const finalSelectedIds = Array.from(new Set(selectedIds));
+
             if (!isDemoMode) {
                 try {
                     await fetch(PATHS.DONE, {
@@ -1379,23 +1407,27 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             id: fid,
-                            selected_ids: selectedIds,
-                            count: selectedIds.length,
+                            folder_id: fid,
+                            album_slug: albumSlug || '',
+                            selected_ids: finalSelectedIds,
+                            count: finalSelectedIds.length,
                             studio_name: resolvedStudioLabel,
-                            studio_slug: studioSlug || ''
+                            studio_slug: studioSlug || '',
+                            is_final: true
                         })
                     });
                 } catch (e) {}
             }
-        
+
             setTimeout(() => {
                 btn.disabled = false;
                 btn.innerHTML = `Gửi Cho ${resolvedStudioLabel} Ngay`;
                 const modalInst = bootstrap.Modal.getInstance(document.getElementById('confirmCommitModal'));
                 if (modalInst) modalInst.hide();
-                showToast(`✅ Tuyệt vời! Đã gửi ${selectedIds.length} ảnh về ${resolvedStudioLabel}.`);
+                showToast(`✅ Tuyệt vời! Đã gửi ${finalSelectedIds.length} ảnh về ${resolvedStudioLabel}.`);
             }, 500);
         }
+
         function showToast(msg) {
             let t = document.getElementById('toastNotice');
             if (!t) {
@@ -1457,7 +1489,12 @@
                     await fetch(PATHS.SAVE, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ id: p.id, note: noteVal })
+                        body: JSON.stringify({
+                            id: p.id,
+                            folder_id: p.folder_id || fid || albumSlug || '',
+                            album_slug: albumSlug || '',
+                            note: noteVal
+                        })
                     });
                 } catch (e) {}
             }
@@ -1515,174 +1552,247 @@
                 else if (e.key === 'Escape') setView('grid');
             }
         });
-        let resolvedStudioLabel = 'Studio';
 
         function resolveStudioLabel(rawStudioName, rawStudioSlug, folderName) {
             const cleanSlug = String(rawStudioSlug || '').trim();
             const cleanName = String(rawStudioName || '').trim();
             const isGenericStudio = !cleanName || cleanName.toLowerCase() === 'studio';
-        
+
             if (!isGenericStudio) {
                 return cleanName;
             }
-        
+
             if (cleanSlug && cleanSlug.toLowerCase() !== 'studio') {
                 return cleanSlug
                     .replace(/[-_]+/g, ' ')
                     .replace(/\b\w/g, ch => ch.toUpperCase());
             }
-        
-            // Fallback từ URL path nếu đường dẫn có dạng /<ten-studio>/<ten-album>
+
             const pathParts = window.location.pathname.split('/').filter(Boolean);
             if (pathParts.length >= 2 && pathParts[0].toLowerCase() !== 'studio') {
                 return pathParts[0]
                     .replace(/[-_]+/g, ' ')
                     .replace(/\b\w/g, ch => ch.toUpperCase());
             }
-        
+
             return folderName ? `Studio • ${folderName}` : 'Studio';
         }
-        
+
         function applyStudioBranding(studioLabel) {
             resolvedStudioLabel = studioLabel || 'Studio';
-        
+
             const confirmDescEl = document.querySelector('#confirmCommitModal .modal-body p');
             if (confirmDescEl) {
                 confirmDescEl.innerHTML = `Bạn đã chọn <strong style="color: var(--primary-bright); font-size: 1rem;" id="confirmCountText">${selectedIds.length}</strong> tấm ảnh để gửi về <strong>${escapeHtmlText(resolvedStudioLabel)}</strong> hậu kỳ.`;
             }
-        
+
             const sendBtnEl = document.getElementById('btnConfirmSendFinal');
             if (sendBtnEl && !sendBtnEl.disabled) {
                 sendBtnEl.innerText = `Gửi Cho ${resolvedStudioLabel} Ngay`;
             }
-        
+
             const coverStudioEl = document.getElementById('coverStudioName');
             if (coverStudioEl && (!coverStudioEl.innerText || coverStudioEl.innerText.trim().toUpperCase() === 'STUDIO')) {
                 coverStudioEl.innerText = resolvedStudioLabel.toUpperCase();
             }
         }
-        
+
         function escapeHtmlText(str) {
             return String(str || '').replace(/[&<>"]/g, c => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
             }[c]));
         }
-        async function init() {
-    const errorBox = document.getElementById('errorNotificationBox');
-    const errorText = document.getElementById('errorMessageText');
-    const loadOverlay = document.getElementById('loadOverlay');
 
-    try {
-        if (!albumSlug) {
-            isDemoMode = true;
-            photos = DEMO_PHOTOS;
-            fid = 'demo_wedding_album';
-            selectedIds = ['demo_01', 'demo_03', 'demo_06'];
+        function applyServerPhotosState(latestPhotos, mergeLocal = false) {
+            if (!Array.isArray(latestPhotos) || latestPhotos.length === 0) return;
 
-            const folderName = "PRE-WEDDING | MINH ANH & HOÀNG NAM";
-            document.title = folderName;
-            document.getElementById('albumTitle').innerText = folderName;
-            loadOverlay.style.display = 'none';
+            const currentNotesMap = new Map(
+                photos.map(item => [String(item.id).trim(), item.note || ''])
+            );
 
-            watermarkHTML = `<div class="watermark-overlay"><div class="watermark-badge-demo">LAM PHUOC STUDIO</div></div>`;
-            setupDriveCoverImage(photos, {
-                folderName: folderName,
-                studio_name: "LAM PHUOC STUDIO"
+            photos = latestPhotos.map(p => {
+                const cleanId = String(p.id).trim();
+                const serverNote = (p.note !== undefined && p.note !== null) ? String(p.note) : '';
+                const isSelectedOnServer = isPhotoSelectedInServerData(p);
+                return {
+                    ...p,
+                    id: cleanId,
+                    selected: isSelectedOnServer,
+                    note: serverNote || currentNotesMap.get(cleanId) || ''
+                };
             });
-            applyStudioBranding("LAM PHUOC STUDIO");
-            setTimeout(() => initGrid(), 50);
-            return;
+
+            const serverSelectedIds = photos
+                .filter(p => p.selected === true)
+                .map(p => p.id);
+
+            if (mergeLocal) {
+                const localRaw = localStorage.getItem(getStorageKey());
+                let localSelectedIds = [];
+                if (localRaw) {
+                    try {
+                        const parsed = JSON.parse(localRaw);
+                        if (Array.isArray(parsed)) localSelectedIds = parsed.map(x => String(x).trim());
+                    } catch (e) {}
+                }
+                selectedIds = Array.from(new Set([...serverSelectedIds, ...localSelectedIds]));
+            } else {
+                selectedIds = Array.from(new Set(serverSelectedIds));
+            }
+
+            photos.forEach(p => {
+                p.selected = selectedIds.includes(p.id);
+            });
+
+            localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
         }
 
-        const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
-        if (!res.ok) {
-            throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${res.status}). Album có thể không tồn tại.`);
+        async function syncLatestSelectionsFromServer() {
+            if (isDemoMode || !albumSlug) return;
+            try {
+                const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
+                if (!res.ok) return;
+                const rawData = await res.json();
+                const latestPhotos = Array.isArray(rawData)
+                    ? rawData
+                    : (rawData && Array.isArray(rawData.photos) ? rawData.photos : []);
+
+                if (latestPhotos.length > 0) {
+                    applyServerPhotosState(latestPhotos, false);
+                    if (currentView === 'grid') syncGridUI();
+                    else showViewer();
+                }
+            } catch (e) {}
         }
 
-        const rawData = await res.json();
-        let data = {};
-        let foundCoverId = '';
+        async function init() {
+            const errorBox = document.getElementById('errorNotificationBox');
+            const errorText = document.getElementById('errorMessageText');
+            const loadOverlay = document.getElementById('loadOverlay');
 
-        if (Array.isArray(rawData)) {
-            const itemWithCover = rawData.find(item => item.cover_image_id || item.coverImageId);
-            if (itemWithCover) foundCoverId = itemWithCover.cover_image_id || itemWithCover.coverImageId;
-            data = rawData[0] || {};
-            data.photos = rawData;
-        } else {
-            data = rawData || {};
-            foundCoverId = data.cover_image_id || data.coverImageId || '';
+            try {
+                if (!albumSlug) {
+                    isDemoMode = true;
+                    photos = DEMO_PHOTOS.map(p => ({ ...p }));
+                    fid = 'demo_wedding_album';
+                    window.fid = fid;
+                    selectedIds = Array.from(new Set(
+                        photos.filter(p => p.selected === true).map(p => p.id)
+                    ));
+
+                    const folderName = "PRE-WEDDING | MINH ANH & HOÀNG NAM";
+                    document.title = folderName;
+                    document.getElementById('albumTitle').innerText = folderName;
+                    loadOverlay.style.display = 'none';
+
+                    watermarkHTML = `<div class="watermark-overlay"><div class="watermark-badge-demo">LAM PHUOC STUDIO</div></div>`;
+                    setupDriveCoverImage(photos, {
+                        folderName: folderName,
+                        studio_name: "LAM PHUOC STUDIO"
+                    });
+                    applyStudioBranding("LAM PHUOC STUDIO");
+                    setTimeout(() => initGrid(), 50);
+                    return;
+                }
+
+                const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
+                if (!res.ok) {
+                    throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${res.status}). Album có thể không tồn tại.`);
+                }
+
+                const rawData = await res.json();
+                let data = {};
+                let foundCoverId = '';
+
+                if (Array.isArray(rawData)) {
+                    const itemWithCover = rawData.find(item => item.cover_image_id || item.coverImageId);
+                    if (itemWithCover) foundCoverId = itemWithCover.cover_image_id || itemWithCover.coverImageId;
+                    data = rawData[0] || {};
+                    data.photos = rawData;
+                } else {
+                    data = rawData || {};
+                    foundCoverId = data.cover_image_id || data.coverImageId || '';
+                }
+
+                const rawPhotos = data.photos || (Array.isArray(rawData) ? rawData : []);
+                window.fid = data.folder_id || albumSlug;
+                fid = window.fid;
+
+                if (rawPhotos.length === 0) {
+                    throw new Error("Album này hiện tại chưa có bức ảnh nào hoặc đang trong quá trình đồng bộ.");
+                }
+
+                const firstItem = rawPhotos[0] || {};
+                const nestedSettings = (!Array.isArray(rawData) && data.settings && typeof data.settings === 'object') ? data.settings : {};
+
+                const toBool = (val, fallback = false) => {
+                    if (val === undefined || val === null) return fallback;
+                    if (typeof val === 'boolean') return val;
+                    if (typeof val === 'number') return val === 1;
+                    return String(val).trim().toLowerCase() === 'true';
+                };
+
+                albumSettings = {
+                    ...albumSettings,
+                    ...nestedSettings,
+                    download: toBool(nestedSettings.download ?? nestedSettings.allow_download ?? firstItem.allow_download ?? data.allow_download, false),
+                    comment: toBool(nestedSettings.comment ?? nestedSettings.allow_comment ?? firstItem.allow_comment ?? data.allow_comment, false),
+                    limitPhotos: parseInt(nestedSettings.limitPhotos ?? nestedSettings.limit_photos ?? firstItem.limit_photos ?? data.limit_photos ?? 0, 10) || 0,
+                    watermark_enabled: toBool(nestedSettings.watermark_enabled ?? firstItem.watermark_enabled ?? data.watermark_enabled, true),
+                    watermark_logo: nestedSettings.watermark_logo ?? firstItem.watermark_logo ?? data.watermark_logo ?? ''
+                };
+
+                let folderName = firstItem.folderName || data.folderName || "VIP ALBUM";
+                const explicitStudioName = firstItem.studio_name || data.studio_name || data.studioName || '';
+                const rawSlugValue = studioSlug || firstItem.studio_slug || data.studio_slug || '';
+                let rawStudioName = explicitStudioName || rawSlugValue || '';
+                if (rawStudioName && String(rawStudioName).toLowerCase() === 'studio' && studioSlug) {
+                    rawStudioName = studioSlug;
+                }
+                const finalStudioName = rawStudioName ? String(rawStudioName).toUpperCase() : "CHONANHNHANH.VN";
+
+                document.title = folderName;
+                document.getElementById('albumTitle').innerText = folderName;
+                loadOverlay.style.display = 'none';
+
+                applyServerPhotosState(rawPhotos, true);
+
+                setupDriveCoverImage(photos, {
+                    folderName: folderName,
+                    studio_name: finalStudioName,
+                    cover_image_id: foundCoverId
+                });
+                applyStudioBranding(resolveStudioLabel(explicitStudioName, rawSlugValue, folderName));
+
+                setTimeout(() => initGrid(), 50);
+
+                if (!window._selectionVisibilityBound) {
+                    window._selectionVisibilityBound = true;
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'visible') {
+                            syncLatestSelectionsFromServer();
+                        }
+                    });
+                }
+
+                const clientLogo = albumSettings.watermark_logo || '';
+                watermarkHTML = (albumSettings.watermark_enabled && clientLogo)
+                    ? `<div class="watermark-overlay"><img src="${clientLogo}" alt="Logo"></div>`
+                    : '';
+
+                const btnDownloadEl = document.getElementById('btnDownload');
+                const btnCommentEl = document.getElementById('btnComment');
+                if (btnDownloadEl) btnDownloadEl.style.setProperty('display', albumSettings.download ? 'flex' : 'none', 'important');
+                if (btnCommentEl) btnCommentEl.style.setProperty('display', albumSettings.comment ? 'flex' : 'none', 'important');
+
+            } catch (e) {
+                console.error(e);
+                loadOverlay.style.display = 'none';
+                if (errorText) errorText.innerText = e.message || "Không tìm thấy album hoặc tên đường dẫn không tồn tại.";
+                if (errorBox) errorBox.style.setProperty('display', 'flex', 'important');
+            }
         }
 
-        photos = data.photos || (Array.isArray(rawData) ? rawData : []);
-        window.fid = data.folder_id || albumSlug;
-        fid = window.fid;
-
-        if (photos.length === 0) {
-            throw new Error("Album này hiện tại chưa có bức ảnh nào hoặc đang trong quá trình đồng bộ.");
-        }
-
-        const firstItem = photos[0] || {};
-        const nestedSettings = (!Array.isArray(rawData) && data.settings && typeof data.settings === 'object') ? data.settings : {};
-
-        const toBool = (val, fallback = false) => {
-            if (val === undefined || val === null) return fallback;
-            if (typeof val === 'boolean') return val;
-            if (typeof val === 'number') return val === 1;
-            return String(val).trim().toLowerCase() === 'true';
-        };
-
-        albumSettings = {
-            ...albumSettings,
-            ...nestedSettings,
-            download: toBool(nestedSettings.download ?? nestedSettings.allow_download ?? firstItem.allow_download ?? data.allow_download, false),
-            comment: toBool(nestedSettings.comment ?? nestedSettings.allow_comment ?? firstItem.allow_comment ?? data.allow_comment, false),
-            limitPhotos: parseInt(nestedSettings.limitPhotos ?? nestedSettings.limit_photos ?? firstItem.limit_photos ?? data.limit_photos ?? 0, 10) || 0,
-            watermark_enabled: toBool(nestedSettings.watermark_enabled ?? firstItem.watermark_enabled ?? data.watermark_enabled, true),
-            watermark_logo: nestedSettings.watermark_logo ?? firstItem.watermark_logo ?? data.watermark_logo ?? ''
-        };
-
-        let folderName = firstItem.folderName || data.folderName || "VIP ALBUM";
-        const explicitStudioName = firstItem.studio_name || data.studio_name || data.studioName || '';
-        const rawSlugValue = studioSlug || firstItem.studio_slug || data.studio_slug || '';
-        let rawStudioName = explicitStudioName || rawSlugValue || '';
-        if (rawStudioName && String(rawStudioName).toLowerCase() === 'studio' && studioSlug) {
-            rawStudioName = studioSlug;
-        }
-        const finalStudioName = rawStudioName ? String(rawStudioName).toUpperCase() : "CHONANHNHANH.VN";
-
-        document.title = folderName;
-        document.getElementById('albumTitle').innerText = folderName;
-        loadOverlay.style.display = 'none';
-
-        const local = localStorage.getItem('anh_da_chon_cua_khach_' + (window.fid || albumSlug));
-        if (local) selectedIds = JSON.parse(local);
-
-        setupDriveCoverImage(photos, {
-            folderName: folderName,
-            studio_name: finalStudioName,
-            cover_image_id: foundCoverId
-        });
-        applyStudioBranding(resolveStudioLabel(explicitStudioName, rawSlugValue, folderName));
-
-        setTimeout(() => initGrid(), 50);
-
-        const clientLogo = albumSettings.watermark_logo || '';
-        watermarkHTML = (albumSettings.watermark_enabled && clientLogo)
-            ? `<div class="watermark-overlay"><img src="${clientLogo}" alt="Logo"></div>`
-            : '';
-
-        const btnDownloadEl = document.getElementById('btnDownload');
-        const btnCommentEl = document.getElementById('btnComment');
-        if (btnDownloadEl) btnDownloadEl.style.setProperty('display', albumSettings.download ? 'flex' : 'none', 'important');
-        if (btnCommentEl) btnCommentEl.style.setProperty('display', albumSettings.comment ? 'flex' : 'none', 'important');
-
-    } catch (e) {
-        console.error(e);
-        loadOverlay.style.display = 'none';
-        if (errorText) errorText.innerText = e.message || "Không tìm thấy album hoặc tên đường dẫn không tồn tại.";
-        if (errorBox) errorBox.style.setProperty('display', 'flex', 'important');
-    }
-}
         init();
     </script>
 </body>
