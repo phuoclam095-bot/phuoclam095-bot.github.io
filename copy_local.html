@@ -145,34 +145,39 @@
         <!-- Thông báo khóa VIP -->
         <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
-            <div class="pr-card p-4 p-lg-5 mb-4">
-                <div class="text-center mx-auto mb-4" style="max-width: 760px;">
-                    <span class="badge-pill-emerald mb-3">
-                        <i class="fas fa-bolt"></i>
-                        <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
-                    </span>
-                    <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25;">
-                        Nhặt hàng trăm file RAW từ ổ cứng chỉ với <span class="text-emerald">3 bước đơn giản</span>
-                    </h2>
-                    <p class="text-muted-custom mb-4" style="line-height: 1.65;">
-                        Kết nối trực tiếp thư mục trên máy tính qua trình duyệt Chrome / Edge. Chỉ cần chọn thư mục nguồn, thư mục đích, dán danh sách mã ảnh khách chọn và nhập đuôi RAW cần đổi — hệ thống tự động tìm và sao chép chính xác 100%, không tải ảnh lên mạng.
-                    </p>
-                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
-                        <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
-                            <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
-                        </a>
-                        <a href="./" class="btn-outline-pill px-4 py-2">
-                            <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
-                        </a>
+            <div class="pr-card p-4 mb-3">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-7">
+                        <span class="badge-pill-emerald mb-2">
+                            <i class="fas fa-bolt"></i>
+                            <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
+                        </span>
+                        <h2 class="fw-bold mb-2" style="font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.25;">
+                            Nhặt hàng trăm file RAW trên ổ cứng chỉ trong <span class="text-emerald">vài giây</span>
+                        </h2>
+                        <p class="text-muted-custom small mb-0" style="line-height: 1.55;">
+                            Dán danh sách mã ảnh khách chọn, tự đổi đuôi RAW và copy thẳng sang thư mục retouch — không tải lên mạng.
+                        </p>
                     </div>
-                    <div class="small text-muted-custom mt-2">
-                        <i class="fas fa-shield-alt text-emerald me-1"></i>
-                        Hỗ trợ máy tính (Windows / Mac) • Chạy cục bộ 100%, không tốn dung lượng mạng.
+
+                    <div class="col-lg-5 text-lg-end">
+                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end mb-2">
+                            <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-3 py-2">
+                                <i class="fas fa-arrow-left me-1"></i> Tạo Album
+                            </a>
+                        </div>
+                        <div class="small text-muted-custom" style="font-size: 0.75rem;">
+                            <i class="fas fa-shield-alt text-emerald me-1"></i>
+                            Chạy trực tiếp trên PC (Chrome / Edge), không tốn băng thông.
+                        </div>
                     </div>
                 </div>
 
                 <!-- Mô phỏng giao diện làm việc thực tế -->
-                <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                <div class="p-3 rounded-4 mt-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
                     <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
                         <span class="small fw-bold text-uppercase text-muted-custom">
                             <i class="fas fa-desktop text-emerald me-1"></i> Giao diện làm việc thực tế
@@ -206,10 +211,10 @@
 
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                 <span class="small fw-semibold">3. Danh sách tên file (<span class="text-emerald">120</span> file)</span>
-                                <span class="small text-muted-custom">Đổi đuôi file: <code class="px-2 py-1 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code></span>
+                                <span class="small text-muted-custom">Đổi đuôi file: <code class="px-2 py-0.5 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code></span>
                             </div>
 
-                            <div class="p-3 rounded-3 font-mono-code small text-muted-custom mb-3" style="background: var(--bg-surface); border: 1px solid var(--border-color); line-height: 1.7;">
+                            <div class="p-3 rounded-3 font-mono-code small text-muted-custom mb-3" style="background: var(--bg-surface); border: 1px solid var(--border-color); line-height: 1.65;">
                                 IMG_0412.CR3, IMG_0418.CR3, IMG_0425.CR3,<br>
                                 IMG_0431.CR3, IMG_0440.CR3, IMG_0452.CR3...
                             </div>
@@ -248,33 +253,33 @@
                 </div>
             </div>
 
-            <!-- 3 Lợi ích cốt lõi -->
-            <div class="row g-3 mb-4">
+            <!-- 3 thẻ lợi ích gọn nhẹ -->
+            <div class="row g-3 mb-3">
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-4">
-                        <div class="tile-icon emerald mb-3"><i class="fas fa-file-code"></i></div>
-                        <h6 class="fw-bold mb-2">Tự động đổi đuôi sang RAW</h6>
-                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
-                            Khách chọn ảnh đuôi <code>.JPG</code>, bạn chỉ cần nhập <code>CR3</code>, <code>ARW</code>, <code>NEF</code> hoặc <code>RAF</code> — công cụ tự chuyển tên và nhặt đúng file gốc trên ổ cứng.
-                        </p>
+                    <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
+                        <div class="tile-icon emerald flex-shrink-0"><i class="fas fa-file-code"></i></div>
+                        <div>
+                            <div class="fw-bold small">Tự động đổi đuôi sang RAW</div>
+                            <div class="small text-muted-custom" style="font-size: 0.78rem;">Hỗ trợ CR3, ARW, NEF, RAF...</div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-4">
-                        <div class="tile-icon indigo mb-3"><i class="fas fa-bolt"></i></div>
-                        <h6 class="fw-bold mb-2">Không giới hạn dung lượng</h6>
-                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
-                            Đọc và ghi trực tiếp qua chuẩn <strong>File System Access API</strong> của trình duyệt, giữ nguyên chất lượng ảnh gốc, không cần cài thêm phần mềm ngoài.
-                        </p>
+                    <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
+                        <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-bolt"></i></div>
+                        <div>
+                            <div class="fw-bold small">Không giới hạn dung lượng</div>
+                            <div class="small text-muted-custom" style="font-size: 0.78rem;">Ghi trực tiếp ổ cứng qua trình duyệt</div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-4">
-                        <div class="tile-icon amber mb-3"><i class="fas fa-check-double"></i></div>
-                        <h6 class="fw-bold mb-2">Chính xác 100%, không sót ảnh</h6>
-                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
-                            Báo cáo rõ từng file đã sao chép thành công hoặc bị thiếu trong Nhật Ký Tiến Trình, loại bỏ hoàn toàn sai sót khi nhặt ảnh mùa cưới cao điểm.
-                        </p>
+                    <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
+                        <div class="tile-icon amber flex-shrink-0"><i class="fas fa-check-double"></i></div>
+                        <div>
+                            <div class="fw-bold small">Chính xác 100%, không sót file</div>
+                            <div class="small text-muted-custom" style="font-size: 0.78rem;">Báo rõ từng file khớp hoặc thiếu</div>
+                        </div>
                     </div>
                 </div>
             </div>
