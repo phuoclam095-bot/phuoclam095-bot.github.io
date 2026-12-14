@@ -184,7 +184,7 @@
                     <div class="col-lg-6">
                         <div class="p-3 p-xl-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
                             <div class="d-flex align-items-center justify-content-between gap-2 mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
-                                <span class="small fw-bold text-uppercase text-muted-custom">
+                                <span class="small fw-bold text-uppercase text-muted-custom" id="crmDemoHeader">
                                     <i class="fas fa-moon text-emerald me-1"></i> Lịch trình tuần này
                                 </span>
                                 <span class="badge-hint text-emerald flex-shrink-0" style="white-space: nowrap;">Google Calendar Sync</span>
@@ -193,34 +193,34 @@
                             <div class="d-flex flex-column gap-2.5">
                                 <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                                     <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;">Pre-Wedding — Chị Thảo</span>
-                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;">08:00 • ÂL 04/11</span>
+                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;" id="crmDemo1Title">Pre-Wedding — Chị Thảo</span>
+                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;" id="crmDemo1Time">08:00 • ÂL 04/11</span>
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.8rem;">
-                                        <span>Phim trường Paris</span>
-                                        <span>Cọc: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ</span>
+                                        <span id="crmDemo1Loc">Phim trường Paris</span>
+                                        <span id="crmDemo1Money">Cọc: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ</span>
                                     </div>
                                 </div>
 
                                 <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                                     <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;">Phóng Sự Cưới — Ken Nguyen</span>
-                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;">14:00 • ÂL 05/11</span>
+                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;" id="crmDemo2Title">Phóng Sự Cưới — Ken Nguyen</span>
+                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;" id="crmDemo2Time">14:00 • ÂL 05/11</span>
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.8rem;">
-                                        <span>Gói VIP Trọn Gói</span>
-                                        <span class="text-emerald fw-semibold">Đã nhắc lịch ekip</span>
+                                        <span id="crmDemo2Pkg">Gói VIP Trọn Gói</span>
+                                        <span class="text-emerald fw-semibold" id="crmDemo2Note">Đã nhắc lịch ekip</span>
                                     </div>
                                 </div>
 
                                 <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                                     <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;">Bàn Giao Album — Minh & Lan</span>
-                                        <span class="text-danger fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;">Còn nợ: 4.500.000đ</span>
+                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;" id="crmDemo3Title">Bàn Giao Album — Minh & Lan</span>
+                                        <span class="text-danger fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;" id="crmDemo3Debt">Còn nợ: 4.500.000đ</span>
                                     </div>
                                     <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.8rem;">
-                                        <span>19:00 • ÂL 08/11</span>
-                                        <span>Hợp đồng đã ký</span>
+                                        <span id="crmDemo3Time">19:00 • ÂL 08/11</span>
+                                        <span id="crmDemo3Status">Hợp đồng đã ký</span>
                                     </div>
                                 </div>
                             </div>
@@ -644,7 +644,77 @@
             return parseInt(raw, 10) || 0;
         }
 
+        function isCrmEnglishSelected() {
+            const lang = (
+                localStorage.getItem('preferred_lang') ||
+                localStorage.getItem('site_lang') ||
+                localStorage.getItem('lang') ||
+                document.documentElement.getAttribute('lang') ||
+                'vi'
+            ).toLowerCase();
+            return lang.startsWith('en');
+        }
+
+        function applyCrmPrLang(isEn) {
+            const map = {
+                crmPrBadge: isEn
+                    ? '<i class="fas fa-calendar-check"></i> <span>STUDIO CRM & LUNAR CALENDAR VIP</span>'
+                    : '<i class="fas fa-calendar-check"></i> <span>CRM & LỊCH VẠN NIÊN STUDIO VIP</span>',
+                crmPrTitle: isEn
+                    ? 'Manage lunar schedules, contracts & balance <span class="text-emerald">in one view</span>'
+                    : 'Quản lý lịch chụp Âm–Dương, hợp đồng & công nợ <span class="text-emerald">gọn trên một màn hình</span>',
+                crmPrDesc: isEn
+                    ? 'Convert lunar/solar dates instantly, track deposits & remaining balance automatically, and sync shoots to Google Calendar in 1 click.'
+                    : 'Quy đổi ngày Âm–Dương tức thì cho lễ cưới hỏi, theo dõi tiền cọc – công nợ tự động và đồng bộ lịch chụp 1 chạm lên Google Calendar.',
+                crmPrBackBtn: isEn
+                    ? '<i class="fas fa-arrow-left me-1"></i> <span>Create Album</span>'
+                    : '<i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>',
+                crmPrNote: isEn
+                    ? '<i class="fab fa-google text-emerald me-1"></i> <span>Auto phone reminders for photographers & makeup artists.</span>'
+                    : '<i class="fab fa-google text-emerald me-1"></i> <span>Tự động nhắc lịch trên điện thoại cho ekip chụp & make-up.</span>',
+
+                crmDemoHeader: isEn
+                    ? '<i class="fas fa-moon text-emerald me-1"></i> This Week Schedule'
+                    : '<i class="fas fa-moon text-emerald me-1"></i> Lịch trình tuần này',
+                crmDemo1Title: isEn ? 'Pre-Wedding — Thao' : 'Pre-Wedding — Chị Thảo',
+                crmDemo1Time: isEn ? '08:00 • Lunar 04/11' : '08:00 • ÂL 04/11',
+                crmDemo1Loc: isEn ? 'Paris Studio' : 'Phim trường Paris',
+                crmDemo1Money: isEn
+                    ? 'Deposit: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ'
+                    : 'Cọc: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ',
+
+                crmDemo2Title: 'Wedding Reportage — Ken Nguyen',
+                crmDemo2Time: isEn ? '14:00 • Lunar 05/11' : '14:00 • ÂL 05/11',
+                crmDemo2Pkg: isEn ? 'VIP Full Package' : 'Gói VIP Trọn Gói',
+                crmDemo2Note: isEn ? 'Team alerted' : 'Đã nhắc lịch ekip',
+
+                crmDemo3Title: isEn ? 'Album Handover — Minh & Lan' : 'Bàn Giao Album — Minh & Lan',
+                crmDemo3Debt: isEn ? 'Balance: 4.500.000đ' : 'Còn nợ: 4.500.000đ',
+                crmDemo3Time: isEn ? '19:00 • Lunar 08/11' : '19:00 • ÂL 08/11',
+                crmDemo3Status: isEn ? 'Contract signed' : 'Hợp đồng đã ký',
+
+                crmF1Title: isEn ? 'Lunar–Solar Calendar' : 'Lịch Vạn Niên Âm–Dương',
+                crmF1Sub: isEn ? 'Enter lunar dates & convert instantly' : 'Nhập ngày Âm & quy đổi tức thì',
+                crmF2Title: isEn ? 'Google Calendar Sync' : 'Đồng Bộ Google Calendar',
+                crmF2Sub: isEn ? 'Push shoots & client info in 1 click' : 'Đẩy lịch chụp & thông tin khách 1 chạm',
+                crmF3Title: isEn ? 'Revenue & Balance' : 'Doanh Thu & Công Nợ',
+                crmF3Sub: isEn ? 'Auto deposits, extras & debt by month' : 'Tự tính cọc, phát sinh & dư nợ từng tháng',
+
+                crmStep1: isEn ? 'Enter lunar/solar dates & contract value' : 'Nhập lịch Âm/Dương & giá trị hợp đồng',
+                crmStep2: isEn ? 'Sync Google Calendar to alert your team' : 'Đồng bộ Google Calendar nhắc giờ ekip',
+                crmStep3: isEn ? 'Track deposits, extras & balance by month' : 'Theo dõi cọc, phát sinh & công nợ từng tháng'
+            };
+
+            Object.keys(map).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = map[id];
+            });
+        }
+
         function syncCrmPrCta() {
+            const isEn = isCrmEnglishSelected();
+            applyCrmPrLang(isEn);
+
             const ctaBtn = document.getElementById('crmPrCtaBtn');
             const ctaText = document.getElementById('crmPrCtaText');
             if (!ctaBtn || !ctaText) return;
@@ -652,7 +722,6 @@
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const status = localStorage.getItem('admin_status') || 'new';
             const expiry = getCrmExpiryMs();
-            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
 
             if (!isLoggedIn) {
                 ctaBtn.href = 'javascript:void(0)';
@@ -717,7 +786,19 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', syncCrmPrCta);
+        document.addEventListener('click', function(e) {
+            const langBtn = e.target.closest('#btnVi, #btnEn');
+            if (!langBtn) return;
+            const nextLang = langBtn.id === 'btnEn' ? 'en' : 'vi';
+            localStorage.setItem('preferred_lang', nextLang);
+            localStorage.setItem('site_lang', nextLang);
+            setTimeout(syncCrmPrCta, 30);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            syncCrmPrCta();
+            setTimeout(syncCrmPrCta, 300);
+        });
 
         (function hookCrmLangSwitch() {
             const origChangeLang = window.changeLanguage;
