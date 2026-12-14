@@ -455,10 +455,12 @@
                         const ctaText = document.getElementById('copyPrCtaText');
                         if (ctaBtn && ctaText) {
                             if (status === 'new') {
-                                ctaBtn.href = './';
+                                ctaBtn.href = 'javascript:void(0)';
+                                ctaBtn.onclick = activateFreeTrial;
                                 ctaText.innerText = 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
                             } else {
                                 ctaBtn.href = 'payment';
+                                ctaBtn.onclick = null;
                                 ctaText.innerText = 'Gia Hạn VIP Để Sử Dụng Ngay';
                             }
                         }
@@ -472,7 +474,43 @@
                 if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
             }
         }
-
+        async function activateFreeTrial() {
+            const userEmail = localStorage.getItem('admin_email');
+            if (!userEmail) {
+                alert("Không tìm thấy thông tin tài khoản, vui lòng đăng nhập lại!");
+                return;
+            }
+        
+            const ctaBtn = document.getElementById('copyPrCtaBtn');
+            const ctaText = document.getElementById('copyPrCtaText');
+            if (ctaBtn) ctaBtn.style.pointerEvents = 'none';
+            if (ctaText) ctaText.innerText = 'ĐANG KÍCH HOẠT...';
+        
+            try {
+                const res = await fetch('/api/activate-free-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail, days: 30 })
+                });
+                const data = await res.json();
+        
+                if (res.ok && (data.status === 'active' || data.success)) {
+                    const newExpiry = data.expiry_timestamp || (Date.now() + 30 * 24 * 60 * 60 * 1000);
+                    localStorage.setItem('admin_status', 'active');
+                    localStorage.setItem('admin_expiry', newExpiry);
+                    alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
+                    window.location.reload();
+                } else {
+                    alert("Không thể kích hoạt tự động. Vui lòng thử lại hoặc liên hệ hỗ trợ!");
+                    if (ctaBtn) ctaBtn.style.pointerEvents = 'auto';
+                    if (ctaText) ctaText.innerText = 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối máy chủ khi kích hoạt dùng thử!");
+                window.location.reload();
+            }
+        }
         async function handleSelectSource() {
             if (!isVIP || isMobileView()) return;
             try {
