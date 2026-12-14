@@ -148,63 +148,80 @@
         <!-- Khối khóa khi hết hạn VIP -->
         <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
-            <div class="pr-card p-4 p-lg-5 mb-4">
+            <div class="pr-card p-4 p-lg-5 mb-3">
                 <div class="row align-items-center g-4">
-                    <div class="col-lg-7">
-                        <span class="badge-pill-emerald mb-3">
+                    <!-- Cột trái: Thông điệp & CTA -->
+                    <div class="col-lg-6">
+                        <span class="badge-pill-emerald mb-2" id="crmPrBadge">
                             <i class="fas fa-calendar-check"></i>
                             <span>CRM & LỊCH VẠN NIÊN STUDIO VIP</span>
                         </span>
-                        <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25;">
-                            Quản lý lịch chụp Âm–Dương, hợp đồng & công nợ <span class="text-emerald">trong 1 màn hình</span>
+
+                        <h2 class="fw-bold mb-2" id="crmPrTitle" style="font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1.3; max-width: 100%; text-wrap: balance;">
+                            Quản lý lịch chụp Âm–Dương, hợp đồng & công nợ <span class="text-emerald">gọn trên một màn hình</span>
                         </h2>
-                        <p class="text-muted-custom mb-4" style="line-height: 1.65;">
-                            Không còn lo trùng show mùa cưới hay sót tiền cọc khách hàng. Quy đổi ngày Âm–Dương tức thì cho lễ ăn hỏi, rước dâu, theo dõi doanh thu – công nợ tự động và đồng bộ lịch chụp 1 chạm lên Google Calendar của cả ekip.
+
+                        <p class="text-muted-custom mb-4" id="crmPrDesc" style="font-size: 0.92rem; line-height: 1.65;">
+                            Quy đổi ngày Âm–Dương tức thì cho lễ cưới hỏi, theo dõi tiền cọc – công nợ tự động và đồng bộ lịch chụp 1 chạm lên Google Calendar.
                         </p>
 
-                        <div class="d-flex flex-wrap gap-2 mb-3">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                             <a id="crmPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
                                 <i class="fas fa-crown me-2"></i><span id="crmPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
                             </a>
-                            <a href="./" class="btn-outline-pill px-4 py-2">
-                                <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
+                            <a href="./" class="btn-outline-pill px-3 py-2" id="crmPrBackBtn">
+                                <i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>
                             </a>
                         </div>
-                        <div class="small text-muted-custom">
+
+                        <div class="small text-muted-custom mt-2" id="crmPrNote" style="font-size: 0.8rem;">
                             <i class="fab fa-google text-emerald me-1"></i>
-                            Đồng bộ trực tiếp Google Calendar — Nhắc lịch tự động trên điện thoại cho thợ chụp & make-up.
+                            <span>Tự động nhắc lịch trên điện thoại cho ekip chụp & make-up.</span>
                         </div>
                     </div>
 
-                    <div class="col-lg-5">
+                    <!-- Cột phải: Bảng lịch trình mẫu sạch sẽ, không xuống dòng lộn xộn -->
+                    <div class="col-lg-6">
                         <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                            <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
                                 <span class="small fw-bold text-uppercase text-muted-custom">
                                     <i class="fas fa-moon text-emerald me-1"></i> Lịch trình tuần này
                                 </span>
-                                <span class="badge-hint text-emerald">Đã đồng bộ Google</span>
+                                <span class="badge-hint text-emerald flex-shrink-0" style="white-space: nowrap;">Google Calendar Sync</span>
                             </div>
-                            <div class="d-flex flex-column gap-2" style="font-size: 0.78rem;">
-                                <div class="p-2 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                    <div class="d-flex justify-content-between fw-bold">
-                                        <span>Pre-Wedding — Chị Thảo</span>
-                                        <span class="text-emerald">08:00 • ÂL 04/11</span>
+
+                            <div class="d-flex flex-column gap-2.5">
+                                <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                        <span class="fw-bold text-truncate" style="font-size: 0.88rem;">Pre-Wedding — Chị Thảo</span>
+                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.78rem; white-space: nowrap;">08:00 • ÂL 04/11</span>
                                     </div>
-                                    <div class="text-muted-custom small mt-1">Tổng: 8.500.000đ • Đã cọc: 3.000.000đ</div>
+                                    <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.78rem;">
+                                        <span>Phim trường Paris</span>
+                                        <span>Cọc: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ</span>
+                                    </div>
                                 </div>
-                                <div class="p-2 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                    <div class="d-flex justify-content-between fw-bold">
-                                        <span>Phóng Sự Cưới — Ken Nguyen</span>
-                                        <span class="text-emerald">14:00 • ÂL 05/11</span>
+
+                                <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                        <span class="fw-bold text-truncate" style="font-size: 0.88rem;">Phóng Sự Cưới — Ken Nguyen</span>
+                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.78rem; white-space: nowrap;">14:00 • ÂL 05/11</span>
                                     </div>
-                                    <div class="text-muted-custom small mt-1">Gói VIP • Nhắc lịch tự động trên điện thoại</div>
+                                    <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.78rem;">
+                                        <span>Gói VIP Trọn Gói</span>
+                                        <span class="text-emerald fw-semibold">Đã nhắc lịch ekip</span>
+                                    </div>
                                 </div>
-                                <div class="p-2 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                    <div class="d-flex justify-content-between fw-bold">
-                                        <span>Bàn giao Album — Minh & Lan</span>
-                                        <span class="text-danger">Còn nợ: 4.500.000đ</span>
+
+                                <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                                        <span class="fw-bold text-truncate" style="font-size: 0.88rem;">Bàn Giao Album — Minh & Lan</span>
+                                        <span class="text-danger fw-semibold flex-shrink-0" style="font-size: 0.78rem; white-space: nowrap;">Còn nợ: 4.500.000đ</span>
                                     </div>
-                                    <div class="text-muted-custom small mt-1">19:00 • ÂL 08/11 • Hợp đồng đã ký</div>
+                                    <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.78rem;">
+                                        <span>19:00 • ÂL 08/11</span>
+                                        <span>Hợp đồng đã ký</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -212,32 +229,35 @@
                 </div>
             </div>
 
-            <div class="row g-3 mb-4">
+            <!-- 3 thẻ lợi ích có khung nhẹ, cân đối chiều cao -->
+            <div class="row g-3 mb-3">
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-4">
-                        <div class="tile-icon indigo mb-3"><i class="fas fa-moon"></i></div>
-                        <h6 class="fw-bold mb-2">Lịch Vạn Niên Âm–Dương</h6>
-                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
-                            Nhập lịch trực tiếp bằng ngày Âm hoặc quy đổi Âm ➔ Dương tức thì khi khách đặt lịch cưới hỏi, không lo nhầm ngày.
-                        </p>
+                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-moon"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="crmF1Title" style="font-size: 0.9rem;">Lịch Vạn Niên Âm–Dương</div>
+                            <div class="text-muted-custom text-truncate" id="crmF1Sub" style="font-size: 0.8rem;">Nhập ngày Âm & quy đổi tức thì</div>
+                        </div>
                     </div>
                 </div>
+
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-4">
-                        <div class="tile-icon emerald mb-3"><i class="fab fa-google"></i></div>
-                        <h6 class="fw-bold mb-2">Đồng Bộ Google Calendar</h6>
-                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
-                            Tự động đẩy lịch chụp kèm địa điểm, SĐT khách và ghi chú lên Google Calendar để nhận thông báo nhắc giờ trên điện thoại.
-                        </p>
+                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon emerald flex-shrink-0"><i class="fab fa-google"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="crmF2Title" style="font-size: 0.9rem;">Đồng Bộ Google Calendar</div>
+                            <div class="text-muted-custom text-truncate" id="crmF2Sub" style="font-size: 0.8rem;">Đẩy lịch chụp & thông tin khách 1 chạm</div>
+                        </div>
                     </div>
                 </div>
+
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-4">
-                        <div class="tile-icon amber mb-3"><i class="fas fa-file-invoice-dollar"></i></div>
-                        <h6 class="fw-bold mb-2">Theo Dõi Doanh Thu & Công Nợ</h6>
-                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
-                            Tự động tính tổng doanh thu, tiền cọc thực nhận, chi phí phát sinh và công nợ còn lại của từng hợp đồng theo từng tháng.
-                        </p>
+                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon amber flex-shrink-0"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="crmF3Title" style="font-size: 0.9rem;">Doanh Thu & Công Nợ</div>
+                            <div class="text-muted-custom text-truncate" id="crmF3Sub" style="font-size: 0.8rem;">Tự tính cọc, phát sinh & dư nợ từng tháng</div>
+                        </div>
                     </div>
                 </div>
             </div>
