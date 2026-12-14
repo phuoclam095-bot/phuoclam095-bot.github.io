@@ -146,28 +146,36 @@
         <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
             <div class="pr-card p-4 p-lg-5 mb-3">
-                <div class="text-center mx-auto mb-4" style="max-width: 780px;">
-                    <span class="badge-pill-emerald mb-3" id="copyPrBadge">
-                        <i class="fas fa-bolt"></i>
-                        <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
-                    </span>
-                    <h2 class="fw-bold mb-3" id="copyPrTitle" style="font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.25;">
-                        Nhặt hàng trăm file RAW từ ổ cứng chỉ với <span class="text-emerald">3 bước đơn giản</span>
-                    </h2>
-                    <p class="text-muted-custom mb-4" id="copyPrDesc" style="line-height: 1.65;">
-                        Kết nối trực tiếp thư mục trên máy tính qua trình duyệt Chrome / Edge. Chỉ cần chọn thư mục nguồn, thư mục đích, dán danh sách mã ảnh khách chọn và nhập đuôi RAW cần đổi — hệ thống tự động tìm và sao chép chính xác 100%, không tải ảnh lên mạng.
-                    </p>
-                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
-                        <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
-                            <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
-                        </a>
-                        <a href="./" class="btn-outline-pill px-4 py-2" id="copyPrBackBtn">
-                            <i class="fas fa-arrow-left me-1"></i> <span>Về trang Tạo Album</span>
-                        </a>
+                <div class="mb-3 pb-3" style="border-bottom: 1px solid var(--border-color);">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <span class="badge-pill-emerald" id="copyPrBadge">
+                            <i class="fas fa-bolt"></i>
+                            <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
+                        </span>
+                        <span class="small text-muted-custom" id="copyPrNote" style="font-size: 0.8rem;">
+                            <i class="fas fa-shield-alt text-emerald me-1"></i>
+                            <span>Hỗ trợ máy tính (Windows / Mac) • Chạy cục bộ 100%, không tốn dung lượng mạng.</span>
+                        </span>
                     </div>
-                    <div class="small text-muted-custom mt-2" id="copyPrNote">
-                        <i class="fas fa-shield-alt text-emerald me-1"></i>
-                        <span>Hỗ trợ máy tính (Windows / Mac) • Chạy cục bộ 100%, không tốn dung lượng mạng.</span>
+
+                    <div class="row align-items-center g-3">
+                        <div class="col-lg-8">
+                            <h2 class="fw-bold mb-1" id="copyPrTitle" style="font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.25;">
+                                Nhặt hàng trăm file RAW từ ổ cứng chỉ với <span class="text-emerald">3 bước đơn giản</span>
+                            </h2>
+                            <p class="text-muted-custom small mb-0" id="copyPrDesc" style="font-size: 0.9rem; line-height: 1.55;">
+                                Kết nối trực tiếp thư mục trên máy tính qua trình duyệt Chrome / Edge. Chỉ cần chọn thư mục nguồn, thư mục đích, dán danh sách mã ảnh khách chọn và nhập đuôi RAW cần đổi — hệ thống tự động tìm và sao chép chính xác 100%, không tải ảnh lên mạng.
+                            </p>
+                        </div>
+
+                        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                            <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-3 py-2" id="copyPrBackBtn">
+                                <i class="fas fa-arrow-left me-1"></i> <span>Về trang Tạo Album</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
