@@ -119,19 +119,19 @@
     <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 40px; flex: 1;">
 
         <!-- Khối khóa khi hết hạn VIP -->
-       <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+      <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
             <div class="pr-card p-4 mb-3">
                 <div class="row align-items-center g-4">
-                    <div class="col-lg-7">
+                    <div class="col-xl-5 col-lg-5">
                         <span class="badge-pill-emerald mb-2" id="managaPrBadge">
                             <i class="fas fa-images"></i>
                             <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>
                         </span>
-                        <h2 class="fw-bold mb-2" id="managaPrTitle" style="font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.25;">
+                        <h2 class="fw-bold mb-2" id="managaPrTitle" style="font-size: clamp(1.45rem, 2.3vw, 1.85rem); line-height: 1.25;">
                             Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>
                         </h2>
-                        <p class="text-muted-custom mb-3" id="managaPrDesc" style="font-size: 0.94rem; line-height: 1.6;">
+                        <p class="text-muted-custom mb-3" id="managaPrDesc" style="font-size: 0.92rem; line-height: 1.6;">
                             Xem số ảnh đã chọn, ghi chú chỉnh sửa từng tấm, tải gói <strong>ZIP</strong> hoặc <strong>Copy</strong> mã file để nhặt RAW trên ổ cứng cực nhanh.
                         </p>
 
@@ -149,58 +149,142 @@
                         </div>
                     </div>
 
-                    <!-- Card Album Demo -->
-                    <div class="col-lg-5">
+                    <!-- 3 Card Album Demo -->
+                    <div class="col-xl-7 col-lg-7">
                         <div class="p-3 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                            <div class="rounded-4 overflow-hidden mx-auto" style="max-width: 320px; background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                <div class="position-relative" style="height: 155px; overflow: hidden;">
-                                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Album Demo" class="w-100 h-100" style="object-fit: cover;">
-                                    <span style="position:absolute;top:10px;left:10px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;">
-                                        <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 42/120
-                                    </span>
+                            <div class="row g-2">
+                                <!-- Card 1 -->
+                                <div class="col-sm-4">
+                                    <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                        <div class="position-relative" style="height: 118px; overflow: hidden;">
+                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Album Demo 1" class="w-100 h-100" style="object-fit: cover;">
+                                            <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;">
+                                                <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 42/120
+                                            </span>
+                                        </div>
+                                        <div class="p-2.5 d-flex flex-column flex-grow-1">
+                                            <div class="fw-bold text-truncate mb-1" style="font-size: 0.84rem;" id="managaDemoAlbumName">Pre-Wedding — A. Khanh</div>
+                                            <div class="mb-2">
+                                                <span class="badge-hint text-emerald" style="font-size: 0.66rem;" id="managaDemoStatus">Khách đang chọn</span>
+                                            </div>
+                                            <div class="row g-1 text-center mb-2">
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-emerald" style="font-size: 0.78rem;">42</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;" id="managaDemoLblPick">CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold" style="font-size: 0.78rem;">420</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;" id="managaDemoLblTotal">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-warning-custom" style="font-size: 0.78rem;">5</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;" id="managaDemoLblNote">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-1 mt-auto">
+                                                <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnZip">
+                                                    <i class="fas fa-file-archive me-1"></i>ZIP
+                                                </span>
+                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.68rem;" id="managaDemoBtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.68rem;" id="managaDemoBtnCopy">Copy</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
 
-                                <div class="p-3">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <div class="fw-bold small" id="managaDemoAlbumName">Pre-Wedding — A. Khanh</div>
-                                        <i class="fas fa-ellipsis-v text-muted-custom small"></i>
-                                    </div>
-
-                                    <div class="mb-2">
-                                        <span class="badge-hint text-emerald" id="managaDemoStatus" style="font-size: 0.72rem;">Khách đang chọn ảnh</span>
-                                    </div>
-
-                                    <div class="row g-2 text-center mb-2">
-                                        <div class="col-4">
-                                            <div class="p-1.5 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                                                <div class="fw-bold text-emerald small">42</div>
-                                                <div class="text-muted-custom" id="managaDemoLblPick" style="font-size: 0.64rem; font-weight: 700;">CHỌN</div>
+                                <!-- Card 2 -->
+                                <div class="col-sm-4">
+                                    <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                        <div class="position-relative" style="height: 118px; overflow: hidden;">
+                                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Album Demo 2" class="w-100 h-100" style="object-fit: cover;">
+                                            <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;">
+                                                <i class="fas fa-check-circle me-1 text-emerald"></i> 80/80
+                                            </span>
+                                        </div>
+                                        <div class="p-2.5 d-flex flex-column flex-grow-1">
+                                            <div class="fw-bold text-truncate mb-1" style="font-size: 0.84rem;">Wedding Day — Minh & Lan</div>
+                                            <div class="mb-2">
+                                                <span class="badge-hint text-emerald" style="font-size: 0.66rem;">Đã chốt danh sách</span>
+                                            </div>
+                                            <div class="row g-1 text-center mb-2">
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-emerald" style="font-size: 0.78rem;">80</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;">CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold" style="font-size: 0.78rem;">310</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-warning-custom" style="font-size: 0.78rem;">12</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-1 mt-auto">
+                                                <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.7rem;">
+                                                    <i class="fas fa-file-archive me-1"></i>ZIP
+                                                </span>
+                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.68rem;">Link</span>
+                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.68rem;">Copy</span>
                                             </div>
                                         </div>
-                                        <div class="col-4">
-                                            <div class="p-1.5 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                                                <div class="fw-bold small">420</div>
-                                                <div class="text-muted-custom" id="managaDemoLblTotal" style="font-size: 0.64rem; font-weight: 700;">TỔNG</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="p-1.5 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                                                <div class="fw-bold text-warning-custom small">5</div>
-                                                <div class="text-muted-custom" id="managaDemoLblNote" style="font-size: 0.64rem; font-weight: 700;">GHI CHÚ</div>
-                                            </div>
-                                        </div>
                                     </div>
+                                </div>
 
-                                    <div class="d-flex gap-2 align-items-center">
-                                        <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" id="managaDemoBtnZip" style="pointer-events: none; font-size: 0.78rem;">
-                                            <i class="fas fa-file-archive me-1"></i> Tải ZIP
-                                        </span>
-                                        <span class="btn-vip-ghost px-2.5 py-1.5" id="managaDemoBtnLink" style="pointer-events: none; font-size: 0.76rem;">
-                                            <i class="fas fa-link me-1"></i> Link
-                                        </span>
-                                        <span class="btn-vip-ghost px-2.5 py-1.5" id="managaDemoBtnCopy" style="pointer-events: none; font-size: 0.76rem;">
-                                            <i class="far fa-copy me-1"></i> Copy
-                                        </span>
+                                <!-- Card 3 -->
+                                <div class="col-sm-4">
+                                    <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                        <div class="position-relative" style="height: 118px; overflow: hidden;">
+                                            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="Album Demo 3" class="w-100 h-100" style="object-fit: cover;">
+                                            <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:700;">
+                                                <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 18/60
+                                            </span>
+                                        </div>
+                                        <div class="p-2.5 d-flex flex-column flex-grow-1">
+                                            <div class="fw-bold text-truncate mb-1" style="font-size: 0.84rem;">Gia Đình — Chị Thảo</div>
+                                            <div class="mb-2">
+                                                <span class="badge-hint" style="font-size: 0.66rem;">Có ghi chú sửa ảnh</span>
+                                            </div>
+                                            <div class="row g-1 text-center mb-2">
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-emerald" style="font-size: 0.78rem;">18</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;">CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold" style="font-size: 0.78rem;">195</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-warning-custom" style="font-size: 0.78rem;">3</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.58rem; font-weight: 700;">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-1 mt-auto">
+                                                <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.7rem;">
+                                                    <i class="fas fa-file-archive me-1"></i>ZIP
+                                                </span>
+                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.68rem;">Link</span>
+                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.68rem;">Copy</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -209,10 +293,10 @@
                 </div>
             </div>
 
-            <!-- 3 thẻ lợi ích gọn nhẹ -->
+            <!-- 3 thẻ lợi ích có khung nhẹ -->
             <div class="row g-3 mb-3">
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
+                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                         <div class="tile-icon emerald flex-shrink-0"><i class="fas fa-file-archive"></i></div>
                         <div>
                             <div class="fw-bold" id="managaF1Title" style="font-size: 0.9rem;">Tải ZIP & Xuất Mã Nhanh</div>
@@ -221,7 +305,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
+                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                         <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-comment-dots"></i></div>
                         <div>
                             <div class="fw-bold" id="managaF2Title" style="font-size: 0.9rem;">Xem Ghi Chú Từng Tấm</div>
@@ -230,7 +314,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
+                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                         <div class="tile-icon amber flex-shrink-0"><i class="fas fa-sliders-h"></i></div>
                         <div>
                             <div class="fw-bold" id="managaF3Title" style="font-size: 0.9rem;">Tùy Biến Linh Hoạt</div>
