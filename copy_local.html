@@ -145,40 +145,35 @@
         <!-- Thông báo khóa VIP -->
         <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
-            <div class="pr-card p-3 p-md-4 mb-3">
-                <div class="row align-items-center g-3">
-                    <div class="col-lg-7">
-                        <span class="badge-pill-emerald mb-2" id="copyPrBadge">
-                            <i class="fas fa-bolt"></i>
-                            <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
-                        </span>
-                        <h2 class="fw-bold mb-1" id="copyPrTitle" style="font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.25;">
-                            Nhặt hàng trăm file RAW trên ổ cứng chỉ trong <span class="text-emerald">vài giây</span>
-                        </h2>
-                        <p class="text-muted-custom small mb-0" id="copyPrDesc" style="font-size: 0.9rem; line-height: 1.55;">
-                            Dán danh sách mã ảnh khách chọn, tự đổi đuôi RAW và copy thẳng sang thư mục retouch — không tải lên mạng.
-                        </p>
+            <div class="pr-card p-4 p-lg-5 mb-3">
+                <div class="text-center mx-auto mb-4" style="max-width: 780px;">
+                    <span class="badge-pill-emerald mb-3" id="copyPrBadge">
+                        <i class="fas fa-bolt"></i>
+                        <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
+                    </span>
+                    <h2 class="fw-bold mb-3" id="copyPrTitle" style="font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.25;">
+                        Nhặt hàng trăm file RAW từ ổ cứng chỉ với <span class="text-emerald">3 bước đơn giản</span>
+                    </h2>
+                    <p class="text-muted-custom mb-4" id="copyPrDesc" style="line-height: 1.65;">
+                        Kết nối trực tiếp thư mục trên máy tính qua trình duyệt Chrome / Edge. Chỉ cần chọn thư mục nguồn, thư mục đích, dán danh sách mã ảnh khách chọn và nhập đuôi RAW cần đổi — hệ thống tự động tìm và sao chép chính xác 100%, không tải ảnh lên mạng.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                        <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                            <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                        </a>
+                        <a href="./" class="btn-outline-pill px-4 py-2" id="copyPrBackBtn">
+                            <i class="fas fa-arrow-left me-1"></i> <span>Về trang Tạo Album</span>
+                        </a>
                     </div>
-
-                    <div class="col-lg-5 text-lg-end">
-                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end mb-1">
-                            <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
-                                <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
-                            </a>
-                            <a href="./" class="btn-outline-pill px-3 py-2" id="copyPrBackBtn">
-                                <i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>
-                            </a>
-                        </div>
-                        <div class="small text-muted-custom" id="copyPrNote" style="font-size: 0.78rem;">
-                            <i class="fas fa-shield-alt text-emerald me-1"></i>
-                            <span>Chạy trực tiếp trên PC (Chrome / Edge), không tốn băng thông.</span>
-                        </div>
+                    <div class="small text-muted-custom mt-2" id="copyPrNote">
+                        <i class="fas fa-shield-alt text-emerald me-1"></i>
+                        <span>Hỗ trợ máy tính (Windows / Mac) • Chạy cục bộ 100%, không tốn dung lượng mạng.</span>
                     </div>
                 </div>
 
-                <!-- Mô phỏng giao diện làm việc thực tế (gọn chiều cao) -->
-                <div class="p-3 rounded-4 mt-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                    <div class="d-flex align-items-center justify-content-between mb-2 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                <!-- Mô phỏng giao diện làm việc thực tế -->
+                <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
                         <span class="small fw-bold text-uppercase text-muted-custom" id="copyDemoHeader">
                             <i class="fas fa-desktop text-emerald me-1"></i> Giao diện làm việc thực tế
                         </span>
@@ -188,9 +183,9 @@
                     <div class="row g-3">
                         <!-- Cột trái mô phỏng -->
                         <div class="col-lg-7">
-                            <div class="row g-2 mb-2">
+                            <div class="row g-2 mb-3">
                                 <div class="col-sm-6">
-                                    <div class="p-2.5 rounded-3 d-flex align-items-center gap-2" style="background: var(--bg-surface); border: 1px solid var(--brand);">
+                                    <div class="p-3 rounded-3 d-flex align-items-center gap-2" style="background: var(--bg-surface); border: 1px solid var(--brand);">
                                         <div class="copy-dir-icon"><i class="fas fa-folder-open"></i></div>
                                         <div class="overflow-hidden">
                                             <div class="fw-bold small" id="copyDemoSrcTitle">1. Thư Mục Nguồn</div>
@@ -199,7 +194,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
-                                    <div class="p-2.5 rounded-3 d-flex align-items-center gap-2" style="background: var(--bg-surface); border: 1px solid var(--brand);">
+                                    <div class="p-3 rounded-3 d-flex align-items-center gap-2" style="background: var(--bg-surface); border: 1px solid var(--brand);">
                                         <div class="copy-dir-icon"><i class="fas fa-folder-plus"></i></div>
                                         <div class="overflow-hidden">
                                             <div class="fw-bold small" id="copyDemoDstTitle">2. Thư Mục Đích</div>
@@ -209,12 +204,12 @@
                                 </div>
                             </div>
 
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1.5">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                 <span class="small fw-semibold" id="copyDemoListLbl">3. Danh sách tên file (<span class="text-emerald">120</span> file)</span>
-                                <span class="small text-muted-custom" id="copyDemoExtLbl">Đổi đuôi file: <code class="px-2 py-0.5 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code></span>
+                                <span class="small text-muted-custom" id="copyDemoExtLbl">Đổi đuôi file: <code class="px-2 py-1 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code></span>
                             </div>
 
-                            <div class="p-2.5 rounded-3 font-mono-code small text-muted-custom mb-2.5" style="background: var(--bg-surface); border: 1px solid var(--border-color); line-height: 1.55;">
+                            <div class="p-3 rounded-3 font-mono-code small text-muted-custom mb-3" style="background: var(--bg-surface); border: 1px solid var(--border-color); line-height: 1.7;">
                                 IMG_0412.CR3, IMG_0418.CR3, IMG_0425.CR3,<br>
                                 IMG_0431.CR3, IMG_0440.CR3, IMG_0452.CR3...
                             </div>
@@ -226,22 +221,24 @@
 
                         <!-- Cột phải mô phỏng Nhật Ký Tiến Trình -->
                         <div class="col-lg-5">
-                            <div class="p-2.5 rounded-3 h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                            <div class="p-3 rounded-3 h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
                                     <span class="fw-bold small text-uppercase" id="copyDemoLogTitle">
                                         <i class="fas fa-terminal text-emerald me-1"></i> Nhật Ký Tiến Trình
                                     </span>
                                     <span class="badge-hint text-emerald" id="copyDemoLogBadge">120 file (100%)</span>
                                 </div>
-                                <div class="progress mb-2" style="height: 6px; background: var(--soft); border-radius: 6px;">
+                                <div class="progress mb-3" style="height: 6px; background: var(--soft); border-radius: 6px;">
                                     <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
                                 </div>
-                                <div class="d-flex flex-column gap-1 font-mono-code flex-grow-1" style="font-size: 0.74rem;">
+                                <div class="d-flex flex-column gap-1 font-mono-code flex-grow-1" style="font-size: 0.75rem;">
                                     <div class="text-muted-custom" id="copyDemoLogSrc">📂 Nguồn: RAW_Cuoi_1212</div>
                                     <div class="text-muted-custom" id="copyDemoLogDst">📁 Đích: Khach_Chon_Retouch</div>
                                     <div class="text-emerald">[1] ✔ IMG_0412 → IMG_0412.CR3</div>
                                     <div class="text-emerald">[2] ✔ IMG_0418 → IMG_0418.CR3</div>
-                                    <div class="text-muted-custom mt-auto pt-1.5" id="copyDemoLogDone" style="border-top: 1px dashed var(--border-color);">
+                                    <div class="text-emerald">[3] ✔ IMG_0425 → IMG_0425.CR3</div>
+                                    <div class="text-emerald">[4] ✔ IMG_0431 → IMG_0431.CR3</div>
+                                    <div class="text-muted-custom mt-auto pt-2" id="copyDemoLogDone" style="border-top: 1px dashed var(--border-color);">
                                         Hoàn tất: khớp 120/120 ảnh trong 4.2 giây.
                                     </div>
                                 </div>
@@ -251,33 +248,70 @@
                 </div>
             </div>
 
-            <!-- 3 thẻ lợi ích có khung nhẹ -->
-            <div class="row g-3 mb-2">
+            <!-- 3 Lợi ích cốt lõi (có khung viền nhẹ) -->
+            <div class="row g-3 mb-3">
                 <div class="col-md-4">
-                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                        <div class="tile-icon emerald flex-shrink-0"><i class="fas fa-file-code"></i></div>
-                        <div class="overflow-hidden">
-                            <div class="fw-bold text-truncate" id="copyF1Title" style="font-size: 0.92rem;">Tự động đổi đuôi sang RAW</div>
-                            <div class="text-muted-custom text-truncate" id="copyF1Sub" style="font-size: 0.8rem;">Hỗ trợ CR3, ARW, NEF, RAF...</div>
-                        </div>
+                    <div class="h-100 p-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon emerald mb-3"><i class="fas fa-file-code"></i></div>
+                        <h6 class="fw-bold mb-2" id="copyF1Title">Tự động đổi đuôi sang RAW</h6>
+                        <p class="small text-muted-custom mb-0" id="copyF1Sub" style="line-height: 1.6;">
+                            Khách chọn ảnh đuôi <code>.JPG</code>, bạn chỉ cần nhập <code>CR3</code>, <code>ARW</code>, <code>NEF</code> hoặc <code>RAF</code> — công cụ tự chuyển tên và nhặt đúng file gốc trên ổ cứng.
+                        </p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                        <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-bolt"></i></div>
-                        <div class="overflow-hidden">
-                            <div class="fw-bold text-truncate" id="copyF2Title" style="font-size: 0.92rem;">Không giới hạn dung lượng</div>
-                            <div class="text-muted-custom text-truncate" id="copyF2Sub" style="font-size: 0.8rem;">Ghi trực tiếp ổ cứng qua trình duyệt</div>
-                        </div>
+                    <div class="h-100 p-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon indigo mb-3"><i class="fas fa-bolt"></i></div>
+                        <h6 class="fw-bold mb-2" id="copyF2Title">Không giới hạn dung lượng</h6>
+                        <p class="small text-muted-custom mb-0" id="copyF2Sub" style="line-height: 1.6;">
+                            Đọc và ghi trực tiếp qua chuẩn <strong>File System Access API</strong> của trình duyệt, giữ nguyên chất lượng ảnh gốc, không cần cài thêm phần mềm ngoài.
+                        </p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="h-100 p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                        <div class="tile-icon amber flex-shrink-0"><i class="fas fa-check-double"></i></div>
-                        <div class="overflow-hidden">
-                            <div class="fw-bold text-truncate" id="copyF3Title" style="font-size: 0.92rem;">Chính xác 100%, không sót file</div>
-                            <div class="text-muted-custom text-truncate" id="copyF3Sub" style="font-size: 0.8rem;">Báo rõ từng file khớp hoặc thiếu</div>
+                    <div class="h-100 p-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon amber mb-3"><i class="fas fa-check-double"></i></div>
+                        <h6 class="fw-bold mb-2" id="copyF3Title">Chính xác 100%, không sót ảnh</h6>
+                        <p class="small text-muted-custom mb-0" id="copyF3Sub" style="line-height: 1.6;">
+                            Báo cáo rõ từng file đã sao chép thành công hoặc bị thiếu trong Nhật Ký Tiến Trình, loại bỏ hoàn toàn sai sót khi nhặt ảnh mùa cưới cao điểm.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thêm 3 khung quy trình phía dưới -->
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-md-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge-hint text-emerald">BƯỚC 01</span>
+                            <span class="fw-bold small" id="copyStep1Title">Chọn thư mục nguồn & đích</span>
                         </div>
+                        <p class="small text-muted-custom mb-0" id="copyStep1Desc" style="line-height: 1.55;">
+                            Mở thư mục chứa ảnh gốc trên máy và chọn thư mục đích để lưu ảnh khách đã chọn.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-md-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge-hint text-emerald">BƯỚC 02</span>
+                            <span class="fw-bold small" id="copyStep2Title">Dán danh sách & đổi đuôi</span>
+                        </div>
+                        <p class="small text-muted-custom mb-0" id="copyStep2Desc" style="line-height: 1.55;">
+                            Dán tên file từ tab Quản Lý, chọn hoặc nhập đuôi file gốc cần lấy như <code>CR3</code>, <code>ARW</code>.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-md-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge-hint text-emerald">BƯỚC 03</span>
+                            <span class="fw-bold small" id="copyStep3Title">Sao chép & theo dõi nhật ký</span>
+                        </div>
+                        <p class="small text-muted-custom mb-0" id="copyStep3Desc" style="line-height: 1.55;">
+                            Hệ thống tự sao chép hàng loạt và hiển thị tiến độ khớp từng file ngay trong nhật ký.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -474,17 +508,17 @@
                 ? '<i class="fas fa-bolt"></i> <span>EXCLUSIVE STUDIO VIP FEATURE</span>'
                 : '<i class="fas fa-bolt"></i> <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>');
             setCopyPrHtml('copyPrTitle', isEn
-                ? 'Pull hundreds of RAW files from disk in <span class="text-emerald">seconds</span>'
-                : 'Nhặt hàng trăm file RAW trên ổ cứng chỉ trong <span class="text-emerald">vài giây</span>');
+                ? 'Pull hundreds of RAW files from disk in <span class="text-emerald">3 simple steps</span>'
+                : 'Nhặt hàng trăm file RAW từ ổ cứng chỉ với <span class="text-emerald">3 bước đơn giản</span>');
             setCopyPrHtml('copyPrDesc', isEn
-                ? 'Paste client-selected filenames, auto-switch RAW extensions and copy straight to your retouch folder — zero upload.'
-                : 'Dán danh sách mã ảnh khách chọn, tự đổi đuôi RAW và copy thẳng sang thư mục retouch — không tải lên mạng.');
+                ? 'Connect directly to folders on your computer via Chrome / Edge. Pick source and destination folders, paste client-selected filenames and enter the target RAW extension — 100% accurate local copy with zero upload.'
+                : 'Kết nối trực tiếp thư mục trên máy tính qua trình duyệt Chrome / Edge. Chỉ cần chọn thư mục nguồn, thư mục đích, dán danh sách mã ảnh khách chọn và nhập đuôi RAW cần đổi — hệ thống tự động tìm và sao chép chính xác 100%, không tải ảnh lên mạng.');
             setCopyPrHtml('copyPrBackBtn', isEn
-                ? '<i class="fas fa-arrow-left me-1"></i> <span>Create Album</span>'
-                : '<i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>');
+                ? '<i class="fas fa-arrow-left me-1"></i> <span>Back to Create Album</span>'
+                : '<i class="fas fa-arrow-left me-1"></i> <span>Về trang Tạo Album</span>');
             setCopyPrHtml('copyPrNote', isEn
-                ? '<i class="fas fa-shield-alt text-emerald me-1"></i> <span>Runs directly on PC (Chrome / Edge), zero bandwidth.</span>'
-                : '<i class="fas fa-shield-alt text-emerald me-1"></i> <span>Chạy trực tiếp trên PC (Chrome / Edge), không tốn băng thông.</span>');
+                ? '<i class="fas fa-shield-alt text-emerald me-1"></i> <span>Supports PC (Windows / Mac) • 100% local execution, zero bandwidth usage.</span>'
+                : '<i class="fas fa-shield-alt text-emerald me-1"></i> <span>Hỗ trợ máy tính (Windows / Mac) • Chạy cục bộ 100%, không tốn dung lượng mạng.</span>');
 
             setCopyPrHtml('copyDemoHeader', isEn
                 ? '<i class="fas fa-desktop text-emerald me-1"></i> Live Workspace Preview'
@@ -495,8 +529,8 @@
                 ? '3. Filename list (<span class="text-emerald">120</span> files)'
                 : '3. Danh sách tên file (<span class="text-emerald">120</span> file)');
             setCopyPrHtml('copyDemoExtLbl', isEn
-                ? 'Extension: <code class="px-2 py-0.5 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code>'
-                : 'Đổi đuôi file: <code class="px-2 py-0.5 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code>');
+                ? 'Extension: <code class="px-2 py-1 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code>'
+                : 'Đổi đuôi file: <code class="px-2 py-1 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code>');
             setCopyPrHtml('copyDemoStartBtn', isEn
                 ? '<i class="fas fa-copy me-2"></i> START COPYING NOW'
                 : '<i class="fas fa-copy me-2"></i> BẮT ĐẦU SAO CHÉP NGAY');
@@ -511,14 +545,32 @@
                 ? 'Done: matched 120/120 photos in 4.2s.'
                 : 'Hoàn tất: khớp 120/120 ảnh trong 4.2 giây.');
 
-            setCopyPrHtml('copyF1Title', isEn ? 'Auto RAW Extension' : 'Tự động đổi đuôi sang RAW');
-            setCopyPrHtml('copyF1Sub', isEn ? 'Supports CR3, ARW, NEF, RAF...' : 'Hỗ trợ CR3, ARW, NEF, RAF...');
-            setCopyPrHtml('copyF2Title', isEn ? 'No Size Limit' : 'Không giới hạn dung lượng');
-            setCopyPrHtml('copyF2Sub', isEn ? 'Direct local read/write via browser' : 'Ghi trực tiếp ổ cứng qua trình duyệt');
-            setCopyPrHtml('copyF3Title', isEn ? '100% Accuracy' : 'Chính xác 100%, không sót file');
-            setCopyPrHtml('copyF3Sub', isEn ? 'Logs every matched or missing file' : 'Báo rõ từng file khớp hoặc thiếu');
-        }
+            setCopyPrHtml('copyF1Title', isEn ? 'Auto-convert to RAW extension' : 'Tự động đổi đuôi sang RAW');
+            setCopyPrHtml('copyF1Sub', isEn
+                ? 'Clients pick <code>.JPG</code> files, you just enter <code>CR3</code>, <code>ARW</code>, <code>NEF</code> or <code>RAF</code> — filenames convert automatically and pull matching originals from disk.'
+                : 'Khách chọn ảnh đuôi <code>.JPG</code>, bạn chỉ cần nhập <code>CR3</code>, <code>ARW</code>, <code>NEF</code> hoặc <code>RAF</code> — công cụ tự chuyển tên và nhặt đúng file gốc trên ổ cứng.');
+            setCopyPrHtml('copyF2Title', isEn ? 'No size limit' : 'Không giới hạn dung lượng');
+            setCopyPrHtml('copyF2Sub', isEn
+                ? 'Reads and writes directly via browser <strong>File System Access API</strong>, keeping full original quality with no extra software needed.'
+                : 'Đọc và ghi trực tiếp qua chuẩn <strong>File System Access API</strong> của trình duyệt, giữ nguyên chất lượng ảnh gốc, không cần cài thêm phần mềm ngoài.');
+            setCopyPrHtml('copyF3Title', isEn ? '100% accuracy, zero missing files' : 'Chính xác 100%, không sót ảnh');
+            setCopyPrHtml('copyF3Sub', isEn
+                ? 'Reports every copied or missing file in the Progress Log, eliminating mistakes during peak wedding seasons.'
+                : 'Báo cáo rõ từng file đã sao chép thành công hoặc bị thiếu trong Nhật Ký Tiến Trình, loại bỏ hoàn toàn sai sót khi nhặt ảnh mùa cưới cao điểm.');
 
+            setCopyPrHtml('copyStep1Title', isEn ? 'Pick source & destination folders' : 'Chọn thư mục nguồn & đích');
+            setCopyPrHtml('copyStep1Desc', isEn
+                ? 'Open your original photo folder on disk and choose the destination folder for client picks.'
+                : 'Mở thư mục chứa ảnh gốc trên máy và chọn thư mục đích để lưu ảnh khách đã chọn.');
+            setCopyPrHtml('copyStep2Title', isEn ? 'Paste list & set extension' : 'Dán danh sách & đổi đuôi');
+            setCopyPrHtml('copyStep2Desc', isEn
+                ? 'Paste filenames from Manage and set target RAW extensions like <code>CR3</code>, <code>ARW</code>.'
+                : 'Dán tên file từ tab Quản Lý, chọn hoặc nhập đuôi file gốc cần lấy như <code>CR3</code>, <code>ARW</code>.');
+            setCopyPrHtml('copyStep3Title', isEn ? 'Copy & watch live log' : 'Sao chép & theo dõi nhật ký');
+            setCopyPrHtml('copyStep3Desc', isEn
+                ? 'Batch-copy runs automatically while showing per-file match progress in the log.'
+                : 'Hệ thống tự sao chép hàng loạt và hiển thị tiến độ khớp từng file ngay trong nhật ký.');
+        }
         function updateHeaderUI() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const status = localStorage.getItem('admin_status') || 'new';
