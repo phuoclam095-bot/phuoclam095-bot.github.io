@@ -186,12 +186,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex gap-1.5 mt-auto">
+                                            <div class="d-flex gap-2 mt-auto">
                                                 <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.72rem;" id="managaDemoBtnZip">
-                                                    <i class="fas fa-file-archive me-1"></i>ZIP
+                                                    <i class="fas fa-file-archive me-1"></i>Tải ZIP
                                                 </span>
-                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnLink">Link</span>
-                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnCopy">Copy</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnCopy">Copy</span>
                                             </div>
                                         </div>
                                     </div>
@@ -231,12 +231,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex gap-1.5 mt-auto">
+                                            <div class="d-flex gap-2 mt-auto">
                                                 <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.72rem;" id="managaDemo2BtnZip">
-                                                    <i class="fas fa-file-archive me-1"></i>ZIP
+                                                    <i class="fas fa-file-archive me-1"></i>Tải ZIP
                                                 </span>
-                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo2BtnLink">Link</span>
-                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo2BtnCopy">Copy</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo2BtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo2BtnCopy">Copy</span>
                                             </div>
                                         </div>
                                     </div>
@@ -276,12 +276,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex gap-1.5 mt-auto">
+                                            <div class="d-flex gap-2 mt-auto">
                                                 <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.72rem;" id="managaDemo3BtnZip">
-                                                    <i class="fas fa-file-archive me-1"></i>ZIP
+                                                    <i class="fas fa-file-archive me-1"></i>Tải ZIP
                                                 </span>
-                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo3BtnLink">Link</span>
-                                                <span class="btn-vip-ghost px-2 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo3BtnCopy">Copy</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo3BtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo3BtnCopy">Copy</span>
                                             </div>
                                         </div>
                                     </div>
@@ -584,8 +584,21 @@
             if (el) el.innerHTML = html;
         }
 
+        function isEnglishSelected() {
+            const lang = (
+                localStorage.getItem('preferred_lang') ||
+                localStorage.getItem('site_lang') ||
+                localStorage.getItem('lang') ||
+                document.documentElement.getAttribute('lang') ||
+                'vi'
+            ).toLowerCase();
+            return lang.startsWith('en');
+        }
+
         function applyManagaPrLang(isEn) {
-            setText('managaPrBadge', isEn ? 'ALBUM MANAGEMENT & EXPORT VIP' : 'QUẢN LÝ ALBUM & XUẤT FILE VIP');
+            setText('managaPrBadge', isEn
+                ? '<i class="fas fa-images"></i> <span>ALBUM MANAGEMENT & EXPORT VIP</span>'
+                : '<i class="fas fa-images"></i> <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>');
             setText('managaPrTitle', isEn
                 ? 'Track client photo picks in real time & export <span class="text-emerald">in 1 click</span>'
                 : 'Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>');
@@ -600,20 +613,52 @@
                 : '<i class="fas fa-sliders-h text-emerald me-1"></i><span>Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.</span>');
 
             setText('managaDemoAlbumName', isEn ? 'Pre-Wedding — Khanh' : 'Pre-Wedding — A. Khanh');
-            setText('managaDemoStatus', isEn ? 'Client selecting photos' : 'Khách đang chọn ảnh');
+            setText('managaDemoStatus', isEn ? 'Picking photos' : 'Khách đang chọn');
             setText('managaDemoLblPick', isEn ? 'PICKED' : 'CHỌN');
             setText('managaDemoLblTotal', isEn ? 'TOTAL' : 'TỔNG');
             setText('managaDemoLblNote', isEn ? 'NOTES' : 'GHI CHÚ');
-            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i> ZIP' : '<i class="fas fa-file-archive me-1"></i> Tải ZIP');
-            setText('managaDemoBtnLink', isEn ? '<i class="fas fa-link me-1"></i> Link' : '<i class="fas fa-link me-1"></i> Link');
-            setText('managaDemoBtnCopy', isEn ? '<i class="far fa-copy me-1"></i> Copy' : '<i class="far fa-copy me-1"></i> Copy');
+            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
+            setText('managaDemoBtnLink', 'Link');
+            setText('managaDemoBtnCopy', 'Copy');
 
+            setText('managaDemo2Name', 'Wedding Day — Minh & Lan');
+            setText('managaDemo2Status', isEn ? 'Selection finalized' : 'Đã chốt danh sách');
+            setText('managaDemo2LblPick', isEn ? 'PICKED' : 'CHỌN');
+            setText('managaDemo2LblTotal', isEn ? 'TOTAL' : 'TỔNG');
+            setText('managaDemo2LblNote', isEn ? 'NOTES' : 'GHI CHÚ');
+            setText('managaDemo2BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
+            setText('managaDemo2BtnLink', 'Link');
+            setText('managaDemo2BtnCopy', 'Copy');
+
+            setText('managaDemo3Name', isEn ? 'Family — Thao' : 'Gia Đình — Chị Thảo');
+            setText('managaDemo3Status', isEn ? 'Has retouch notes' : 'Có ghi chú sửa ảnh');
+            setText('managaDemo3LblPick', isEn ? 'PICKED' : 'CHỌN');
+            setText('managaDemo3LblTotal', isEn ? 'TOTAL' : 'TỔNG');
+            setText('managaDemo3LblNote', isEn ? 'NOTES' : 'GHI CHÚ');
+            setText('managaDemo3BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
+            setText('managaDemo3BtnLink', 'Link');
+            setText('managaDemo3BtnCopy', 'Copy');
+            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>Tải ZIP');
+            setText('managaDemoBtnLink', isEn ? 'Link' : 'Link');
+            setText('managaDemoBtnCopy', isEn ? 'Copy' : 'Copy');
+
+            setText('managaDemo2BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>Tải ZIP');
+            setText('managaDemo2BtnLink', isEn ? 'Link' : 'Link');
+            setText('managaDemo2BtnCopy', isEn ? 'Copy' : 'Copy');
+
+            setText('managaDemo3BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>Tải ZIP');
+            setText('managaDemo3BtnLink', isEn ? 'Link' : 'Link');
+            setText('managaDemo3BtnCopy', isEn ? 'Copy' : 'Copy');
             setText('managaF1Title', isEn ? 'Fast ZIP & File Export' : 'Tải ZIP & Xuất Mã Nhanh');
             setText('managaF1Sub', isEn ? 'Download ZIP or Copy file list' : 'Tải trọn bộ ZIP hoặc Copy danh sách file');
             setText('managaF2Title', isEn ? 'Per-Photo Retouch Notes' : 'Xem Ghi Chú Từng Tấm');
             setText('managaF2Sub', isEn ? 'Collect client edit requests clearly' : 'Tổng hợp yêu cầu retouch của khách');
             setText('managaF3Title', isEn ? 'Flexible Album Controls' : 'Tùy Biến Linh Hoạt');
             setText('managaF3Sub', isEn ? 'Cover, watermark & selection cap' : 'Đổi bìa, watermark & định mức chọn ảnh');
+
+            setText('managaStep1', isEn ? 'Send album link for client picks & notes' : 'Gửi link album cho khách chọn & ghi chú');
+            setText('managaStep2', isEn ? 'Review selected photos & Copy filenames' : 'Xem danh sách chốt & bấm Copy mã file');
+            setText('managaStep3', isEn ? 'Download ZIP or pull RAW files in Copy tab' : 'Tải ZIP hoặc sang Sao Chép nhặt RAW ngay');
         }
 
         function updateStatus() {
@@ -622,7 +667,7 @@
             const status = localStorage.getItem('admin_status') || 'new';
             const expiry = getExpiryTs();
             const isVIP = (status === 'active' && expiry > Date.now());
-            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
+            const isEn = isEnglishSelected();
 
             applyManagaPrLang(isEn);
 
@@ -699,6 +744,15 @@
                 updateStatus();
             }
         };
+
+        document.addEventListener('click', function(e) {
+            const langBtn = e.target.closest('#btnVi, #btnEn');
+            if (!langBtn) return;
+            const nextLang = langBtn.id === 'btnEn' ? 'en' : 'vi';
+            localStorage.setItem('preferred_lang', nextLang);
+            localStorage.setItem('site_lang', nextLang);
+            setTimeout(updateStatus, 30);
+        });
 
         const origChangeLang = window.changeLanguage;
         if (typeof origChangeLang === 'function') {
