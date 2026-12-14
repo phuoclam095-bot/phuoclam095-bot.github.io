@@ -146,13 +146,101 @@
         </div>
 
         <!-- Khối khóa khi hết hạn VIP -->
-        <div id="vipExpiredBlockNotice" class="vip-expired-card" style="display: none;">
-            <i class="fas fa-lock fa-3x text-danger mb-3"></i>
-            <h4 class="fw-bold mb-2" data-i18n="vip_locked_title">TÍNH NĂNG ĐANG BỊ KHÓA</h4>
-            <p class="text-muted-custom small mb-4" style="line-height: 1.6;" data-i18n="vip_locked_desc">
-                Tài khoản của bạn đã hết hạn dùng thử hoặc chưa kích hoạt VIP. Vui lòng gia hạn để tiếp tục sử dụng tính năng quản lý lịch trình.
-            </p>
-            <a href="payment" class="btn-primary-gradient px-4 py-2 rounded-pill" data-i18n="vip_renew_btn">Gia Hạn VIP Ngay</a>
+        <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+        <div id="vipExpiredBlockNotice" style="display: none;">
+            <div class="pr-card p-4 p-lg-5 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="badge-pill-emerald mb-3">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>CRM & LỊCH VẠN NIÊN STUDIO VIP</span>
+                        </span>
+                        <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25;">
+                            Quản lý lịch chụp Âm–Dương, hợp đồng & công nợ <span class="text-emerald">trong 1 màn hình</span>
+                        </h2>
+                        <p class="text-muted-custom mb-4" style="line-height: 1.65;">
+                            Không còn lo trùng show mùa cưới hay sót tiền cọc khách hàng. Quy đổi ngày Âm–Dương tức thì cho lễ ăn hỏi, rước dâu, theo dõi doanh thu – công nợ tự động và đồng bộ lịch chụp 1 chạm lên Google Calendar của cả ekip.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <a id="crmPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="crmPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-4 py-2">
+                                <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
+                            </a>
+                        </div>
+                        <div class="small text-muted-custom">
+                            <i class="fab fa-google text-emerald me-1"></i>
+                            Đồng bộ trực tiếp Google Calendar — Nhắc lịch tự động trên điện thoại cho thợ chụp & make-up.
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                                <span class="small fw-bold text-uppercase text-muted-custom">
+                                    <i class="fas fa-moon text-emerald me-1"></i> Lịch trình tuần này
+                                </span>
+                                <span class="badge-hint text-emerald">Đã đồng bộ Google</span>
+                            </div>
+                            <div class="d-flex flex-column gap-2" style="font-size: 0.78rem;">
+                                <div class="p-2 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <div class="d-flex justify-content-between fw-bold">
+                                        <span>Pre-Wedding — Chị Thảo</span>
+                                        <span class="text-emerald">08:00 • ÂL 04/11</span>
+                                    </div>
+                                    <div class="text-muted-custom small mt-1">Tổng: 8.500.000đ • Đã cọc: 3.000.000đ</div>
+                                </div>
+                                <div class="p-2 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <div class="d-flex justify-content-between fw-bold">
+                                        <span>Phóng Sự Cưới — Ken Nguyen</span>
+                                        <span class="text-emerald">14:00 • ÂL 05/11</span>
+                                    </div>
+                                    <div class="text-muted-custom small mt-1">Gói VIP • Nhắc lịch tự động trên điện thoại</div>
+                                </div>
+                                <div class="p-2 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <div class="d-flex justify-content-between fw-bold">
+                                        <span>Bàn giao Album — Minh & Lan</span>
+                                        <span class="text-danger">Còn nợ: 4.500.000đ</span>
+                                    </div>
+                                    <div class="text-muted-custom small mt-1">19:00 • ÂL 08/11 • Hợp đồng đã ký</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon indigo mb-3"><i class="fas fa-moon"></i></div>
+                        <h6 class="fw-bold mb-2">Lịch Vạn Niên Âm–Dương</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Nhập lịch trực tiếp bằng ngày Âm hoặc quy đổi Âm ➔ Dương tức thì khi khách đặt lịch cưới hỏi, không lo nhầm ngày.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon emerald mb-3"><i class="fab fa-google"></i></div>
+                        <h6 class="fw-bold mb-2">Đồng Bộ Google Calendar</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Tự động đẩy lịch chụp kèm địa điểm, SĐT khách và ghi chú lên Google Calendar để nhận thông báo nhắc giờ trên điện thoại.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon amber mb-3"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <h6 class="fw-bold mb-2">Theo Dõi Doanh Thu & Công Nợ</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Tự động tính tổng doanh thu, tiền cọc thực nhận, chi phí phát sinh và công nợ còn lại của từng hợp đồng theo từng tháng.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Khu vực làm việc CRM -->
@@ -505,18 +593,107 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/crm.js?v=6.5"></script>
     <script>
-(function hookCrmLangSwitch() {
-    const origChangeLang = window.changeLanguage;
-    if (typeof origChangeLang !== 'function') return;
+        function getCrmExpiryMs() {
+            const raw = localStorage.getItem('admin_expiry');
+            if (!raw) return 0;
+            if (!isNaN(raw)) return parseInt(raw, 10) || 0;
+            if (raw.includes('/')) {
+                const p = raw.split(/[\s/:]+/);
+                if (p.length >= 3) {
+                    return new Date(p[2], p[1] - 1, p[0], p[3] || 0, p[4] || 0, p[5] || 0).getTime();
+                }
+            }
+            return parseInt(raw, 10) || 0;
+        }
 
-    window.changeLanguage = async function(lang) {
-        await origChangeLang(lang);
-        if (typeof filterContracts === 'function') filterContracts();
-        else if (typeof renderContracts === 'function') renderContracts();
-        if (typeof autoCalculate === 'function') autoCalculate();
-        if (typeof autoCalculateEdit === 'function') autoCalculateEdit();
-    };
-})();
-</script>
+        function syncCrmPrCta() {
+            const ctaBtn = document.getElementById('crmPrCtaBtn');
+            const ctaText = document.getElementById('crmPrCtaText');
+            if (!ctaBtn || !ctaText) return;
+
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getCrmExpiryMs();
+            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
+
+            if (!isLoggedIn) {
+                ctaBtn.href = 'javascript:void(0)';
+                ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
+                ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+                return;
+            }
+
+            if (status === 'new' && expiry <= 0) {
+                ctaBtn.href = 'javascript:void(0)';
+                ctaBtn.onclick = activateCrmFreeTrial;
+                ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+            } else {
+                ctaBtn.href = 'payment';
+                ctaBtn.onclick = null;
+                ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
+            }
+        }
+
+        async function activateCrmFreeTrial() {
+            const userEmail = localStorage.getItem('admin_email');
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getCrmExpiryMs();
+
+            if (!userEmail) {
+                alert("Không tìm thấy thông tin tài khoản, vui lòng đăng nhập lại!");
+                return;
+            }
+            if (status !== 'new' || expiry > 0) {
+                window.location.href = 'payment';
+                return;
+            }
+
+            const ctaBtn = document.getElementById('crmPrCtaBtn');
+            const ctaText = document.getElementById('crmPrCtaText');
+            if (ctaBtn) ctaBtn.style.pointerEvents = 'none';
+            if (ctaText) ctaText.innerText = 'ĐANG KÍCH HOẠT...';
+
+            try {
+                const res = await fetch('/api/activate-free-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail, days: 30 })
+                });
+                const data = await res.json();
+
+                if (res.ok && (data.status === 'active' || data.success)) {
+                    const newExpiry = data.expiry_timestamp || (Date.now() + 30 * 24 * 60 * 60 * 1000);
+                    localStorage.setItem('admin_status', 'active');
+                    localStorage.setItem('admin_expiry', newExpiry);
+                    alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
+                    window.location.reload();
+                } else {
+                    alert(data.message || "Tài khoản đã từng dùng thử hoặc không đủ điều kiện. Vui lòng gia hạn VIP!");
+                    window.location.href = 'payment';
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối máy chủ khi kích hoạt dùng thử!");
+                if (ctaBtn) ctaBtn.style.pointerEvents = 'auto';
+                syncCrmPrCta();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', syncCrmPrCta);
+
+        (function hookCrmLangSwitch() {
+            const origChangeLang = window.changeLanguage;
+            if (typeof origChangeLang !== 'function') return;
+
+            window.changeLanguage = async function(lang) {
+                await origChangeLang(lang);
+                syncCrmPrCta();
+                if (typeof filterContracts === 'function') filterContracts();
+                else if (typeof renderContracts === 'function') renderContracts();
+                if (typeof autoCalculate === 'function') autoCalculate();
+                if (typeof autoCalculateEdit === 'function') autoCalculateEdit();
+            };
+        })();
+    </script>
 </body>
 </html>
