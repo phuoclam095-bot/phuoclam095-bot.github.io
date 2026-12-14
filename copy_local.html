@@ -146,48 +146,101 @@
         <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
             <div class="pr-card p-4 p-lg-5 mb-4">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-7">
-                        <span class="badge-pill-emerald mb-3">
-                            <i class="fas fa-bolt"></i>
-                            <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
-                        </span>
-                        <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25;">
-                            Nhặt hàng trăm file RAW trên ổ cứng chỉ trong <span class="text-emerald">vài giây</span>
-                        </h2>
-                        <p class="text-muted-custom mb-4" style="line-height: 1.65;">
-                            Không còn cảnh ngồi dò tay từng mã ảnh khách gửi qua Zalo rồi copy từng tấm trong thư mục hàng nghìn file. Chỉ cần dán danh sách tên ảnh khách đã chọn — hệ thống tự động tìm đúng file RAW / JPG tương ứng trên ổ cứng và sao chép sang thư mục retouch.
-                        </p>
+                <div class="text-center mx-auto mb-4" style="max-width: 760px;">
+                    <span class="badge-pill-emerald mb-3">
+                        <i class="fas fa-bolt"></i>
+                        <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
+                    </span>
+                    <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25;">
+                        Nhặt hàng trăm file RAW từ ổ cứng chỉ với <span class="text-emerald">3 bước đơn giản</span>
+                    </h2>
+                    <p class="text-muted-custom mb-4" style="line-height: 1.65;">
+                        Kết nối trực tiếp thư mục trên máy tính qua trình duyệt Chrome / Edge. Chỉ cần chọn thư mục nguồn, thư mục đích, dán danh sách mã ảnh khách chọn và nhập đuôi RAW cần đổi — hệ thống tự động tìm và sao chép chính xác 100%, không tải ảnh lên mạng.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                        <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                            <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                        </a>
+                        <a href="./" class="btn-outline-pill px-4 py-2">
+                            <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
+                        </a>
+                    </div>
+                    <div class="small text-muted-custom mt-2">
+                        <i class="fas fa-shield-alt text-emerald me-1"></i>
+                        Hỗ trợ máy tính (Windows / Mac) • Chạy cục bộ 100%, không tốn dung lượng mạng.
+                    </div>
+                </div>
 
-                        <div class="d-flex flex-wrap gap-2 mb-3">
-                            <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
-                                <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
-                            </a>
-                            <a href="./" class="btn-outline-pill px-4 py-2">
-                                <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
-                            </a>
-                        </div>
-                        <div class="small text-muted-custom">
-                            <i class="fas fa-shield-alt text-emerald me-1"></i>
-                            Chạy 100% trực tiếp trên máy tính (Chrome / Edge) — Ảnh không tải lên mạng, không tốn băng thông.
-                        </div>
+                <!-- Mô phỏng giao diện làm việc thực tế -->
+                <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                        <span class="small fw-bold text-uppercase text-muted-custom">
+                            <i class="fas fa-desktop text-emerald me-1"></i> Giao diện làm việc thực tế
+                        </span>
+                        <span class="badge-hint text-emerald">Local File System Access</span>
                     </div>
 
-                    <div class="col-lg-5">
-                        <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                            <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
-                                <span class="small fw-bold text-uppercase text-muted-custom">
-                                    <i class="fas fa-terminal text-emerald me-1"></i> Mô phỏng tiến trình
-                                </span>
-                                <span class="badge-hint text-emerald">120 file • 100%</span>
+                    <div class="row g-3">
+                        <!-- Cột trái mô phỏng -->
+                        <div class="col-lg-7">
+                            <div class="row g-2 mb-3">
+                                <div class="col-sm-6">
+                                    <div class="p-3 rounded-3 d-flex align-items-center gap-2" style="background: var(--bg-surface); border: 1px solid var(--brand);">
+                                        <div class="copy-dir-icon"><i class="fas fa-folder-open"></i></div>
+                                        <div class="overflow-hidden">
+                                            <div class="fw-bold small">1. Thư Mục Nguồn</div>
+                                            <div class="text-emerald small fw-semibold text-truncate">✔ RAW_Cuoi_1212</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="p-3 rounded-3 d-flex align-items-center gap-2" style="background: var(--bg-surface); border: 1px solid var(--brand);">
+                                        <div class="copy-dir-icon"><i class="fas fa-folder-plus"></i></div>
+                                        <div class="overflow-hidden">
+                                            <div class="fw-bold small">2. Thư Mục Đích</div>
+                                            <div class="text-emerald small fw-semibold text-truncate">✔ Khach_Chon_Retouch</div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="d-flex flex-column gap-2 font-mono-code" style="font-size: 0.76rem;">
-                                <div class="text-emerald">✔ IMG_0412 → IMG_0412.CR3</div>
-                                <div class="text-emerald">✔ IMG_0418 → IMG_0418.CR3</div>
-                                <div class="text-emerald">✔ IMG_0425 → IMG_0425.CR3</div>
-                                <div class="text-emerald">✔ IMG_0431 → IMG_0431.CR3</div>
-                                <div class="text-muted-custom pt-2" style="border-top: 1px dashed var(--border-color);">
-                                    Hoàn tất: khớp 120/120 ảnh chọn trong 4.2 giây.
+
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <span class="small fw-semibold">3. Danh sách tên file (<span class="text-emerald">120</span> file)</span>
+                                <span class="small text-muted-custom">Đổi đuôi file: <code class="px-2 py-1 rounded" style="background: var(--bg-surface); border: 1px solid var(--border-color);">CR3</code></span>
+                            </div>
+
+                            <div class="p-3 rounded-3 font-mono-code small text-muted-custom mb-3" style="background: var(--bg-surface); border: 1px solid var(--border-color); line-height: 1.7;">
+                                IMG_0412.CR3, IMG_0418.CR3, IMG_0425.CR3,<br>
+                                IMG_0431.CR3, IMG_0440.CR3, IMG_0452.CR3...
+                            </div>
+
+                            <div class="btn-primary-gradient w-100 py-2 text-center fw-bold" style="pointer-events: none; opacity: 0.9;">
+                                <i class="fas fa-copy me-2"></i> BẮT ĐẦU SAO CHÉP NGAY
+                            </div>
+                        </div>
+
+                        <!-- Cột phải mô phỏng Nhật Ký Tiến Trình -->
+                        <div class="col-lg-5">
+                            <div class="p-3 rounded-3 h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold small text-uppercase">
+                                        <i class="fas fa-terminal text-emerald me-1"></i> Nhật Ký Tiến Trình
+                                    </span>
+                                    <span class="badge-hint text-emerald">120 file (100%)</span>
+                                </div>
+                                <div class="progress mb-3" style="height: 6px; background: var(--soft); border-radius: 6px;">
+                                    <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
+                                </div>
+                                <div class="d-flex flex-column gap-1 font-mono-code flex-grow-1" style="font-size: 0.75rem;">
+                                    <div class="text-muted-custom">📂 Nguồn: RAW_Cuoi_1212</div>
+                                    <div class="text-muted-custom">📁 Đích: Khach_Chon_Retouch</div>
+                                    <div class="text-emerald">[1] ✔ IMG_0412 → IMG_0412.CR3</div>
+                                    <div class="text-emerald">[2] ✔ IMG_0418 → IMG_0418.CR3</div>
+                                    <div class="text-emerald">[3] ✔ IMG_0425 → IMG_0425.CR3</div>
+                                    <div class="text-emerald">[4] ✔ IMG_0431 → IMG_0431.CR3</div>
+                                    <div class="text-muted-custom mt-auto pt-2" style="border-top: 1px dashed var(--border-color);">
+                                        Hoàn tất: khớp 120/120 ảnh trong 4.2 giây.
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -500,10 +553,9 @@
                     localStorage.setItem('admin_expiry', newExpiry);
                     alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
                     window.location.reload();
-                } else {
-                    alert("Không thể kích hoạt tự động. Vui lòng thử lại hoặc liên hệ hỗ trợ!");
-                    if (ctaBtn) ctaBtn.style.pointerEvents = 'auto';
-                    if (ctaText) ctaText.innerText = 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                } } else {
+                    alert(data.message || "Tài khoản đã từng dùng thử hoặc không đủ điều kiện. Vui lòng gia hạn VIP!");
+                    window.location.href = 'payment';
                 }
             } catch (e) {
                 console.error(e);
