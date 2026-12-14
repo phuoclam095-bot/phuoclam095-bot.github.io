@@ -374,6 +374,7 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
 .studio-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:2rem;box-shadow:var(--shadow-card)}
 .studio-card-title{font-size:1.75rem}
 .studio-card-subtitle{color:var(--ink2);font-size:.9rem}
+.studio-card-subtitle {max-width: 100%; text-wrap: balance;}
 .badge-pill-emerald{display:inline-flex;gap:.35rem;align-items:center;background:var(--brand-soft);border:1px solid var(--border-primary);color:var(--brand);font-size:.75rem;font-weight:700;padding:.26rem .82rem;border-radius:999px}
 .badge-hint{font-size:.74rem;color:var(--ink2)}
 .modern-label{font-weight:700;font-size:.84rem;color:var(--text-secondary)}
