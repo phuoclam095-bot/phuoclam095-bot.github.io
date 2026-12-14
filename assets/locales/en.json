@@ -776,5 +776,18 @@
   "bl_rev3_role": "Freelance Photographer",
   "bl_rev3_txt": "Clean dark and light modes make the gallery feel far more professional to clients than sending raw Drive links.",
   "bl_rev4_role": "Events & Media",
-  "bl_rev4_txt": "Culling 1,500 event photos in CullPro and turning them into a client album in one afternoon runs smoothly."
+  "bl_rev4_txt": "Culling 1,500 event photos in CullPro and turning them into a client album in one afternoon runs smoothly.",
+
+  "studio_cfg_title": "Studio Settings",
+  "studio_cfg_heading": "Studio Profile Settings",
+  "studio_cfg_desc": "Enter your studio details for invoices and automatic custom gallery URLs.",
+  "studio_cfg_name": "Studio / Personal Name",
+  "studio_cfg_name_plc": "e.g., ChonAnhNhanh Studio",
+  "studio_cfg_phone": "Contact Phone",
+  "studio_cfg_phone_plc": "e.g., 0879029170",
+  "studio_cfg_addr": "Studio Address",
+  "studio_cfg_addr_plc": "e.g., 123 Tran Phu Street",
+  "studio_cfg_logo": "Studio Logo (Invoices & System)",
+  "studio_cfg_logo_hint": "Transparent PNG recommended (Size < 1MB).",
+  "studio_cfg_save": "SAVE SETTINGS"
   }
