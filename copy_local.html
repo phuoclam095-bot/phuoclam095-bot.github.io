@@ -143,15 +143,89 @@
         </div>
 
         <!-- Thông báo khóa VIP -->
-        <div id="vipExpiredBlockNotice" class="vip-expired-card" style="display: none;">
-            <i class="fas fa-lock fa-3x text-danger mb-3"></i>
-            <h5 class="fw-bold mb-2" data-i18n="vip_locked_title">TÍNH NĂNG ĐANG BỊ KHÓA</h5>
-            <p class="text-muted-custom small mb-4" style="line-height: 1.6;" data-i18n="vip_locked_desc">
-                Tài khoản của bạn đã hết hạn dùng thử hoặc chưa kích hoạt gói VIP. Vui lòng gia hạn để tiếp tục sử dụng công cụ sao chép siêu tốc.
-            </p>
-            <a href="payment" class="btn-primary-gradient px-4 py-2 rounded-pill" data-i18n="vip_renew_btn">Gia Hạn VIP Ngay</a>
-        </div>
+        <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+        <div id="vipExpiredBlockNotice" style="display: none;">
+            <div class="pr-card p-4 p-lg-5 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="badge-pill-emerald mb-3">
+                            <i class="fas fa-bolt"></i>
+                            <span>TÍNH NĂNG ĐỘC QUYỀN STUDIO VIP</span>
+                        </span>
+                        <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25;">
+                            Nhặt hàng trăm file RAW trên ổ cứng chỉ trong <span class="text-emerald">vài giây</span>
+                        </h2>
+                        <p class="text-muted-custom mb-4" style="line-height: 1.65;">
+                            Không còn cảnh ngồi dò tay từng mã ảnh khách gửi qua Zalo rồi copy từng tấm trong thư mục hàng nghìn file. Chỉ cần dán danh sách tên ảnh khách đã chọn — hệ thống tự động tìm đúng file RAW / JPG tương ứng trên ổ cứng và sao chép sang thư mục retouch.
+                        </p>
 
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <a id="copyPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="copyPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-4 py-2">
+                                <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
+                            </a>
+                        </div>
+                        <div class="small text-muted-custom">
+                            <i class="fas fa-shield-alt text-emerald me-1"></i>
+                            Chạy 100% trực tiếp trên máy tính (Chrome / Edge) — Ảnh không tải lên mạng, không tốn băng thông.
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                                <span class="small fw-bold text-uppercase text-muted-custom">
+                                    <i class="fas fa-terminal text-emerald me-1"></i> Mô phỏng tiến trình
+                                </span>
+                                <span class="badge-hint text-emerald">120 file • 100%</span>
+                            </div>
+                            <div class="d-flex flex-column gap-2 font-mono-code" style="font-size: 0.76rem;">
+                                <div class="text-emerald">✔ IMG_0412 → IMG_0412.CR3</div>
+                                <div class="text-emerald">✔ IMG_0418 → IMG_0418.CR3</div>
+                                <div class="text-emerald">✔ IMG_0425 → IMG_0425.CR3</div>
+                                <div class="text-emerald">✔ IMG_0431 → IMG_0431.CR3</div>
+                                <div class="text-muted-custom pt-2" style="border-top: 1px dashed var(--border-color);">
+                                    Hoàn tất: khớp 120/120 ảnh chọn trong 4.2 giây.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Lợi ích cốt lõi -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon emerald mb-3"><i class="fas fa-file-code"></i></div>
+                        <h6 class="fw-bold mb-2">Tự động đổi đuôi sang RAW</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Khách chọn ảnh đuôi <code>.JPG</code>, bạn chỉ cần nhập <code>CR3</code>, <code>ARW</code>, <code>NEF</code> hoặc <code>RAF</code> — công cụ tự chuyển tên và nhặt đúng file gốc trên ổ cứng.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon indigo mb-3"><i class="fas fa-bolt"></i></div>
+                        <h6 class="fw-bold mb-2">Không giới hạn dung lượng</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Đọc và ghi trực tiếp qua chuẩn <strong>File System Access API</strong> của trình duyệt, giữ nguyên chất lượng ảnh gốc, không cần cài thêm phần mềm ngoài.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon amber mb-3"><i class="fas fa-check-double"></i></div>
+                        <h6 class="fw-bold mb-2">Chính xác 100%, không sót ảnh</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Báo cáo rõ từng file đã sao chép thành công hoặc bị thiếu trong Nhật Ký Tiến Trình, loại bỏ hoàn toàn sai sót khi nhặt ảnh mùa cưới cao điểm.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Khu vực làm việc chính trên PC -->
         <div id="mainWorkGrid" class="copy-workspace-grid">
             <!-- Cột trái: Thao tác chọn thư mục & danh sách -->
@@ -376,6 +450,18 @@
                         statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
                         if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
                         if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+
+                        const ctaBtn = document.getElementById('copyPrCtaBtn');
+                        const ctaText = document.getElementById('copyPrCtaText');
+                        if (ctaBtn && ctaText) {
+                            if (status === 'new') {
+                                ctaBtn.href = './';
+                                ctaText.innerText = 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                            } else {
+                                ctaBtn.href = 'payment';
+                                ctaText.innerText = 'Gia Hạn VIP Để Sử Dụng Ngay';
+                            }
+                        }
                     }
                 }
             } else {
