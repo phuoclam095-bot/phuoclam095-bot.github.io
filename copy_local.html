@@ -286,12 +286,12 @@
                 </div>
             </div>
 
-            <!-- Thêm 3 khung quy trình phía dưới -->
+           <!-- Thêm 3 khung quy trình phía dưới -->
             <div class="row g-3">
                 <div class="col-md-4">
                     <div class="h-100 p-3 p-md-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge-hint text-emerald">BƯỚC 01</span>
+                            <span class="badge-hint text-emerald" id="copyStep1Badge">BƯỚC 01</span>
                             <span class="fw-bold small" id="copyStep1Title">Chọn thư mục nguồn & đích</span>
                         </div>
                         <p class="small text-muted-custom mb-0" id="copyStep1Desc" style="line-height: 1.55;">
@@ -302,7 +302,7 @@
                 <div class="col-md-4">
                     <div class="h-100 p-3 p-md-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge-hint text-emerald">BƯỚC 02</span>
+                            <span class="badge-hint text-emerald" id="copyStep2Badge">BƯỚC 02</span>
                             <span class="fw-bold small" id="copyStep2Title">Dán danh sách & đổi đuôi</span>
                         </div>
                         <p class="small text-muted-custom mb-0" id="copyStep2Desc" style="line-height: 1.55;">
@@ -313,7 +313,7 @@
                 <div class="col-md-4">
                     <div class="h-100 p-3 p-md-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                         <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="badge-hint text-emerald">BƯỚC 03</span>
+                            <span class="badge-hint text-emerald" id="copyStep3Badge">BƯỚC 03</span>
                             <span class="fw-bold small" id="copyStep3Title">Sao chép & theo dõi nhật ký</span>
                         </div>
                         <p class="small text-muted-custom mb-0" id="copyStep3Desc" style="line-height: 1.55;">
@@ -541,7 +541,9 @@
             setCopyPrHtml('copyDemoStartBtn', isEn
                 ? '<i class="fas fa-copy me-2"></i> START COPYING NOW'
                 : '<i class="fas fa-copy me-2"></i> BẮT ĐẦU SAO CHÉP NGAY');
-
+            setCopyPrHtml('copyStep1Badge', isEn ? 'STEP 01' : 'BƯỚC 01');
+            setCopyPrHtml('copyStep2Badge', isEn ? 'STEP 02' : 'BƯỚC 02');
+            setCopyPrHtml('copyStep3Badge', isEn ? 'STEP 03' : 'BƯỚC 03');
             setCopyPrHtml('copyDemoLogTitle', isEn
                 ? '<i class="fas fa-terminal text-emerald me-1"></i> Progress Log'
                 : '<i class="fas fa-terminal text-emerald me-1"></i> Nhật Ký Tiến Trình');
