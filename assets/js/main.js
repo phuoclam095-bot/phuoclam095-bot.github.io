@@ -80,10 +80,12 @@ function updateUI() {
             statusEl.style.whiteSpace = 'nowrap';
         }
 
+        const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
+
         if (isVIP) {
             if (statusEl) {
                 statusEl.className = 'status-tag-inline';
-                statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
             }
             if (statusBanner) statusBanner.style.display = 'none';
             if (btnCreate) {
@@ -101,7 +103,7 @@ function updateUI() {
         } else if (status === 'new') {
             if (statusEl) {
                 statusEl.className = 'status-tag-inline';
-                statusEl.innerText = 'MỚI';
+                statusEl.innerText = isEn ? 'NEW' : 'MỚI';
             }
             if (btnCreate) btnCreate.classList.add('d-none');
             if (vipSpeedNotice) vipSpeedNotice.style.display = 'none';
@@ -111,7 +113,18 @@ function updateUI() {
             if (limitPhotosInput) limitPhotosInput.disabled = true;
             if (statusBanner) {
                 statusBanner.style.display = 'block';
-                statusBanner.innerHTML = `
+                statusBanner.innerHTML = isEn ? `
+                    <div class="status-alert-card">
+                        <div class="mb-3" style="font-size:0.86rem; font-weight:600; line-height:1.6;">
+                            Hello <strong id="userName" class="text-emerald">${name}</strong>, your account is not activated yet.<br>
+                            Claim your <span class="text-emerald fw-bold">30-day free trial</span> to experience all features!
+                        </div>
+                        <button type="button" class="btn-primary-gradient mb-2" onclick="activateFreeTrial()">START 30-DAY FREE TRIAL</button>
+                        <div class="small text-muted-custom">
+                            Or <a href="payment" class="text-emerald fw-bold text-decoration-none">Renew now</a> for long-term access.
+                        </div>
+                    </div>
+                ` : `
                     <div class="status-alert-card">
                         <div class="mb-3" style="font-size:0.86rem; font-weight:600; line-height:1.6;">
                             Chào <strong id="userName" class="text-emerald">${name}</strong>, tài khoản của bạn chưa kích hoạt.<br>
@@ -127,7 +140,7 @@ function updateUI() {
         } else {
             if (statusEl) {
                 statusEl.className = 'status-tag-inline tag-expired';
-                statusEl.innerText = 'HẾT HẠN';
+                statusEl.innerText = isEn ? 'EXPIRED' : 'HẾT HẠN';
             }
             if (btnCreate) btnCreate.classList.add('d-none');
             if (vipSpeedNotice) vipSpeedNotice.style.display = 'none';
@@ -137,7 +150,14 @@ function updateUI() {
             if (limitPhotosInput) limitPhotosInput.disabled = true;
             if (statusBanner) {
                 statusBanner.style.display = 'block';
-                statusBanner.innerHTML = `
+                statusBanner.innerHTML = isEn ? `
+                    <div class="status-alert-card expired">
+                        <div style="font-size:0.86rem; font-weight:700; line-height:1.6;">
+                            <span class="text-danger">Account <strong id="userName">${name}</strong> has expired.</span><br>
+                            Please <a href="payment" class="text-emerald text-decoration-none fw-bold">Renew</a> to continue using the service.
+                        </div>
+                    </div>
+                ` : `
                     <div class="status-alert-card expired">
                         <div style="font-size:0.86rem; font-weight:700; line-height:1.6;">
                             <span class="text-danger">Tài khoản của <strong id="userName">${name}</strong> đã hết hạn.</span><br>
