@@ -584,21 +584,8 @@
             if (el) el.innerHTML = html;
         }
 
-        function isEnglishSelected() {
-            const lang = (
-                localStorage.getItem('preferred_lang') ||
-                localStorage.getItem('site_lang') ||
-                localStorage.getItem('lang') ||
-                document.documentElement.getAttribute('lang') ||
-                'vi'
-            ).toLowerCase();
-            return lang.startsWith('en');
-        }
-
         function applyManagaPrLang(isEn) {
-            setText('managaPrBadge', isEn
-                ? '<i class="fas fa-images"></i> <span>ALBUM MANAGEMENT & EXPORT VIP</span>'
-                : '<i class="fas fa-images"></i> <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>');
+            setText('managaPrBadge', isEn ? 'ALBUM MANAGEMENT & EXPORT VIP' : 'QUẢN LÝ ALBUM & XUẤT FILE VIP');
             setText('managaPrTitle', isEn
                 ? 'Track client photo picks in real time & export <span class="text-emerald">in 1 click</span>'
                 : 'Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>');
@@ -613,31 +600,13 @@
                 : '<i class="fas fa-sliders-h text-emerald me-1"></i><span>Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.</span>');
 
             setText('managaDemoAlbumName', isEn ? 'Pre-Wedding — Khanh' : 'Pre-Wedding — A. Khanh');
-            setText('managaDemoStatus', isEn ? 'Picking photos' : 'Khách đang chọn');
+            setText('managaDemoStatus', isEn ? 'Client selecting photos' : 'Khách đang chọn ảnh');
             setText('managaDemoLblPick', isEn ? 'PICKED' : 'CHỌN');
             setText('managaDemoLblTotal', isEn ? 'TOTAL' : 'TỔNG');
             setText('managaDemoLblNote', isEn ? 'NOTES' : 'GHI CHÚ');
-            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
-            setText('managaDemoBtnLink', 'Link');
-            setText('managaDemoBtnCopy', 'Copy');
-
-            setText('managaDemo2Name', 'Wedding Day — Minh & Lan');
-            setText('managaDemo2Status', isEn ? 'Selection finalized' : 'Đã chốt danh sách');
-            setText('managaDemo2LblPick', isEn ? 'PICKED' : 'CHỌN');
-            setText('managaDemo2LblTotal', isEn ? 'TOTAL' : 'TỔNG');
-            setText('managaDemo2LblNote', isEn ? 'NOTES' : 'GHI CHÚ');
-            setText('managaDemo2BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
-            setText('managaDemo2BtnLink', 'Link');
-            setText('managaDemo2BtnCopy', 'Copy');
-
-            setText('managaDemo3Name', isEn ? 'Family — Thao' : 'Gia Đình — Chị Thảo');
-            setText('managaDemo3Status', isEn ? 'Has retouch notes' : 'Có ghi chú sửa ảnh');
-            setText('managaDemo3LblPick', isEn ? 'PICKED' : 'CHỌN');
-            setText('managaDemo3LblTotal', isEn ? 'TOTAL' : 'TỔNG');
-            setText('managaDemo3LblNote', isEn ? 'NOTES' : 'GHI CHÚ');
-            setText('managaDemo3BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
-            setText('managaDemo3BtnLink', 'Link');
-            setText('managaDemo3BtnCopy', 'Copy');
+            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i> ZIP' : '<i class="fas fa-file-archive me-1"></i> Tải ZIP');
+            setText('managaDemoBtnLink', isEn ? '<i class="fas fa-link me-1"></i> Link' : '<i class="fas fa-link me-1"></i> Link');
+            setText('managaDemoBtnCopy', isEn ? '<i class="far fa-copy me-1"></i> Copy' : '<i class="far fa-copy me-1"></i> Copy');
 
             setText('managaF1Title', isEn ? 'Fast ZIP & File Export' : 'Tải ZIP & Xuất Mã Nhanh');
             setText('managaF1Sub', isEn ? 'Download ZIP or Copy file list' : 'Tải trọn bộ ZIP hoặc Copy danh sách file');
@@ -645,10 +614,6 @@
             setText('managaF2Sub', isEn ? 'Collect client edit requests clearly' : 'Tổng hợp yêu cầu retouch của khách');
             setText('managaF3Title', isEn ? 'Flexible Album Controls' : 'Tùy Biến Linh Hoạt');
             setText('managaF3Sub', isEn ? 'Cover, watermark & selection cap' : 'Đổi bìa, watermark & định mức chọn ảnh');
-
-            setText('managaStep1', isEn ? 'Send album link for client picks & notes' : 'Gửi link album cho khách chọn & ghi chú');
-            setText('managaStep2', isEn ? 'Review selected photos & Copy filenames' : 'Xem danh sách chốt & bấm Copy mã file');
-            setText('managaStep3', isEn ? 'Download ZIP or pull RAW files in Copy tab' : 'Tải ZIP hoặc sang Sao Chép nhặt RAW ngay');
         }
 
         function updateStatus() {
@@ -657,7 +622,7 @@
             const status = localStorage.getItem('admin_status') || 'new';
             const expiry = getExpiryTs();
             const isVIP = (status === 'active' && expiry > Date.now());
-            const isEn = isEnglishSelected();
+            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
 
             applyManagaPrLang(isEn);
 
@@ -734,15 +699,6 @@
                 updateStatus();
             }
         };
-
-        document.addEventListener('click', function(e) {
-            const langBtn = e.target.closest('#btnVi, #btnEn');
-            if (!langBtn) return;
-            const nextLang = langBtn.id === 'btnEn' ? 'en' : 'vi';
-            localStorage.setItem('preferred_lang', nextLang);
-            localStorage.setItem('site_lang', nextLang);
-            setTimeout(updateStatus, 30);
-        });
 
         const origChangeLang = window.changeLanguage;
         if (typeof origChangeLang === 'function') {
