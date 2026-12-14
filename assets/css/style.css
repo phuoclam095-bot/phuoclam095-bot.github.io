@@ -1499,30 +1499,32 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .btn-act-del.is-deleting{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:86px!important;max-width:100%!important;height:36px!important;padding:0 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;position:relative!important;z-index:2!important}
 .btn-act-del.is-deleting .spinner-border,.btn-act-del.is-deleting i,.btn-act-del.is-deleting span{position:static!important;flex-shrink:0!important;margin:0!important}
 
-/* Nút Đăng xuất màu đỏ nổi bật trên Desktop */
-.control-icon-btn.text-danger-hover {
+/* Nút Đăng xuất màu đỏ trên Desktop */
+.control-icon-btn[onclick*="logoutAdmin"] {
     background: rgba(239, 68, 68, 0.14) !important;
-    border-color: rgba(239, 68, 68, 0.4) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
     color: #ef4444 !important;
 }
 
-.control-icon-btn.text-danger-hover:hover {
+.control-icon-btn[onclick*="logoutAdmin"]:hover {
     background: #ef4444 !important;
     border-color: #ef4444 !important;
     color: #ffffff !important;
     box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
 }
 
-/* Nút Đăng xuất màu đỏ nổi bật trên menu Điện thoại */
-.mobile-nav-link.text-danger {
+/* Nút Đăng xuất màu đỏ trên menu Điện thoại */
+.mobile-nav-link[onclick*="logoutAdmin"] {
+    width: 100%;
+    text-align: left;
     background: rgba(239, 68, 68, 0.12) !important;
-    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
     color: #ef4444 !important;
     font-weight: 800;
 }
 
-.mobile-nav-link.text-danger:hover,
-.mobile-nav-link.text-danger:active {
+.mobile-nav-link[onclick*="logoutAdmin"]:hover,
+.mobile-nav-link[onclick*="logoutAdmin"]:active {
     background: #ef4444 !important;
     border-color: #ef4444 !important;
     color: #ffffff !important;
