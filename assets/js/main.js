@@ -707,7 +707,113 @@ if ('serviceWorker' in navigator) {
         }
     }).catch(() => {});
 }
+let modalStudioLogoBase64 = '';
 
+function processModalLogoFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.size > 1024 * 1024) {
+        alert("Dung lượng file logo quá lớn! Vui lòng chọn ảnh dưới 1MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        modalStudioLogoBase64 = e.target.result;
+        const preview = document.getElementById('modalLogoPreview');
+        if (preview) {
+            preview.src = modalStudioLogoBase64;
+            preview.style.display = 'inline-block';
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function openStudioConfigModal() {
+    document.getElementById('modalStudioNameInput').value = localStorage.getItem('admin_studio_name') || '';
+    document.getElementById('modalStudioPhoneInput').value = localStorage.getItem('admin_studio_phone') || '';
+    document.getElementById('modalStudioAddressInput').value = localStorage.getItem('admin_studio_address') || '';
+
+    modalStudioLogoBase64 = localStorage.getItem('studio_watermark_logo') || '';
+    const preview = document.getElementById('modalLogoPreview');
+    if (modalStudioLogoBase64 && preview) {
+        preview.src = modalStudioLogoBase64;
+        preview.style.display = 'inline-block';
+    } else if (preview) {
+        preview.style.display = 'none';
+    }
+
+    const modalEl = document.getElementById('studioConfigModal');
+    const myModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+    myModal.show();
+}
+
+function closeStudioConfigModal() {
+    const modalEl = document.getElementById('studioConfigModal');
+    const myModal = bootstrap.Modal.getInstance(modalEl);
+    if (myModal) myModal.hide();
+    setTimeout(() => {
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+    }, 300);
+}
+
+async function saveStudioConfig() {
+    const nameVal = document.getElementById('modalStudioNameInput').value.trim();
+    const phoneVal = document.getElementById('modalStudioPhoneInput').value.trim();
+    const addressVal = document.getElementById('modalStudioAddressInput').value.trim();
+
+    if (!nameVal) {
+        return alert("Vui lòng nhập Tên Studio!");
+    }
+
+    const studioSlug = createSlug(nameVal);
+    localStorage.setItem('admin_studio_slug', studioSlug);
+    localStorage.setItem('admin_studio_name', nameVal);
+    localStorage.setItem('admin_studio_phone', phoneVal);
+    localStorage.setItem('admin_studio_address', addressVal);
+    if (modalStudioLogoBase64) {
+        localStorage.setItem('studio_watermark_logo', modalStudioLogoBase64);
+    }
+
+    closeStudioConfigModal();
+
+    try {
+        const res = await fetch('/api/update-admin-studio', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                adminEmail: localStorage.getItem('admin_email'),
+                studioSlug: studioSlug,
+                studioName: nameVal,
+                studioPhone: phoneVal,
+                studioAddress: addressVal,
+                watermarkLogo: modalStudioLogoBase64
+            })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        alert("Đã lưu thông tin Studio và Logo thành công lên hệ thống!");
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+        const studioSlug = localStorage.getItem('admin_studio_slug');
+        if (!isLoggedIn) return;
+        if (studioSlug && studioSlug !== 'null' && studioSlug !== 'undefined' && studioSlug.trim() !== '') return;
+
+        const modalEl = document.getElementById('studioConfigModal');
+        if (modalEl) {
+            new bootstrap.Modal(modalEl, { backdrop: 'static', keyboard: false }).show();
+        }
+    }, 1000);
+});
 // --- PR PAGE INTERACTIVE DEMOS ---
 function selectPrPlan(planName, priceText) {
     document.querySelectorAll('.pricing-card').forEach(c => c.classList.remove('selected-plan'));
