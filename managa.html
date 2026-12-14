@@ -119,13 +119,133 @@
     <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 40px; flex: 1;">
 
         <!-- Khối khóa khi hết hạn VIP -->
-        <div id="vipExpiredBlockNotice" class="vip-expired-card" style="display: none;">
-            <i class="fas fa-lock fa-3x text-danger mb-3"></i>
-            <h4 class="fw-bold mb-2" data-i18n="vip_locked_title">TÍNH NĂNG ĐANG BỊ KHÓA</h4>
-            <p class="text-muted-custom small mb-4" style="line-height: 1.6;" data-i18n="vip_locked_desc">
-                Tài khoản của bạn đã hết hạn dùng thử hoặc chưa nâng cấp lên gói VIP. Vui lòng gia hạn để tiếp tục sử dụng tính năng quản lý.
-            </p>
-            <a href="payment" class="btn-primary-gradient px-4 py-2 rounded-pill" data-i18n="btn_renew_vip">Gia Hạn VIP Ngay</a>
+        <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+        <div id="vipExpiredBlockNotice" style="display: none;">
+            <div class="pr-card p-4 p-lg-5 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="badge-pill-emerald mb-3">
+                            <i class="fas fa-images"></i>
+                            <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>
+                        </span>
+                        <h2 class="fw-bold mb-3" style="font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25;">
+                            Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>
+                        </h2>
+                        <p class="text-muted-custom mb-4" style="line-height: 1.65;">
+                            Biết ngay khách đang chọn tới đâu, xem toàn bộ ảnh đã thả tim và ghi chú chỉnh sửa trên từng tấm. Khi khách chốt xong, tải trọn bộ <strong>ZIP</strong> hoặc bấm <strong>Copy</strong> danh sách mã file để nhặt RAW trên ổ cứng cực nhanh.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <a id="managaPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="managaPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-4 py-2">
+                                <i class="fas fa-arrow-left me-1"></i> Về trang Tạo Album
+                            </a>
+                        </div>
+                        <div class="small text-muted-custom">
+                            <i class="fas fa-bolt text-emerald me-1"></i>
+                            Đổi ảnh bìa, bật/tắt watermark, giới hạn số ảnh và quản lý quyền tải trực tiếp từng album.
+                        </div>
+                    </div>
+
+                    <!-- Card Album Demo giống giao diện thật -->
+                    <div class="col-lg-5">
+                        <div class="p-3 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="small fw-bold text-uppercase text-muted-custom">
+                                    <i class="fas fa-eye text-emerald me-1"></i> Card Album Mẫu
+                                </span>
+                                <span class="badge-hint text-emerald">Đang chọn ảnh</span>
+                            </div>
+
+                            <div class="rounded-4 overflow-hidden mx-auto" style="max-width: 320px; background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                <div class="position-relative" style="height: 165px; overflow: hidden;">
+                                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Album Demo" class="w-100 h-100" style="object-fit: cover;">
+                                    <span class="position-badge" style="position:absolute;top:10px;left:10px;background:rgba(15,17,23,0.78);color:#fff;padding:4px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;">
+                                        <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 42/120
+                                    </span>
+                                </div>
+
+                                <div class="p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="fw-bold" style="font-size: 0.98rem;">Pre-Wedding — A. Khanh</div>
+                                        <i class="fas fa-ellipsis-v text-muted-custom"></i>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <span class="badge-hint text-emerald" style="font-size: 0.72rem;">Khách đang chọn ảnh</span>
+                                    </div>
+
+                                    <div class="row g-2 text-center mb-3">
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                <div class="fw-bold text-emerald" style="font-size: 0.95rem;">42</div>
+                                                <div class="text-muted-custom" style="font-size: 0.65rem; font-weight: 700;">CHỌN</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                <div class="fw-bold" style="font-size: 0.95rem;">420</div>
+                                                <div class="text-muted-custom" style="font-size: 0.65rem; font-weight: 700;">TỔNG</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-4">
+                                            <div class="p-2 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                <div class="fw-bold text-warning-custom" style="font-size: 0.95rem;">5</div>
+                                                <div class="text-muted-custom" style="font-size: 0.65rem; font-weight: 700;">GHI CHÚ</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex gap-2 align-items-center">
+                                        <span class="btn-primary-gradient flex-grow-1 py-2 text-center small fw-bold" style="pointer-events: none;">
+                                            <i class="fas fa-file-archive me-1"></i> Tải ZIP
+                                        </span>
+                                        <span class="btn-vip-ghost px-3 py-2 small" style="pointer-events: none;">
+                                            <i class="fas fa-link me-1"></i> Link
+                                        </span>
+                                        <span class="btn-vip-ghost px-3 py-2 small" style="pointer-events: none;">
+                                            <i class="far fa-copy me-1"></i> Copy
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Lợi ích cốt lõi -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon emerald mb-3"><i class="fas fa-file-archive"></i></div>
+                        <h6 class="fw-bold mb-2">Tải ZIP & Xuất Mã Nhanh</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Tải ngay trọn bộ ảnh khách đã chọn dưới dạng file <code>.ZIP</code> hoặc bấm <strong>Copy</strong> danh sách tên file để dán qua tab <strong>Sao Chép</strong> nhặt RAW.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon indigo mb-3"><i class="fas fa-comment-dots"></i></div>
+                        <h6 class="fw-bold mb-2">Xem Ghi Chú Từng Tấm</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Tổng hợp đầy đủ yêu cầu retouch, đổi màu da, xóa chi tiết của khách trên từng ảnh để thợ chỉnh sửa làm đúng ý ngay từ lần đầu.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="pr-card h-100 p-4">
+                        <div class="tile-icon amber mb-3"><i class="fas fa-sliders-h"></i></div>
+                        <h6 class="fw-bold mb-2">Tùy Biến Linh Hoạt Từng Album</h6>
+                        <p class="small text-muted-custom mb-0" style="line-height: 1.6;">
+                            Đổi ảnh bìa, điều chỉnh định mức số ảnh chọn, bật/tắt watermark logo và quyền tải ảnh gốc ngay cả khi album đã gửi cho khách.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Khu vực danh sách Album -->
@@ -369,24 +489,84 @@
         function updateStatus() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const statusEl = document.getElementById('userStatusDisplay');
-            if (!isLoggedIn || !statusEl) return;
-
             const status = localStorage.getItem('admin_status') || 'new';
             const expiry = getExpiryTs();
             const isVIP = (status === 'active' && expiry > Date.now());
+            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang')) === 'en';
 
-            if (isVIP) {
-                statusEl.className = 'status-tag-inline';
-                statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-            } else if (expiry > 0 && expiry > Date.now()) {
-                statusEl.className = 'status-tag-inline';
-                statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-            } else {
-                statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang')) === 'en';
-                statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
+            if (isLoggedIn && statusEl) {
+                if (isVIP || (expiry > 0 && expiry > Date.now())) {
+                    statusEl.className = 'status-tag-inline';
+                    statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                } else {
+                    statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                    statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
+                }
+            }
+
+            const ctaBtn = document.getElementById('managaPrCtaBtn');
+            const ctaText = document.getElementById('managaPrCtaText');
+            if (ctaBtn && ctaText) {
+                if (!isLoggedIn) {
+                    ctaBtn.href = 'javascript:void(0)';
+                    ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
+                    ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+                } else if (status === 'new' && expiry <= 0) {
+                    ctaBtn.href = 'javascript:void(0)';
+                    ctaBtn.onclick = activateManagaFreeTrial;
+                    ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                } else {
+                    ctaBtn.href = 'payment';
+                    ctaBtn.onclick = null;
+                    ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
+                }
             }
         }
+
+        window.activateManagaFreeTrial = async function() {
+            const userEmail = localStorage.getItem('admin_email');
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getExpiryTs();
+
+            if (!userEmail) {
+                alert("Không tìm thấy thông tin tài khoản, vui lòng đăng nhập lại!");
+                return;
+            }
+            if (status !== 'new' || expiry > 0) {
+                window.location.href = 'payment';
+                return;
+            }
+
+            const ctaBtn = document.getElementById('managaPrCtaBtn');
+            const ctaText = document.getElementById('managaPrCtaText');
+            if (ctaBtn) ctaBtn.style.pointerEvents = 'none';
+            if (ctaText) ctaText.innerText = 'ĐANG KÍCH HOẠT...';
+
+            try {
+                const res = await fetch('/api/activate-free-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail, days: 30 })
+                });
+                const data = await res.json();
+
+                if (res.ok && (data.status === 'active' || data.success)) {
+                    const newExpiry = data.expiry_timestamp || (Date.now() + 30 * 24 * 60 * 60 * 1000);
+                    localStorage.setItem('admin_status', 'active');
+                    localStorage.setItem('admin_expiry', newExpiry);
+                    alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
+                    window.location.reload();
+                } else {
+                    alert(data.message || "Tài khoản đã từng dùng thử hoặc không đủ điều kiện. Vui lòng gia hạn VIP!");
+                    window.location.href = 'payment';
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối máy chủ khi kích hoạt dùng thử!");
+                if (ctaBtn) ctaBtn.style.pointerEvents = 'auto';
+                updateStatus();
+            }
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             updateStatus();
