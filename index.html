@@ -549,54 +549,5 @@ const _orig=window.changeLanguage;
 if(typeof _orig==='function'){window.changeLanguage=async function(l){await _orig(l);renderDemoGallery();updateCullBadge(CULL[cullIdx].status)}}
 document.addEventListener('DOMContentLoaded',renderDemoGallery);
 </script>
- <!-- ==================== MODAL: CẤU HÌNH STUDIO ==================== -->
-<div class="modal fade" id="studioConfigModal" tabindex="-1" data-bs-backdrop="static">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content modern-modal">
-            <div class="modal-header border-bottom border-subtle py-3 px-4">
-                <h5 class="modal-title fw-bold" style="font-size: 1rem;">
-                    <i class="fas fa-cog text-emerald me-2"></i>
-                    <span data-i18n="studio_cfg_heading">Cấu Hình Thông Tin Studio</span>
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-4">
-                <p class="small text-muted-custom mb-3" data-i18n="studio_cfg_desc">
-                    Nhập thông tin chi tiết của studio để làm hóa đơn và tự động tạo đường dẫn.
-                </p>
-
-                <div class="mb-3">
-                    <label class="modern-label small mb-1" for="modalStudioNameInput" data-i18n="studio_cfg_name">Tên Studio / Cá Nhân</label>
-                    <input type="text" id="modalStudioNameInput" class="form-control" data-i18n-placeholder="studio_cfg_name_plc" placeholder="Ví dụ: Studio Chọn Ảnh Nhanh" autocomplete="off">
-                </div>
-
-                <div class="mb-3">
-                    <label class="modern-label small mb-1" for="modalStudioPhoneInput" data-i18n="studio_cfg_phone">Số điện thoại liên hệ</label>
-                    <input type="text" id="modalStudioPhoneInput" class="form-control" data-i18n-placeholder="studio_cfg_phone_plc" placeholder="Ví dụ: 0879029170" autocomplete="off">
-                </div>
-
-                <div class="mb-3">
-                    <label class="modern-label small mb-1" for="modalStudioAddressInput" data-i18n="studio_cfg_addr">Địa chỉ Studio</label>
-                    <input type="text" id="modalStudioAddressInput" class="form-control" data-i18n-placeholder="studio_cfg_addr_plc" placeholder="Ví dụ: Số 123, Đường Trần Phú" autocomplete="off">
-                </div>
-
-                <div class="mb-4">
-                    <label class="modern-label small mb-1" for="modalStudioLogoFile" data-i18n="studio_cfg_logo">Logo Studio (Hiển thị hóa đơn & hệ thống)</label>
-                    <input type="file" id="modalStudioLogoFile" class="form-control modern-file-input" accept="image/*" onchange="processModalLogoFile(event)">
-                    <div class="form-text text-warning-custom" style="font-size: 0.72rem;" data-i18n="studio_cfg_logo_hint">
-                        Khuyên dùng PNG nền trong suốt (Dung lượng &lt; 1MB).
-                    </div>
-                    <div class="mt-2 text-center">
-                        <img id="modalLogoPreview" src="" class="logo-preview-thumb" style="display: none; object-fit: contain;">
-                    </div>
-                </div>
-
-                <button type="button" id="btnSaveStudioConfig" class="btn-primary-gradient w-100 py-2 fw-bold" onclick="saveStudioConfig()" data-i18n="studio_cfg_save">
-                    LƯU THÔNG TIN
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 </body>
 </html>
