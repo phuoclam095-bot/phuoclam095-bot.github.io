@@ -507,7 +507,7 @@
                         const ctaBtn = document.getElementById('copyPrCtaBtn');
                         const ctaText = document.getElementById('copyPrCtaText');
                         if (ctaBtn && ctaText) {
-                            if (status === 'new') {
+                            if (status === 'new' && expiry <= 0) {
                                 ctaBtn.href = 'javascript:void(0)';
                                 ctaBtn.onclick = activateFreeTrial;
                                 ctaText.innerText = 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
@@ -553,7 +553,7 @@
                     localStorage.setItem('admin_expiry', newExpiry);
                     alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
                     window.location.reload();
-                } } else {
+                } else {
                     alert(data.message || "Tài khoản đã từng dùng thử hoặc không đủ điều kiện. Vui lòng gia hạn VIP!");
                     window.location.href = 'payment';
                 }
