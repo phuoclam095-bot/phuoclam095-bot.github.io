@@ -1498,3 +1498,32 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .vip-actions-row.has-deleting-btn .btn-act{flex:0 0 auto!important;padding:0 8px!important;font-size:.72rem!important}
 .btn-act-del.is-deleting{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:auto!important;min-width:86px!important;max-width:100%!important;height:36px!important;padding:0 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;position:relative!important;z-index:2!important}
 .btn-act-del.is-deleting .spinner-border,.btn-act-del.is-deleting i,.btn-act-del.is-deleting span{position:static!important;flex-shrink:0!important;margin:0!important}
+
+/* Nút Đăng xuất màu đỏ nổi bật trên Desktop */
+.control-icon-btn.text-danger-hover {
+    background: rgba(239, 68, 68, 0.14) !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    color: #ef4444 !important;
+}
+
+.control-icon-btn.text-danger-hover:hover {
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+/* Nút Đăng xuất màu đỏ nổi bật trên menu Điện thoại */
+.mobile-nav-link.text-danger {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+    color: #ef4444 !important;
+    font-weight: 800;
+}
+
+.mobile-nav-link.text-danger:hover,
+.mobile-nav-link.text-danger:active {
+    background: #ef4444 !important;
+    border-color: #ef4444 !important;
+    color: #ffffff !important;
+}
