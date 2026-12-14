@@ -119,19 +119,19 @@
     <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 40px; flex: 1;">
 
         <!-- Khối khóa khi hết hạn VIP -->
-        <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+       <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
         <div id="vipExpiredBlockNotice" style="display: none;">
             <div class="pr-card p-4 mb-3">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
-                        <span class="badge-pill-emerald mb-2">
+                        <span class="badge-pill-emerald mb-2" id="managaPrBadge">
                             <i class="fas fa-images"></i>
                             <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>
                         </span>
-                        <h2 class="fw-bold mb-2" style="font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.25;">
+                        <h2 class="fw-bold mb-2" id="managaPrTitle" style="font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.25;">
                             Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>
                         </h2>
-                        <p class="text-muted-custom small mb-3" style="line-height: 1.55;">
+                        <p class="text-muted-custom mb-3" id="managaPrDesc" style="font-size: 0.94rem; line-height: 1.6;">
                             Xem số ảnh đã chọn, ghi chú chỉnh sửa từng tấm, tải gói <strong>ZIP</strong> hoặc <strong>Copy</strong> mã file để nhặt RAW trên ổ cứng cực nhanh.
                         </p>
 
@@ -139,66 +139,66 @@
                             <a id="managaPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
                                 <i class="fas fa-crown me-2"></i><span id="managaPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
                             </a>
-                            <a href="./" class="btn-outline-pill px-3 py-2">
-                                <i class="fas fa-arrow-left me-1"></i> Tạo Album
+                            <a href="./" class="btn-outline-pill px-3 py-2" id="managaPrBackBtn">
+                                <i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>
                             </a>
                         </div>
-                        <div class="small text-muted-custom" style="font-size: 0.75rem;">
+                        <div class="small text-muted-custom" id="managaPrNote" style="font-size: 0.8rem;">
                             <i class="fas fa-sliders-h text-emerald me-1"></i>
-                            Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.
+                            <span>Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.</span>
                         </div>
                     </div>
 
                     <!-- Card Album Demo -->
                     <div class="col-lg-5">
                         <div class="p-3 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                            <div class="rounded-4 overflow-hidden mx-auto" style="max-width: 310px; background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                <div class="position-relative" style="height: 150px; overflow: hidden;">
+                            <div class="rounded-4 overflow-hidden mx-auto" style="max-width: 320px; background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                <div class="position-relative" style="height: 155px; overflow: hidden;">
                                     <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80" alt="Album Demo" class="w-100 h-100" style="object-fit: cover;">
-                                    <span style="position:absolute;top:10px;left:10px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;">
+                                    <span style="position:absolute;top:10px;left:10px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:700;">
                                         <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 42/120
                                     </span>
                                 </div>
 
                                 <div class="p-3">
                                     <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <div class="fw-bold small">Pre-Wedding — A. Khanh</div>
+                                        <div class="fw-bold small" id="managaDemoAlbumName">Pre-Wedding — A. Khanh</div>
                                         <i class="fas fa-ellipsis-v text-muted-custom small"></i>
                                     </div>
 
                                     <div class="mb-2">
-                                        <span class="badge-hint text-emerald" style="font-size: 0.7rem;">Khách đang chọn ảnh</span>
+                                        <span class="badge-hint text-emerald" id="managaDemoStatus" style="font-size: 0.72rem;">Khách đang chọn ảnh</span>
                                     </div>
 
                                     <div class="row g-2 text-center mb-2">
                                         <div class="col-4">
                                             <div class="p-1.5 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
                                                 <div class="fw-bold text-emerald small">42</div>
-                                                <div class="text-muted-custom" style="font-size: 0.62rem; font-weight: 700;">CHỌN</div>
+                                                <div class="text-muted-custom" id="managaDemoLblPick" style="font-size: 0.64rem; font-weight: 700;">CHỌN</div>
                                             </div>
                                         </div>
                                         <div class="col-4">
                                             <div class="p-1.5 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
                                                 <div class="fw-bold small">420</div>
-                                                <div class="text-muted-custom" style="font-size: 0.62rem; font-weight: 700;">TỔNG</div>
+                                                <div class="text-muted-custom" id="managaDemoLblTotal" style="font-size: 0.64rem; font-weight: 700;">TỔNG</div>
                                             </div>
                                         </div>
                                         <div class="col-4">
                                             <div class="p-1.5 rounded-3" style="background: var(--bg-input); border: 1px solid var(--border-color);">
                                                 <div class="fw-bold text-warning-custom small">5</div>
-                                                <div class="text-muted-custom" style="font-size: 0.62rem; font-weight: 700;">GHI CHÚ</div>
+                                                <div class="text-muted-custom" id="managaDemoLblNote" style="font-size: 0.64rem; font-weight: 700;">GHI CHÚ</div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="d-flex gap-2 align-items-center">
-                                        <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center small fw-bold" style="pointer-events: none; font-size: 0.78rem;">
+                                        <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" id="managaDemoBtnZip" style="pointer-events: none; font-size: 0.78rem;">
                                             <i class="fas fa-file-archive me-1"></i> Tải ZIP
                                         </span>
-                                        <span class="btn-vip-ghost px-2.5 py-1.5 small" style="pointer-events: none; font-size: 0.76rem;">
+                                        <span class="btn-vip-ghost px-2.5 py-1.5" id="managaDemoBtnLink" style="pointer-events: none; font-size: 0.76rem;">
                                             <i class="fas fa-link me-1"></i> Link
                                         </span>
-                                        <span class="btn-vip-ghost px-2.5 py-1.5 small" style="pointer-events: none; font-size: 0.76rem;">
+                                        <span class="btn-vip-ghost px-2.5 py-1.5" id="managaDemoBtnCopy" style="pointer-events: none; font-size: 0.76rem;">
                                             <i class="far fa-copy me-1"></i> Copy
                                         </span>
                                     </div>
@@ -215,8 +215,8 @@
                     <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
                         <div class="tile-icon emerald flex-shrink-0"><i class="fas fa-file-archive"></i></div>
                         <div>
-                            <div class="fw-bold small">Tải ZIP & Xuất Mã Nhanh</div>
-                            <div class="small text-muted-custom" style="font-size: 0.78rem;">Tải trọn bộ ZIP hoặc Copy danh sách file</div>
+                            <div class="fw-bold" id="managaF1Title" style="font-size: 0.9rem;">Tải ZIP & Xuất Mã Nhanh</div>
+                            <div class="text-muted-custom" id="managaF1Sub" style="font-size: 0.8rem;">Tải trọn bộ ZIP hoặc Copy danh sách file</div>
                         </div>
                     </div>
                 </div>
@@ -224,8 +224,8 @@
                     <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
                         <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-comment-dots"></i></div>
                         <div>
-                            <div class="fw-bold small">Xem Ghi Chú Từng Tấm</div>
-                            <div class="small text-muted-custom" style="font-size: 0.78rem;">Tổng hợp yêu cầu retouch của khách</div>
+                            <div class="fw-bold" id="managaF2Title" style="font-size: 0.9rem;">Xem Ghi Chú Từng Tấm</div>
+                            <div class="text-muted-custom" id="managaF2Sub" style="font-size: 0.8rem;">Tổng hợp yêu cầu retouch của khách</div>
                         </div>
                     </div>
                 </div>
@@ -233,8 +233,8 @@
                     <div class="pr-card h-100 p-3 d-flex align-items-center gap-3">
                         <div class="tile-icon amber flex-shrink-0"><i class="fas fa-sliders-h"></i></div>
                         <div>
-                            <div class="fw-bold small">Tùy Biến Linh Hoạt</div>
-                            <div class="small text-muted-custom" style="font-size: 0.78rem;">Đổi bìa, watermark & định mức chọn ảnh</div>
+                            <div class="fw-bold" id="managaF3Title" style="font-size: 0.9rem;">Tùy Biến Linh Hoạt</div>
+                            <div class="text-muted-custom" id="managaF3Sub" style="font-size: 0.8rem;">Đổi bìa, watermark & định mức chọn ảnh</div>
                         </div>
                     </div>
                 </div>
@@ -465,7 +465,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/managa.js?v=9.0"></script>
     <script>
-    (function syncManagaHeaderExpiry() {
+    (function syncManagaPrAndHeader() {
         function getExpiryTs() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw || raw === '0' || raw === 'null' || raw === 'undefined') return 0;
@@ -478,18 +478,57 @@
             return parseInt(raw, 10) || 0;
         }
 
+        function setText(id, html) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        }
+
+        function applyManagaPrLang(isEn) {
+            setText('managaPrBadge', isEn ? 'ALBUM MANAGEMENT & EXPORT VIP' : 'QUẢN LÝ ALBUM & XUẤT FILE VIP');
+            setText('managaPrTitle', isEn
+                ? 'Track client photo picks in real time & export <span class="text-emerald">in 1 click</span>'
+                : 'Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>');
+            setText('managaPrDesc', isEn
+                ? 'See selected counts, per-photo retouch notes, download a <strong>ZIP</strong> archive or <strong>Copy</strong> filenames to pull RAW files fast.'
+                : 'Xem số ảnh đã chọn, ghi chú chỉnh sửa từng tấm, tải gói <strong>ZIP</strong> hoặc <strong>Copy</strong> mã file để nhặt RAW trên ổ cứng cực nhanh.');
+            setText('managaPrBackBtn', isEn
+                ? '<i class="fas fa-arrow-left me-1"></i> <span>Create Album</span>'
+                : '<i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>');
+            setText('managaPrNote', isEn
+                ? '<i class="fas fa-sliders-h text-emerald me-1"></i><span>Change cover, toggle logo watermark & pick limits per album.</span>'
+                : '<i class="fas fa-sliders-h text-emerald me-1"></i><span>Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.</span>');
+
+            setText('managaDemoAlbumName', isEn ? 'Pre-Wedding — Khanh' : 'Pre-Wedding — A. Khanh');
+            setText('managaDemoStatus', isEn ? 'Client selecting photos' : 'Khách đang chọn ảnh');
+            setText('managaDemoLblPick', isEn ? 'PICKED' : 'CHỌN');
+            setText('managaDemoLblTotal', isEn ? 'TOTAL' : 'TỔNG');
+            setText('managaDemoLblNote', isEn ? 'NOTES' : 'GHI CHÚ');
+            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i> ZIP' : '<i class="fas fa-file-archive me-1"></i> Tải ZIP');
+            setText('managaDemoBtnLink', isEn ? '<i class="fas fa-link me-1"></i> Link' : '<i class="fas fa-link me-1"></i> Link');
+            setText('managaDemoBtnCopy', isEn ? '<i class="far fa-copy me-1"></i> Copy' : '<i class="far fa-copy me-1"></i> Copy');
+
+            setText('managaF1Title', isEn ? 'Fast ZIP & File Export' : 'Tải ZIP & Xuất Mã Nhanh');
+            setText('managaF1Sub', isEn ? 'Download ZIP or Copy file list' : 'Tải trọn bộ ZIP hoặc Copy danh sách file');
+            setText('managaF2Title', isEn ? 'Per-Photo Retouch Notes' : 'Xem Ghi Chú Từng Tấm');
+            setText('managaF2Sub', isEn ? 'Collect client edit requests clearly' : 'Tổng hợp yêu cầu retouch của khách');
+            setText('managaF3Title', isEn ? 'Flexible Album Controls' : 'Tùy Biến Linh Hoạt');
+            setText('managaF3Sub', isEn ? 'Cover, watermark & selection cap' : 'Đổi bìa, watermark & định mức chọn ảnh');
+        }
+
         function updateStatus() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const statusEl = document.getElementById('userStatusDisplay');
             const status = localStorage.getItem('admin_status') || 'new';
             const expiry = getExpiryTs();
             const isVIP = (status === 'active' && expiry > Date.now());
-            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang')) === 'en';
+            const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
+
+            applyManagaPrLang(isEn);
 
             if (isLoggedIn && statusEl) {
                 if (isVIP || (expiry > 0 && expiry > Date.now())) {
                     statusEl.className = 'status-tag-inline';
-                    statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                    statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
                 } else {
                     statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
                     statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
@@ -559,6 +598,14 @@
                 updateStatus();
             }
         };
+
+        const origChangeLang = window.changeLanguage;
+        if (typeof origChangeLang === 'function') {
+            window.changeLanguage = async function(lang) {
+                await origChangeLang(lang);
+                updateStatus();
+            };
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             updateStatus();
