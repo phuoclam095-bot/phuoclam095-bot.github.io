@@ -546,7 +546,7 @@ function triggerCalendarDemoSync(){const b=document.getElementById('syncCalendar
  setTimeout(()=>{b.style.background='var(--brand)';b.innerHTML=`<i class="fas fa-check me-1"></i><span>${tIdx('idx_cal_synced_btn','Đã đồng bộ Google!')}</span>`;
   setTimeout(()=>{b.style.background='';b.innerHTML=`<i class="fas fa-sync-alt me-1"></i><span>${tIdx('idx_cal_sync_btn','Đồng bộ ngay')}</span>`},2500)},700)}
 const _orig=window.changeLanguage;
-if(typeof _orig==='function'){window.changeLanguage=async function(l){await _orig(l);renderDemoGallery();updateCullBadge(CULL[cullIdx].status)}}
+if(typeof _orig==='function'){window.changeLanguage=async function(l){await _orig(l);if(typeof updateUI==='function')updateUI();renderDemoGallery();updateCullBadge(CULL[cullIdx].status)}}
 document.addEventListener('DOMContentLoaded',renderDemoGallery);
 </script>
 </body>
