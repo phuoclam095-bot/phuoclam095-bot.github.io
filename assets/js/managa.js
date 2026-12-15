@@ -830,7 +830,10 @@ async function selectThisAsCover(photoId) {
         }
         async function init() { 
             updateHeaderUI(); 
-            if (!document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const currentAdminEmail = localStorage.getItem('admin_email');
+            
+            if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
                 setTimeout(hideLoadOverlay, 500); 
                 return;
             }
@@ -847,8 +850,17 @@ async function selectThisAsCover(photoId) {
             }
         
             try { 
-                const res = await fetch(`${PATHS.LIST}?adminEmail=${adminEmail}`); 
-                allAlbums = await res.json(); 
+                const res = await fetch(`${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}`); 
+                if (!res.ok) {
+                    hideLoadOverlay();
+                    return;
+                }
+                const rawText = await res.text();
+                if (!rawText || !rawText.trim()) {
+                    hideLoadOverlay();
+                    return;
+                }
+                allAlbums = JSON.parse(rawText); 
                 sessionStorage.setItem('cache_albums', JSON.stringify(allAlbums));
                 
                 renderAlbums(allAlbums); 
