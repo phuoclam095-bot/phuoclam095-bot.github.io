@@ -65,7 +65,7 @@ if(p.get('auth_status')==='success'||localStorage.getItem('admin_is_logged_in')=
    <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
     <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối"><i id="themeIcon" class="fas fa-moon"></i></button>
     <div class="lang-switcher-group" role="group"><button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button><button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button></div>
-    <div id="loggedOutNav"><button type="button" class="btn-vip-login" onclick="startGoogleLogin()"><i class="fab fa-google"></i><span>Đăng nhập</span></button></div>
+    <div id="loggedOutNav"><button type="button" class="btn-vip-login" onclick="startGoogleLogin()"><i class="fab fa-google"></i><span id="idxLoginBtnText">Đăng nhập</span></button></div>
     <div id="loggedInNav" class="align-items-center gap-2" style="display:none">
      <div class="user-profile-pill-single"><div id="avatarPlaceholder" class="user-avatar-box"></div><span id="userNameDisplay" class="user-name-text"></span><span class="user-divider">•</span><span id="userStatusDisplay" class="status-tag-inline">...</span></div>
      <button class="control-icon-btn" onclick="openStudioConfigModal()" data-i18n-title="studio_cfg_title" title="Cấu hình Studio">
@@ -142,7 +142,7 @@ if(p.get('auth_status')==='success'||localStorage.getItem('admin_is_logged_in')=
       <div class="on"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=300&q=70" alt=""></div>
       <div><img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=300&q=70" alt=""></div>
      </div>
-     <div class="phone-bar"><i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio</div>
+     <div class="phone-bar" id="idxPhoneBarBtn"><i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio</div>
     </div>
     <div class="rawchip"><span data-i18n="idx_mock_copy_raw">Copy nhặt file RAW</span><code>IMG_0412, IMG_0418, IMG_0425</code></div>
    </div></div>
@@ -545,9 +545,53 @@ function triggerCalendarDemoSync(){const b=document.getElementById('syncCalendar
  b.innerHTML=`<i class="fas fa-spinner fa-spin me-1"></i><span>${tIdx('idx_cal_syncing','Đang đồng bộ...')}</span>`;
  setTimeout(()=>{b.style.background='var(--brand)';b.innerHTML=`<i class="fas fa-check me-1"></i><span>${tIdx('idx_cal_synced_btn','Đã đồng bộ Google!')}</span>`;
   setTimeout(()=>{b.style.background='';b.innerHTML=`<i class="fas fa-sync-alt me-1"></i><span>${tIdx('idx_cal_sync_btn','Đồng bộ ngay')}</span>`},2500)},700)}
-const _orig=window.changeLanguage;
-if(typeof _orig==='function'){window.changeLanguage=async function(l){await _orig(l);if(typeof updateUI==='function')updateUI();renderDemoGallery();updateCullBadge(CULL[cullIdx].status)}}
-document.addEventListener('DOMContentLoaded',renderDemoGallery);
+function applyIndexMissingLang() {
+    const lang = (
+        (typeof getActiveLang === 'function' ? getActiveLang() : '') ||
+        localStorage.getItem('preferred_lang') ||
+        localStorage.getItem('site_lang') ||
+        'vi'
+    ).toLowerCase();
+    const isEn = lang.startsWith('en');
+
+    const loginSpan = document.getElementById('idxLoginBtnText');
+    if (loginSpan) loginSpan.innerText = isEn ? 'Sign in' : 'Đăng nhập';
+
+    const heroTitle = document.querySelector('[data-i18n="v3_hero_title"]');
+    if (heroTitle) heroTitle.innerText = isEn
+        ? 'Clients pick favorites, studios get the list'
+        : 'Khách thả tim, studio nhận danh sách';
+
+    const heroDesc = document.querySelector('[data-i18n="v3_hero_desc"]');
+    if (heroDesc) heroDesc.innerText = isEn
+        ? 'Paste your Google Drive folder link and share it with clients. They tap their favorite shots and leave retouch notes. Download a ZIP or copy filenames to pull RAW files straight from your drive.'
+        : 'Dán link thư mục Google Drive, gửi khách qua Zalo. Khách chạm vào những tấm thích và ghi chú chỗ cần sửa. Bạn tải ZIP hoặc copy tên file để nhặt RAW trên ổ cứng.';
+
+    const phoneBar = document.getElementById('idxPhoneBarBtn');
+    if (phoneBar) phoneBar.innerHTML = isEn
+        ? '<i class="fas fa-paper-plane me-1"></i> Submit selection to studio'
+        : '<i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio';
+
+    const rawCopy = document.querySelector('[data-i18n="idx_mock_copy_raw"]');
+    if (rawCopy) rawCopy.innerText = isEn ? 'Copy RAW filenames' : 'Copy nhặt file RAW';
+}
+
+const _orig = window.changeLanguage;
+if (typeof _orig === 'function') {
+    window.changeLanguage = async function(l) {
+        await _orig(l);
+        if (typeof updateUI === 'function') updateUI();
+        renderDemoGallery();
+        updateCullBadge(CULL[cullIdx].status);
+        applyIndexMissingLang();
+    };
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderDemoGallery();
+    applyIndexMissingLang();
+    setTimeout(applyIndexMissingLang, 300);
+});
 </script>
 </body>
 </html>
