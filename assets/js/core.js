@@ -1,7 +1,19 @@
 // --- 1. KHÓA GIAO DIỆN SÁNG / TỐI NGAY LẬP TỨC TRONG <HEAD> ---
+function syncMobileThemeColor(theme) {
+    const color = theme === 'light' ? '#ffffff' : '#0f1117';
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        document.head.appendChild(meta);
+    }
+    meta.content = color;
+}
+
 (function () {
     const savedTheme = localStorage.getItem('site_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    syncMobileThemeColor(savedTheme);
 })();
 
 function updateThemeUI(theme) {
@@ -9,6 +21,7 @@ function updateThemeUI(theme) {
     if (icon) {
         icon.className = theme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
     }
+    syncMobileThemeColor(theme);
 }
 
 function toggleDarkMode() {
