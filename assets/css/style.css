@@ -1548,4 +1548,5 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
   #vipExpiredBlockNotice .pr-card{padding:18px 16px!important}
   #vipExpiredBlockNotice .pr-card .col-lg-6{min-height:auto!important}
   #crmPrCtaBtn{width:100%;justify-content:center}
+  #crmDemo1Money,#crmDemo2Note,#crmDemo3Status{white-space:nowrap}
 }
