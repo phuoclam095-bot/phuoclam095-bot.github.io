@@ -600,93 +600,95 @@
                 : 'Hệ thống tự sao chép hàng loạt và hiển thị tiến độ khớp từng file ngay trong nhật ký.');
         }
         function updateHeaderUI() {
-            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const status = localStorage.getItem('admin_status') || 'new';
-            const expiry = getExpiryTimestamp();
-            const name = localStorage.getItem('admin_name') || 'Anh/Chị';
-            isVIP = (status === 'active' && expiry > Date.now());
-            const mobile = isMobileView();
-            const isEn = isCopyEnglishSelected();
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+    const status = localStorage.getItem('admin_status') || 'new';
+    const expiry = getExpiryTimestamp();
+    const name = localStorage.getItem('admin_name') || 'Anh/Chị';
+    isVIP = (status === 'active' && expiry > Date.now());
+    const mobile = isMobileView();
+    const isEn = isCopyEnglishSelected();
 
-            applyCopyPrLang(isEn);
+    applyCopyPrLang(isEn);
 
-            const navLinks = document.getElementById('adminNavLinks');
-            const loggedInNav = document.getElementById('loggedInNav');
-            const loggedOutNav = document.getElementById('loggedOutNav');
-            const mainWorkGrid = document.getElementById('mainWorkGrid');
-            const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
-            const mobileBlockNotice = document.getElementById('mobileBlockNotice');
+    const navLinks = document.getElementById('adminNavLinks');
+    const loggedInNav = document.getElementById('loggedInNav');
+    const loggedOutNav = document.getElementById('loggedOutNav');
+    const mainWorkGrid = document.getElementById('mainWorkGrid');
+    const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+    const mobileBlockNotice = document.getElementById('mobileBlockNotice');
 
-            if (mainWorkGrid) {
-                mainWorkGrid.style.setProperty('display', 'none', 'important');
-            }
+    if (mainWorkGrid) {
+        mainWorkGrid.style.setProperty('display', 'none', 'important');
+    }
 
-            if (isLoggedIn) {
-                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-                if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+    if (isLoggedIn) {
+        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
 
-                const nameEl = document.getElementById('userNameDisplay');
-                if (nameEl) nameEl.innerText = name;
+        const nameEl = document.getElementById('userNameDisplay');
+        if (nameEl) nameEl.innerText = name;
 
-                const av = localStorage.getItem('admin_avatar');
-                const avatarEl = document.getElementById('avatarPlaceholder');
-                if (avatarEl) {
-                    avatarEl.innerHTML = av && av !== 'null'
-                        ? `<img src="${av}" alt="Avatar">`
-                        : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
-                }
+        const av = localStorage.getItem('admin_avatar');
+        const avatarEl = document.getElementById('avatarPlaceholder');
+        if (avatarEl) {
+            avatarEl.innerHTML = av && av !== 'null'
+                ? `<img src="${av}" alt="Avatar">`
+                : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+        }
 
-                const statusEl = document.getElementById('userStatusDisplay');
-                if (statusEl) {
-                    if (isVIP) {
-                        statusEl.className = 'status-tag-inline';
-                        statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-                        if (mobile) {
-                            if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'block', 'important');
-                            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                        } else {
-                            if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
-                            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                            if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
-                        }
-                    } else {
-                        statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                        statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
-                        if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
-                        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-
-                        const ctaBtn = document.getElementById('copyPrCtaBtn');
-                        const ctaText = document.getElementById('copyPrCtaText');
-                        if (ctaBtn && ctaText) {
-                            ctaBtn.removeAttribute('href');
-                                ctaBtn.style.cursor = 'pointer';
-                                ctaBtn.onclick = activateFreeTrial;
-                                ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
-                            } else {
-                                ctaBtn.href = 'payment';
-                                ctaBtn.onclick = null;
-                                ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
-                            }
-                        }
-                    }
+        const statusEl = document.getElementById('userStatusDisplay');
+        if (statusEl) {
+            if (isVIP) {
+                statusEl.className = 'status-tag-inline';
+                statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                if (mobile) {
+                    if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'block', 'important');
+                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                } else {
+                    if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
+                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
                 }
             } else {
-                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
-                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+                statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
                 if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
                 if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
 
                 const ctaBtn = document.getElementById('copyPrCtaBtn');
                 const ctaText = document.getElementById('copyPrCtaText');
-                ctaBtn.removeAttribute('href');
-                                ctaBtn.style.cursor = 'pointer';
-                    ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
-                    ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+                if (ctaBtn && ctaText) {
+                    if (status === 'new' && expiry <= 0) {
+                        ctaBtn.removeAttribute('href');
+                        ctaBtn.style.cursor = 'pointer';
+                        ctaBtn.onclick = activateFreeTrial;
+                        ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                    } else {
+                        ctaBtn.href = 'payment';
+                        ctaBtn.onclick = null;
+                        ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
+                    }
                 }
             }
         }
+    } else {
+        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+        if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+        if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
+        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+
+        const ctaBtn = document.getElementById('copyPrCtaBtn');
+        const ctaText = document.getElementById('copyPrCtaText');
+        if (ctaBtn && ctaText) {
+            ctaBtn.removeAttribute('href');
+            ctaBtn.style.cursor = 'pointer';
+            ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
+            ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+        }
+    }
+}
 
         
         async function activateFreeTrial() {
