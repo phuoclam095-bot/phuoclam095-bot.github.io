@@ -13,7 +13,7 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/managa">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
-
+    <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=65&fm=webp">
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
@@ -24,11 +24,15 @@
     <link rel="stylesheet" href="./assets/css/style.css?v=12.2">
     <script src="./assets/js/core.js?v=31.0" defer></script>
     <script>
-    (function(){
-        const t = localStorage.getItem('site_theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', t);
-    })();
-    </script>
+        (function(){
+            const t = localStorage.getItem('site_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            if (!isLoggedIn) {
+                document.write('<style>#mainWorkGrid{display:none!important}#vipExpiredBlockNotice{display:block!important}</style>');
+            }
+        })();
+        </script>
 </head>
 <body>
     <div id="toastNotice"></div>
@@ -168,7 +172,7 @@
                                 <div class="col-sm-4">
                                     <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
                                         <div class="position-relative" style="height: 140px; overflow: hidden;">
-                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=65&fm=webp" alt="Album Demo 1" class="w-100 h-100" width="400" height="140" decoding="async" style="object-fit: cover;">
+                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=65&fm=webp" alt="Album Demo 1" class="w-100 h-100" width="400" height="140" fetchpriority="high" decoding="async" style="object-fit: cover;">
                                             <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;">
                                                 <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 42/120
                                             </span>
@@ -768,13 +772,6 @@
             setTimeout(updateStatus, 30);
         });
 
-        const origChangeLang = window.changeLanguage;
-        if (typeof origChangeLang === 'function') {
-            window.changeLanguage = async function(lang) {
-                await origChangeLang(lang);
-                updateStatus();
-            };
-        }
 
         document.addEventListener('DOMContentLoaded', () => {
             const origChangeLang = window.changeLanguage;
