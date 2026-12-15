@@ -1550,3 +1550,9 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
   #crmPrCtaBtn{width:100%;justify-content:center}
   #crmDemo1Money,#crmDemo2Note,#crmDemo3Status{white-space:nowrap}
 }
+
+@media(max-width:991.98px){
+  #vipExpiredBlockNotice .col-lg-8{min-height:175px}
+  #copyPrTitle{min-height:68px}
+  #copyPrDesc{min-height:84px}
+}
