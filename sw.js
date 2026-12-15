@@ -10,7 +10,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // Bỏ qua mọi route /api/* và các request không phải GET cùng nguồn
   if (
     e.request.method !== 'GET' ||
     url.origin !== self.location.origin ||
