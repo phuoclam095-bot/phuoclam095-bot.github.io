@@ -598,18 +598,18 @@ function applyIndexMissingLang() {
     if (rawCopy) rawCopy.innerText = isEn ? 'Copy RAW filenames' : 'Copy nhặt file RAW';
 }
 
-const _orig = window.changeLanguage;
-if (typeof _orig === 'function') {
-    window.changeLanguage = async function(l) {
-        await _orig(l);
-        if (typeof updateUI === 'function') updateUI();
-        renderDemoGallery();
-        updateCullBadge(CULL[cullIdx].status);
-        applyIndexMissingLang();
-    };
-}
-
 document.addEventListener('DOMContentLoaded', () => {
+    const _orig = window.changeLanguage;
+    if (typeof _orig === 'function') {
+        window.changeLanguage = async function(l) {
+            await _orig(l);
+            if (typeof updateUI === 'function') updateUI();
+            renderDemoGallery();
+            updateCullBadge(CULL[cullIdx].status);
+            applyIndexMissingLang();
+        };
+    }
+
     renderDemoGallery();
     applyIndexMissingLang();
     setTimeout(applyIndexMissingLang, 300);
