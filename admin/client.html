@@ -978,7 +978,28 @@
             </div>
         </div>
     </div>
-
+    <!-- Confirm Clear All Modal -->
+    <div class="modal fade" id="confirmClearAllModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" style="font-size: 0.95rem; color: var(--danger);">
+                        <i class="fas fa-exclamation-triangle me-2"></i>XÁC NHẬN BỎ CHỌN TẤT CẢ
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="small mb-4" style="color: var(--text); line-height: 1.6;">
+                        Bạn có chắc chắn muốn bỏ chọn toàn bộ <strong style="color: var(--danger);" id="clearAllCountText">0</strong> tấm ảnh đã thả tim không? Thao tác này không thể hoàn tác.
+                    </p>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-sm px-3 py-2 rounded-pill" style="background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border);" data-bs-dismiss="modal">Giữ lại</button>
+                        <button type="button" class="btn btn-sm btn-danger px-4 py-2 rounded-pill fw-bold" onclick="executeClearAll()">Bỏ chọn tất cả</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Welcome Cover Screen -->
     <div id="welcomeCoverScreen">
         <div id="coverBgBlur"></div>
@@ -1071,6 +1092,7 @@
 
             if (v === 'grid') {
                 gridEl.style.display = 'flex';
+                layoutGridColumns();
                 syncGridUI();
             } else if (v === 'viewer') {
                 viewerEl.style.display = 'flex';
@@ -1078,15 +1100,39 @@
             }
         }
 
+        function layoutGridColumns() {
+            const gridEl = document.getElementById('photoGrid');
+            if (!gridEl) return;
+            const cols = Array.from(gridEl.querySelectorAll('.grid-col'));
+            if (cols.length === 0) return;
+
+            const colHeights = cols.map(() => 0);
+            photos.forEach((p, i) => {
+                const el = document.getElementById(`item-${i}`);
+                if (!el) return;
+                const isSel = selectedIds.includes(p.id);
+                const shouldShow = !(isFiltering && !isSel);
+                el.style.display = shouldShow ? 'block' : 'none';
+
+                if (shouldShow) {
+                    let minIdx = 0;
+                    for (let c = 1; c < colHeights.length; c++) {
+                        if (colHeights[c] < colHeights[minIdx]) minIdx = c;
+                    }
+                    cols[minIdx].appendChild(el);
+                    const imgEl = el.querySelector('img');
+                    const ratio = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight)
+                        ? (imgEl.naturalHeight / imgEl.naturalWidth)
+                        : 1.15;
+                    colHeights[minIdx] += ratio + 0.04;
+                }
+            });
+        }
+
         function syncGridUI() {
             if (currentView !== 'grid') return;
             const pCurrent = photos[cur];
             if (pCurrent) document.getElementById('displayFileName').innerText = pCurrent.name || "UNNAMED";
-
-            const colHeights = [];
-            const gridEl = document.getElementById('photoGrid');
-            const cols = gridEl ? Array.from(gridEl.querySelectorAll('.grid-col')) : [];
-            cols.forEach((_, idx) => { colHeights[idx] = 0; });
 
             photos.forEach((p, i) => {
                 const el = document.getElementById(`item-${i}`);
@@ -1110,20 +1156,8 @@
                     noteIcon.remove();
                 }
 
-                const shouldShow = !(isFiltering && !isSel);
-                el.style.display = shouldShow ? 'block' : 'none';
-
-                if (shouldShow && cols.length > 0) {
-                    let minIdx = 0;
-                    for (let c = 1; c < colHeights.length; c++) {
-                        if (colHeights[c] < colHeights[minIdx]) minIdx = c;
-                    }
-                    cols[minIdx].appendChild(el);
-                    const imgEl = el.querySelector('img');
-                    const ratio = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight)
-                        ? (imgEl.naturalHeight / imgEl.naturalWidth)
-                        : 1.15;
-                    colHeights[minIdx] += ratio + 0.04;
+                if (isFiltering) {
+                    el.style.display = isSel ? 'block' : 'none';
                 }
             });
             updateInfo();
@@ -1238,7 +1272,7 @@
                 if (imgEl) {
                     imgEl.addEventListener('load', () => {
                         clearTimeout(window._rebalanceTimer);
-                        window._rebalanceTimer = setTimeout(() => syncGridUI(), 80);
+                        window._rebalanceTimer = setTimeout(() => layoutGridColumns(), 80);
                     }, { once: true });
                 }
 
@@ -1263,6 +1297,7 @@
         window.addEventListener('resize', () => {
             if (currentView === 'grid' && photos.length > 0) {
                 initGrid();
+                syncGridUI();
             }
         });
 
@@ -1316,19 +1351,45 @@
             } else {
                 showToast("Hiển thị toàn bộ album");
             }
-            if (currentView === 'grid') syncGridUI();
-            else showViewer();
+            if (currentView === 'grid') {
+                layoutGridColumns();
+                syncGridUI();
+            } else {
+                showViewer();
+            }
         }
 
         function clearAll() {
             if (selectedIds.length === 0) return showToast("Danh sách chọn đang trống!");
+            const countEl = document.getElementById('clearAllCountText');
+            if (countEl) countEl.innerText = selectedIds.length;
+            new bootstrap.Modal(document.getElementById('confirmClearAllModal')).show();
+        }
+
+        function executeClearAll() {
+            const prevSelected = [...selectedIds];
             selectedIds = [];
             localStorage.setItem('anh_da_chon_cua_khach_' + fid, "[]");
             isFiltering = false;
             document.getElementById('btnFilter').classList.remove('bg-primary');
+
+            const modalInst = bootstrap.Modal.getInstance(document.getElementById('confirmClearAllModal'));
+            if (modalInst) modalInst.hide();
+
+            layoutGridColumns();
             syncGridUI();
             if (currentView === 'viewer') showViewer();
             showToast("Đã bỏ chọn toàn bộ ảnh");
+
+            if (!isDemoMode && prevSelected.length > 0) {
+                prevSelected.forEach(photoId => {
+                    fetch(PATHS.SAVE, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: photoId, selected: false })
+                    }).catch(() => {});
+                });
+            }
         }
 
         function updateInfo() {
@@ -1541,6 +1602,9 @@
                 }
 
                 photos = data.photos || (Array.isArray(rawData) ? rawData : []);
+                // Sắp xếp cố định theo tên file tự nhiên (IMG_001 -> IMG_002 -> IMG_010)
+                photos.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), undefined, { numeric: true, sensitivity: 'base' }));
+
                 window.fid = data.folder_id || albumSlug;
                 fid = window.fid;
 
@@ -1580,7 +1644,12 @@
                 loadOverlay.style.display = 'none';
 
                 const local = localStorage.getItem('anh_da_chon_cua_khach_' + (window.fid || albumSlug));
-                if (local) selectedIds = JSON.parse(local);
+                if (local) {
+                    selectedIds = JSON.parse(local);
+                } else {
+                    // Nếu mở trên máy khác hoặc chưa có cache, lấy các ảnh đã chọn sẵn trên DB
+                    selectedIds = photos.filter(p => toBool(p.selected, false)).map(p => p.id);
+                }
 
                 setupDriveCoverImage(photos, {
                     folderName: folderName,
