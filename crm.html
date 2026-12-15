@@ -446,7 +446,9 @@
                                 <span id="remainingPreview" class="text-emerald fw-bold fs-5 font-mono-code">0 VNĐ</span>
                             </div>
                         </div>
-                        <button type="button" id="saveContractBtn" class="btn-primary-gradient w-100 py-3" onclick="saveContract()" data-i18n="btn_save_contract">
+                        <button type="button" id="saveContractBtn" class="btn-primary-gradient w-100"
+                            style="white-space: normal; height: auto; min-height: 48px; line-height: 1.35; padding: 12px 16px; text-align: center;"
+                            onclick="saveContract()" data-i18n="btn_save_contract">
                             LƯU HỢP ĐỒNG & ĐỒNG BỘ LỊCH GOOGLE CALENDAR
                         </button>
                     </form>
@@ -807,10 +809,28 @@
             window.changeLanguage = async function(lang) {
                 await origChangeLang(lang);
                 syncCrmPrCta();
+
+                const isEn = isCrmEnglishSelected();
+
+                // 1. Cập nhật lại option đầu tiên "Tất cả các tháng / All months"
+                const monthSelect = document.getElementById('monthFilter');
+                if (monthSelect && monthSelect.options.length > 0) {
+                    monthSelect.options[0].text = isEn ? 'All months' : 'Tất cả các tháng';
+                }
+
+                // 2. Vẽ lại bảng hợp đồng & tính toán
+                if (typeof populateMonthFilter === 'function') populateMonthFilter();
                 if (typeof filterContracts === 'function') filterContracts();
                 else if (typeof renderContracts === 'function') renderContracts();
                 if (typeof autoCalculate === 'function') autoCalculate();
                 if (typeof autoCalculateEdit === 'function') autoCalculateEdit();
+
+                // 3. Vẽ lại Lịch Vạn Niên, ngày Âm-Dương & quy đổi
+                if (typeof renderModalCalendar === 'function') renderModalCalendar();
+                if (typeof renderCalendarModal === 'function') renderCalendarModal();
+                if (typeof performModalConversion === 'function') performModalConversion();
+                if (typeof previewLunarSolarEventDate === 'function') previewLunarSolarEventDate();
+                if (typeof previewEditLunarSolarEventDate === 'function') previewEditLunarSolarEventDate();
             };
         })();
     </script>
