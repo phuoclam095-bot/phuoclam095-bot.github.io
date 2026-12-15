@@ -2,22 +2,28 @@
 <html lang="vi" data-theme="light">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ChonAnhNhanh.vn - CullPro Studio lọc ảnh mờ, nhắm mắt và trùng góc tự động trực tiếp trên trình duyệt cho RAW & JPEG.">
     <title>CHONANHNHANH.VN - LỌC ẢNH TỰ ĐỘNG (CULLPRO)</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href="https://chonanhnhanh.vn/cull.html">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css?v=1.4">
+    <link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="canonical" href="https://chonanhnhanh.vn/cull">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <script src="./assets/js/core.js?v=30.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    </noscript>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css?v=12.8">
+
+    <script src="./assets/js/core.js?v=31.0" defer></script>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -50,11 +56,11 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
-                    <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
+                    <button type="button" class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối" aria-label="Chuyển đổi Sáng / Tối">
                         <i id="themeIcon" class="fas fa-moon"></i>
                     </button>
 
-                    <div class="lang-switcher-group" role="group">
+                    <div class="lang-switcher-group" role="group" aria-label="Chọn ngôn ngữ">
                         <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
                         <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
                     </div>
@@ -73,7 +79,7 @@
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button type="button" class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất" aria-label="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
@@ -91,7 +97,7 @@
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
             <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
         </div>
         <div class="offcanvas-body">
             <ul class="list-unstyled d-flex flex-column gap-1">
@@ -142,7 +148,7 @@
             <!-- Cột Inspector bên trái -->
             <aside class="cull-inspector">
                 <div class="cull-control-row">
-                    <label data-i18n="cull_preset_lbl">Chế độ chụp (Preset)</label>
+                    <label for="pr" data-i18n="cull_preset_lbl">Chế độ chụp (Preset)</label>
                     <select id="pr" class="mt-1">
                         <option value="" data-i18n="cull_preset_custom">Tùy chỉnh thông số</option>
                         <option value="wed" data-i18n="cull_preset_wed">Tiệc cưới / Phóng sự</option>
@@ -156,34 +162,34 @@
                 <div class="cull-sec-title" data-i18n="cull_sec_threshold">Ngưỡng phân tích</div>
 
                 <div class="cull-control-row">
-                    <label><span data-i18n="cull_blur_lbl">Độ nhạy phát hiện mờ</span><b id="vB">30</b></label>
-                    <input type="range" id="sB" min="5" max="200" value="30">
+                    <label for="sB"><span data-i18n="cull_blur_lbl">Độ nhạy phát hiện mờ</span><b id="vB">30</b></label>
+                    <input type="range" id="sB" aria-label="Độ nhạy phát hiện mờ" min="5" max="200" value="30">
                     <p class="cull-hint" data-i18n="cull_blur_hint">Ảnh có điểm nét thấp hơn ngưỡng này sẽ chuyển sang mục Mờ.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span data-i18n="cull_sim_lbl">Độ nhạy gom trùng</span><b id="vS">20</b></label>
-                    <input type="range" id="sS" min="2" max="50" value="20">
+                    <label for="sS"><span data-i18n="cull_sim_lbl">Độ nhạy gom trùng</span><b id="vS">20</b></label>
+                    <input type="range" id="sS" aria-label="Độ nhạy gom trùng" min="2" max="50" value="20">
                     <p class="cull-hint" data-i18n="cull_sim_hint">Tăng giá trị để gom nhiều khung hình giống nhau thành 1 nhóm.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span data-i18n="cull_win_lbl">Phạm vi đối chiếu</span><b id="vW">30</b></label>
-                    <input type="range" id="sW" min="5" max="100" value="30">
+                    <label for="sW"><span data-i18n="cull_win_lbl">Phạm vi đối chiếu</span><b id="vW">30</b></label>
+                    <input type="range" id="sW" aria-label="Phạm vi đối chiếu" min="5" max="100" value="30">
                     <p class="cull-hint" data-i18n="cull_win_hint">Số lượng ảnh liền kề được quét để tìm khung hình trùng.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span data-i18n="cull_cpu_lbl">Luồng xử lý CPU</span><b id="vT">4</b></label>
-                    <input type="range" id="sT" min="1" max="16" value="4">
+                    <label for="sT"><span data-i18n="cull_cpu_lbl">Luồng xử lý CPU</span><b id="vT">4</b></label>
+                    <input type="range" id="sT" aria-label="Luồng xử lý CPU" min="1" max="16" value="4">
                     <p class="cull-hint" id="tn" data-i18n="cull_cpu_hint">Áp dụng cho lượt nạp ảnh tiếp theo.</p>
                 </div>
 
                 <div class="cull-control-row">
-                    <label><span data-i18n="cull_gap_lbl">Khoảng cách Burst (giây)</span><b id="vM">10</b></label>
-                    <input type="range" id="sM" min="1" max="60" value="10">
+                    <label for="sM"><span data-i18n="cull_gap_lbl">Khoảng cách Burst (giây)</span><b id="vM">10</b></label>
+                    <input type="range" id="sM" aria-label="Khoảng cách Burst (giây)" min="1" max="60" value="10">
                     <p class="cull-hint" data-i18n="cull_gap_hint">Ảnh chụp cách nhau lâu hơn mức này sẽ không tính là trùng.</p>
-                    <label class="mt-2" data-i18n="cull_sort_lbl">Thứ tự hiển thị</label>
+                    <label for="so" class="mt-2" data-i18n="cull_sort_lbl">Thứ tự hiển thị</label>
                     <select id="so" class="mt-1">
                         <option value="t" data-i18n="cull_sort_t">Thời gian chụp (EXIF)</option>
                         <option value="n" data-i18n="cull_sort_n">Tên tệp tin (A-Z)</option>
@@ -209,7 +215,7 @@
 
                 <div class="cull-sec-title" data-i18n="cull_sec_export">Xuất dữ liệu</div>
                 <div class="cull-control-row">
-                    <label data-i18n="cull_scope_lbl">Phạm vi xuất file</label>
+                    <label for="xs" data-i18n="cull_scope_lbl">Phạm vi xuất file</label>
                     <select id="xs" class="mt-1">
                         <option value="r" data-i18n="cull_scope_all">Tất cả ảnh Giữ lại</option>
                         <option value="s" data-i18n="cull_scope_sel">Chỉ các ảnh đang tick chọn</option>
@@ -249,7 +255,7 @@
                     <div class="cull-filter-bar">
                         <div class="cull-tab-strip" id="tabs"></div>
                         <div style="width: 240px; max-width: 100%;">
-                            <input type="search" id="q" class="cull-search-input" data-i18n-placeholder="cull_search_plc" placeholder="Tìm theo tên tệp...">
+                            <input type="search" id="q" aria-label="Tìm theo tên tệp" class="cull-search-input" data-i18n-placeholder="cull_search_plc" placeholder="Tìm theo tên tệp...">
                         </div>
                     </div>
                     <div id="out"></div>
@@ -285,7 +291,7 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js)" defer></script>
     <script>
         function tCull(key, fallback) {
             const lang = (typeof getActiveLang === 'function') ? getActiveLang() : 'vi';
