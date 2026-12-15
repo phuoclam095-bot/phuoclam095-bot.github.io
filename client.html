@@ -1416,13 +1416,38 @@
             new bootstrap.Modal(document.getElementById('confirmClearAllModal')).show();
         }
 
-        function executeClearAll() {
-            const prevSelected = [...selectedIds];
+        async function executeClearAll() {
+            const confirmBtn = document.querySelector('#confirmClearAllModal .btn-danger');
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+                confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Đang xử lý...';
+            }
+
+            if (!isDemoMode) {
+                const activeFolderId = (photos[0] && photos[0].folder_id) || window.fid || fid || '';
+                try {
+                    await fetch(PATHS.SAVE, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            folder_id: activeFolderId,
+                            album_slug: albumSlug || '',
+                            clear_all: true
+                        })
+                    });
+                } catch (e) {}
+            }
+
             selectedIds = [];
             photos.forEach(p => { p.selected = false; });
             localStorage.setItem(getStorageKey(), "[]");
             isFiltering = false;
             document.getElementById('btnFilter').classList.remove('bg-primary');
+
+            if (confirmBtn) {
+                confirmBtn.disabled = false;
+                confirmBtn.innerText = 'Bỏ chọn tất cả';
+            }
 
             const modalInst = bootstrap.Modal.getInstance(document.getElementById('confirmClearAllModal'));
             if (modalInst) modalInst.hide();
@@ -1431,29 +1456,6 @@
             syncGridUI();
             if (currentView === 'viewer') showViewer();
             showToast("Đã bỏ chọn toàn bộ ảnh");
-
-            if (!isDemoMode && prevSelected.length > 0) {
-                (async () => {
-                    for (let i = 0; i < prevSelected.length; i += 5) {
-                        const batch = prevSelected.slice(i, i + 5);
-                        await Promise.all(batch.map(photoId => {
-                            const matched = photos.find(x => String(x.id).trim() === photoId);
-                            const activeFolderId = (matched && matched.folder_id) || window.fid || fid || '';
-                            return fetch(PATHS.SAVE, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                keepalive: true,
-                                body: JSON.stringify({
-                                    id: photoId,
-                                    folder_id: activeFolderId,
-                                    album_slug: albumSlug || '',
-                                    selected: false
-                                })
-                            }).catch(() => {});
-                        }));
-                    }
-                })();
-            }
         }
 
         function updateInfo() {
