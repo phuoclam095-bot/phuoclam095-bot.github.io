@@ -26,8 +26,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js" defer></script>
     <script src="./assets/js/core.js?v=31.0" defer></script>
     <style>
-    html:not(.is-logged-in) #mainWorkGrid{display:none!important}
-    html:not(.is-logged-in) #vipExpiredBlockNotice{display:block!important}
+    html:not(.is-logged-in) #mainWorkGrid,
+    html:not(.is-vip) #mainWorkGrid,
+    html:not(.is-vip) .workspace-header-bar { display: none !important; }
+    html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
     </style>
     <script>
     (function(){
