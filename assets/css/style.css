@@ -1573,3 +1573,16 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
     align-items:center;
   }
 }
+.app-navbar .control-icon-btn{
+  min-width:40px;
+  min-height:40px;
+}
+.app-navbar .modern-nav-link{
+  min-height:40px;
+  padding:8px 11px;
+  display:inline-flex;
+  align-items:center;
+}
+.app-navbar .modern-nav-list{
+  gap:4px;
+}
