@@ -136,7 +136,8 @@ function updateHeaderUI() {
     }
 }
         
-        function populateMonthFilter(contracts) {
+        function populateMonthFilter(contracts = allContractsGlobal) {
+            if (!Array.isArray(contracts)) contracts = allContractsGlobal || [];
             const monthSelect = document.getElementById('monthFilter');
             const currentValue = monthSelect.value;
             
@@ -381,6 +382,18 @@ async function printContract(c) {
     </style>
 </head>
 <body>
+    <div class="no-print" style="position: sticky; top: 0; z-index: 10000; display: flex; justify-content: space-between; align-items: center; max-width: 800px; margin: 0 auto 12px; padding: 10px 14px; background: #0f172a; color: #fff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.2);">
+        <button onclick="window.print()" style="background: #00ebb0; color: #000; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 800; font-size: 0.82rem; cursor: pointer;">
+            <i class="fas fa-print"></i> In / Lưu PDF
+        </button>
+        <button onclick="window.close(); setTimeout(() => { if (!window.closed) { if (history.length > 1) history.back(); else window.location.href = 'crm'; } }, 150);"
+            style="background: #ef4444; color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;"
+            title="Đóng">
+            ✕
+        </button>
+    </div>
+
+    <div class="invoice-box">
     <div class="invoice-box">
         <div id="loadingOverlay">
             <div class="spinner"></div>
@@ -500,6 +513,7 @@ async function printContract(c) {
         <div class="action-buttons no-print">
             <button class="action-btn btn-print" onclick="window.print()"><i class="fas fa-print me-2"></i> In Hợp Đồng</button>
             <button class="action-btn btn-pdf" onclick="window.print()"><i class="fas fa-file-pdf me-2"></i> Xuất PDF Gửi Khách</button>
+            <button class="action-btn" style="background: #ef4444; color: #fff;" onclick="window.close(); setTimeout(() => { if (!window.closed) { if (history.length > 1) history.back(); else window.location.href = 'crm'; } }, 150);"><i class="fas fa-times me-2"></i> Đóng</button>
         </div>
     </div>
 </body>
@@ -1017,6 +1031,7 @@ function selectMobileCalendarDay(year, month, day) {
 function renderMobileDayDetailPanel(year, month, day) {
     const panel = document.getElementById('mobileSelectedDayPanel');
     if (!panel) return;
+    const isEn = (localStorage.getItem('preferred_lang') || 'vi') === 'en';
 
     const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const matching = (allContractsGlobal || []).filter(c => c.event_date && c.event_date.startsWith(dateStr) && !c.is_hidden);
@@ -1024,12 +1039,13 @@ function renderMobileDayDetailPanel(year, month, day) {
     let lunarInfo = '';
     try {
         const lunar = Solar.fromYmd(year, month, day).getLunar();
-        lunarInfo = `Âm lịch: ${lunar.getDay()}/${Math.abs(lunar.getMonth())}${lunar.getMonth() < 0 ? 'n' : ''}/${lunar.getYear()}`;
+        const lunarLbl = isEn ? 'Lunar' : 'Âm lịch';
+        lunarInfo = `${lunarLbl}: ${lunar.getDay()}/${Math.abs(lunar.getMonth())}${lunar.getMonth() < 0 ? (isEn ? ' (leap)' : 'n') : ''}/${lunar.getYear()}`;
     } catch (e) {}
 
     let listHtml = '';
     if (matching.length === 0) {
-        listHtml = `<div class="text-muted-custom small py-2 text-center">Chưa có lịch chụp nào trong ngày này.</div>`;
+        listHtml = `<div class="text-muted-custom small py-2 text-center">${isEn ? 'No shoots scheduled on this day.' : 'Chưa có lịch chụp nào trong ngày này.'}</div>`;
     } else {
         matching.forEach(c => {
             const cleanDt = c.event_date.replace('T', ' ');
@@ -1039,8 +1055,8 @@ function renderMobileDayDetailPanel(year, month, day) {
                     <div class="d-flex align-items-center gap-2 min-width-0">
                         <span class="agenda-time-badge">${timePart}</span>
                         <div class="text-truncate">
-                            <div class="fw-bold small" style="color: var(--text-main);">${c.customer_name || 'Khách lẻ'}</div>
-                            <div class="text-muted-custom" style="font-size: 0.72rem;">${c.service_package || 'Gói chụp'} • ${c.event_location || 'Tại studio'}</div>
+                            <div class="fw-bold small" style="color: var(--text-main);">${c.customer_name || (isEn ? 'Retail customer' : 'Khách lẻ')}</div>
+                            <div class="text-muted-custom" style="font-size: 0.72rem;">${c.service_package || (isEn ? 'Photo package' : 'Gói chụp')} • ${c.event_location || (isEn ? 'At studio' : 'Tại studio')}</div>
                         </div>
                     </div>
                     <i class="fas fa-chevron-right text-emerald small"></i>
@@ -1049,6 +1065,21 @@ function renderMobileDayDetailPanel(year, month, day) {
         });
     }
 
+    panel.innerHTML = `
+        <div class="mobile-day-sheet">
+            <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom border-subtle">
+                <div>
+                    <div class="fw-bold" style="font-size: 0.88rem; color: var(--text-main);">${isEn ? 'Date' : 'Ngày'} ${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}</div>
+                    <div class="text-amber fw-semibold" style="font-size: 0.72rem;"><i class="fas fa-moon me-1"></i>${lunarInfo}</div>
+                </div>
+                <button type="button" class="btn-create-toolbar border-0" style="height:32px; padding:0 12px; font-size:0.72rem;" onclick="handleDayCellClick(${year}, ${month}, ${day})">
+                    <i class="fas fa-plus"></i> ${isEn ? 'Add Event' : 'Thêm lịch'}
+                </button>
+            </div>
+            ${listHtml}
+        </div>
+    `;
+}
     panel.innerHTML = `
         <div class="mobile-day-sheet">
             <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom border-subtle">
@@ -1152,6 +1183,7 @@ function renderModalAgendaList(year, month) {
     const listBody = document.getElementById('modalCalendarAgendaBody');
     if (!listBody) return;
     listBody.innerHTML = '';
+    const isEn = (localStorage.getItem('preferred_lang') || 'vi') === 'en';
 
     let monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
     let monthContracts = (allContractsGlobal || []).filter(c => {
@@ -1161,7 +1193,7 @@ function renderModalAgendaList(year, month) {
     monthContracts.sort((a, b) => new Date(a.event_date) - new Date(b.event_date));
 
     if (monthContracts.length === 0) {
-        listBody.innerHTML = `<div class="text-center text-muted-custom py-5 fw-semibold">Không có lịch trình nào trong tháng ${month + 1}/${year}.</div>`;
+        listBody.innerHTML = `<div class="text-center text-muted-custom py-5 fw-semibold">${isEn ? `No events scheduled in ${month + 1}/${year}.` : `Không có lịch trình nào trong tháng ${month + 1}/${year}.`}</div>`;
         return;
     }
 
@@ -1185,42 +1217,44 @@ function renderModalAgendaList(year, month) {
             let lM = Math.abs(lunarObj.getMonth());
             let lY = lunarObj.getYear();
             let isLeap = lunarObj.getMonth() < 0;
-            lunarStr = `Âm lịch: Ngày ${lD} Tháng ${lM}${isLeap ? ' (nhuận)' : ''} năm ${lY}`;
+            lunarStr = isEn
+                ? `Lunar: ${lD}/${lM}${isLeap ? ' (leap)' : ''}/${lY}`
+                : `Âm lịch: Ngày ${lD} Tháng ${lM}${isLeap ? ' (nhuận)' : ''} năm ${lY}`;
         } catch (e) {
-            lunarStr = "Âm lịch: Đang cập nhật";
+            lunarStr = isEn ? "Lunar: Updating" : "Âm lịch: Đang cập nhật";
         }
 
         listBody.innerHTML += `
             <div class="agenda-item-card">
                 <div class="d-flex align-items-center gap-3">
                     <div class="agenda-date-box">
-                        <div class="agenda-date-lbl">Ngày</div>
+                        <div class="agenda-date-lbl">${isEn ? 'Date' : 'Ngày'}</div>
                         <div class="agenda-date-val">${d}/${m}</div>
                     </div>
                     <div>
                         <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                             <span class="agenda-time-badge"><i class="fas fa-clock me-1"></i>${timePart}</span>
-                            <h6 class="agenda-cust-name">${c.customer_name || 'Khách lẻ'}</h6>
-                            <span class="agenda-phone-tag"><i class="fas fa-phone-alt me-1"></i>${c.customer_phone || 'Chưa có SĐT'}</span>
+                            <h6 class="agenda-cust-name">${c.customer_name || (isEn ? 'Retail customer' : 'Khách lẻ')}</h6>
+                            <span class="agenda-phone-tag"><i class="fas fa-phone-alt me-1"></i>${c.customer_phone || (isEn ? 'No phone' : 'Chưa có SĐT')}</span>
                         </div>
                         <div class="agenda-sub-row mb-1">
-                            <span><i class="fas fa-box me-1 text-emerald"></i><strong>${c.service_package || 'Gói chụp'}</strong></span>
+                            <span><i class="fas fa-box me-1 text-emerald"></i><strong>${c.service_package || (isEn ? 'Photo package' : 'Gói chụp')}</strong></span>
                             <span class="mx-2 opacity-50">•</span>
-                            <span><i class="fas fa-map-marker-alt me-1 text-danger"></i>${c.event_location || 'Tại studio'}</span>
+                            <span><i class="fas fa-map-marker-alt me-1 text-danger"></i>${c.event_location || (isEn ? 'At studio' : 'Tại studio')}</span>
                         </div>
                         <div class="d-flex align-items-center gap-3 flex-wrap">
                             <span class="agenda-lunar-tag">
                                 <i class="fas fa-moon me-1"></i>${lunarStr}
                             </span>
                             <span class="agenda-money-tag">
-                                <i class="fas fa-wallet me-1"></i>Tổng: ${grandTotal.toLocaleString('vi-VN')}đ • Cọc: ${deposit.toLocaleString('vi-VN')}đ • Còn lại: <strong class="text-danger">${remaining.toLocaleString('vi-VN')}đ</strong>
+                                <i class="fas fa-wallet me-1"></i>${isEn ? 'Total' : 'Tổng'}: ${grandTotal.toLocaleString('vi-VN')}đ • ${isEn ? 'Deposit' : 'Cọc'}: ${deposit.toLocaleString('vi-VN')}đ • ${isEn ? 'Remaining' : 'Còn lại'}: <strong class="text-danger">${remaining.toLocaleString('vi-VN')}đ</strong>
                             </span>
                         </div>
                     </div>
                 </div>
                 <div>
                     <button type="button" class="btn-agenda-detail" onclick='openEditModal(${JSON.stringify(c)})'>
-                        <span>Chi tiết</span>
+                        <span>${isEn ? 'Details' : 'Chi tiết'}</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
@@ -1228,7 +1262,6 @@ function renderModalAgendaList(year, month) {
         `;
     });
 }
-
 function changeMonthModal(direction) {
     modalCurrentMonth += direction;
     if (modalCurrentMonth > 11) {
