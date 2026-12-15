@@ -937,6 +937,12 @@ input::placeholder,textarea::placeholder,.form-control::placeholder,.modern-inpu
   .mobile-day-event-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
   .mobile-day-event-row:last-child{margin-bottom:0}
 }
+/* Khóa chiều cao ổn định cho khối PR & Lịch mẫu trên CRM/Managa (giảm CLS) */
+#vipExpiredBlockNotice .pr-card .col-lg-6{min-height:310px}
+#vipExpiredBlockNotice .pr-card .d-flex.flex-column.gap-2\.5 > div{min-height:74px}
+@media(max-width:991.98px){
+  #vipExpiredBlockNotice .pr-card .col-lg-6{min-height:auto}
+}
 /* Fix con trỏ chuột luôn nằm sau icon tìm kiếm */
 .search-box-clean i,.input-icon-group .input-left-icon{left:13px!important;pointer-events:none;z-index:2}
 .search-box-clean input{padding-left:38px!important;padding-right:48px!important}
