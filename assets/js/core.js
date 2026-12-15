@@ -109,7 +109,7 @@ async function changeLanguage(lang) {
 
     const bubble = document.getElementById('aiSuggestion');
     if (bubble && bubble.style.display === 'block') {
-        const userName = localStorage.getItem('admin_name') || 'Anh/Chị';
+        const userName = localStorage.getItem('admin_name') || (lang === 'en' ? 'there' : 'Anh/Chị');
         bubble.innerHTML = lang === 'en'
             ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
             : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
