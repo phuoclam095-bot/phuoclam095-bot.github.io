@@ -23,12 +23,12 @@ function updateHeaderUI() {
     const name = localStorage.getItem('admin_name') || 'Anh/Chị';
     const isVIP = (status === 'active' && expiry > Date.now());
 
+    document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
+    document.documentElement.classList.toggle('is-vip', isLoggedIn && isVIP);
+
     const navLinks = document.getElementById('adminNavLinks');
     const loggedInNav = document.getElementById('loggedInNav');
     const loggedOutNav = document.getElementById('loggedOutNav');
-    const mainWorkGrid = document.getElementById('mainWorkGrid');
-    const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
-    const headerBar = document.querySelector('.workspace-header-bar');
 
     if (isLoggedIn) {
         if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
@@ -51,27 +51,17 @@ function updateHeaderUI() {
             if (isVIP) {
                 statusEl.className = 'status-tag-inline';
                 statusEl.innerText = `HSD: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-                if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
-                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                if (headerBar) headerBar.style.display = 'flex';
             } else {
                 statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
                 statusEl.innerText = status === 'new' ? 'MỚI' : 'HẾT HẠN';
-                if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-                if (headerBar) headerBar.style.display = 'none';
             }
         }
     } else {
         if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-        if (headerBar) headerBar.style.display = 'none';
     }
 }
-
         function logoutAdmin() { 
             localStorage.clear(); 
             window.location.href = 'index'; 
@@ -108,8 +98,11 @@ function updateHeaderUI() {
         let allContractsGlobal = []; 
 
         async function loadContracts() {
-    const studioSlug = localStorage.getItem('admin_studio_slug') || 'studio';
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const adminEmail = localStorage.getItem('admin_email') || '';
+    if (!isLoggedIn || !adminEmail) return;
+
+    const studioSlug = localStorage.getItem('admin_studio_slug') || 'studio';
     try {
         const res = await fetch(`${PATHS.GET_CONTRACTS}?studio_slug=${encodeURIComponent(studioSlug)}&admin_email=${encodeURIComponent(adminEmail)}`);
         if (!res.ok) {
@@ -1247,17 +1240,6 @@ function renderModalAgendaList(year, month) {
         `;
     });
 }
-function changeMonthModal(direction) {
-    modalCurrentMonth += direction;
-    if (modalCurrentMonth > 11) {
-        modalCurrentMonth = 0;
-        modalCurrentYear++;
-    } else if (modalCurrentMonth < 0) {
-        modalCurrentMonth = 11;
-        modalCurrentYear--;
-    }
-    renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-}
 
 function jumpToMonthModal() {
     modalCurrentMonth = parseInt(document.getElementById('modalSelectMonth').value);
@@ -1271,36 +1253,7 @@ function jumpToToday() {
     renderModalCalendar(modalCurrentYear, modalCurrentMonth);
 }
 
-function performModalConversion() {
-    const isLunarToSolar = document.getElementById('typeLunarToSolar').checked;
-    const resultEl = document.getElementById('modalConversionResult');
-    const dateInput = document.getElementById('modalConvertDate');
-    if(!resultEl || !dateInput || !dateInput.value) return;
 
-    try {
-        let parts = dateInput.value.split('-');
-        let y = parseInt(parts[0]), m = parseInt(parts[1]), d = parseInt(parts[2]);
-        
-        if (!isLunarToSolar) {
-            let solarObj = Solar.fromYmd(y, m, d);
-            let lunarObj = solarObj.getLunar();
-            let lD = lunarObj.getDay();
-            let lM = Math.abs(lunarObj.getMonth());
-            let lY = lunarObj.getYear();
-            let isLeap = lunarObj.getMonth() < 0;
-            resultEl.innerHTML = `<span class="text-warning">➔ ÂL: ${lD}/${lM}${isLeap ? 'n' : ''}/${lY}</span>`;
-        } else {
-            let lunarObj = Lunar.fromYmd(y, m, d);
-            let solarObj = lunarObj.getSolar();
-            let sD = String(solarObj.getDay()).padStart(2, '0');
-            let sM = String(solarObj.getMonth()).padStart(2, '0');
-            let sY = solarObj.getYear();
-            resultEl.innerHTML = `<span class="text-info">➔ DL: ${sD}/${sM}/${sY}</span>`;
-        }
-    } catch(e) {
-        resultEl.innerHTML = `<span class="text-danger">Lỗi định dạng!</span>`;
-    }
-}
     function changeMonthModal(direction) {
         modalCurrentMonth += direction;
         if (modalCurrentMonth > 11) {
