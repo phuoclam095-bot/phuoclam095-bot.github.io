@@ -1544,3 +1544,8 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
     border-color: #ef4444 !important;
     color: #ffffff !important;
 }
+@media(max-width:767.98px){
+  #vipExpiredBlockNotice .pr-card{padding:18px 16px!important}
+  #vipExpiredBlockNotice .pr-card .col-lg-6{min-height:auto!important}
+  #crmPrCtaBtn{width:100%;justify-content:center}
+}
