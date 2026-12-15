@@ -8,8 +8,14 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Chỉ xử lý request GET cùng nguồn (tránh lỗi với API POST/n8n/CDN ngoài)
-  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) {
+  const url = new URL(e.request.url);
+
+  // Bỏ qua mọi route /api/* và các request không phải GET cùng nguồn
+  if (
+    e.request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith('/api/')
+  ) {
     return;
   }
 
