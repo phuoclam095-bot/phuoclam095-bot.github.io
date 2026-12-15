@@ -649,20 +649,10 @@
             if (isVIP) {
                 statusEl.className = 'status-tag-inline';
                 statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-                if (mobile) {
-                    if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'block', 'important');
-                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                } else {
-                    if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
-                    if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'grid', 'important');
-                }
             } else {
                 statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
                 statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
-                if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
-                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-
+        
                 const ctaBtn = document.getElementById('copyPrCtaBtn');
                 const ctaText = document.getElementById('copyPrCtaText');
                 if (ctaBtn && ctaText) {
