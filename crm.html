@@ -2,23 +2,39 @@
 <html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ChonAnhNhanh.vn - Quản lý lịch trình chụp ảnh Âm-Dương, hợp đồng, tiền cọc, công nợ và đồng bộ Google Calendar cho Studio.">
     <title>CHONANHNHANH.VN - QUẢN LÝ LỊCH TRÌNH</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href="https://chonanhnhanh.vn/crm.html">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css?v=1.6">
+    <link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="canonical" href="https://chonanhnhanh.vn/crm">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js"></script>
-    <script src="./assets/js/core.js?v=30.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    </noscript>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css?v=12.2">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js" defer></script>
+    <script src="./assets/js/core.js?v=31.0" defer></script>
+    <script>
+    (function(){
+        const t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+        if (!isLoggedIn) {
+            document.write('<style>#mainWorkGrid{display:none!important}#vipExpiredBlockNotice{display:block!important}</style>');
+        }
+    })();
+    </script>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -51,11 +67,11 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
-                    <button class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối">
+                    <button type="button" class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối" aria-label="Chuyển đổi Sáng / Tối">
                         <i id="themeIcon" class="fas fa-moon"></i>
                     </button>
 
-                    <div class="lang-switcher-group" role="group">
+                    <div class="lang-switcher-group" role="group" aria-label="Chọn ngôn ngữ">
                         <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
                         <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
                     </div>
@@ -74,7 +90,7 @@
                             <span class="user-divider">•</span>
                             <span id="userStatusDisplay" class="status-tag-inline">...</span>
                         </div>
-                        <button class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất">
+                        <button type="button" class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất" aria-label="Đăng xuất">
                             <i class="fas fa-power-off"></i>
                         </button>
                     </div>
@@ -92,7 +108,7 @@
     <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
         <div class="offcanvas-header border-bottom border-subtle">
             <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
         </div>
         <div class="offcanvas-body">
             <ul class="list-unstyled d-flex flex-column gap-1">
@@ -317,10 +333,10 @@
             <!-- Bảng Hợp Đồng -->
             <div class="crm-panel-card">
                 <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-3">
-                    <h5 class="fw-bold mb-0" style="font-size: 1rem;" data-i18n="crm_contract_management_title">QUẢN LÝ HỢP ĐỒNG & LỊCH TRÌNH STUDIO</h5>
+                    <h2 class="fw-bold mb-0" style="font-size: 1rem;" data-i18n="crm_contract_management_title">QUẢN LÝ HỢP ĐỒNG & LỊCH TRÌNH STUDIO</h2>
                     <div class="d-flex align-items-center flex-wrap gap-2">
-                        <input type="text" id="searchInput" class="form-control crm-toolbar-input" placeholder="Tìm tên, SĐT, ngày..." data-i18n-placeholder="crm_search_placeholder" style="width: 220px;" oninput="filterContracts()">
-                        <select id="monthFilter" class="form-select crm-toolbar-select" style="width: 165px;" onchange="filterContracts()">
+                        <input type="text" id="searchInput" class="form-control crm-toolbar-input" aria-label="Tìm kiếm hợp đồng" placeholder="Tìm tên, SĐT, ngày..." data-i18n-placeholder="crm_search_placeholder" style="width: 220px;" oninput="filterContracts()">
+                        <select id="monthFilter" class="form-select crm-toolbar-select" aria-label="Lọc theo tháng" style="width: 165px;" onchange="filterContracts()">
                             <option value="" data-i18n="crm_all_months">Tất cả các tháng</option>
                         </select>
                         <button type="button" class="btn-vip-ghost" style="height: 38px;" id="btnToggleHidden" onclick="toggleShowHidden()">
@@ -360,48 +376,48 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_add_title">THÊM HỢP ĐỒNG & LỊCH TRÌNH MỚI</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_add_title">THÊM HỢP ĐỒNG & LỊCH TRÌNH MỚI</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="contractForm">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1"><span data-i18n="label_cust_name">TÊN KHÁCH HÀNG</span> <span class="text-danger">*</span></label>
-                                <input type="text" id="custName" class="form-control" placeholder="VD: Anh Minh & Chị Lan" data-i18n-placeholder="placeholder_cust_name" required>
+                                <label for="custName" class="modern-label small mb-1"><span data-i18n="label_cust_name">TÊN KHÁCH HÀNG</span> <span class="text-danger">*</span></label>
+                                <input type="text" id="custName" name="custName" class="form-control" placeholder="VD: Anh Minh & Chị Lan" data-i18n-placeholder="placeholder_cust_name" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_cust_phone">SỐ ĐIỆN THOẠI</label>
-                                <input type="text" id="custPhone" class="form-control" placeholder="VD: 0912345678" data-i18n-placeholder="placeholder_cust_phone">
+                                <label for="custPhone" class="modern-label small mb-1" data-i18n="label_cust_phone">SỐ ĐIỆN THOẠI</label>
+                                <input type="text" id="custPhone" name="custPhone" class="form-control" placeholder="VD: 0912345678" data-i18n-placeholder="placeholder_cust_phone">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_cust_email">EMAIL KHÁCH HÀNG (Nhận thông báo)</label>
-                                <input type="email" id="custEmail" class="form-control" placeholder="VD: customer@gmail.com (Không bắt buộc)" data-i18n-placeholder="placeholder_cust_email">
+                                <label for="custEmail" class="modern-label small mb-1" data-i18n="label_cust_email">EMAIL KHÁCH HÀNG (Nhận thông báo)</label>
+                                <input type="email" id="custEmail" name="custEmail" class="form-control" placeholder="VD: customer@gmail.com (Không bắt buộc)" data-i18n-placeholder="placeholder_cust_email">
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_service_pkg">GÓI DỊCH VỤ</label>
-                                <input type="text" id="servicePkg" class="form-control" placeholder="VD: Cưới VIP Studio trọn gói" data-i18n-placeholder="placeholder_service_pkg">
+                                <label for="servicePkg" class="modern-label small mb-1" data-i18n="label_service_pkg">GÓI DỊCH VỤ</label>
+                                <input type="text" id="servicePkg" name="servicePkg" class="form-control" placeholder="VD: Cưới VIP Studio trọn gói" data-i18n-placeholder="placeholder_service_pkg">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <label class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
+                                    <label for="eventDate" class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
                                     <div class="form-check form-switch m-0" style="min-height: auto;">
                                         <input class="form-check-input" type="checkbox" id="isLunarEvent" onchange="toggleEventDateInputMode()" style="cursor: pointer;">
                                         <label class="form-check-label text-emerald small fw-bold ms-1" for="isLunarEvent" style="cursor: pointer; font-size: 0.72rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
                                     </div>
                                 </div>
-                                <input type="datetime-local" id="eventDate" class="form-control" lang="vi" step="60" onchange="previewLunarSolarEventDate()" required>
+                                <input type="datetime-local" id="eventDate" name="eventDate" class="form-control" lang="vi" step="60" onchange="previewLunarSolarEventDate()" required>
                                 <div id="eventDateNotes" class="form-text text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="note_solar_date">
                                     📅 Ngày Dương lịch chuẩn cho sự kiện.
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_event_location">ĐỊA ĐIỂM CHỤP / TỔ CHỨC</label>
-                                <input type="text" id="eventLocation" class="form-control" placeholder="VD: Phim trường Paris hoặc Khách sạn" data-i18n-placeholder="placeholder_event_location">
+                                <label for="eventLocation" class="modern-label small mb-1" data-i18n="label_event_location">ĐỊA ĐIỂM CHỤP / TỔ CHỨC</label>
+                                <input type="text" id="eventLocation" name="eventLocation" class="form-control" placeholder="VD: Phim trường Paris hoặc Khách sạn" data-i18n-placeholder="placeholder_event_location">
                             </div>
                         </div>
 
@@ -420,25 +436,25 @@
 
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_total_amt">TỔNG GIÁ TRỊ (VNĐ)</label>
-                                <input type="number" id="totalAmt" class="form-control" value="0" oninput="autoCalculate()">
+                                <label for="totalAmt" class="modern-label small mb-1" data-i18n="label_total_amt">TỔNG GIÁ TRỊ (VNĐ)</label>
+                                <input type="number" id="totalAmt" name="totalAmt" class="form-control" value="0" oninput="autoCalculate()">
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_deposit_amt">TIỀN ĐÃ CỌC (VNĐ)</label>
-                                <input type="number" id="depositAmt" class="form-control" value="0" oninput="autoCalculate()">
+                                <label for="depositAmt" class="modern-label small mb-1" data-i18n="label_deposit_amt">TIỀN ĐÃ CỌC (VNĐ)</label>
+                                <input type="number" id="depositAmt" name="depositAmt" class="form-control" value="0" oninput="autoCalculate()">
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_extra_fee">CHI PHÍ PHÁT SINH (VNĐ)</label>
-                                <input type="number" id="extraFee" class="form-control" value="0" placeholder="VD: Thuê thêm váy, phụ phí..." data-i18n-placeholder="placeholder_extra_fee" oninput="autoCalculate()">
+                                <label for="extraFee" class="modern-label small mb-1" data-i18n="label_extra_fee">CHI PHÍ PHÁT SINH (VNĐ)</label>
+                                <input type="number" id="extraFee" name="extraFee" class="form-control" value="0" placeholder="VD: Thuê thêm váy, phụ phí..." data-i18n-placeholder="placeholder_extra_fee" oninput="autoCalculate()">
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN (TỰ ĐỘNG CẬP NHẬT)</label>
-                            <input type="text" id="paymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
+                            <label for="paymentStatus" class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN (TỰ ĐỘNG CẬP NHẬT)</label>
+                            <input type="text" id="paymentStatus" name="paymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
                         </div>
                         <div class="mb-3">
-                            <label class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ CHI PHÍ / YÊU CẦU PHÁT SINH</label>
-                            <textarea id="eventNote" class="form-control" rows="2" placeholder="Ghi chú chi tiết nội dung phát sinh hoặc yêu cầu của khách..." data-i18n-placeholder="placeholder_event_note"></textarea>
+                            <label for="eventNote" class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ CHI PHÍ / YÊU CẦU PHÁT SINH</label>
+                            <textarea id="eventNote" name="eventNote" class="form-control" rows="2" placeholder="Ghi chú chi tiết nội dung phát sinh hoặc yêu cầu của khách..." data-i18n-placeholder="placeholder_event_note"></textarea>
                         </div>
                         <div class="mb-4 p-3 rounded-3" style="background: var(--soft); border: 1px dashed var(--border-primary);">
                             <div class="d-flex justify-content-between align-items-center">
@@ -462,10 +478,10 @@
         <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 95vw; width: 95vw;">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-bottom border-subtle position-relative py-3 px-4">
-                    <h5 class="modal-title fw-bold m-0 w-100 text-center" style="font-size: 1.05rem;">
+                    <h2 class="modal-title fw-bold m-0 w-100 text-center" style="font-size: 1.05rem;">
                         <i class="fas fa-calendar-alt text-emerald me-2"></i> <span data-i18n="lunar_modal_title">Lịch Vạn Niên & Lịch Trình Studio</span>
-                    </h5>
-                    <button type="button" class="btn-close position-absolute end-0 me-4" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </h2>
+                    <button type="button" class="btn-close position-absolute end-0 me-4" data-bs-dismiss="modal" aria-label="Đóng"></button>
                 </div>
 
                 <div class="modal-body p-2 p-md-4">
@@ -473,11 +489,11 @@
                         <div class="d-flex align-items-center gap-2 flex-shrink-0">
                             <button type="button" class="btn-today-quick px-2 px-lg-3 py-1 fw-bold text-uppercase" style="font-size: 0.74rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
                             <div class="d-flex align-items-center gap-1">
-                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(-1)"><i class="fas fa-chevron-left"></i></button>
-                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(1)"><i class="fas fa-chevron-right"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(-1)" aria-label="Tháng trước"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(1)" aria-label="Tháng sau"><i class="fas fa-chevron-right"></i></button>
                             </div>
                             <div class="d-flex align-items-center gap-1 fw-bold">
-                                <select id="modalSelectMonth" class="form-select form-select-sm fw-bold shadow-none py-0" style="width: auto;" onchange="jumpToMonthModal()">
+                                <select id="modalSelectMonth" aria-label="Chọn tháng" class="form-select form-select-sm fw-bold shadow-none py-0" style="width: auto;" onchange="jumpToMonthModal()">
                                     <option value="0" data-i18n="month_1">Tháng 1</option><option value="1" data-i18n="month_2">Tháng 2</option>
                                     <option value="2" data-i18n="month_3">Tháng 3</option><option value="3" data-i18n="month_4">Tháng 4</option>
                                     <option value="4" data-i18n="month_5">Tháng 5</option><option value="5" data-i18n="month_6">Tháng 6</option>
@@ -485,11 +501,11 @@
                                     <option value="8" data-i18n="month_9">Tháng 9</option><option value="9" data-i18n="month_10">Tháng 10</option>
                                     <option value="10" data-i18n="month_11">Tháng 11</option><option value="11" data-i18n="month_12">Tháng 12</option>
                                 </select>
-                                <select id="modalSelectYear" class="form-select form-select-sm fw-bold shadow-none py-0" style="width: auto;" onchange="jumpToMonthModal()"></select>
+                                <select id="modalSelectYear" aria-label="Chọn năm" class="form-select form-select-sm fw-bold shadow-none py-0" style="width: auto;" onchange="jumpToMonthModal()"></select>
                             </div>
                         </div>
 
-                        <div class="d-flex align-items-center gap-1 flex-shrink-0 order-lg-3" role="group">
+                        <div class="d-flex align-items-center gap-1 flex-shrink-0 order-lg-3" role="group" aria-label="Chế độ xem lịch">
                             <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeGrid" checked onclick="switchCalendarView('grid')">
                             <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
 
@@ -499,13 +515,13 @@
 
                         <div class="lunar-convert-strip d-flex flex-wrap flex-lg-nowrap align-items-center gap-2 order-lg-2">
                             <div class="d-flex align-items-center gap-1 flex-nowrap w-100 w-lg-auto">
-                                <div class="btn-group btn-group-sm flex-shrink-0" role="group">
+                                <div class="btn-group btn-group-sm flex-shrink-0" role="group" aria-label="Loại quy đổi lịch">
                                     <input type="radio" class="btn-check" name="convertType" id="typeSolarToLunar" checked onclick="switchConvertMode()">
                                     <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.74rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương ➔ Âm</label>
                                     <input type="radio" class="btn-check" name="convertType" id="typeLunarToSolar" onclick="switchConvertMode()">
                                     <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.74rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm ➔ Dương</label>
                                 </div>
-                                <input type="date" id="modalConvertDate" class="form-control form-control-sm text-center fw-semibold flex-grow-1 flex-lg-grow-0" style="font-size: 0.76rem; min-width: 120px; max-width: 145px; padding: 4px 6px;" onchange="performModalConversion()">
+                                <input type="date" id="modalConvertDate" aria-label="Chọn ngày quy đổi" class="form-control form-control-sm text-center fw-semibold flex-grow-1 flex-lg-grow-0" style="font-size: 0.76rem; min-width: 120px; max-width: 145px; padding: 4px 6px;" onchange="performModalConversion()">
                             </div>
                             <div id="modalConversionResult" class="lunar-result-pill" data-i18n="convert_select_date_hint">
                                 ➔ ÂL: Chọn ngày
@@ -540,72 +556,72 @@
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content modern-modal">
                 <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold fs-6" data-i18n="modal_edit_title">CHỈNH SỬA HỢP ĐỒNG & LỊCH TRÌNH</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_edit_title">CHỈNH SỬA HỢP ĐỒNG & LỊCH TRÌNH</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                 </div>
                 <div class="modal-body p-4">
                     <form id="editContractForm">
                         <input type="hidden" id="editContractId">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1"><span data-i18n="label_cust_name">TÊN KHÁCH HÀNG</span> <span class="text-danger">*</span></label>
-                                <input type="text" id="editCustName" class="form-control" required>
+                                <label for="editCustName" class="modern-label small mb-1"><span data-i18n="label_cust_name">TÊN KHÁCH HÀNG</span> <span class="text-danger">*</span></label>
+                                <input type="text" id="editCustName" name="editCustName" class="form-control" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_cust_phone">SỐ ĐIỆN THOẠI</label>
-                                <input type="text" id="editCustPhone" class="form-control">
+                                <label for="editCustPhone" class="modern-label small mb-1" data-i18n="label_cust_phone">SỐ ĐIỆN THOẠI</label>
+                                <input type="text" id="editCustPhone" name="editCustPhone" class="form-control">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_cust_email">EMAIL KHÁCH HÀNG</label>
-                                <input type="email" id="editCustEmail" class="form-control">
+                                <label for="editCustEmail" class="modern-label small mb-1" data-i18n="label_cust_email">EMAIL KHÁCH HÀNG</label>
+                                <input type="email" id="editCustEmail" name="editCustEmail" class="form-control">
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_service_pkg">GÓI DỊCH VỤ</label>
-                                <input type="text" id="editServicePkg" class="form-control">
+                                <label for="editServicePkg" class="modern-label small mb-1" data-i18n="label_service_pkg">GÓI DỊCH VỤ</label>
+                                <input type="text" id="editServicePkg" name="editServicePkg" class="form-control">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <label class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
+                                    <label for="editEventDate" class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
                                     <div class="form-check form-switch m-0" style="min-height: auto;">
                                         <input class="form-check-input" type="checkbox" id="editIsLunarEvent" onchange="toggleEditEventDateInputMode()" style="cursor: pointer;">
                                         <label class="form-check-label text-emerald small fw-bold ms-1" for="editIsLunarEvent" style="cursor: pointer; font-size: 0.72rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
                                     </div>
                                 </div>
-                                <input type="datetime-local" id="editEventDate" class="form-control" lang="vi" step="60" onchange="previewEditLunarSolarEventDate()" required>
+                                <input type="datetime-local" id="editEventDate" name="editEventDate" class="form-control" lang="vi" step="60" onchange="previewEditLunarSolarEventDate()" required>
                                 <div id="editEventDateNotes" class="form-text text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="note_solar_date">
                                     📅 Ngày Dương lịch chuẩn cho sự kiện.
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_event_location">ĐỊA ĐIỂM CHỤP / TỔ CHỨC</label>
-                                <input type="text" id="editEventLocation" class="form-control">
+                                <label for="editEventLocation" class="modern-label small mb-1" data-i18n="label_event_location">ĐỊA ĐIỂM CHỤP / TỔ CHỨC</label>
+                                <input type="text" id="editEventLocation" name="editEventLocation" class="form-control">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_total_amt">TỔNG GIÁ TRỊ (VNĐ)</label>
-                                <input type="number" id="editTotalAmt" class="form-control" value="0" oninput="autoCalculateEdit()">
+                                <label for="editTotalAmt" class="modern-label small mb-1" data-i18n="label_total_amt">TỔNG GIÁ TRỊ (VNĐ)</label>
+                                <input type="number" id="editTotalAmt" name="editTotalAmt" class="form-control" value="0" oninput="autoCalculateEdit()">
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_deposit_amt">TIỀN ĐÃ CỌC (VNĐ)</label>
-                                <input type="number" id="editDepositAmt" class="form-control" value="0" oninput="autoCalculateEdit()">
+                                <label for="editDepositAmt" class="modern-label small mb-1" data-i18n="label_deposit_amt">TIỀN ĐÃ CỌC (VNĐ)</label>
+                                <input type="number" id="editDepositAmt" name="editDepositAmt" class="form-control" value="0" oninput="autoCalculateEdit()">
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="modern-label small mb-1" data-i18n="label_extra_fee">CHI PHÍ PHÁT SINH (VNĐ)</label>
-                                <input type="number" id="editExtraFee" class="form-control" value="0" oninput="autoCalculateEdit()">
+                                <label for="editExtraFee" class="modern-label small mb-1" data-i18n="label_extra_fee">CHI PHÍ PHÁT SINH (VNĐ)</label>
+                                <input type="number" id="editExtraFee" name="editExtraFee" class="form-control" value="0" oninput="autoCalculateEdit()">
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN</label>
-                            <input type="text" id="editPaymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
+                            <label for="editPaymentStatus" class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN</label>
+                            <input type="text" id="editPaymentStatus" name="editPaymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
                         </div>
                         <div class="mb-3">
-                            <label class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ / YÊU CẦU PHÁT SINH</label>
-                            <textarea id="editEventNote" class="form-control" rows="2"></textarea>
+                            <label for="editEventNote" class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ / YÊU CẦU PHÁT SINH</label>
+                            <textarea id="editEventNote" name="editEventNote" class="form-control" rows="2"></textarea>
                         </div>
                         <div class="mb-4 p-3 rounded-3" style="background: var(--soft); border: 1px dashed var(--border-primary);">
                             <div class="d-flex justify-content-between align-items-center">
@@ -619,7 +635,6 @@
             </div>
         </div>
     </div>
-
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
@@ -630,8 +645,8 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/crm.js?v=6.7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/crm.js?v=6.7" defer></script>
     <script>
         function getCrmExpiryMs() {
             const raw = localStorage.getItem('admin_expiry');
@@ -726,14 +741,16 @@
             const expiry = getCrmExpiryMs();
 
             if (!isLoggedIn) {
-                ctaBtn.href = 'javascript:void(0)';
+                ctaBtn.removeAttribute('href');
+                ctaBtn.style.cursor = 'pointer';
                 ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
                 ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
                 return;
             }
 
             if (status === 'new' && expiry <= 0) {
-                ctaBtn.href = 'javascript:void(0)';
+                ctaBtn.removeAttribute('href');
+                ctaBtn.style.cursor = 'pointer';
                 ctaBtn.onclick = activateCrmFreeTrial;
                 ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
             } else {
@@ -800,47 +817,39 @@
         document.addEventListener('DOMContentLoaded', () => {
             syncCrmPrCta();
             setTimeout(syncCrmPrCta, 300);
-        });
 
-        (function hookCrmLangSwitch() {
             const origChangeLang = window.changeLanguage;
-            if (typeof origChangeLang !== 'function') return;
+            if (typeof origChangeLang === 'function') {
+                window.changeLanguage = async function(lang) {
+                    await origChangeLang(lang);
+                    syncCrmPrCta();
 
-            window.changeLanguage = async function(lang) {
-                await origChangeLang(lang);
-                syncCrmPrCta();
+                    const isEn = isCrmEnglishSelected();
 
-                const isEn = isCrmEnglishSelected();
+                    const monthSelect = document.getElementById('monthFilter');
+                    if (monthSelect && monthSelect.options.length > 0) {
+                        monthSelect.options[0].text = isEn ? 'All months' : 'Tất cả các tháng';
+                    }
 
-                // 1. Cập nhật lại option đầu tiên "Tất cả các tháng / All months"
-                const monthSelect = document.getElementById('monthFilter');
-                if (monthSelect && monthSelect.options.length > 0) {
-                    monthSelect.options[0].text = isEn ? 'All months' : 'Tất cả các tháng';
-                }
+                    if (typeof populateMonthFilter === 'function') populateMonthFilter(typeof allContractsGlobal !== 'undefined' ? allContractsGlobal : undefined);
+                    if (typeof filterContracts === 'function') filterContracts();
+                    else if (typeof renderContracts === 'function') renderContracts();
+                    if (typeof autoCalculate === 'function') autoCalculate();
+                    if (typeof autoCalculateEdit === 'function') autoCalculateEdit();
 
-                // 2. Vẽ lại bảng hợp đồng & tính toán
-                if (typeof populateMonthFilter === 'function') populateMonthFilter();
-                if (typeof filterContracts === 'function') filterContracts();
-                else if (typeof renderContracts === 'function') renderContracts();
-                if (typeof autoCalculate === 'function') autoCalculate();
-                if (typeof autoCalculateEdit === 'function') autoCalculateEdit();
-
-                // 3. Vẽ lại Lịch Vạn Niên, ngày Âm-Dương & quy đổi
-                if (typeof renderModalCalendar === 'function') renderModalCalendar();
-                if (typeof renderCalendarModal === 'function') renderCalendarModal();
-                if (typeof performModalConversion === 'function') performModalConversion();
-                if (typeof previewLunarSolarEventDate === 'function') previewLunarSolarEventDate();
-                if (typeof previewEditLunarSolarEventDate === 'function') previewEditLunarSolarEventDate();
-                if (typeof populateMonthFilter === 'function') populateMonthFilter(allContractsGlobal);
-                if (typeof filterContracts === 'function') filterContracts();
-                if (typeof renderModalCalendar === 'function') renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-                if (typeof renderModalAgendaList === 'function') renderModalAgendaList(modalCurrentYear, modalCurrentMonth);
-                if (typeof selectedMobileCalDate === 'string' && selectedMobileCalDate && typeof renderMobileDayDetailPanel === 'function') {
-                    const [sy, sm, sd] = selectedMobileCalDate.split('-').map(Number);
-                    renderMobileDayDetailPanel(sy, sm, sd);
-                }
-            };
-        })();
+                    if (typeof renderModalCalendar === 'function') renderModalCalendar(typeof modalCurrentYear !== 'undefined' ? modalCurrentYear : undefined, typeof modalCurrentMonth !== 'undefined' ? modalCurrentMonth : undefined);
+                    if (typeof renderCalendarModal === 'function') renderCalendarModal();
+                    if (typeof performModalConversion === 'function') performModalConversion();
+                    if (typeof previewLunarSolarEventDate === 'function') previewLunarSolarEventDate();
+                    if (typeof previewEditLunarSolarEventDate === 'function') previewEditLunarSolarEventDate();
+                    if (typeof renderModalAgendaList === 'function') renderModalAgendaList(typeof modalCurrentYear !== 'undefined' ? modalCurrentYear : undefined, typeof modalCurrentMonth !== 'undefined' ? modalCurrentMonth : undefined);
+                    if (typeof selectedMobileCalDate === 'string' && selectedMobileCalDate && typeof renderMobileDayDetailPanel === 'function') {
+                        const [sy, sm, sd] = selectedMobileCalDate.split('-').map(Number);
+                        renderMobileDayDetailPanel(sy, sm, sd);
+                    }
+                };
+            }
+        });
     </script>
 </body>
 </html>
