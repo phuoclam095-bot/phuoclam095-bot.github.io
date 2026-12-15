@@ -1080,21 +1080,6 @@ function renderMobileDayDetailPanel(year, month, day) {
         </div>
     `;
 }
-    panel.innerHTML = `
-        <div class="mobile-day-sheet">
-            <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom border-subtle">
-                <div>
-                    <div class="fw-bold" style="font-size: 0.88rem; color: var(--text-main);">Ngày ${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}</div>
-                    <div class="text-amber fw-semibold" style="font-size: 0.72rem;"><i class="fas fa-moon me-1"></i>${lunarInfo}</div>
-                </div>
-                <button type="button" class="btn-create-toolbar border-0" style="height:32px; padding:0 12px; font-size:0.72rem;" onclick="handleDayCellClick(${year}, ${month}, ${day})">
-                    <i class="fas fa-plus"></i> Thêm lịch
-                </button>
-            </div>
-            ${listHtml}
-        </div>
-    `;
-}
 
 function createModalDayCell(day, month, year, isOtherMonth = false, isToday = false) {
     const cell = document.createElement('div');
