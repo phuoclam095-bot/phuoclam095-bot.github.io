@@ -454,17 +454,17 @@
                         </div>
                         <div class="form-check form-switch mb-0">
                             <input class="form-check-input" type="checkbox" id="editAlbumPasswordEnabled" onchange="toggleEditAlbumPasswordInput()">
-                            <label class="form-check-label fw-semibold small" for="editAlbumPasswordEnabled">Đặt mật khẩu Album</label>
+                            <label class="form-check-label fw-semibold small" for="editAlbumPasswordEnabled" id="lblEditAlbumPwdName">Đặt mật khẩu Album</label>
                         </div>
                     </div>
                     
                     <div class="sub-panel-box mb-3" id="editAlbumPasswordContainer" style="display: none;">
-                        <label for="editAlbumPasswordInput" class="modern-label small mb-1">Mật khẩu mở Album (4 - 20 ký tự)</label>
+                        <label for="editAlbumPasswordInput" class="modern-label small mb-1" id="lblEditAlbumPwdSub">Mật khẩu mở Album (4 - 20 ký tự)</label>
                         <div class="input-group">
                             <input type="text" id="editAlbumPasswordInput" class="modern-input" placeholder="Nhập mật khẩu hoặc bỏ trống để gỡ khóa" maxlength="20" autocomplete="off">
                             <button type="button" class="btn-vip-ghost px-3" onclick="generateRandomEditAlbumPin()" title="Tạo mã PIN ngẫu nhiên"><i class="fas fa-dice"></i></button>
                         </div>
-                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;">Tắt công tắc hoặc xóa trống mật khẩu rồi bấm Lưu để mở album tự do.</div>
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;" id="descEditAlbumPwd">Tắt công tắc hoặc xóa trống mật khẩu rồi bấm Lưu để mở album tự do.</div>
                     </div>
 
                     <div class="sub-panel-box mb-3" id="editLogoUploadContainer" style="display: none;">
@@ -601,7 +601,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="./assets/js/managa.js?v=10.0" defer></script>
+    <script src="./assets/js/managa.js?v=10.1" defer></script>
     <script>
     (function syncManagaPrAndHeader() {
         function getExpiryTs() {
@@ -696,6 +696,23 @@
             setText('managaStep1', isEn ? 'Send album link for client picks & notes' : 'Gửi link album cho khách chọn & ghi chú');
             setText('managaStep2', isEn ? 'Review selected photos & Copy filenames' : 'Xem danh sách chốt & bấm Copy mã file');
             setText('managaStep3', isEn ? 'Download ZIP or pull RAW files in Copy tab' : 'Tải ZIP hoặc sang Sao Chép nhặt RAW ngay');
+
+            setText('lblEditAlbumPwdName', isEn ? 'Set Album Password' : 'Đặt mật khẩu Album');
+            setText('lblEditAlbumPwdSub', isEn ? 'Album Unlock Password (4 - 20 characters)' : 'Mật khẩu mở Album (4 - 20 ký tự)');
+            setText('descEditAlbumPwd', isEn
+                ? 'Turn off the switch or clear the password and click Save to make the album public.'
+                : 'Tắt công tắc hoặc xóa trống mật khẩu rồi bấm Lưu để mở album tự do.');
+
+            const editPwdInp = document.getElementById('editAlbumPasswordInput');
+            if (editPwdInp) {
+                editPwdInp.placeholder = isEn
+                    ? 'Enter password or leave blank to unlock'
+                    : 'Nhập mật khẩu hoặc bỏ trống để gỡ khóa';
+            }
+
+            if (typeof allAlbums !== 'undefined' && Array.isArray(allAlbums) && allAlbums.length > 0 && typeof renderAlbums === 'function') {
+                renderAlbums(allAlbums);
+            }
         }
 
         function updateStatus() {
