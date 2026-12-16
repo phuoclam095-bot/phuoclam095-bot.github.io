@@ -848,14 +848,14 @@ function switchCreateAlbumMode(mode) {
     if (mode === 'upload') {
         if (uploadBox) uploadBox.style.display = 'block';
         if (linkBox) linkBox.style.display = 'none';
-        if (tabUpload) tabUpload.className = 'btn-primary-gradient flex-grow-1 py-2 rounded-pill justify-content-center';
-        if (tabLink) tabLink.className = 'btn-vip-ghost flex-grow-1 py-2 rounded-pill justify-content-center border-0';
+        if (tabUpload) tabUpload.className = 'btn-primary-gradient flex-grow-1 py-2 px-3 rounded-3 justify-content-center text-center';
+        if (tabLink) tabLink.className = 'btn-vip-ghost flex-grow-1 py-2 px-3 rounded-3 justify-content-center text-center border-0';
         if (isVIP && btnDirect) btnDirect.classList.remove('d-none');
         if (btnPaste) btnPaste.classList.add('d-none');
     } else {
         if (uploadBox) uploadBox.style.display = 'none';
         if (linkBox) linkBox.style.display = 'block';
-        if (tabLink) tabLink.className = 'btn-primary-gradient flex-grow-1 py-2 rounded-pill justify-content-center';
+        if (tabLink) tabLink.className = 'btn-primary-gradient flex-grow-1 py-2 px-3 rounded-3 justify-content-center text-center';
         if (tabUpload) tabUpload.className = 'btn-vip-ghost flex-grow-1 py-2 rounded-pill justify-content-center border-0';
         if (btnDirect) btnDirect.classList.add('d-none');
         if (isVIP && btnPaste) btnPaste.classList.remove('d-none');
