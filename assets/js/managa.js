@@ -2,6 +2,11 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
         
         let adminEmail = localStorage.getItem('admin_email'), allAlbums = [];
 
+        function getAlbumCacheKey() {
+            const email = localStorage.getItem('admin_email') || adminEmail || 'default';
+            return 'cache_albums_' + email;
+        }
+
         function showToast(msg) { const t = document.getElementById('toastNotice'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2200); }
         function filterAlbums() { const kw = document.getElementById('albumSearch').value.toLowerCase(); renderAlbums(allAlbums.filter(a => (a.folderName || a.name || '').toLowerCase().includes(kw))); }
         let displayedCount = 0;
@@ -33,8 +38,8 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
             const nextBatch = albums.slice(displayedCount, displayedCount + pageSize);
             const fragment = document.createDocumentFragment(); // Viết gọn chuẩn DOM Fragment
             
-            nextBatch.forEach(a => {
-                const cardNode = createAlbumCard(a);
+            nextBatch.forEach((a, idx) => {
+                const cardNode = createAlbumCard(a, displayedCount + idx);
                 fragment.appendChild(cardNode);
             });
             
@@ -85,9 +90,10 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
     };
 }
 
-    function createAlbumCard(album) {
+    function createAlbumCard(album, index = 0) {
     const card = document.createElement('div');
     const id = album.folder_id || album.folderId || album.id;
+    const isPriority = index < 8;
     card.className = 'album-card-vip';
     card.id = `card-${id}`;
 
@@ -96,8 +102,8 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
 
     const coverId = album.cover_image_id || album.coverImageId || album.thumbnailFileId;
     const img = coverId
-        ? `https://lh3.googleusercontent.com/d/${coverId}=w600`
-        : 'https://images.unsplash.com/photo-1542838132-e0c19b48b940?auto=format&fit=crop&w=600&q=80';
+        ? `https://lh3.googleusercontent.com/d/${coverId}=w450-l78-rw`
+        : 'https://images.unsplash.com/photo-1542838132-e0c19b48b940?auto=format&fit=crop&w=450&q=70&fm=webp';
 
     const selectedCount = Number(album.selected_photos || 0);
     const totalCount = Number(album.total_photos || 0);
@@ -115,8 +121,8 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
 
     card.innerHTML = `
         <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Bấm để đổi ảnh bìa">
-            <img src="${img}" alt="${folderName}" loading="lazy" referrerpolicy="no-referrer" width="600" height="400"
-                     onerror="if(!this.dataset.t1 && '${coverId || ''}'){this.dataset.t1='1';setTimeout(()=>{this.src='https://drive.google.com/thumbnail?id=${coverId}&sz=w600';},1500);}else if(!this.dataset.t2 && '${coverId || ''}'){this.dataset.t2='1';setTimeout(()=>{this.src='https://drive.google.com/uc?export=view&id=${coverId}';},2000);}">
+            <img src="${img}" alt="${folderName}" ${isPriority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" width="450" height="300"
+                 onerror="if(!this.dataset.t1 && '${coverId || ''}'){this.dataset.t1='1';this.src='/api/thumb?id=${encodeURIComponent(coverId || '')}&sz=w450-l78-rw';}">
                 <div class="cover-top-bar">
                 <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
                     <i class="fas fa-heart me-1"></i>${pct}%
@@ -404,7 +410,7 @@ function closeZipLoading() {
 
         if (data.success) {
             allAlbums = allAlbums.filter(a => (a.folder_id || a.folderId || a.id) !== id);
-            sessionStorage.setItem('cache_albums', JSON.stringify(allAlbums));
+            localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
             renderAlbums(allAlbums);
             showToast("Đã xóa album !");
         } else {
@@ -533,7 +539,7 @@ function closeZipLoading() {
                 const res = await fetch('/api/update-album-settings', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ folderId, limitPhotos, download, comment, watermarkEnabled, watermarkLogo })
+                    body: JSON.stringify({ folderId, limitPhotos, download, comment, watermarkEnabled, watermarkLogo, adminEmail })
                 });
                 const result = await res.json();
                 if(result.success) {
@@ -553,7 +559,7 @@ function closeZipLoading() {
                             targetAlbum.watermarkLogo = watermarkLogo;
                         }
                     }
-                    sessionStorage.setItem('cache_albums', JSON.stringify(allAlbums));
+                    localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
                     bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
                 } else {
                     alert("Lưu thất bại!");
@@ -712,7 +718,8 @@ async function selectThisAsCover(photoId) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
                 folderId: currentCoverFolderId, 
-                coverImageId: photoId 
+                coverImageId: photoId,
+                adminEmail: adminEmail
             })
         });
         const result = await res.json();
@@ -738,7 +745,7 @@ async function selectThisAsCover(photoId) {
                     body: JSON.stringify({ studioSlug: studioSlug, albumSlug: albumSlug })
                 }).catch(() => {});
             }
-            sessionStorage.setItem('cache_albums', JSON.stringify(allAlbums));
+            localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
             renderAlbums(allAlbums);
             bootstrap.Modal.getInstance(document.getElementById('directCoverModal')).hide();
         } else {
@@ -828,47 +835,45 @@ async function selectThisAsCover(photoId) {
                 overlay.style.display = 'none';
             }
         }
-        async function init() { 
-            updateHeaderUI(); 
+        async function init() {
+            updateHeaderUI();
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const currentAdminEmail = localStorage.getItem('admin_email');
-            
+
             if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
-                setTimeout(hideLoadOverlay, 500); 
+                hideLoadOverlay();
                 return;
             }
-            
-            const cachedAlbums = sessionStorage.getItem('cache_albums');
-            if (cachedAlbums) {
+
+            const cacheKey = getAlbumCacheKey();
+            const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem('cache_albums') || '';
+            if (cachedRaw) {
                 try {
-                    allAlbums = JSON.parse(cachedAlbums);
-                    renderAlbums(allAlbums); 
-                    hideLoadOverlay(); 
-                } catch(err) {
-                    console.error("Lỗi đọc cache", err);
-                }
-            }
-        
-            try { 
-                const res = await fetch(`${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}`); 
-                if (!res.ok) {
+                    allAlbums = JSON.parse(cachedRaw);
+                    renderAlbums(allAlbums);
                     hideLoadOverlay();
-                    return;
-                }
-                const rawText = await res.text();
+                } catch (err) {}
+            }
+
+            try {
+                const rawText = window.__earlyAlbumListPromise
+                    ? await window.__earlyAlbumListPromise
+                    : await fetch(`${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}`).then(r => r.ok ? r.text() : '');
+
                 if (!rawText || !rawText.trim()) {
                     hideLoadOverlay();
                     return;
                 }
-                allAlbums = JSON.parse(rawText); 
-                sessionStorage.setItem('cache_albums', JSON.stringify(allAlbums));
-                
-                renderAlbums(allAlbums); 
+
+                if (rawText !== cachedRaw) {
+                    allAlbums = JSON.parse(rawText);
+                    localStorage.setItem(cacheKey, rawText);
+                    renderAlbums(allAlbums);
+                }
                 hideLoadOverlay();
-            } catch (e) { 
-                console.error("Lỗi tải danh sách album ngầm:", e);
-                hideLoadOverlay(); 
-            } 
+            } catch (e) {
+                hideLoadOverlay();
+            }
         }
-        function logoutAdmin() { localStorage.clear(); window.location.href = 'index'; }
+        function logoutAdmin() { localStorage.clear(); window.location.href = '/'; }
         document.addEventListener('DOMContentLoaded', init);
