@@ -298,11 +298,21 @@
                                             <span class="mock-pointer-badge">Phím tắt: P • X • 1–5 ★</span>
                                         </div>
                                         <div class="row g-2">
-                                           <div class="col-6 col-sm-3">
+                                            <div class="col-6 col-sm-3">
+                                                <div class="mock-card p-2 mock-focus-ring">
+                                                    <div class="position-relative mb-1">
+                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
+                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Giữ lại" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
+                                                    </div>
+                                                    <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4012.CR3</div>
+                                                    <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 94.2 • 5★</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 col-sm-3">
                                                 <div class="mock-card p-2">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge position-absolute top-0 start-0 m-1" style="font-size: 0.56rem; background: #334155; color: #f8fafc; z-index: 1;">TRÙNG</span>
-                                                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh trùng" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
+                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Trùng góc" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4013.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 87.5</div>
@@ -312,7 +322,7 @@
                                                 <div class="mock-card p-2">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge position-absolute top-0 start-0 m-1" style="font-size: 0.56rem; background: #b91c1c; color: #ffffff; z-index: 1;">NHẮM MẮT</span>
-                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh nhắm mắt" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
+                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Nhắm mắt" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4014.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">1 nhắm mắt</div>
@@ -322,13 +332,16 @@
                                                 <div class="mock-card p-2 mock-focus-ring">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
-                                                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh đẹp nhất" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
+                                                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Ảnh đẹp nhất" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4015.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 96.8 • Best</div>
                                                 </div>
                                             </div>
                                         </div>
+                                        <p class="mb-0 mt-2 pt-2 border-top border-subtle text-muted-custom" style="font-size: 0.68rem;" id="cullMockNote">
+                                            <i class="fas fa-info-circle text-emerald me-1"></i> * Hình ảnh trên chỉ mang tính chất minh họa giao diện gắn nhãn tự động của CullPro.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -934,17 +947,27 @@
             }, { passive: true });
         }
 
-        const _origChangeLangGuide = window.changeLanguage;
-        if (typeof _origChangeLangGuide === 'function') {
-            window.changeLanguage = async function(lang) {
-                await _origChangeLangGuide(lang);
-                updateHeaderUI();
-            };
+       function syncGuideMockNote() {
+            const noteEl = document.getElementById('cullMockNote');
+            if (!noteEl) return;
+            noteEl.innerHTML = isEnLang()
+                ? '<i class="fas fa-info-circle text-emerald me-1"></i> * Sample photos above are for UI labeling illustration only.'
+                : '<i class="fas fa-info-circle text-emerald me-1"></i> * Hình ảnh trên chỉ mang tính chất minh họa giao diện gắn nhãn tự động của CullPro.';
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             updateHeaderUI();
+            syncGuideMockNote();
             initScrollSpyToc();
+
+            const _origChangeLangGuide = window.changeLanguage;
+            if (typeof _origChangeLangGuide === 'function') {
+                window.changeLanguage = async function(lang) {
+                    await _origChangeLangGuide(lang);
+                    updateHeaderUI();
+                    syncGuideMockNote();
+                };
+            }
         });
     </script>
 </body>
