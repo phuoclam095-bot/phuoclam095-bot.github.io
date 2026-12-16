@@ -26,7 +26,10 @@
         })();
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    </noscript>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -252,7 +255,9 @@
             -webkit-overflow-scrolling: touch;
             touch-action: pan-y;
         }
-
+        #photoGrid.grid-standby {
+            display: none !important;
+        }
         .grid-col {
             flex: 1;
             min-width: 0;
@@ -1017,7 +1022,6 @@
                     </h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                 </div>
-                </div>
                 <div class="modal-body p-4 text-center">
                     <img id="modalNoteImg" src="" alt="Preview" width="84" height="84" style="width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); margin-bottom: 14px;">
                     <div id="modalNoteContent" style="background: var(--surface-elevated); padding: 14px; border-radius: 12px; color: var(--text); font-size: 0.86rem; min-height: 56px; text-align: left; border-left: 3px solid var(--gold); word-break: break-word;">
@@ -1124,10 +1128,10 @@
         function getLink(id, sz) {
             if (!id) return '';
             const cleanId = String(id).trim();
-            if (sz === 'blur') return `https://lh3.googleusercontent.com/d/${cleanId}=w120-l60-rw`;
-            if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w160-l75-rw`;
-            if (sz === 'cover') return `https://lh3.googleusercontent.com/d/${cleanId}=w420-l80-rw`;
-            if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w360-l80-rw`;
+            if (sz === 'blur') return `https://lh3.googleusercontent.com/d/${cleanId}=w100-l55-rw`;
+            if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w150-l75-rw`;
+            if (sz === 'cover') return `https://lh3.googleusercontent.com/d/${cleanId}=w400-l80-rw`;
+            if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w320-l78-rw`;
             if (sz === 's800') return `https://lh3.googleusercontent.com/d/${cleanId}=w1280-l85-rw`;
             return `https://lh3.googleusercontent.com/d/${cleanId}=w1280-l85-rw`;
         }
@@ -1364,7 +1368,6 @@
         function initGrid() {
             const grid = document.getElementById('photoGrid');
             if (!grid) return;
-            grid.classList.remove('grid-hidden');
             grid.innerHTML = '';
 
             const colCount = getGridColCount();
@@ -1391,10 +1394,10 @@
                 const safeName = escapeHtmlText(p.name || 'Photo');
                 const initW = p.width || 400;
                 const initH = p.height || 500;
-                const loadAttr = i < 16 ? 'eager' : 'lazy';
+                const loadAttr = i < 4 ? 'eager' : 'lazy';
 
                 item.innerHTML = `
-                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async" onerror="this.onerror=null; this.src='/api/thumb?id=${encodeURIComponent(p.id)}&sz=w360-l80-rw';">
+                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async" onerror="this.onerror=null; this.src='/api/thumb?id=${encodeURIComponent(p.id)}&sz=w320-l78-rw';">
                     <button type="button" class="heart-btn ${isSel ? 'selected' : ''}" aria-label="Chọn ảnh ${safeName}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
                         <i class="fas fa-heart"></i>
                     </button>
@@ -1409,7 +1412,10 @@
                             p.width = imgEl.naturalWidth;
                             p.height = imgEl.naturalHeight;
                         }
-                        scheduleRebalance();
+                        const coverEl = document.getElementById('welcomeCoverScreen');
+                        if (coverEl && coverEl.style.display === 'flex') {
+                            scheduleRebalance();
+                        }
                     };
                     if (imgEl.complete && imgEl.naturalWidth > 0) {
                         onImgReady();
@@ -1555,6 +1561,7 @@
                 return showToast("Dạ bạn chưa chọn tấm ảnh nào!");
             }
             isFiltering = !isFiltering;
+            _stripBuiltKey = '';
             document.getElementById('btnFilter').classList.toggle('bg-primary', isFiltering);
             if (isFiltering) {
                 const firstSel = photos.findIndex(p => selectedIds.includes(p.id));
@@ -1585,19 +1592,18 @@
                 confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Đang xử lý...';
             }
 
-            if (!isDemoMode) {
-                const activeFolderId = (photos[0] && photos[0].folder_id) || window.fid || fid || '';
-                try {
-                    await fetch(PATHS.SAVE, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            folder_id: activeFolderId,
-                            album_slug: albumSlug || '',
-                            clear_all: true
-                        })
-                    });
-                } catch (e) {}
+            const activeFolderId = (photos[0] && photos[0].folder_id) || window.fid || fid || '';
+            try {
+                await fetch(PATHS.SAVE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        folder_id: activeFolderId,
+                        album_slug: albumSlug || '',
+                        clear_all: true
+                    })
+                });
+            } catch (e) {}
             }
 
             selectedIds = [];
@@ -1700,15 +1706,13 @@
             const p = photos[cur];
             if (!p) return;
             showToast(`Đang tải ảnh gốc: ${p.name}...`);
-            if (!isDemoMode) {
-                const downloadUrl = `https://drive.google.com/uc?export=download&id=${p.id}`;
-                const a = document.createElement('a');
-                a.href = downloadUrl;
-                a.download = p.name || `photo_${p.id}.jpg`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-            }
+            const downloadUrl = `https://drive.google.com/uc?export=download&id=${p.id}`;
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            a.download = p.name || `photo_${p.id}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
         }
 
         function commentPhoto() {
@@ -1738,20 +1742,18 @@
             currentView === 'grid' ? syncGridUI() : showViewer();
             showToast(noteVal ? "Đã lưu ghi chú chỉnh sửa!" : "Đã xóa ghi chú ảnh");
 
-            if (!isDemoMode) {
-                try {
-                    await fetch(PATHS.SAVE, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            id: p.id,
-                            folder_id: p.folder_id || fid || albumSlug || '',
-                            album_slug: albumSlug || '',
-                            note: noteVal
-                        })
-                    });
-                } catch (e) {}
-            }
+           try {
+                await fetch(PATHS.SAVE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: p.id,
+                        folder_id: p.folder_id || fid || albumSlug || '',
+                        album_slug: albumSlug || '',
+                        note: noteVal
+                    })
+                });
+            } catch (e) {}
         }
 
         function setupDriveCoverImage(photosArray, albumData) {
@@ -1782,6 +1784,8 @@
                 document.getElementById('coverStudioName').innerText = albumData.studio_name || "CHONANHNHANH.VN";
                 coverScreen.style.opacity = '1';
                 coverScreen.style.display = 'flex';
+                const gridEl = document.getElementById('photoGrid');
+                if (gridEl && currentView === 'grid') gridEl.classList.add('grid-standby');
             }
         }
 
@@ -1796,8 +1800,11 @@
             const coverScreen = document.getElementById('welcomeCoverScreen');
             const grid = document.getElementById('photoGrid');
             if (grid) {
-                grid.classList.remove('grid-hidden');
-                rebalanceMasonryCols();
+                grid.classList.remove('grid-standby');
+                if (currentView === 'grid') {
+                    grid.style.display = 'flex';
+                    rebalanceMasonryCols();
+                }
             }
             if (!coverScreen) return;
             coverScreen.style.opacity = '0';
@@ -1805,7 +1812,6 @@
                 coverScreen.style.display = 'none';
             }, 450);
         }
-
         document.addEventListener('keydown', (e) => {
             if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
             if (currentView === 'viewer') {
