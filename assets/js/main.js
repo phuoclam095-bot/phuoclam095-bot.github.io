@@ -1122,6 +1122,48 @@ function handleDirectFilesPicked(event) {
     renderPickedPreviewStrip();
 }
 
+
+const _pickedThumbUrlMap = new WeakMap();
+
+function getPickedThumbUrl(file) {
+    if (!_pickedThumbUrlMap.has(file)) {
+        _pickedThumbUrlMap.set(file, URL.createObjectURL(file));
+    }
+    return _pickedThumbUrlMap.get(file);
+}
+
+function updateCoverVisualOnly() {
+    const strip = document.getElementById('pickedPreviewStrip');
+    if (!strip) return;
+    const isEn = isEnLang();
+    const starHtml = '<span class="cover-star-badge" style="position:absolute;top:2px;right:2px;background:var(--brand);color:#111;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-star"></i></span>';
+
+    Array.from(strip.children).forEach((wrap, idx) => {
+        const isCover = idx === selectedCoverIdx;
+        wrap.style.borderColor = isCover ? 'var(--brand)' : 'transparent';
+        wrap.title = isCover
+            ? (isEn ? 'Cover photo' : 'Đang chọn làm ảnh bìa')
+            : (isEn ? 'Set as cover' : 'Bấm để đặt làm ảnh bìa');
+
+        const existingStar = wrap.querySelector('.cover-star-badge');
+        if (isCover && !existingStar) {
+            wrap.insertAdjacentHTML('beforeend', starHtml);
+        } else if (!isCover && existingStar) {
+            existingStar.remove();
+        }
+    });
+}
+function clearPickedDirectFiles() {
+    pickedDirectFiles = [];
+    selectedCoverIdx = 0;
+    _pickedThumbUrlMap = new WeakMap();
+    const f1 = document.getElementById('directFolderInput');
+    const f2 = document.getElementById('directMultiFilesInput');
+    const summary = document.getElementById('pickedFilesSummary');
+    if (f1) f1.value = '';
+    if (f2) f2.value = '';
+    if (summary) summary.style.display = 'none';
+}
 function renderPickedPreviewStrip() {
     const summary = document.getElementById('pickedFilesSummary');
     const badge = document.getElementById('pickedCountBadge');
@@ -1136,66 +1178,98 @@ function renderPickedPreviewStrip() {
             : `${pickedDirectFiles.length} ảnh (${totalMb} MB)`;
     }
 
-    strip.innerHTML = '';
-    pickedDirectFiles.slice(0, 24).forEach((file, idx) => {
-        const url = URL.createObjectURL(file);
-        const wrap = document.createElement('div');
-        const isCover = idx === selectedCoverIdx;
-        wrap.style.cssText = `position:relative; width:58px; height:58px; flex-shrink:0; border-radius:10px; overflow:hidden; cursor:pointer; border:2px solid ${isCover ? 'var(--brand)' : 'transparent'};`;
-        wrap.title = isCover ? (isEnLang() ? 'Cover photo' : 'Đang chọn làm ảnh bìa') : (isEnLang() ? 'Set as cover' : 'Bấm để đặt làm ảnh bìa');
-        wrap.innerHTML = `
-            <img src="${url}" width="58" height="58" style="width:100%;height:100%;object-fit:cover;" onload="URL.revokeObjectURL(this.src)">
-            ${isCover ? '<span style="position:absolute;top:2px;right:2px;background:var(--brand);color:#111;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-star"></i></span>' : ''}
-        `;
-        wrap.onclick = () => {
-            selectedCoverIdx = idx;
-            renderPickedPreviewStrip();
-        };
-        strip.appendChild(wrap);
-    });
+    const previewFiles = pickedDirectFiles.slice(0, 24);
+    if (strip.children.length !== previewFiles.length) {
+        strip.innerHTML = '';
+        previewFiles.forEach((file, idx) => {
+            const url = getPickedThumbUrl(file);
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'position:relative; width:58px; height:58px; flex-shrink:0; border-radius:10px; overflow:hidden; cursor:pointer; border:2px solid transparent;';
+            wrap.innerHTML = `<img src="${url}" width="58" height="58" decoding="async" style="width:100%;height:100%;object-fit:cover;">`;
+            wrap.onclick = () => {
+                selectedCoverIdx = idx;
+                updateCoverVisualOnly();
+            };
+            strip.appendChild(wrap);
+        });
+    } else {
+        Array.from(strip.children).forEach((wrap, idx) => {
+            wrap.onclick = () => {
+                selectedCoverIdx = idx;
+                updateCoverVisualOnly();
+            };
+        });
+    }
+
+    updateCoverVisualOnly();
 }
 
-function clearPickedDirectFiles() {
-    pickedDirectFiles = [];
-    selectedCoverIdx = 0;
-    const f1 = document.getElementById('directFolderInput');
-    const f2 = document.getElementById('directMultiFilesInput');
-    const summary = document.getElementById('pickedFilesSummary');
-    if (f1) f1.value = '';
-    if (f2) f2.value = '';
-    if (summary) summary.style.display = 'none';
+let _sharedResizeCanvas = null;
+
+function getSharedResizeCanvas(w, h) {
+    if (!_sharedResizeCanvas) {
+        _sharedResizeCanvas = document.createElement('canvas');
+    }
+    if (_sharedResizeCanvas.width !== w) _sharedResizeCanvas.width = w;
+    if (_sharedResizeCanvas.height !== h) _sharedResizeCanvas.height = h;
+    return _sharedResizeCanvas;
 }
 
 async function prepareUploadBlob(file, shouldCompress) {
     try {
-        const bmp = await createImageBitmap(file);
-        const origW = bmp.width;
-        const origH = bmp.height;
-
-        if (!shouldCompress || Math.max(origW, origH) <= 2048) {
+        if (!shouldCompress) {
+            const bmp = await createImageBitmap(file);
+            const w = bmp.width;
+            const h = bmp.height;
             bmp.close();
+            return { blob: file, width: w, height: h, fileName: file.name };
+        }
+
+        const probeBmp = await createImageBitmap(file);
+        const origW = probeBmp.width;
+        const origH = probeBmp.height;
+
+        if (Math.max(origW, origH) <= 2048) {
+            probeBmp.close();
             return { blob: file, width: origW, height: origH, fileName: file.name };
         }
 
+        probeBmp.close();
         const scale = 2048 / Math.max(origW, origH);
-        const targetW = Math.round(origW * scale);
-        const targetH = Math.round(origH * scale);
+        const targetW = Math.max(1, Math.round(origW * scale));
+        const targetH = Math.max(1, Math.round(origH * scale));
 
-        const canvas = document.createElement('canvas');
-        canvas.width = targetW;
-        canvas.height = targetH;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(bmp, 0, 0, targetW, targetH);
-        bmp.close();
+        let resizedBmp;
+        try {
+            resizedBmp = await createImageBitmap(file, {
+                resizeWidth: targetW,
+                resizeHeight: targetH,
+                resizeQuality: 'medium'
+            });
+        } catch (_) {
+            resizedBmp = await createImageBitmap(file);
+        }
 
-        const compressedBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+        const canvas = getSharedResizeCanvas(targetW, targetH);
+        const ctx = canvas.getContext('2d', { alpha: false });
+        ctx.clearRect(0, 0, targetW, targetH);
+        ctx.drawImage(resizedBmp, 0, 0, targetW, targetH);
+        if (typeof resizedBmp.close === 'function') resizedBmp.close();
+
+        const compressedBlob = await new Promise(resolve =>
+            canvas.toBlob(resolve, 'image/jpeg', 0.82)
+        );
         const cleanName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
-        return { blob: compressedBlob || file, width: targetW, height: targetH, fileName: cleanName };
+        return {
+            blob: compressedBlob || file,
+            width: targetW,
+            height: targetH,
+            fileName: cleanName
+        };
     } catch (e) {
         return { blob: file, width: 800, height: 1200, fileName: file.name };
     }
 }
-
 async function createDriveFolderPublic(albumName) {
     const res = await fetch('https://www.googleapis.com/drive/v3/files', {
         method: 'POST',
@@ -1220,8 +1294,8 @@ async function createDriveFolderPublic(albumName) {
     return folder.id;
 }
 
-let failedDirectUploadFiles = [];
 let _refreshTokenPromise = null;
+let failedDirectUploadFiles = [];
 
 function sleepMs(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -1230,7 +1304,6 @@ function sleepMs(ms) {
 function isTokenExpiredOrNearExpiry() {
     return !driveAccessToken || Date.now() >= driveTokenExpiresAt;
 }
-
 async function refreshDriveTokenSilently() {
     if (_refreshTokenPromise) return _refreshTokenPromise;
 
@@ -1387,12 +1460,12 @@ async function executeDirectDriveUpload(customFilesList = null) {
         const uploadedPhotos = [];
         let completed = 0;
         let cursor = 0;
-        const concurrency = 3;
+        const concurrency = 4;
 
         if (statusText) {
             statusText.innerText = en
-                ? 'Uploading photos to Drive (3 parallel streams)...'
-                : 'Đang đẩy ảnh lên Drive (3 luồng song song)...';
+                ? 'Uploading photos to Drive (4 parallel streams)...'
+                : 'Đang đẩy ảnh lên Drive (4 luồng song song)...';
         }
 
         async function runWorker() {
@@ -1532,6 +1605,7 @@ async function executeDirectDriveUpload(customFilesList = null) {
                 'success'
             );
             clearPickedDirectFiles();
+            
             document.getElementById('directAlbumName').value = '';
         }
     } catch (err) {
