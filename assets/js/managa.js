@@ -490,84 +490,115 @@ function closeZipLoading() {
                     window.location.href = 'copy_local';
                 }
             }
-           function openSettingsModal(folderId) {
-            const album = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
-            if (!album) return;
-        
-            const limitVal = album.limit_photos ?? album.limitPhotos ?? 0;
-            const downloadVal = album.allow_download ?? album.allowDownload ?? false;
-            const commentVal = album.allow_comment ?? album.allowComment ?? false;
-            const watermarkEnabledVal = album.watermark_enabled ?? album.watermarkEnabled ?? false;
-            const watermarkLogoVal = album.watermark_logo ?? album.watermarkLogo ?? '';
-        
-            document.getElementById('editFolderId').value = folderId;
-            document.getElementById('editLimitPhotos').value = (limitVal && limitVal > 0) ? limitVal : '';
-            
-            document.getElementById('editAllowDownload').checked = Boolean(downloadVal);
-            document.getElementById('editAllowComment').checked = Boolean(commentVal);
-            
-            const isWatermarkOn = watermarkEnabledVal === true || 
-                                String(watermarkEnabledVal).toLowerCase() === 'true' || 
-                                watermarkEnabledVal === 1 || 
-                                watermarkEnabledVal === '1';
-                                
-            document.getElementById('editWatermarkEnabled').checked = isWatermarkOn;
-            editStoredLogoBase64 = watermarkLogoVal || '';
-            
-            const preview = document.getElementById('editLogoPreview');
-            if (editStoredLogoBase64 && editStoredLogoBase64 !== 'null' && editStoredLogoBase64 !== 'undefined') {
-                preview.src = editStoredLogoBase64;
-                preview.style.display = 'block';
-            } else {
-                editStoredLogoBase64 = '';
-                preview.src = '';
-                preview.style.display = 'none';
-            }
-            toggleEditWatermarkInput();
-            new bootstrap.Modal(document.getElementById('settingsModal')).show();
-        }
-       async function saveAlbumSettings() {
-            const folderId = document.getElementById('editFolderId').value;
-            const limitPhotos = parseInt(document.getElementById('editLimitPhotos').value) || 0;
-            const download = document.getElementById('editAllowDownload').checked;
-            const comment = document.getElementById('editAllowComment').checked;
-            const watermarkEnabled = document.getElementById('editWatermarkEnabled').checked; 
-            const watermarkLogo = editStoredLogoBase64;
-            
-            showToast("Đang lưu cấu hình...");
-            try {
-                const res = await fetch('/api/update-album-settings', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ folderId, limitPhotos, download, comment, watermarkEnabled, watermarkLogo, adminEmail })
-                });
-                const result = await res.json();
-                if(result.success) {
-                    showToast("Cập nhật thành công!");
-                    const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
-                    if (targetAlbum) {
-                        targetAlbum.limit_photos = limitPhotos;
-                        targetAlbum.limitPhotos = limitPhotos;
-                        targetAlbum.allow_download = download;
-                        targetAlbum.allowDownload = download;
-                        targetAlbum.allow_comment = comment;
-                        targetAlbum.allowComment = comment;
-                        targetAlbum.watermark_enabled = watermarkEnabled;
-                        targetAlbum.watermarkEnabled = watermarkEnabled;
-                        if(watermarkLogo) {
-                            targetAlbum.watermark_logo = watermarkLogo;
-                            targetAlbum.watermarkLogo = watermarkLogo;
-                        }
-                    }
-                    localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
-                    bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
-                } else {
-                    alert("Lưu thất bại!");
+          function openSettingsModal(folderId) {
+    const album = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
+    if (!album) return;
+
+    const limitVal = album.limit_photos ?? album.limitPhotos ?? 0;
+    const downloadVal = album.allow_download ?? album.allowDownload ?? false;
+    const commentVal = album.allow_comment ?? album.allowComment ?? false;
+    const watermarkEnabledVal = album.watermark_enabled ?? album.watermarkEnabled ?? false;
+    const watermarkLogoVal = album.watermark_logo ?? album.watermarkLogo ?? '';
+    const existingPwd = String(album.album_password ?? album.password ?? '').trim();
+
+    document.getElementById('editFolderId').value = folderId;
+    document.getElementById('editLimitPhotos').value = (limitVal && limitVal > 0) ? limitVal : '';
+
+    document.getElementById('editAllowDownload').checked = Boolean(downloadVal);
+    document.getElementById('editAllowComment').checked = Boolean(commentVal);
+
+    const isWatermarkOn = watermarkEnabledVal === true ||
+        String(watermarkEnabledVal).toLowerCase() === 'true' ||
+        watermarkEnabledVal === 1 ||
+        watermarkEnabledVal === '1';
+
+    document.getElementById('editWatermarkEnabled').checked = isWatermarkOn;
+    editStoredLogoBase64 = watermarkLogoVal || '';
+
+    const preview = document.getElementById('editLogoPreview');
+    if (editStoredLogoBase64 && editStoredLogoBase64 !== 'null' && editStoredLogoBase64 !== 'undefined') {
+        preview.src = editStoredLogoBase64;
+        preview.style.display = 'block';
+    } else {
+        editStoredLogoBase64 = '';
+        preview.src = '';
+        preview.style.display = 'none';
+    }
+    toggleEditWatermarkInput();
+
+    // Đổ mật khẩu hiện tại của album vào form
+    const chkPwd = document.getElementById('editAlbumPasswordEnabled');
+    const boxPwd = document.getElementById('editAlbumPasswordContainer');
+    const inpPwd = document.getElementById('editAlbumPasswordInput');
+    if (chkPwd && boxPwd && inpPwd) {
+        chkPwd.checked = Boolean(existingPwd);
+        boxPwd.style.display = existingPwd ? 'block' : 'none';
+        inpPwd.value = existingPwd;
+    }
+
+    new bootstrap.Modal(document.getElementById('settingsModal')).show();
+}
+
+async function saveAlbumSettings() {
+    const folderId = document.getElementById('editFolderId').value;
+    const limitPhotos = parseInt(document.getElementById('editLimitPhotos').value) || 0;
+    const download = document.getElementById('editAllowDownload').checked;
+    const comment = document.getElementById('editAllowComment').checked;
+    const watermarkEnabled = document.getElementById('editWatermarkEnabled').checked;
+    const watermarkLogo = editStoredLogoBase64;
+
+    const chkPwd = document.getElementById('editAlbumPasswordEnabled');
+    const inpPwd = document.getElementById('editAlbumPasswordInput');
+    const albumPassword = (chkPwd && chkPwd.checked && inpPwd)
+        ? String(inpPwd.value || '').trim()
+        : '';
+
+    showToast("Đang lưu cấu hình...");
+    try {
+        const res = await fetch('/api/update-album-settings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                folderId,
+                limitPhotos,
+                download,
+                comment,
+                watermarkEnabled,
+                watermarkLogo,
+                album_password: albumPassword,
+                password: albumPassword,
+                adminEmail
+            })
+        });
+        const result = await res.json();
+        if (result.success) {
+            showToast("Cập nhật thành công!");
+            const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
+            if (targetAlbum) {
+                targetAlbum.limit_photos = limitPhotos;
+                targetAlbum.limitPhotos = limitPhotos;
+                targetAlbum.allow_download = download;
+                targetAlbum.allowDownload = download;
+                targetAlbum.allow_comment = comment;
+                targetAlbum.allowComment = comment;
+                targetAlbum.watermark_enabled = watermarkEnabled;
+                targetAlbum.watermarkEnabled = watermarkEnabled;
+                targetAlbum.album_password = albumPassword;
+                targetAlbum.password = albumPassword;
+                if (watermarkLogo) {
+                    targetAlbum.watermark_logo = watermarkLogo;
+                    targetAlbum.watermarkLogo = watermarkLogo;
                 }
-            } catch(e) {
-                alert("Lỗi kết nối máy chủ!");
             }
+            localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
+            bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
+        } else {
+            alert("Lưu thất bại!");
         }
+    } catch (e) {
+        alert("Lỗi kết nối máy chủ!");
+    }
+}
         let editStoredLogoBase64 = ''; 
 
         function toggleEditWatermarkInput() {
