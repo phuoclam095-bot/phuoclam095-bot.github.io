@@ -259,25 +259,63 @@
         </div>
        </div>
 
-       <!-- Dải cấu hình chung mô phỏng -->
-       <div class="row g-2 mb-3">
-        <div class="col-4">
-         <div class="p-2 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
-          <div class="small fw-bold text-emerald"><i class="fas fa-lock me-1"></i>PIN: 2026</div>
-          <div style="font-size: 0.68rem; color: var(--muted);" id="prDemoOpt1">Mật khẩu album</div>
+       <!-- Khối mô phỏng đầy đủ 5 cấu hình quyền hạn & hiển thị -->
+       <div class="p-3 rounded-4 mb-3 text-start" style="background: var(--soft); border: 1px solid var(--line);">
+        <div class="fw-bold text-uppercase mb-2" style="font-size: 0.7rem; letter-spacing: 0.6px; color: var(--muted);" id="prDemoCfgHeading">CẤU HÌNH QUYỀN HẠN &amp; HIỂN THỊ</div>
+
+        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-download text-emerald" style="width: 16px;"></i>
+          <div>
+           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt1Title">Cho phép tải ảnh</div>
+           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt1Desc">Khách hàng có thể tải trực tiếp file ảnh từ album</div>
+          </div>
          </div>
+         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox"><span class="modern-slider"></span></label>
         </div>
-        <div class="col-4">
-         <div class="p-2 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
-          <div class="small fw-bold"><i class="fas fa-images me-1 text-emerald"></i>Max: 60</div>
-          <div style="font-size: 0.68rem; color: var(--muted);" id="prDemoOpt2">Giới hạn chọn</div>
+
+        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-comment-dots text-emerald" style="width: 16px;"></i>
+          <div>
+           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt2Title">Cho phép bình luận</div>
+           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt2Desc">Khách gửi yêu cầu chỉnh sửa ngay trên từng tấm ảnh</div>
+          </div>
          </div>
+         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
         </div>
-        <div class="col-4">
-         <div class="p-2 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
-          <div class="small fw-bold"><i class="fas fa-stamp me-1 text-emerald"></i>Logo VIP</div>
-          <div style="font-size: 0.68rem; color: var(--muted);" id="prDemoOpt3">Đóng dấu ảnh</div>
+
+        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-images text-emerald" style="width: 16px;"></i>
+          <div>
+           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt3Title">Giới hạn số ảnh</div>
+           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt3Desc">Khóa số lượng ảnh tối đa được chọn theo gói</div>
+          </div>
          </div>
+         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-lock text-emerald" style="width: 16px;"></i>
+          <div>
+           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt4Title">Đặt mật khẩu Album</div>
+           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt4Desc">Khách phải nhập đúng mật khẩu mới xem ảnh được</div>
+          </div>
+         </div>
+         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between pt-1.5">
+         <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-stamp text-emerald" style="width: 16px;"></i>
+          <div>
+           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt5Title">Đóng dấu bản quyền Logo</div>
+           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt5Desc">Tự lồng logo Studio lên ảnh xem trước</div>
+          </div>
+         </div>
+         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
         </div>
        </div>
 
@@ -903,9 +941,17 @@ function applyIndexMissingLang() {
     setPrTxt('prDemoLblLink', '<i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive', '<i class="fab fa-google-drive text-emerald me-1"></i> Google Drive Folder Link', true);
     setPrTxt('prDemoFolderTxt', 'PreWedding_MinhAnh_HoangNam (240 ảnh)', 'PreWedding_MinhAnh_HoangNam (240 photos)');
     setPrTxt('prDemoUpStatus', 'Đang đẩy thẳng lên Google Drive của Studio...', 'Uploading directly to Studio Google Drive...');
-    setPrTxt('prDemoOpt1', 'Mật khẩu album', 'Album PIN');
-    setPrTxt('prDemoOpt2', 'Giới hạn chọn', 'Selection cap');
-    setPrTxt('prDemoOpt3', 'Đóng dấu ảnh', 'Watermark');
+    setPrTxt('prDemoCfgHeading', 'CẤU HÌNH QUYỀN HẠN & HIỂN THỊ', 'PERMISSIONS & DISPLAY SETTINGS');
+    setPrTxt('prOpt1Title', 'Cho phép tải ảnh', 'Allow photo download');
+    setPrTxt('prOpt1Desc', 'Khách hàng có thể tải trực tiếp file ảnh từ album', 'Clients can download original files directly from the album');
+    setPrTxt('prOpt2Title', 'Cho phép bình luận', 'Allow client notes');
+    setPrTxt('prOpt2Desc', 'Khách gửi yêu cầu chỉnh sửa ngay trên từng tấm ảnh', 'Clients leave retouch notes directly on each photo');
+    setPrTxt('prOpt3Title', 'Giới hạn số ảnh', 'Limit photo selection');
+    setPrTxt('prOpt3Desc', 'Khóa số lượng ảnh tối đa được chọn theo gói', 'Cap the maximum selectable photos per package');
+    setPrTxt('prOpt4Title', 'Đặt mật khẩu Album', 'Set Album Password');
+    setPrTxt('prOpt4Desc', 'Khách phải nhập đúng mật khẩu mới xem ảnh được', 'Clients must enter the correct password to view photos');
+    setPrTxt('prOpt5Title', 'Đóng dấu bản quyền Logo', 'Logo Watermark');
+    setPrTxt('prOpt5Desc', 'Tự lồng logo Studio lên ảnh xem trước', 'Automatically overlay Studio logo on preview photos');
     setPrTxt('prDemoCtaBtn', 'Đăng Nhập Dùng Thử 30 Ngày Miễn Phí', 'Sign In for 30-Day Free Trial');
 }
 
