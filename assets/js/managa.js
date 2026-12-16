@@ -57,6 +57,12 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
         });
 
        function getAlbumProgressInfo(album) {
+    const isEn = (
+        localStorage.getItem('preferred_lang') ||
+        localStorage.getItem('site_lang') ||
+        'vi'
+    ).toLowerCase().startsWith('en');
+
     const selectedCount = Number(
         album.selected_photos ??
         album.selected_count ??
@@ -72,24 +78,23 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
 
     if (isCompleted) {
         return {
-            text: 'Hoàn thành',
+            text: isEn ? 'Completed' : 'Hoàn thành',
             statusClass: 'is-completed'
         };
     }
 
     if (selectedCount <= 0) {
         return {
-            text: 'Khách đang xem',
+            text: isEn ? 'Client viewing' : 'Khách đang xem',
             statusClass: 'is-empty'
         };
     }
 
     return {
-        text: 'Khách đang chọn ảnh',
+        text: isEn ? 'Client selecting photos' : 'Khách đang chọn ảnh',
         statusClass: 'is-selecting'
     };
 }
-
     function createAlbumCard(album, index = 0) {
     const card = document.createElement('div');
     const id = album.folder_id || album.folderId || album.id;
