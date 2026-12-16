@@ -64,7 +64,7 @@ function updateHeaderUI() {
 }
         function logoutAdmin() { 
             localStorage.clear(); 
-            window.location.href = 'index'; 
+            window.location.href = '/'; 
         }
 
         function showToast(msg) {
