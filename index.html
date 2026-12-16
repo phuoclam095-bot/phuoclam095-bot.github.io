@@ -187,15 +187,15 @@
    </div>
 
    <div class="row g-4 align-items-stretch">
-    <!-- Cột 1: Mô tả song song 2 phương thức -->
-    <div class="col-lg-5 d-flex flex-column gap-3">
+    <!-- Cột 1: 3 thẻ mô tả (tự giãn đều để ngang bằng cột phải) -->
+    <div class="col-lg-5 d-flex flex-column justify-content-between gap-3">
      <div id="prModeCardLink" class="p-4 rounded-4" style="background: var(--bg-surface); border: 1.5px solid var(--brand); cursor: pointer; transition: 0.2s;" onclick="switchPrCreateDemo('link')">
       <div class="d-flex align-items-center justify-content-between mb-2">
        <span class="badge-pill-emerald" id="prCard1Tag"><i class="fas fa-link"></i> Cách 1 • Link có sẵn</span>
        <i class="fas fa-arrow-right text-emerald"></i>
       </div>
-      <h3 class="h5 fw-bold mb-1" id="prCard1Title">Dán link thư mục Google Drive</h3>
-      <p class="small text-muted-custom mb-0" id="prCard1Desc" style="line-height: 1.6;">Dành cho Studio đã upload ảnh lên Drive. Chỉ cần dán link công khai, hệ thống đọc tức thì hàng nghìn ảnh mà không tốn dung lượng máy chủ.</p>
+      <h3 class="h5 fw-bold mb-2" id="prCard1Title">Dán link thư mục Google Drive</h3>
+      <p class="small text-muted-custom mb-0" id="prCard1Desc" style="line-height: 1.65;">Dành cho Studio đã upload ảnh lên Drive. Chỉ cần dán link công khai, hệ thống đọc tức thì hàng nghìn ảnh mà không tốn dung lượng máy chủ.</p>
      </div>
 
      <div id="prModeCardUpload" class="p-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); cursor: pointer; transition: 0.2s;" onclick="switchPrCreateDemo('upload')">
@@ -203,130 +203,131 @@
        <span class="badge-hint" id="prCard2Tag"><i class="fas fa-cloud-upload-alt text-emerald"></i> Cách 2 • Tải trực tiếp</span>
        <i class="fas fa-arrow-right text-muted-custom"></i>
       </div>
-      <h3 class="h5 fw-bold mb-1" id="prCard2Title">Chọn thư mục từ máy &amp; đẩy lên Drive</h3>
-      <p class="small text-muted-custom mb-0" id="prCard2Desc" style="line-height: 1.6;">Không cần mở Google Drive thủ công. Chọn thẳng thư mục trên máy, web tự nén nhẹ 2048px, tạo thư mục trên Drive của bạn và sinh link gửi khách.</p>
+      <h3 class="h5 fw-bold mb-2" id="prCard2Title">Chọn thư mục từ máy &amp; đẩy lên Drive</h3>
+      <p class="small text-muted-custom mb-0" id="prCard2Desc" style="line-height: 1.65;">Không cần mở Google Drive thủ công. Chọn thẳng thư mục trên máy, web tự nén nhẹ 2048px, tạo thư mục trên Drive của bạn và sinh link gửi khách.</p>
      </div>
 
-     <div class="p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+     <div class="p-4 rounded-4 d-flex align-items-center gap-3 flex-grow-1" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
       <div class="setting-icon flex-shrink-0"><i class="fas fa-lock text-emerald"></i></div>
       <div>
-       <div class="fw-bold small" id="prCard3Title">Khóa mật khẩu Album &amp; Đóng dấu Logo</div>
-       <div class="text-muted-custom" style="font-size: 0.78rem;" id="prCard3Desc">Bảo mật album riêng tư của khách bằng mã PIN và giới hạn số ảnh theo gói chụp.</div>
+       <div class="fw-bold mb-1" style="font-size: 0.92rem;" id="prCard3Title">Khóa mật khẩu Album &amp; Đóng dấu Logo</div>
+       <div class="text-muted-custom" style="font-size: 0.8rem; line-height: 1.55;" id="prCard3Desc">Bảo mật album riêng tư của khách bằng mã PIN và giới hạn số ảnh theo gói chụp.</div>
       </div>
      </div>
     </div>
 
-    <!-- Cột 2: Khung xem trước giao diện tạo Album (Khóa cứng min-height chống nhảy CLS) -->
-    <div class="col-lg-7">
-     <div class="win h-100 d-flex flex-column" style="min-height: 360px;">
+    <!-- Cột 2: Khung xem trước giao diện tạo Album (giãn cách công tắc thoáng & cân đáy) -->
+    <div class="col-lg-7 d-flex">
+     <div class="win w-100 d-flex flex-column">
       <div class="win-bar">
        <span id="prWinBarTitle"><i class="fas fa-sliders-h me-1 text-emerald"></i> Thiết Lập Album VIP — Xem trước</span>
        <span class="badge-warm" id="prWinBarMode">Link Drive có sẵn</span>
       </div>
       <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
-       <!-- Tab giả lập trong khung PR -->
-       <div class="d-flex flex-column flex-sm-row gap-2 p-1.5 rounded-4 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
-        <button type="button" id="prDemoTabLink" class="btn-primary-gradient flex-grow-1 py-2 px-2 rounded-3 justify-content-center text-center" style="font-size: 0.76rem; white-space: normal; line-height: 1.25;" onclick="switchPrCreateDemo('link')">
-         <i class="fas fa-link flex-shrink-0"></i> <span id="prDemoTabLinkTxt">Dán link Drive có sẵn</span>
-        </button>
-        <button type="button" id="prDemoTabUpload" class="btn-vip-ghost flex-grow-1 py-2 px-2 rounded-3 justify-content-center text-center border-0" style="font-size: 0.76rem; white-space: normal; line-height: 1.25;" onclick="switchPrCreateDemo('upload')">
-         <i class="fas fa-cloud-upload-alt flex-shrink-0"></i> <span id="prDemoTabUploadTxt">Tải ảnh từ máy lên Drive</span>
-        </button>
+       <div>
+        <!-- Tab giả lập trong khung PR -->
+        <div class="d-flex flex-column flex-sm-row gap-2 p-1.5 rounded-4 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
+         <button type="button" id="prDemoTabLink" class="btn-primary-gradient flex-grow-1 py-2 px-2 rounded-3 justify-content-center text-center" style="font-size: 0.78rem; white-space: normal; line-height: 1.25;" onclick="switchPrCreateDemo('link')">
+          <i class="fas fa-link flex-shrink-0"></i> <span id="prDemoTabLinkTxt">Dán link Drive có sẵn</span>
+         </button>
+         <button type="button" id="prDemoTabUpload" class="btn-vip-ghost flex-grow-1 py-2 px-2 rounded-3 justify-content-center text-center border-0" style="font-size: 0.78rem; white-space: normal; line-height: 1.25;" onclick="switchPrCreateDemo('upload')">
+          <i class="fas fa-cloud-upload-alt flex-shrink-0"></i> <span id="prDemoTabUploadTxt">Tải ảnh từ máy lên Drive</span>
+         </button>
+        </div>
+
+        <!-- Nội dung mô phỏng Cách 1 -->
+        <div id="prDemoBodyLink">
+         <div class="small fw-bold mb-1" id="prDemoLblLink"><i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive</div>
+         <div class="p-2.5 px-3 rounded-3 mb-3 font-mono-code small text-truncate" style="background: var(--soft); border: 1px solid var(--line); color: var(--muted);">
+          https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j_Wedding_Album
+         </div>
+        </div>
+
+        <!-- Nội dung mô phỏng Cách 2 -->
+        <div id="prDemoBodyUpload" style="display: none;">
+         <div class="p-2.5 px-3 rounded-3 mb-2 d-flex align-items-center justify-content-between gap-2" style="background: var(--soft); border: 1px solid var(--line);">
+          <span class="small fw-semibold text-truncate"><i class="fas fa-folder-open text-emerald me-1"></i> <span id="prDemoFolderTxt">PreWedding_MinhAnh_HoangNam (240 ảnh)</span></span>
+          <span class="badge-pill-emerald flex-shrink-0" style="font-size: 0.68rem;">2048px JPEG</span>
+         </div>
+         <div class="p-2.5 px-3 rounded-3 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
+          <div class="d-flex justify-content-between small fw-bold mb-1">
+           <span class="text-emerald" id="prDemoUpStatus">Đang đẩy thẳng lên Google Drive của Studio...</span>
+           <span class="font-mono-code">240 / 240</span>
+          </div>
+          <div class="progress" style="height: 6px; border-radius: 999px;">
+           <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
+          </div>
+         </div>
+        </div>
+
+        <!-- Khối mô phỏng đầy đủ 5 cấu hình (đã giãn cách thoáng từng hàng) -->
+        <div class="p-3 px-3.5 rounded-4 mb-3 text-start" style="background: var(--soft); border: 1px solid var(--line);">
+         <div class="fw-bold text-uppercase mb-2" style="font-size: 0.7rem; letter-spacing: 0.6px; color: var(--muted);" id="prDemoCfgHeading">CẤU HÌNH QUYỀN HẠN &amp; HIỂN THỊ</div>
+
+         <div class="d-flex align-items-center justify-content-between gap-3 py-2.5 border-bottom" style="border-color: var(--line) !important;">
+          <div class="d-flex align-items-center gap-2.5">
+           <i class="fas fa-download text-emerald text-center" style="width: 18px;"></i>
+           <div>
+            <div class="fw-bold" style="font-size: 0.8rem;" id="prOpt1Title">Cho phép tải ảnh</div>
+            <div style="font-size: 0.7rem; color: var(--muted);" id="prOpt1Desc">Khách hàng có thể tải trực tiếp file ảnh từ album</div>
+           </div>
+          </div>
+          <label class="modern-switch flex-shrink-0" style="transform: scale(0.86); margin: 0;"><input type="checkbox"><span class="modern-slider"></span></label>
+         </div>
+
+         <div class="d-flex align-items-center justify-content-between gap-3 py-2.5 border-bottom" style="border-color: var(--line) !important;">
+          <div class="d-flex align-items-center gap-2.5">
+           <i class="fas fa-comment-dots text-emerald text-center" style="width: 18px;"></i>
+           <div>
+            <div class="fw-bold" style="font-size: 0.8rem;" id="prOpt2Title">Cho phép bình luận</div>
+            <div style="font-size: 0.7rem; color: var(--muted);" id="prOpt2Desc">Khách gửi yêu cầu chỉnh sửa ngay trên từng tấm ảnh</div>
+           </div>
+          </div>
+          <label class="modern-switch flex-shrink-0" style="transform: scale(0.86); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
+         </div>
+
+         <div class="d-flex align-items-center justify-content-between gap-3 py-2.5 border-bottom" style="border-color: var(--line) !important;">
+          <div class="d-flex align-items-center gap-2.5">
+           <i class="fas fa-images text-emerald text-center" style="width: 18px;"></i>
+           <div>
+            <div class="fw-bold" style="font-size: 0.8rem;" id="prOpt3Title">Giới hạn số ảnh</div>
+            <div style="font-size: 0.7rem; color: var(--muted);" id="prOpt3Desc">Khóa số lượng ảnh tối đa được chọn theo gói</div>
+           </div>
+          </div>
+          <label class="modern-switch flex-shrink-0" style="transform: scale(0.86); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
+         </div>
+
+         <div class="d-flex align-items-center justify-content-between gap-3 py-2.5 border-bottom" style="border-color: var(--line) !important;">
+          <div class="d-flex align-items-center gap-2.5">
+           <i class="fas fa-lock text-emerald text-center" style="width: 18px;"></i>
+           <div>
+            <div class="fw-bold" style="font-size: 0.8rem;" id="prOpt4Title">Đặt mật khẩu Album</div>
+            <div style="font-size: 0.7rem; color: var(--muted);" id="prOpt4Desc">Khách phải nhập đúng mật khẩu mới xem ảnh được</div>
+           </div>
+          </div>
+          <label class="modern-switch flex-shrink-0" style="transform: scale(0.86); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
+         </div>
+
+         <div class="d-flex align-items-center justify-content-between gap-3 pt-2.5">
+          <div class="d-flex align-items-center gap-2.5">
+           <i class="fas fa-stamp text-emerald text-center" style="width: 18px;"></i>
+           <div>
+            <div class="fw-bold" style="font-size: 0.8rem;" id="prOpt5Title">Đóng dấu bản quyền Logo</div>
+            <div style="font-size: 0.7rem; color: var(--muted);" id="prOpt5Desc">Tự lồng logo Studio lên ảnh xem trước</div>
+           </div>
+          </div>
+          <label class="modern-switch flex-shrink-0" style="transform: scale(0.86); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
+         </div>
+        </div>
        </div>
 
-       <!-- Nội dung mô phỏng Cách 1 -->
-       <div id="prDemoBodyLink">
-        <div class="small fw-bold mb-1" id="prDemoLblLink"><i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive</div>
-        <div class="p-2.5 px-3 rounded-3 mb-3 font-mono-code small text-truncate" style="background: var(--soft); border: 1px solid var(--line); color: var(--muted);">
-         https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j_Wedding_Album
-        </div>
-       </div>
-
-       <!-- Nội dung mô phỏng Cách 2 -->
-       <div id="prDemoBodyUpload" style="display: none;">
-        <div class="p-2.5 px-3 rounded-3 mb-2 d-flex align-items-center justify-content-between" style="background: var(--soft); border: 1px solid var(--line);">
-         <span class="small fw-semibold"><i class="fas fa-folder-open text-emerald me-1"></i> <span id="prDemoFolderTxt">PreWedding_MinhAnh_HoangNam (240 ảnh)</span></span>
-         <span class="badge-pill-emerald" style="font-size: 0.68rem;">2048px WebP/JPG</span>
-        </div>
-        <div class="p-2.5 px-3 rounded-3 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="d-flex justify-content-between small fw-bold mb-1">
-          <span class="text-emerald" id="prDemoUpStatus">Đang đẩy thẳng lên Google Drive của Studio...</span>
-          <span class="font-mono-code">240 / 240</span>
-         </div>
-         <div class="progress" style="height: 6px; border-radius: 999px;">
-          <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
-         </div>
-        </div>
-       </div>
-
-       <!-- Khối mô phỏng đầy đủ 5 cấu hình quyền hạn & hiển thị -->
-       <div class="p-3 rounded-4 mb-3 text-start" style="background: var(--soft); border: 1px solid var(--line);">
-        <div class="fw-bold text-uppercase mb-2" style="font-size: 0.7rem; letter-spacing: 0.6px; color: var(--muted);" id="prDemoCfgHeading">CẤU HÌNH QUYỀN HẠN &amp; HIỂN THỊ</div>
-
-        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
-         <div class="d-flex align-items-center gap-2">
-          <i class="fas fa-download text-emerald" style="width: 16px;"></i>
-          <div>
-           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt1Title">Cho phép tải ảnh</div>
-           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt1Desc">Khách hàng có thể tải trực tiếp file ảnh từ album</div>
-          </div>
-         </div>
-         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox"><span class="modern-slider"></span></label>
-        </div>
-
-        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
-         <div class="d-flex align-items-center gap-2">
-          <i class="fas fa-comment-dots text-emerald" style="width: 16px;"></i>
-          <div>
-           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt2Title">Cho phép bình luận</div>
-           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt2Desc">Khách gửi yêu cầu chỉnh sửa ngay trên từng tấm ảnh</div>
-          </div>
-         </div>
-         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
-        </div>
-
-        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
-         <div class="d-flex align-items-center gap-2">
-          <i class="fas fa-images text-emerald" style="width: 16px;"></i>
-          <div>
-           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt3Title">Giới hạn số ảnh</div>
-           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt3Desc">Khóa số lượng ảnh tối đa được chọn theo gói</div>
-          </div>
-         </div>
-         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
-        </div>
-
-        <div class="d-flex align-items-center justify-content-between py-1.5 border-bottom" style="border-color: var(--line) !important;">
-         <div class="d-flex align-items-center gap-2">
-          <i class="fas fa-lock text-emerald" style="width: 16px;"></i>
-          <div>
-           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt4Title">Đặt mật khẩu Album</div>
-           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt4Desc">Khách phải nhập đúng mật khẩu mới xem ảnh được</div>
-          </div>
-         </div>
-         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
-        </div>
-
-        <div class="d-flex align-items-center justify-content-between pt-1.5">
-         <div class="d-flex align-items-center gap-2">
-          <i class="fas fa-stamp text-emerald" style="width: 16px;"></i>
-          <div>
-           <div class="fw-bold" style="font-size: 0.78rem;" id="prOpt5Title">Đóng dấu bản quyền Logo</div>
-           <div style="font-size: 0.68rem; color: var(--muted);" id="prOpt5Desc">Tự lồng logo Studio lên ảnh xem trước</div>
-          </div>
-         </div>
-         <label class="modern-switch" style="transform: scale(0.82); margin: 0;"><input type="checkbox" checked><span class="modern-slider"></span></label>
-        </div>
-       </div>
-
-       <button type="button" class="btn-primary-gradient w-100 justify-content-center" onclick="startGoogleLogin()">
+       <button type="button" class="btn-primary-gradient w-100 justify-content-center mt-1" onclick="startGoogleLogin()">
         <i class="fab fa-google"></i> <span id="prDemoCtaBtn">Đăng Nhập Dùng Thử 30 Ngày Miễn Phí</span>
        </button>
       </div>
      </div>
     </div>
    </div>
-  </div>
  </section>
 
  <!-- SO SÁNH QUY TRÌNH (2 KHUNG) -->
