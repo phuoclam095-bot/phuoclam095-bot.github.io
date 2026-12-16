@@ -478,8 +478,7 @@
  </section>
 
  <!-- LỊCH -->
-<!-- LỊCH (ĐỒNG BỘ GIAO DIỆN RỘNG THOÁNG NHƯ GUIDE) -->
- <!-- LỊCH (ĐẦY ĐỦ 4 TUẦN LỊCH, NÚT CÓ KHUNG & DẤU TÍCH THOÁNG) -->
+<!-- LỊCH (ĐỒNG BỘ Ô ÂM-DƯƠNG & HIỂN THỊ DẤU CHẤM SỰ KIỆN TRÊN ĐIỆN THOẠI) -->
  <section class="sec" id="feature-calendar">
   <div class="wrap">
    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
@@ -492,7 +491,7 @@
     </button>
    </div>
 
-   <!-- 3 lợi ích nằm ngang (dùng gap-3 chuẩn Bootstrap 5 để dấu tích cách xa chữ) -->
+   <!-- 3 lợi ích nằm ngang -->
    <div class="row g-3 mb-4">
     <div class="col-md-4">
      <div class="p-3 p-md-4 rounded-4 h-100 d-flex align-items-start gap-3" style="background: var(--soft); border: 1px solid var(--line);">
@@ -514,7 +513,7 @@
     </div>
    </div>
 
-   <!-- Khung mô phỏng full chiều rộng giống trang Guide (đủ 4 tuần lịch) -->
+   <!-- Khung mô phỏng full chiều rộng giống trang Guide -->
    <div class="mac-win">
     <div class="mac-topbar">
      <div class="mac-dots"><span></span><span></span><span></span></div>
@@ -535,7 +534,7 @@
      </div>
 
      <div class="row g-3 align-items-stretch">
-      <!-- Cột trái 7 phần: Bảng Lịch Vạn Niên đủ 4 tuần (ngày 01 đến 28) -->
+      <!-- Cột trái 7 phần: Bảng Lịch Vạn Niên đồng bộ 100% bố cục ô -->
       <div class="col-lg-7 d-flex">
        <div class="p-3 p-md-4 rounded-4 w-100 d-flex flex-column justify-content-between" style="background: var(--bg-surface); border: 1.5px solid rgba(245, 158, 11, 0.45);">
         <div>
@@ -544,62 +543,72 @@
           <span class="badge-warm" style="font-size: 0.72rem;" id="idxCalLunarToday">Hôm nay: 12/12/2026 • ÂL: 04/11/2026</span>
          </div>
 
-         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 6px;">
+         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 6px;">
           <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span style="color: var(--brand);">T7</span><span style="color: #ef4444;">CN</span>
          </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 0.78rem;">
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; font-size: 0.78rem;">
          <!-- Tuần 1 -->
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>01</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">23/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>02</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">24/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>03</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">25/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>04</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">26/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>05</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">27/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>06</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">28/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>07</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">29/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>01</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">23/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>02</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">24/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>03</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">25/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>04</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">26/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>05</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">27/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>06</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">28/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>07</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">29/10</div></div>
 
          <!-- Tuần 2 -->
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>08</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">30/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>09</b><div style="font-size:0.64rem;color:#ef4444;margin-top:2px;">01/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>10</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">02/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>11</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">03/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand); min-height: 52px;">
-          <div class="d-flex justify-content-between align-items-center"><b class="text-emerald">12</b><span style="font-size:0.62rem;color:var(--brand);">04/11</span></div>
-          <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">08:00 Chụp</div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>08</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">30/10</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>09</b><div style="font-size:0.62rem;color:#ef4444;margin-top:2px;">01/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>10</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">02/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>11</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">03/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand); min-height: 54px;">
+          <b class="text-emerald">12</b>
+          <div style="font-size:0.62rem;color:var(--brand);margin-top:2px;">04/11</div>
+          <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+          <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">08:00 Chụp</div>
          </div>
-         <div class="p-2 rounded-3" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 52px;">
-          <div class="d-flex justify-content-between align-items-center"><b>13</b><span style="font-size:0.62rem;color:var(--muted);">05/11</span></div>
-          <div class="mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.6rem; font-weight: 700;">14:00 Cưới</div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 54px;">
+          <b>13</b>
+          <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">05/11</div>
+          <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: #10b981;"></span>
+          <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.6rem; font-weight: 700;">14:00 Cưới</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>14</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">06/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>14</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">06/11</div></div>
 
          <!-- Tuần 3 -->
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>15</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">07/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 52px;">
-          <div class="d-flex justify-content-between align-items-center"><b>16</b><span style="font-size:0.62rem;color:var(--muted);">08/11</span></div>
-          <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">19:00 Giao</div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>15</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">07/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 54px;">
+          <b>16</b>
+          <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">08/11</div>
+          <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+          <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">19:00 Giao</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>17</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">09/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>18</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">10/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>19</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">11/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 52px;">
-          <div class="d-flex justify-content-between align-items-center"><b>20</b><span style="font-size:0.62rem;color:var(--muted);">12/11</span></div>
-          <div class="mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.6rem; font-weight: 700;">07:30 Hỏi</div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>17</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">09/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>18</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">10/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>19</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">11/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 54px;">
+          <b>20</b>
+          <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">12/11</div>
+          <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: #10b981;"></span>
+          <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.6rem; font-weight: 700;">07:30 Hỏi</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>21</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">13/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>21</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">13/11</div></div>
 
-         <!-- Tuần 4 (bổ sung đầy đủ 4 tuần) -->
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>22</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">14/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>23</b><div style="font-size:0.64rem;color:#ef4444;margin-top:2px;">15/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 52px;">
-          <div class="d-flex justify-content-between align-items-center"><b>24</b><span style="font-size:0.62rem;color:var(--muted);">16/11</span></div>
-          <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">09:00 Chụp</div>
+         <!-- Tuần 4 -->
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>22</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">14/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>23</b><div style="font-size:0.62rem;color:#ef4444;margin-top:2px;">15/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 54px;">
+          <b>24</b>
+          <div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">16/11</div>
+          <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+          <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">09:00 Chụp</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>25</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">17/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>26</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">18/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>27</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">19/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>28</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">20/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>25</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">17/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>26</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">18/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>27</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">19/11</div></div>
+         <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>28</b><div style="font-size:0.62rem;color:var(--muted);margin-top:2px;">20/11</div></div>
         </div>
        </div>
       </div>
