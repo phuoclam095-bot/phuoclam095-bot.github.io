@@ -628,7 +628,7 @@ function toggleChat() {
 }
 
 function startGoogleLogin() {
-    const scope = 'openid profile email https://www.googleapis.com/auth/calendar.events';
+    const scope = 'openid profile email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.file';
     window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${PATHS.CLIENT_ID}&redirect_uri=${encodeURIComponent(PATHS.OAUTH)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline&prompt=consent`;
 }
 
@@ -1134,7 +1134,7 @@ async function executeDirectDriveUpload() {
         const isWatermarkChecked = Boolean(document.getElementById('enableWatermark')?.checked);
         const currentLogo = localStorage.getItem('studio_watermark_logo') || '';
 
-        const saveRes = await fetch('/api/create-album-from-upload', {
+        const saveRes = await fetch(PATHS.CREATE, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
