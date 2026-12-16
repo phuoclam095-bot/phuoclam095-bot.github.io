@@ -13,24 +13,22 @@
     <link rel="canonical" href="https://chonanhnhanh.vn/guide">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     </noscript>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/style.css?v=13.0">
-
-    <script src="./assets/js/core.js?v=31.0" defer></script>
-    <script>
-    (function(){
-        const t = localStorage.getItem('site_theme') || 'dark';
-        document.documentElement.setAttribute('data-theme', t);
-    })();
-    </script>
     <style>
+    html:not(.is-logged-in) #adminNavLinks,
+    html:not(.is-logged-in) #loggedInNav { display: none !important; }
+    html:not(.is-logged-in) #loggedOutNav { display: block !important; }
+    html.is-logged-in #loggedOutNav { display: none !important; }
+    html.is-logged-in #adminNavLinks,
+    html.is-logged-in #loggedInNav { display: flex !important; }
+    i.fas, i.fab, i.far { display: inline-block; min-width: 1em; text-align: center; }
+    .mock-real-photo { width: 100%; height: 92px; object-fit: cover; display: block; }
     .toc-link-item.active .toc-badge-num {
         background: #34d399 !important;
         color: #052e16 !important;
@@ -40,6 +38,16 @@
         color: #ecfdf5 !important;
     }
     </style>
+    <script src="./assets/js/core.js?v=31.0" defer></script>
+    <script>
+    (function(){
+        const t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        if (localStorage.getItem('admin_is_logged_in') === 'true') {
+            document.documentElement.classList.add('is-logged-in');
+        }
+    })();
+    </script>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -289,59 +297,66 @@
 
                                     <div class="col-md-8">
                                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
-                                            <div class="d-flex gap-1 flex-wrap" style="font-size: 0.68rem;">
-                                                <span class="badge bg-warning text-dark fw-bold">Tất cả 291</span>
-                                                <span class="badge bg-secondary">Giữ lại 189</span>
-                                                <span class="badge bg-dark">Trùng 102</span>
-                                                <span class="badge bg-danger">Nhắm mắt 4</span>
+                                            <div class="d-flex gap-1 flex-wrap" style="font-size: 0.68rem;" role="group" aria-label="Bộ lọc minh họa CullPro">
+                                                <button type="button" class="badge bg-warning text-dark fw-bold border-0" data-cull-tab="all" onclick="filterGuideCullMock('all')">Tất cả 291</button>
+                                                <button type="button" class="badge border-0" style="background: #334155; color: #f8fafc;" data-cull-tab="keep" onclick="filterGuideCullMock('keep')">Giữ lại 189</button>
+                                                <button type="button" class="badge border-0" style="background: #1e293b; color: #e2e8f0;" data-cull-tab="dup" onclick="filterGuideCullMock('dup')">Trùng 102</button>
+                                                <button type="button" class="badge border-0" style="background: #b91c1c; color: #ffffff;" data-cull-tab="blink" onclick="filterGuideCullMock('blink')">Nhắm mắt 4</button>
                                             </div>
-                                            <span class="mock-pointer-badge">Phím tắt: P • X • 1–5 ★</span>
+                                            <a href="cull" class="btn-primary-gradient px-3 py-1 text-decoration-none" style="font-size: 0.68rem;">
+                                                <i class="fas fa-play me-1"></i> Mở Lọc Ảnh (CullPro)
+                                            </a>
                                         </div>
-                                        <div class="row g-2">
-                                            <div class="col-6 col-sm-3">
+                                        <div class="row g-2" id="guideCullMockGrid">
+                                            <div class="col-6 col-sm-3" data-cull-cat="keep">
                                                 <div class="mock-card p-2 mock-focus-ring">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
-                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Giữ lại" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
+                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&h=186&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Giữ lại" width="320" height="186" loading="lazy" decoding="async" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4012.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 94.2 • 5★</div>
                                                 </div>
                                             </div>
-                                            <div class="col-6 col-sm-3">
+                                            <div class="col-6 col-sm-3" data-cull-cat="dup">
                                                 <div class="mock-card p-2">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge position-absolute top-0 start-0 m-1" style="font-size: 0.56rem; background: #334155; color: #f8fafc; z-index: 1;">TRÙNG</span>
-                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Trùng góc" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
+                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&h=186&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Trùng góc" width="320" height="186" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4013.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 87.5</div>
                                                 </div>
                                             </div>
-                                            <div class="col-6 col-sm-3">
+                                            <div class="col-6 col-sm-3" data-cull-cat="blink">
                                                 <div class="mock-card p-2">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge position-absolute top-0 start-0 m-1" style="font-size: 0.56rem; background: #b91c1c; color: #ffffff; z-index: 1;">NHẮM MẮT</span>
-                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Nhắm mắt" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
+                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=320&h=186&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Nhắm mắt" width="320" height="186" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4014.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">1 nhắm mắt</div>
                                                 </div>
                                             </div>
-                                            <div class="col-6 col-sm-3">
+                                            <div class="col-6 col-sm-3" data-cull-cat="keep">
                                                 <div class="mock-card p-2 mock-focus-ring">
                                                     <div class="position-relative mb-1">
                                                         <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
-                                                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Ảnh đẹp nhất" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
+                                                        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=320&h=186&q=65&fm=webp" alt="Ảnh minh họa giao diện gắn nhãn Ảnh đẹp nhất" width="320" height="186" loading="lazy" decoding="async" class="mock-real-photo">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4015.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 96.8 • Best</div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <p class="mb-0 mt-2 pt-2 border-top border-subtle text-muted-custom" style="font-size: 0.68rem;" id="cullMockNote">
-                                            <i class="fas fa-info-circle text-emerald me-1"></i> * Hình ảnh trên chỉ mang tính chất minh họa giao diện gắn nhãn tự động của CullPro.
-                                        </p>
+                                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2 pt-2 border-top border-subtle">
+                                            <p class="mb-0 text-muted-custom" style="font-size: 0.68rem;" id="cullMockNote">
+                                                <i class="fas fa-info-circle text-emerald me-1"></i> * Ảnh minh họa giao diện gắn nhãn CullPro (bấm thẻ lọc phía trên để xem thử).
+                                            </p>
+                                            <a href="cull" class="small fw-bold text-emerald text-decoration-none" style="font-size: 0.7rem;">
+                                                Dùng trình lọc ảnh thật →
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -969,6 +984,17 @@
                 };
             }
         });
+        function filterGuideCullMock(cat) {
+            document.querySelectorAll('#guideCullMockGrid [data-cull-cat]').forEach(card => {
+                card.classList.toggle('d-none', cat !== 'all' && card.getAttribute('data-cull-cat') !== cat);
+            });
+            document.querySelectorAll('[data-cull-tab]').forEach(btn => {
+                const active = btn.getAttribute('data-cull-tab') === cat;
+                btn.classList.toggle('bg-warning', active);
+                btn.classList.toggle('text-dark', active);
+                btn.classList.toggle('fw-bold', active);
+            });
+        }
     </script>
 </body>
 </html>
