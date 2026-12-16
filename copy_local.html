@@ -24,10 +24,11 @@
     <link rel="stylesheet" href="./assets/css/style.css?v=12.6">
 
     <script src="./assets/js/core.js?v=31.0" defer></script>
-    <style>
+   <style>
     #vipExpiredBlockNotice,#mobileBlockNotice{display:none}
-    html:not(.is-logged-in) #mainWorkGrid{display:none!important}
-    html:not(.is-logged-in) #vipExpiredBlockNotice{display:block}
+    html:not(.is-vip) #mainWorkGrid{display:none!important}
+    html:not(.is-vip) #vipExpiredBlockNotice{display:block}
+    html.is-vip #vipExpiredBlockNotice{display:none!important}
     </style>
     <script>
     (function(){
@@ -35,6 +36,20 @@
         document.documentElement.setAttribute('data-theme', t);
         if (localStorage.getItem('admin_is_logged_in') === 'true') {
             document.documentElement.classList.add('is-logged-in');
+            const status = localStorage.getItem('admin_status') || '';
+            const raw = localStorage.getItem('admin_expiry') || '';
+            let exp = 0;
+            if (raw && !isNaN(raw)) {
+                exp = parseInt(raw, 10) || 0;
+            } else if (raw.includes('/')) {
+                const p = raw.split(/[\s/:]+/);
+                if (p.length >= 3) exp = new Date(p[2], p[1] - 1, p[0], p[3] || 0, p[4] || 0, p[5] || 0).getTime();
+            } else if (raw) {
+                exp = Date.parse(raw) || 0;
+            }
+            if (status === 'active' && exp > Date.now()) {
+                document.documentElement.classList.add('is-vip');
+            }
         }
     })();
     </script>
@@ -607,84 +622,99 @@
                 ? 'Batch-copy runs automatically while showing per-file match progress in the log.'
                 : 'Hệ thống tự sao chép hàng loạt và hiển thị tiến độ khớp từng file ngay trong nhật ký.');
         }
-        function updateHeaderUI() {
-    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-    const status = localStorage.getItem('admin_status') || 'new';
-    const expiry = getExpiryTimestamp();
-    const name = localStorage.getItem('admin_name') || 'Anh/Chị';
-    isVIP = (status === 'active' && expiry > Date.now());
-    const mobile = isMobileView();
-    const isEn = isCopyEnglishSelected();
+       function updateHeaderUI() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getExpiryTimestamp();
+            const name = localStorage.getItem('admin_name') || 'Anh/Chị';
+            isVIP = (isLoggedIn && status === 'active' && expiry > Date.now());
+            const mobile = isMobileView();
+            const isEn = isCopyEnglishSelected();
 
-    applyCopyPrLang(isEn);
+            document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
+            document.documentElement.classList.toggle('is-vip', isVIP);
 
-    const navLinks = document.getElementById('adminNavLinks');
-    const loggedInNav = document.getElementById('loggedInNav');
-    const loggedOutNav = document.getElementById('loggedOutNav');
-    const mainWorkGrid = document.getElementById('mainWorkGrid');
-    const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
-    const mobileBlockNotice = document.getElementById('mobileBlockNotice');
+            applyCopyPrLang(isEn);
 
-    if (mainWorkGrid) {
-        mainWorkGrid.style.setProperty('display', 'none', 'important');
-    }
+            const navLinks = document.getElementById('adminNavLinks');
+            const loggedInNav = document.getElementById('loggedInNav');
+            const loggedOutNav = document.getElementById('loggedOutNav');
+            const mainWorkGrid = document.getElementById('mainWorkGrid');
+            const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+            const mobileBlockNotice = document.getElementById('mobileBlockNotice');
 
-    if (isLoggedIn) {
-        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-        if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+            if (isLoggedIn) {
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
 
-        const nameEl = document.getElementById('userNameDisplay');
-        if (nameEl) nameEl.innerText = name;
+                const nameEl = document.getElementById('userNameDisplay');
+                if (nameEl) nameEl.innerText = name;
 
-        const av = localStorage.getItem('admin_avatar');
-        const avatarEl = document.getElementById('avatarPlaceholder');
-        if (avatarEl) {
-            avatarEl.innerHTML = av && av !== 'null'
-                ? `<img src="${av}" alt="Avatar">`
-                : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
-        }
+                const av = localStorage.getItem('admin_avatar');
+                const avatarEl = document.getElementById('avatarPlaceholder');
+                if (avatarEl) {
+                    avatarEl.innerHTML = av && av !== 'null'
+                        ? `<img src="${av}" alt="Avatar">`
+                        : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
+                }
 
-        const statusEl = document.getElementById('userStatusDisplay');
-        if (statusEl) {
-            if (isVIP) {
-                statusEl.className = 'status-tag-inline';
-                statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                const statusEl = document.getElementById('userStatusDisplay');
+                if (statusEl) {
+                    if (isVIP) {
+                        statusEl.className = 'status-tag-inline';
+                        statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                    } else {
+                        statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                        statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
+
+                        const ctaBtn = document.getElementById('copyPrCtaBtn');
+                        const ctaText = document.getElementById('copyPrCtaText');
+                        if (ctaBtn && ctaText) {
+                            if (status === 'new' && expiry <= 0) {
+                                ctaBtn.removeAttribute('href');
+                                ctaBtn.style.cursor = 'pointer';
+                                ctaBtn.onclick = activateFreeTrial;
+                                ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                            } else {
+                                ctaBtn.href = 'payment';
+                                ctaBtn.onclick = null;
+                                ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
+                            }
+                        }
+                    }
+                }
             } else {
-                statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
-        
+                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+
                 const ctaBtn = document.getElementById('copyPrCtaBtn');
                 const ctaText = document.getElementById('copyPrCtaText');
                 if (ctaBtn && ctaText) {
-                    if (status === 'new' && expiry <= 0) {
-                        ctaBtn.removeAttribute('href');
-                        ctaBtn.style.cursor = 'pointer';
-                        ctaBtn.onclick = activateFreeTrial;
-                        ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
-                    } else {
-                        ctaBtn.href = 'payment';
-                        ctaBtn.onclick = null;
-                        ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
-                    }
+                    ctaBtn.removeAttribute('href');
+                    ctaBtn.style.cursor = 'pointer';
+                    ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
+                    ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
                 }
             }
-        }
-    } else {
-        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
-        if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
 
-        const ctaBtn = document.getElementById('copyPrCtaBtn');
-        const ctaText = document.getElementById('copyPrCtaText');
-        if (ctaBtn && ctaText) {
-            ctaBtn.removeAttribute('href');
-            ctaBtn.style.cursor = 'pointer';
-            ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
-            ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+            // Hiển thị đúng khối nội dung theo trạng thái VIP & thiết bị
+            if (isVIP) {
+                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
+                if (mobile) {
+                    if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                    if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'block', 'important');
+                } else {
+                    if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
+                    if (mainWorkGrid) mainWorkGrid.style.removeProperty('display');
+                }
+            } else {
+                if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
+                if (mobileBlockNotice) mobileBlockNotice.style.setProperty('display', 'none', 'important');
+                if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
+            }
         }
-    }
-}
 
         
         async function activateFreeTrial() {
