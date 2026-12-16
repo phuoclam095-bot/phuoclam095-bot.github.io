@@ -862,54 +862,113 @@ function switchCreateAlbumMode(mode) {
     }
 }
 
+function waitForGoogleOAuth(maxWaitMs = 4000) {
+    return new Promise((resolve) => {
+        if (window.google?.accounts?.oauth2?.initTokenClient) {
+            return resolve(true);
+        }
+        const start = Date.now();
+        const timer = setInterval(() => {
+            if (window.google?.accounts?.oauth2?.initTokenClient) {
+                clearInterval(timer);
+                resolve(true);
+            } else if (Date.now() - start >= maxWaitMs) {
+                clearInterval(timer);
+                resolve(false);
+            }
+        }, 150);
+    });
+}
+
+function setDriveConnectedUI(connected) {
+    window._driveConnectedFlag = Boolean(connected);
+    const btn = document.getElementById('btnAuthorizeDrive');
+    const txt = document.getElementById('btnAuthorizeDriveText');
+    const statusTxt = document.getElementById('driveAuthStatusText');
+
+    if (connected) {
+        if (btn) {
+            btn.style.background = 'var(--brand)';
+            btn.style.color = '#11131a';
+        }
+        if (txt) txt.innerText = isEnLang() ? 'Drive Connected' : 'Đã kết nối Drive';
+        if (statusTxt) {
+            statusTxt.innerText = isEnLang()
+                ? 'Ready to create folders & upload photos directly to your Google Drive'
+                : 'Sẵn sàng tạo thư mục & tải ảnh trực tiếp lên Google Drive của bạn';
+        }
+    } else {
+        if (btn) {
+            btn.style.background = '';
+            btn.style.color = '';
+        }
+        if (txt) txt.innerText = isEnLang() ? 'Grant Drive Access' : 'Cấp quyền Drive';
+        if (statusTxt) {
+            statusTxt.innerText = isEnLang()
+                ? 'Grant permission once to auto-create folders & upload photos to your Drive'
+                : 'Cấp quyền 1 lần để web tự tạo thư mục & đẩy ảnh lên Drive của bạn';
+        }
+    }
+}
+
 function ensureDriveTokenClient() {
     if (driveTokenClient) return true;
-    if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-        return false;
-    }
+    if (!window.google?.accounts?.oauth2?.initTokenClient) return false;
+
     driveTokenClient = google.accounts.oauth2.initTokenClient({
         client_id: PATHS.CLIENT_ID,
         scope: 'https://www.googleapis.com/auth/drive.file',
         error_callback: (err) => {
-            console.error('GIS Drive error:', err);
+            console.error('GIS Drive OAuth error:', err);
             pendingPickerType = '';
             window._resumeDirectUploadAfterAuth = false;
-            const btn = document.getElementById('btnCreateDirectUpload');
-            if (btn) btn.disabled = false;
+
+            const btnDirect = document.getElementById('btnCreateDirectUpload');
+            if (btnDirect) btnDirect.disabled = false;
+
+            const isPopupIssue = err?.type === 'popup_failed_to_open' || err?.type === 'popup_closed';
             showInlineMessage(
                 isEnLang()
-                    ? 'Google sign-in popup was blocked or closed. Please allow popups for chonanhnhanh.vn and try again.'
-                    : 'Cửa sổ cấp quyền Google bị chặn hoặc bị đóng. Hãy cho phép popup cho chonanhnhanh.vn và bấm lại!',
+                    ? (isPopupIssue
+                        ? 'Google popup was blocked or closed. Allow popups for chonanhnhanh.vn and try again.'
+                        : `Google Drive auth failed (${err?.type || 'error'}).`)
+                    : (isPopupIssue
+                        ? 'Cửa sổ cấp quyền Google bị chặn hoặc bị đóng. Hãy bật cho phép popup cho chonanhnhanh.vn rồi bấm lại!'
+                        : `Lỗi cấp quyền Google Drive (${err?.type || 'không xác định'}).`),
                 'error'
             );
         },
         callback: (resp) => {
+            if (resp && resp.error) {
+                console.warn('GIS token response error:', resp);
+                pendingPickerType = '';
+                window._resumeDirectUploadAfterAuth = false;
+                showInlineMessage(
+                    isEnLang()
+                        ? `Drive permission denied: ${resp.error}`
+                        : `Chưa cấp được quyền Drive: ${resp.error}`,
+                    'error'
+                );
+                return;
+            }
+
             if (resp && resp.access_token) {
-                const adminEmail = (localStorage.getItem('admin_email') || '').toLowerCase();
-                window._driveConnectedFlag = true;
+                const adminEmail = (localStorage.getItem('admin_email') || '').trim().toLowerCase();
                 driveAccessToken = resp.access_token;
                 driveTokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) - 180) * 1000;
-                if (adminEmail) localStorage.setItem('drive_auth_granted_' + adminEmail, '1');
+                if (adminEmail) {
+                    localStorage.setItem('drive_auth_granted_' + adminEmail, '1');
+                }
 
-                const btn = document.getElementById('btnAuthorizeDrive');
-                const txt = document.getElementById('btnAuthorizeDriveText');
-                const statusTxt = document.getElementById('driveAuthStatusText');
-                if (btn) {
-                    btn.style.background = 'var(--brand)';
-                    btn.style.color = '#11131a';
-                }
-                if (txt) txt.innerText = isEnLang() ? 'Drive Connected' : 'Đã kết nối Drive';
-                if (statusTxt) {
-                    statusTxt.innerText = isEnLang()
-                        ? 'Ready to create folders & upload photos directly to your Google Drive'
-                        : 'Sẵn sàng tạo thư mục & tải ảnh trực tiếp lên Google Drive của bạn';
-                }
+                setDriveConnectedUI(true);
 
                 if (pendingPickerType) {
-                    const t = pendingPickerType;
+                    const pickerType = pendingPickerType;
                     pendingPickerType = '';
-                    const el = document.getElementById(t === 'folder' ? 'directFolderInput' : 'directMultiFilesInput');
-                    if (el) el.click();
+                    const fileInput = document.getElementById(
+                        pickerType === 'folder' ? 'directFolderInput' : 'directMultiFilesInput'
+                    );
+                    if (fileInput) fileInput.click();
                 } else if (window._resumeDirectUploadAfterAuth) {
                     window._resumeDirectUploadAfterAuth = false;
                     executeDirectDriveUpload();
@@ -919,35 +978,39 @@ function ensureDriveTokenClient() {
                 window._resumeDirectUploadAfterAuth = false;
                 showInlineMessage(
                     isEnLang()
-                        ? 'Drive permission was not granted.'
-                        : 'Bạn chưa hoàn tất cấp quyền Google Drive.',
+                        ? 'No access token returned by Google.'
+                        : 'Google không trả về mã truy cập Drive.',
                     'error'
                 );
             }
         }
     });
+
     return true;
 }
 
-function authorizeGoogleDriveUpload() {
-    const ready = ensureDriveTokenClient();
+async function authorizeGoogleDriveUpload() {
+    const ready = ensureDriveTokenClient() || await waitForGoogleOAuth(4000);
     if (!ready || !driveTokenClient) {
         showInlineMessage(
             isEnLang()
-                ? 'Google Identity script is still loading or blocked. Please wait 1s and try again.'
-                : 'Thư viện đăng nhập Google đang tải hoặc bị chặn. Vui lòng đợi 1 giây rồi bấm lại!',
+                ? 'Cannot load Google OAuth client. Check adblock/extension or network and retry.'
+                : 'Không tải được thư viện Google OAuth. Kiểm tra extension chặn quảng cáo/mạng rồi thử lại!',
             'error'
         );
-        return;
+        return false;
     }
-    const adminEmail = (localStorage.getItem('admin_email') || '').toLowerCase();
+
+    const adminEmail = (localStorage.getItem('admin_email') || '').trim().toLowerCase();
     const alreadyGranted = adminEmail && localStorage.getItem('drive_auth_granted_' + adminEmail) === '1';
 
     driveTokenClient.requestAccessToken({
         prompt: alreadyGranted ? '' : 'consent',
         login_hint: adminEmail || undefined
     });
+    return true;
 }
+
 function triggerFilePicker(type) {
     if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
         const el = document.getElementById(type === 'folder' ? 'directFolderInput' : 'directMultiFilesInput');
