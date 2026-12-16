@@ -494,7 +494,7 @@
     <div class="win">
      <div class="win-bar flex-wrap gap-2">
       <span class="fw-bold" style="font-size: 0.78rem; letter-spacing: 0.3px;" id="idxCalWinTitle">QUẢN LÝ LỊCH TRÌNH &amp; HỢP ĐỒNG</span>
-      <div class="d-flex align-items-center gap-1.5">
+      <div class="d-flex align-items-center gap-2">
        <button type="button" class="btn-vip-login py-1 px-2.5" style="font-size: 0.72rem;" id="syncCalendarDemoBtn" onclick="triggerCalendarDemoSync()">
         <i class="fas fa-sync-alt me-1"></i><span data-i18n="idx_cal_sync_btn">Đồng bộ Google</span>
        </button>
@@ -503,116 +503,99 @@
      </div>
 
      <div class="p-3">
-      <div class="row g-2.5 align-items-stretch">
-       <!-- Cột trái: Lưới Lịch Vạn Niên Âm-Dương (đồng bộ trang Guide) -->
-       <div class="col-sm-7 d-flex">
-        <div class="p-2.5 rounded-3 w-100 d-flex flex-column justify-content-between" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="d-flex align-items-center justify-content-between mb-2">
-          <span class="fw-bold" style="font-size: 0.74rem;" id="idxCalMonthLbl"><i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12</span>
-          <span class="badge-hint" style="font-size: 0.62rem;" id="idxCalLunarToday">ÂL: 04/11</span>
+      <!-- Phần 1: Lưới Lịch Vạn Niên Âm-Dương -->
+      <div class="p-3 rounded-3 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
+       <div class="d-flex align-items-center justify-content-between mb-2">
+        <span class="fw-bold" style="font-size: 0.78rem;" id="idxCalMonthLbl"><i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12</span>
+        <span class="badge-hint" style="font-size: 0.66rem;" id="idxCalLunarToday">Hôm nay • ÂL 04/11</span>
+       </div>
+
+       <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 0.66rem; font-weight: 700; color: var(--muted); margin-bottom: 5px;">
+        <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span style="color: var(--brand);">T7</span><span style="color: #ef4444;">CN</span>
+       </div>
+
+       <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 0.72rem;">
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>01</b><div style="font-size:0.56rem;color:var(--muted);">23/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>02</b><div style="font-size:0.56rem;color:var(--muted);">24/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>03</b><div style="font-size:0.56rem;color:var(--muted);">25/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>04</b><div style="font-size:0.56rem;color:var(--muted);">26/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>05</b><div style="font-size:0.56rem;color:var(--muted);">27/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>06</b><div style="font-size:0.56rem;color:var(--muted);">28/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>07</b><div style="font-size:0.56rem;color:var(--muted);">29/10</div></div>
+
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>08</b><div style="font-size:0.56rem;color:var(--muted);">30/10</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>09</b><div style="font-size:0.56rem;color:#ef4444;">01/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>10</b><div style="font-size:0.56rem;color:var(--muted);">02/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>11</b><div style="font-size:0.56rem;color:var(--muted);">03/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand);">
+         <div class="d-flex justify-content-between align-items-center"><b class="text-emerald">12</b><span style="font-size:0.54rem;color:var(--brand);">04/11</span></div>
+         <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.54rem; font-weight: 800;">08:00 Chụp</div>
+        </div>
+        <div class="p-1.5 rounded-2" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45);">
+         <div class="d-flex justify-content-between align-items-center"><b>13</b><span style="font-size:0.54rem;color:var(--muted);">05/11</span></div>
+         <div class="mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.54rem; font-weight: 700;">14:00 Cưới</div>
+        </div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>14</b><div style="font-size:0.56rem;color:var(--muted);">06/11</div></div>
+
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>15</b><div style="font-size:0.56rem;color:var(--muted);">07/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);">
+         <div class="d-flex justify-content-between align-items-center"><b>16</b><span style="font-size:0.54rem;color:var(--muted);">08/11</span></div>
+         <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.54rem; font-weight: 800;">19:00 Giao</div>
+        </div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>17</b><div style="font-size:0.56rem;color:var(--muted);">09/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>18</b><div style="font-size:0.56rem;color:var(--muted);">10/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>19</b><div style="font-size:0.56rem;color:var(--muted);">11/11</div></div>
+        <div class="p-1.5 rounded-2" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45);">
+         <div class="d-flex justify-content-between align-items-center"><b>20</b><span style="font-size:0.54rem;color:var(--muted);">12/11</span></div>
+         <div class="mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.54rem; font-weight: 700;">07:30 Hỏi</div>
+        </div>
+        <div class="p-1.5 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>21</b><div style="font-size:0.56rem;color:var(--muted);">13/11</div></div>
+       </div>
+      </div>
+
+      <!-- Phần 2: 3 Hợp đồng xếp hàng ngang 3 cột cân đối -->
+      <div class="row g-2 mb-2">
+       <div class="col-sm-4">
+        <div class="p-2.5 rounded-3 h-100" style="background: var(--soft); border: 1px solid var(--line);">
+         <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
+          <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="idxCalHd1Tag">#01</span>
+          <span class="badge-warm" style="font-size: 0.58rem;" id="idxCalHd1Date">ÂL 04/11</span>
          </div>
-
-         <!-- Tiêu đề thứ trong tuần -->
-         <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 0.6rem; font-weight: 700; color: var(--muted); margin-bottom: 4px;">
-          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span style="color: var(--brand);">T7</span><span style="color: #ef4444;">CN</span>
-         </div>
-
-         <!-- Lưới ngày Âm-Dương -->
-         <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; font-size: 0.64rem;">
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>01</b><div style="font-size:0.52rem;color:var(--muted);">23/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>02</b><div style="font-size:0.52rem;color:var(--muted);">24/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>03</b><div style="font-size:0.52rem;color:var(--muted);">25/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>04</b><div style="font-size:0.52rem;color:var(--muted);">26/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>05</b><div style="font-size:0.52rem;color:var(--muted);">27/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>06</b><div style="font-size:0.52rem;color:var(--muted);">28/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>07</b><div style="font-size:0.52rem;color:var(--muted);">29/10</div></div>
-
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>08</b><div style="font-size:0.52rem;color:var(--muted);">30/10</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>09</b><div style="font-size:0.52rem;color:#ef4444;">01/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>10</b><div style="font-size:0.52rem;color:var(--muted);">02/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>11</b><div style="font-size:0.52rem;color:var(--muted);">03/11</div></div>
-          <div class="p-1 rounded-2" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand);">
-           <b class="text-emerald">12</b><div style="font-size:0.52rem;color:var(--brand);">04/11</div>
-           <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.5rem; font-weight: 800;">08:00 Chụp</div>
-          </div>
-          <div class="p-1 rounded-2" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45);">
-           <b>13</b><div style="font-size:0.52rem;color:var(--muted);">05/11</div>
-           <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.5rem; font-weight: 700;">14:00 Cưới</div>
-          </div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>14</b><div style="font-size:0.52rem;color:var(--muted);">06/11</div></div>
-
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>15</b><div style="font-size:0.52rem;color:var(--muted);">07/11</div></div>
-          <div class="p-1 rounded-2" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);">
-           <b>16</b><div style="font-size:0.52rem;color:var(--muted);">08/11</div>
-           <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.5rem; font-weight: 800;">19:00 Giao</div>
-          </div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>17</b><div style="font-size:0.52rem;color:var(--muted);">09/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>18</b><div style="font-size:0.52rem;color:var(--muted);">10/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>19</b><div style="font-size:0.52rem;color:var(--muted);">11/11</div></div>
-          <div class="p-1 rounded-2" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45);">
-           <b>20</b><div style="font-size:0.52rem;color:var(--muted);">12/11</div>
-           <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.5rem; font-weight: 700;">07:30 Hỏi</div>
-          </div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>21</b><div style="font-size:0.52rem;color:var(--muted);">13/11</div></div>
-
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>22</b><div style="font-size:0.52rem;color:var(--muted);">14/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>23</b><div style="font-size:0.52rem;color:#ef4444;">15/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>24</b><div style="font-size:0.52rem;color:var(--muted);">16/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>25</b><div style="font-size:0.52rem;color:var(--muted);">17/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>26</b><div style="font-size:0.52rem;color:var(--muted);">18/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>27</b><div style="font-size:0.52rem;color:var(--muted);">19/11</div></div>
-          <div class="p-1 rounded-2" style="background: var(--bg-surface); border: 1px solid var(--line);"><b>28</b><div style="font-size:0.52rem;color:var(--muted);">20/11</div></div>
-         </div>
+         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev1_title">Minh &amp; Phương</div>
+         <div class="mt-1" style="font-size: 0.64rem; color: var(--muted);" id="idxCalHd1Total">Tổng: 8.500.000đ</div>
+         <div class="text-emerald fw-bold" style="font-size: 0.64rem;" id="idxCalHd1Dep">Cọc: 3.000.000đ</div>
         </div>
        </div>
 
-       <!-- Cột phải: 3 thẻ Hợp đồng + Đồng bộ Google Calendar (full chiều cao cân với lịch) -->
-       <div class="col-sm-5 d-flex flex-column justify-content-between gap-2">
-        <!-- Hợp đồng 1 -->
-        <div class="p-2.5 rounded-3" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="d-flex align-items-center justify-content-between mb-1">
-          <span class="fw-bold text-emerald" style="font-size: 0.68rem;" id="idxCalHd1Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng #01</span>
-          <span class="badge-warm" style="font-size: 0.6rem;" id="idxCalHd1Date">12/12 • ÂL 04/11</span>
+       <div class="col-sm-4">
+        <div class="p-2.5 rounded-3 h-100" style="background: var(--soft); border: 1px solid var(--line);">
+         <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
+          <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="idxCalHd2Tag">#02</span>
+          <span class="badge-hint" style="font-size: 0.58rem;" id="idxCalHd2Date">ÂL 05/11</span>
          </div>
-         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev1_title">Minh &amp; Phương — Pre-Wedding</div>
-         <div class="d-flex justify-content-between mt-1" style="font-size: 0.64rem; color: var(--muted);">
-          <span id="idxCalHd1Total">Tổng: 8.500.000đ</span>
-          <span class="text-emerald fw-bold" id="idxCalHd1Dep">Cọc: 3.000.000đ</span>
-         </div>
-        </div>
-
-        <!-- Hợp đồng 2 (mới thêm) -->
-        <div class="p-2.5 rounded-3" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="d-flex align-items-center justify-content-between mb-1">
-          <span class="fw-bold text-emerald" style="font-size: 0.68rem;" id="idxCalHd2Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng #02</span>
-          <span class="badge-hint" style="font-size: 0.6rem;" id="idxCalHd2Date">13/12 • ÂL 05/11</span>
-         </div>
-         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev2_title">Ken Nguyen — Phóng Sự Cưới</div>
-         <div class="d-flex justify-content-between mt-1" style="font-size: 0.64rem; color: var(--muted);">
-          <span id="idxCalHd2Total">Tổng: 12.000.000đ</span>
-          <span class="text-emerald fw-bold" id="idxCalHd2Dep">Cọc: 5.000.000đ</span>
-         </div>
-        </div>
-
-        <!-- Hợp đồng 3 (mới thêm) -->
-        <div class="p-2.5 rounded-3" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="d-flex align-items-center justify-content-between mb-1">
-          <span class="fw-bold text-emerald" style="font-size: 0.68rem;" id="idxCalHd3Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng #03</span>
-          <span class="badge-hint" style="font-size: 0.6rem;" id="idxCalHd3Date">20/12 • ÂL 12/11</span>
-         </div>
-         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev3_title">Minh &amp; Lan — Lễ Ăn Hỏi VIP</div>
-         <div class="d-flex justify-content-between mt-1" style="font-size: 0.64rem; color: var(--muted);">
-          <span id="idxCalHd3Total">Tổng: 9.500.000đ</span>
-          <span class="text-emerald fw-bold" id="idxCalHd3Dep">Cọc: 4.500.000đ</span>
-         </div>
-        </div>
-
-        <!-- Thẻ Đồng bộ Google Calendar (giống trang Guide) -->
-        <div class="p-2.5 rounded-3" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="fw-bold mb-0.5" style="font-size: 0.72rem;" id="idxCalSyncBoxTitle"><i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar</div>
-         <div style="font-size: 0.64rem; color: var(--muted); line-height: 1.4;" id="idxCalSyncBoxDesc">Tự đẩy toàn bộ lịch chụp &amp; nhắc hẹn ekip lên điện thoại.</div>
+         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev2_title">Ken Nguyen VIP</div>
+         <div class="mt-1" style="font-size: 0.64rem; color: var(--muted);" id="idxCalHd2Total">Tổng: 12.000.000đ</div>
+         <div class="text-emerald fw-bold" style="font-size: 0.64rem;" id="idxCalHd2Dep">Cọc: 5.000.000đ</div>
         </div>
        </div>
+
+       <div class="col-sm-4">
+        <div class="p-2.5 rounded-3 h-100" style="background: var(--soft); border: 1px solid var(--line);">
+         <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
+          <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="idxCalHd3Tag">#03</span>
+          <span class="badge-hint" style="font-size: 0.58rem;" id="idxCalHd3Date">ÂL 12/11</span>
+         </div>
+         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev3_title">Minh &amp; Lan</div>
+         <div class="mt-1" style="font-size: 0.64rem; color: var(--muted);" id="idxCalHd3Total">Tổng: 9.500.000đ</div>
+         <div class="text-emerald fw-bold" style="font-size: 0.64rem;" id="idxCalHd3Dep">Cọc: 4.500.000đ</div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Phần 3: Thanh trạng thái Đồng bộ Google Calendar -->
+      <div class="px-3 py-2 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--soft); border: 1px solid var(--line);">
+       <span class="fw-bold" style="font-size: 0.72rem;" id="idxCalSyncBoxTitle"><i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar</span>
+       <span style="font-size: 0.68rem; color: var(--muted);" id="idxCalSyncBoxDesc">Tự nhắc lịch chụp &amp; giờ make-up trên điện thoại ekip</span>
       </div>
      </div>
     </div>
