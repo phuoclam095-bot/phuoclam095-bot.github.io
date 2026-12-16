@@ -848,6 +848,7 @@
         }
 
         function syncCrmPrCta() {
+            enforceCrmVisibility();
             const isEn = isCrmEnglishSelected();
             applyCrmPrLang(isEn);
 
@@ -936,12 +937,16 @@
         document.addEventListener('DOMContentLoaded', () => {
             syncCrmPrCta();
             setTimeout(syncCrmPrCta, 300);
+            enforceCrmVisibility();
+            setTimeout(enforceCrmVisibility, 400);
+            setTimeout(enforceCrmVisibility, 1200);
 
             const origChangeLang = window.changeLanguage;
             if (typeof origChangeLang === 'function') {
                 window.changeLanguage = async function(lang) {
                     await origChangeLang(lang);
                     syncCrmPrCta();
+                    enforceCrmVisibility();
 
                     const isEn = isCrmEnglishSelected();
 
@@ -969,9 +974,9 @@
                 };
             }
         });
-        function enforceCrmVisibility() {
+       function enforceCrmVisibility() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const status = localStorage.getItem('admin_status') || 'new';
+            const status = (localStorage.getItem('admin_status') || '').toLowerCase();
             const expiry = getCrmExpiryMs();
             const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
 
@@ -985,8 +990,8 @@
                 if (workGrid) workGrid.style.setProperty('display', 'block', 'important');
             } else {
                 document.documentElement.classList.remove('is-vip');
-                if (prBlock) prBlock.style.setProperty('display', 'block', 'important');
-                if (workGrid) workGrid.style.setProperty('display', 'none', 'important');
+                if (prBlock) prBlock.style.setProperty('display', isLoggedIn ? 'none' : 'block', 'important');
+                if (workGrid) workGrid.style.setProperty('display', isLoggedIn ? 'block' : 'none', 'important');
             }
         }
     </script>
