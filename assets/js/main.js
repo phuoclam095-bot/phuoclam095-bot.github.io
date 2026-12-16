@@ -42,6 +42,7 @@ function updateUI() {
     }
 
     const btnCreate = document.getElementById('btnCreate');
+    const btnCreateDirect = document.getElementById('btnCreateDirectUpload');
     const marquee = document.getElementById('marqueeContainer');
     const navLinks = document.getElementById('adminNavLinks');
     const loggedInNav = document.getElementById('loggedInNav');
@@ -89,8 +90,14 @@ function updateUI() {
             }
             if (statusBanner) statusBanner.style.display = 'none';
             if (btnCreate) {
-                btnCreate.classList.remove('d-none');
                 btnCreate.disabled = false;
+                if (window._createAlbumMode !== 'upload') btnCreate.classList.remove('d-none');
+                else btnCreate.classList.add('d-none');
+            }
+            if (btnCreateDirect) {
+                btnCreateDirect.disabled = false;
+                if (window._createAlbumMode === 'upload') btnCreateDirect.classList.remove('d-none');
+                else btnCreateDirect.classList.add('d-none');
             }
             if (vipSpeedNotice) vipSpeedNotice.style.display = 'block';
             if (driveLinkInput) {
@@ -515,11 +522,13 @@ async function handleCreateAlbum() {
                 studioSlug: studioSlug,
                 albumSlug: albumSlug,
                 folderName: folderTitle,
+                password: getConfiguredAlbumPassword(),
                 settings: {
                     download: document.getElementById('allowDownload').checked,
                     comment: document.getElementById('allowComment').checked,
                     limitPhotos: document.getElementById('limitPhotos').checked,
                     limitPhotosValue: document.getElementById('limitPhotos').checked ? (parseInt(document.getElementById('limitPhotosInput').value) || 0) : 0,
+                    password: getConfiguredAlbumPassword(),
                     watermarkEnabled: isWatermarkChecked,
                     watermarkLogo: currentLogo
                 }
@@ -532,10 +541,7 @@ async function handleCreateAlbum() {
 
         const clientLink = `https://chonanhnhanh.vn/${studioSlug}/${albumSlug}`;
 
-        document.getElementById('resFolderName').innerText = folderTitle;
-        document.getElementById('resClientLink').href = clientLink;
-        document.getElementById('resClientLink').innerText = clientLink;
-        document.getElementById('resultBox').style.display = 'block';
+        showResultWithOptionalPassword(folderTitle, clientLink, getConfiguredAlbumPassword());
 
         showInlineMessage("Khởi tạo Album thành công!", "success");
         fetch('/api/warmup-cache', {
@@ -736,5 +742,406 @@ function selectPrPlan(planName, priceText) {
     const ctaBtn = document.getElementById('prSelectedPlanBtn');
     if (ctaBtn) {
         ctaBtn.innerHTML = `<i class="fas fa-bolt me-2"></i>ĐĂNG KÝ ${planName.toUpperCase()} (${priceText}) — DÙNG THỬ 30 NGÀY`;
+    }
+}
+// ==================== DIRECT DRIVE UPLOAD & ALBUM PASSWORD ====================
+window._createAlbumMode = 'link';
+window._driveConnectedFlag = false;
+let driveTokenClient = null;
+let driveAccessToken = '';
+let driveTokenExpiresAt = 0;
+let pendingPickerType = '';
+let pickedDirectFiles = [];
+let selectedCoverIdx = 0;
+
+function isEnLang() {
+    const l = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi').toLowerCase();
+    return l.startsWith('en');
+}
+
+function toggleAlbumPasswordInput() {
+    const isChecked = document.getElementById('enableAlbumPassword')?.checked;
+    const box = document.getElementById('albumPasswordContainer');
+    if (box) box.style.display = isChecked ? 'block' : 'none';
+    if (isChecked) {
+        const inp = document.getElementById('albumPasswordInput');
+        if (inp && !inp.value.trim()) generateRandomAlbumPin();
+    }
+}
+
+function generateRandomAlbumPin() {
+    const pin = String(Math.floor(1000 + Math.random() * 9000));
+    const inp = document.getElementById('albumPasswordInput');
+    if (inp) inp.value = pin;
+}
+
+function getConfiguredAlbumPassword() {
+    if (!document.getElementById('enableAlbumPassword')?.checked) return '';
+    return (document.getElementById('albumPasswordInput')?.value || '').trim();
+}
+
+function showResultWithOptionalPassword(folderTitle, clientLink, passwordVal) {
+    document.getElementById('resFolderName').innerText = folderTitle;
+    document.getElementById('resClientLink').href = clientLink;
+    document.getElementById('resClientLink').innerText = clientLink;
+    const pwBadge = document.getElementById('resPasswordBadge');
+    const pwValEl = document.getElementById('resPasswordValue');
+    if (pwBadge && pwValEl) {
+        if (passwordVal) {
+            pwValEl.innerText = passwordVal;
+            pwBadge.style.display = 'block';
+        } else {
+            pwBadge.style.display = 'none';
+        }
+    }
+    document.getElementById('resultBox').style.display = 'block';
+}
+
+function switchCreateAlbumMode(mode) {
+    window._createAlbumMode = mode;
+    const uploadBox = document.getElementById('modeDirectUploadBox');
+    const linkBox = document.getElementById('modePasteLinkBox');
+    const tabUpload = document.getElementById('tabModeUpload');
+    const tabLink = document.getElementById('tabModeLink');
+    const btnDirect = document.getElementById('btnCreateDirectUpload');
+    const btnPaste = document.getElementById('btnCreate');
+    const resBox = document.getElementById('resultBox');
+
+    if (resBox) resBox.style.display = 'none';
+
+    if (mode === 'upload') {
+        if (uploadBox) uploadBox.style.display = 'block';
+        if (linkBox) linkBox.style.display = 'none';
+        if (tabUpload) tabUpload.className = 'btn-primary-gradient flex-grow-1 py-2 rounded-pill justify-content-center';
+        if (tabLink) tabLink.className = 'btn-vip-ghost flex-grow-1 py-2 rounded-pill justify-content-center border-0';
+        if (isVIP && btnDirect) btnDirect.classList.remove('d-none');
+        if (btnPaste) btnPaste.classList.add('d-none');
+    } else {
+        if (uploadBox) uploadBox.style.display = 'none';
+        if (linkBox) linkBox.style.display = 'block';
+        if (tabLink) tabLink.className = 'btn-primary-gradient flex-grow-1 py-2 rounded-pill justify-content-center';
+        if (tabUpload) tabUpload.className = 'btn-vip-ghost flex-grow-1 py-2 rounded-pill justify-content-center border-0';
+        if (btnDirect) btnDirect.classList.add('d-none');
+        if (isVIP && btnPaste) btnPaste.classList.remove('d-none');
+    }
+}
+
+function ensureDriveTokenClient() {
+    if (driveTokenClient || !window.google?.accounts?.oauth2) return;
+    driveTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: PATHS.CLIENT_ID,
+        scope: 'https://www.googleapis.com/auth/drive.file',
+        callback: (resp) => {
+            if (resp && resp.access_token) {
+                window._driveConnectedFlag = true;
+                driveAccessToken = resp.access_token;
+                driveTokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) - 180) * 1000;
+                const btn = document.getElementById('btnAuthorizeDrive');
+                const txt = document.getElementById('btnAuthorizeDriveText');
+                const statusTxt = document.getElementById('driveAuthStatusText');
+                if (btn) { btn.style.background = 'var(--brand)'; btn.style.color = '#11131a'; }
+                if (txt) txt.innerText = isEnLang() ? 'Drive Connected' : 'Đã kết nối Drive';
+                if (statusTxt) statusTxt.innerText = isEnLang()
+                    ? 'Ready to create folders & upload photos directly to your Google Drive'
+                    : 'Sẵn sàng tạo thư mục & tải ảnh trực tiếp lên Google Drive của bạn';
+                if (pendingPickerType) {
+                    const t = pendingPickerType;
+                    pendingPickerType = '';
+                    const el = document.getElementById(t === 'folder' ? 'directFolderInput' : 'directMultiFilesInput');
+                    if (el) el.click();
+                }
+            }
+        }
+    });
+}
+
+function authorizeGoogleDriveUpload() {
+    ensureDriveTokenClient();
+    if (!driveTokenClient) {
+        showInlineMessage(isEnLang() ? 'Loading Google connection, please try again in 1 second!' : 'Đang tải kết nối Google, vui lòng bấm lại sau 1 giây!', 'error');
+        return;
+    }
+    const hintEmail = localStorage.getItem('admin_email') || '';
+    driveTokenClient.requestAccessToken({
+        prompt: driveAccessToken ? '' : 'consent',
+        login_hint: hintEmail || undefined
+    });
+}
+
+function triggerFilePicker(type) {
+    if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
+        const el = document.getElementById(type === 'folder' ? 'directFolderInput' : 'directMultiFilesInput');
+        if (el) el.click();
+        return;
+    }
+    pendingPickerType = type;
+    authorizeGoogleDriveUpload();
+}
+
+function handleDirectFilesPicked(event) {
+    const rawList = Array.from(event.target.files || []);
+    const validImages = rawList
+        .filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic)$/i.test(f.name))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+
+    if (!validImages.length) {
+        showInlineMessage(isEnLang() ? 'No valid image files found in your selection!' : 'Không tìm thấy file ảnh hợp lệ trong lựa chọn của bạn!', 'error');
+        return;
+    }
+
+    pickedDirectFiles = validImages;
+    selectedCoverIdx = 0;
+
+    const nameInput = document.getElementById('directAlbumName');
+    if (nameInput && !nameInput.value.trim() && validImages[0].webkitRelativePath) {
+        const topFolder = validImages[0].webkitRelativePath.split('/')[0];
+        if (topFolder) nameInput.value = topFolder;
+    }
+
+    renderPickedPreviewStrip();
+}
+
+function renderPickedPreviewStrip() {
+    const summary = document.getElementById('pickedFilesSummary');
+    const badge = document.getElementById('pickedCountBadge');
+    const strip = document.getElementById('pickedPreviewStrip');
+    if (!summary || !strip) return;
+
+    summary.style.display = 'block';
+    const totalMb = (pickedDirectFiles.reduce((s, f) => s + f.size, 0) / (1024 * 1024)).toFixed(1);
+    if (badge) {
+        badge.innerText = isEnLang()
+            ? `${pickedDirectFiles.length} photos (${totalMb} MB)`
+            : `${pickedDirectFiles.length} ảnh (${totalMb} MB)`;
+    }
+
+    strip.innerHTML = '';
+    pickedDirectFiles.slice(0, 24).forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const wrap = document.createElement('div');
+        const isCover = idx === selectedCoverIdx;
+        wrap.style.cssText = `position:relative; width:58px; height:58px; flex-shrink:0; border-radius:10px; overflow:hidden; cursor:pointer; border:2px solid ${isCover ? 'var(--brand)' : 'transparent'};`;
+        wrap.title = isCover ? (isEnLang() ? 'Cover photo' : 'Đang chọn làm ảnh bìa') : (isEnLang() ? 'Set as cover' : 'Bấm để đặt làm ảnh bìa');
+        wrap.innerHTML = `
+            <img src="${url}" width="58" height="58" style="width:100%;height:100%;object-fit:cover;" onload="URL.revokeObjectURL(this.src)">
+            ${isCover ? '<span style="position:absolute;top:2px;right:2px;background:var(--brand);color:#111;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-star"></i></span>' : ''}
+        `;
+        wrap.onclick = () => {
+            selectedCoverIdx = idx;
+            renderPickedPreviewStrip();
+        };
+        strip.appendChild(wrap);
+    });
+}
+
+function clearPickedDirectFiles() {
+    pickedDirectFiles = [];
+    selectedCoverIdx = 0;
+    const f1 = document.getElementById('directFolderInput');
+    const f2 = document.getElementById('directMultiFilesInput');
+    const summary = document.getElementById('pickedFilesSummary');
+    if (f1) f1.value = '';
+    if (f2) f2.value = '';
+    if (summary) summary.style.display = 'none';
+}
+
+async function prepareUploadBlob(file, shouldCompress) {
+    try {
+        const bmp = await createImageBitmap(file);
+        const origW = bmp.width;
+        const origH = bmp.height;
+
+        if (!shouldCompress || Math.max(origW, origH) <= 2048) {
+            bmp.close();
+            return { blob: file, width: origW, height: origH, fileName: file.name };
+        }
+
+        const scale = 2048 / Math.max(origW, origH);
+        const targetW = Math.round(origW * scale);
+        const targetH = Math.round(origH * scale);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(bmp, 0, 0, targetW, targetH);
+        bmp.close();
+
+        const compressedBlob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+        const cleanName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        return { blob: compressedBlob || file, width: targetW, height: targetH, fileName: cleanName };
+    } catch (e) {
+        return { blob: file, width: 800, height: 1200, fileName: file.name };
+    }
+}
+
+async function createDriveFolderPublic(albumName) {
+    const res = await fetch('https://www.googleapis.com/drive/v3/files', {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${driveAccessToken}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name: albumName, mimeType: 'application/vnd.google-apps.folder' })
+    });
+    if (!res.ok) throw new Error(isEnLang() ? 'Cannot create Google Drive folder. Please re-authorize.' : 'Không thể tạo thư mục trên Google Drive. Vui lòng cấp lại quyền Drive.');
+    const folder = await res.json();
+
+    await fetch(`https://www.googleapis.com/drive/v3/files/${folder.id}/permissions`, {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${driveAccessToken}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ role: 'reader', type: 'anyone' })
+    });
+
+    return folder.id;
+}
+
+async function uploadOnePhotoToDrive(file, folderId, shouldCompress) {
+    const prepared = await prepareUploadBlob(file, shouldCompress);
+    const metadata = { name: prepared.fileName, parents: [folderId] };
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+    form.append('file', prepared.blob, prepared.fileName);
+
+    const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${driveAccessToken}` },
+        body: form
+    });
+    if (!res.ok) throw new Error(`Upload failed: ${prepared.fileName}`);
+    const uploaded = await res.json();
+
+    return { id: uploaded.id, name: uploaded.name, width: prepared.width, height: prepared.height };
+}
+
+async function executeDirectDriveUpload() {
+    const en = isEnLang();
+    const status = localStorage.getItem('admin_status');
+    const expiry = getExpiryTimestamp();
+    if (status !== 'active' || expiry <= Date.now()) {
+        showInlineMessage(en ? 'Your account is not active or has expired!' : 'Tài khoản của bạn chưa được kích hoạt hoặc đã hết hạn!', 'error');
+        return;
+    }
+
+    const albumName = (document.getElementById('directAlbumName')?.value || '').trim();
+    if (!albumName) {
+        showInlineMessage(en ? 'Please enter an Album Name before uploading!' : 'Vui lòng nhập Tên Album trước khi tải lên!', 'error');
+        document.getElementById('directAlbumName')?.focus();
+        return;
+    }
+
+    if (!pickedDirectFiles.length) {
+        showInlineMessage(en ? 'Please select a photo folder or multiple photos!' : 'Vui lòng chọn thư mục ảnh hoặc nhiều ảnh từ máy tính!', 'error');
+        return;
+    }
+
+    const passwordVal = getConfiguredAlbumPassword();
+    if (document.getElementById('enableAlbumPassword')?.checked && passwordVal.length < 4) {
+        showInlineMessage(en ? 'Album password must be at least 4 characters!' : 'Mật khẩu Album cần tối thiểu 4 ký tự!', 'error');
+        document.getElementById('albumPasswordInput')?.focus();
+        return;
+    }
+
+    if (!driveAccessToken || Date.now() >= driveTokenExpiresAt) {
+        authorizeGoogleDriveUpload();
+        return;
+    }
+
+    const btn = document.getElementById('btnCreateDirectUpload');
+    const btnText = document.getElementById('btnCreateDirectUploadText');
+    const progressBox = document.getElementById('directUploadProgressBox');
+    const statusText = document.getElementById('directUploadStatusText');
+    const counterText = document.getElementById('directUploadCounterText');
+    const progressBar = document.getElementById('directUploadProgressBar');
+    const shouldCompress = Boolean(document.getElementById('chkSmartCompress')?.checked);
+
+    btn.disabled = true;
+    if (btnText) btnText.innerText = en ? 'UPLOADING TO GOOGLE DRIVE...' : 'ĐANG TẢI LÊN GOOGLE DRIVE...';
+    if (progressBox) progressBox.style.display = 'block';
+    if (statusText) statusText.innerText = en ? 'Creating folder on Google Drive...' : 'Đang tạo thư mục trên Google Drive...';
+    if (counterText) counterText.innerText = `0 / ${pickedDirectFiles.length}`;
+    if (progressBar) progressBar.style.width = '2%';
+
+    try {
+        const folderId = await createDriveFolderPublic(albumName);
+        const uploadedPhotos = new Array(pickedDirectFiles.length);
+        let completed = 0;
+        let cursor = 0;
+        const concurrency = 4;
+
+        if (statusText) statusText.innerText = en ? 'Uploading photos to Drive (4 parallel streams)...' : 'Đang đẩy ảnh lên Drive (4 luồng song song)...';
+
+        async function runWorker() {
+            while (cursor < pickedDirectFiles.length) {
+                const idx = cursor++;
+                const file = pickedDirectFiles[idx];
+                uploadedPhotos[idx] = await uploadOnePhotoToDrive(file, folderId, shouldCompress);
+                completed++;
+                const pct = Math.round((completed / pickedDirectFiles.length) * 100);
+                if (progressBar) progressBar.style.width = `${pct}%`;
+                if (counterText) counterText.innerText = `${completed} / ${pickedDirectFiles.length}`;
+            }
+        }
+
+        await Promise.all(Array.from({ length: Math.min(concurrency, pickedDirectFiles.length) }, () => runWorker()));
+
+        if (statusText) statusText.innerText = en ? 'Generating client gallery link...' : 'Đang khởi tạo link chọn ảnh cho khách...';
+
+        const adminEmail = localStorage.getItem('admin_email') || '';
+        const rawStudio = localStorage.getItem('admin_studio_slug') || 'studio';
+        const studioSlug = rawStudio.replace(/[^0-9a-z]/g, '');
+        const albumSlug = createSlug(albumName) || 'album';
+        const coverPhoto = uploadedPhotos[selectedCoverIdx] || uploadedPhotos[0];
+        const isWatermarkChecked = Boolean(document.getElementById('enableWatermark')?.checked);
+        const currentLogo = localStorage.getItem('studio_watermark_logo') || '';
+
+        const saveRes = await fetch('/api/create-album-from-upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                adminEmail: adminEmail,
+                studioSlug: studioSlug,
+                albumSlug: albumSlug,
+                folderId: folderId,
+                folderName: albumName,
+                coverImageId: coverPhoto ? coverPhoto.id : '',
+                totalPhotos: uploadedPhotos.length,
+                password: passwordVal,
+                settings: {
+                    download: Boolean(document.getElementById('allowDownload')?.checked),
+                    comment: Boolean(document.getElementById('allowComment')?.checked),
+                    limitPhotos: Boolean(document.getElementById('limitPhotos')?.checked),
+                    limitPhotosValue: Boolean(document.getElementById('limitPhotos')?.checked) ? (parseInt(document.getElementById('limitPhotosInput')?.value, 10) || 0) : 0,
+                    password: passwordVal,
+                    watermarkEnabled: isWatermarkChecked,
+                    watermarkLogo: currentLogo
+                },
+                photos: uploadedPhotos
+            })
+        });
+
+        if (!saveRes.ok) throw new Error(`Server error (${saveRes.status})`);
+        const resData = await saveRes.json();
+        const resultObj = Array.isArray(resData) ? resData[0] : resData;
+        const finalSlug = resultObj?.albumSlug || resultObj?.album_slug || albumSlug;
+        const clientLink = resultObj?.clientLink || `https://chonanhnhanh.vn/${studioSlug}/${finalSlug}`;
+
+        localStorage.removeItem('cache_albums_' + adminEmail);
+
+        if (statusText) statusText.innerText = en ? 'Done! Album created.' : 'Hoàn tất! Đã tạo xong album.';
+        showResultWithOptionalPassword(`${albumName} (${uploadedPhotos.length} ${en ? 'photos' : 'ảnh'})`, clientLink, passwordVal);
+        showInlineMessage(en ? 'Uploaded to Drive & created album!' : 'Tải ảnh lên Drive & Khởi tạo Album thành công!', 'success');
+
+        clearPickedDirectFiles();
+        document.getElementById('directAlbumName').value = '';
+    } catch (err) {
+        console.error(err);
+        showInlineMessage(err.message || (en ? 'Error uploading to Google Drive.' : 'Có lỗi xảy ra khi tải ảnh lên Google Drive.'), 'error');
+    } finally {
+        btn.disabled = false;
+        if (btnText) btnText.innerText = en ? 'CREATE FOLDER & UPLOAD TO DRIVE' : 'TẠO THƯ MỤC & TẢI ẢNH LÊN DRIVE';
     }
 }
