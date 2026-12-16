@@ -5,7 +5,7 @@ const PATHS = {
     INFO: '/api/get-folder-info',
     CHAT: '/api/chat-admin'
 };
-
+ 
 let isVIP = false;
 
 function getExpiryTimestamp() {
