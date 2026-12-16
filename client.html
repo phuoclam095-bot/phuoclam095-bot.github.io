@@ -12,21 +12,25 @@
     <link rel="manifest" href="/site.webmanifest?v=2" />
 
     <!-- Preconnect & Fonts/Icons không chặn hiển thị -->
-    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <script>
+        (function() {
+            const p = new URLSearchParams(window.location.search);
+            const al = p.get('album');
+            const st = p.get('studio') || '';
+            if (al) {
+                window.__earlyPhotosPromise = fetch(`/api/get-photos?studio=${encodeURIComponent(st)}&album=${encodeURIComponent(al)}`)
+                    .then(r => r.ok ? r.json() : Promise.reject(new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${r.status}).`)));
+            }
+        })();
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     </noscript>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</noscript>
 
     <style>
         /* ==========================================================================
@@ -112,6 +116,9 @@
         /* ==================== TOP NAVBAR ==================== */
         .navbar {
             height: var(--header-h);
+            min-height: var(--header-h);
+            max-height: var(--header-h);
+            overflow: hidden;
             background: var(--navbar-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -659,6 +666,9 @@
         /* ==================== BOTTOM ACTION BAR ==================== */
         .bottom-bar {
             height: var(--footer-h);
+            min-height: var(--footer-h);
+            max-height: var(--footer-h);
+            overflow: hidden;
             background: var(--navbar-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -1461,14 +1471,29 @@
             }, 150);
         });
 
+        function getPendingSelections() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(getStorageKey() + '_pending') || '{}');
+                return (raw && typeof raw === 'object') ? raw : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function savePendingSelections(map) {
+            try {
+                localStorage.setItem(getStorageKey() + '_pending', JSON.stringify(map));
+            } catch (e) {}
+        }
+
         function quickToggleSel(photoId) {
             const cleanId = String(photoId).trim();
             const p = photos.find(x => String(x.id).trim() === cleanId);
             if (!p) return;
-        
+
             const idx = selectedIds.indexOf(cleanId);
             const nextSelected = idx === -1;
-        
+
             if (nextSelected) {
                 if (albumSettings.limitPhotos > 0 && selectedIds.length >= albumSettings.limitPhotos) {
                     return showToast(`Album này giới hạn tối đa ${albumSettings.limitPhotos} ảnh ạ!`);
@@ -1480,26 +1505,36 @@
                 selectedIds = selectedIds.filter(id => id !== cleanId);
                 p.selected = false;
             }
-        
-            // Lưu ngay lập tức vào localStorage để bấm F5 không bao giờ mất
+
+            const actionTs = Date.now();
+            const pending = getPendingSelections();
+            pending[cleanId] = { selected: nextSelected, ts: actionTs };
+            savePendingSelections(pending);
+
             localStorage.setItem(getStorageKey(), JSON.stringify(selectedIds));
             syncGridUI();
             if (currentView === 'viewer') showViewer();
-        
-            if (!isDemoMode) {
-                const activeFolderId = p.folder_id || window.fid || fid || '';
-                fetch(PATHS.SAVE, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    keepalive: true,
-                    body: JSON.stringify({
-                        id: cleanId,
-                        folder_id: activeFolderId,
-                        album_slug: albumSlug || '',
-                        selected: nextSelected
-                    })
-                }).catch(() => {});
-            }
+
+            const activeFolderId = p.folder_id || window.fid || fid || '';
+            fetch(PATHS.SAVE, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true,
+                body: JSON.stringify({
+                    id: cleanId,
+                    folder_id: activeFolderId,
+                    album_slug: albumSlug || '',
+                    selected: nextSelected
+                })
+            }).then(res => {
+                if (res && res.ok) {
+                    const latestPending = getPendingSelections();
+                    if (latestPending[cleanId] && latestPending[cleanId].ts === actionTs) {
+                        delete latestPending[cleanId];
+                        savePendingSelections(latestPending);
+                    }
+                }
+            }).catch(() => {});
         }
         function togSel() {
             const p = photos[cur];
@@ -1568,6 +1603,7 @@
             selectedIds = [];
             photos.forEach(p => { p.selected = false; });
             localStorage.setItem(getStorageKey(), "[]");
+            localStorage.removeItem(getStorageKey() + '_pending');
             isFiltering = false;
             document.getElementById('btnFilter').classList.remove('bg-primary');
 
@@ -1874,14 +1910,59 @@
         } catch (e) {}
     }
 
-    if (!hasExplicitSelectedField) {
-        selectedIds = Array.from(new Set([...serverSelectedIds, ...localSelectedIds]));
-    } else if (mergeLocal && serverSelectedIds.length === 0 && localSelectedIds.length > 0) {
-        selectedIds = Array.from(new Set(localSelectedIds));
-    } else {
-        selectedIds = Array.from(new Set(serverSelectedIds));
-    }
+    const mergedSet = new Set(
+        !hasExplicitSelectedField
+            ? [...serverSelectedIds, ...localSelectedIds]
+            : (mergeLocal && serverSelectedIds.length === 0 && localSelectedIds.length > 0)
+                ? localSelectedIds
+                : serverSelectedIds
+    );
 
+    const pending = getPendingSelections();
+    const now = Date.now();
+    let pendingChanged = false;
+
+    Object.keys(pending).forEach(id => {
+        const entry = pending[id];
+        if (!entry || !validPhotoIdSet.has(id) || (now - entry.ts > 20000)) {
+            delete pending[id];
+            pendingChanged = true;
+            return;
+        }
+        const serverHasIt = serverSelectedIds.includes(id);
+        if (entry.selected) {
+            mergedSet.add(id);
+        } else {
+            mergedSet.delete(id);
+        }
+        // Nếu server chưa kịp lưu trạng thái mới này, gửi đồng bộ lại ngầm
+        if (serverHasIt !== entry.selected) {
+            const targetPhoto = photos.find(x => x.id === id);
+            fetch(PATHS.SAVE, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true,
+                body: JSON.stringify({
+                    id: id,
+                    folder_id: (targetPhoto && targetPhoto.folder_id) || window.fid || fid || '',
+                    album_slug: albumSlug || '',
+                    selected: entry.selected
+                })
+            }).then(res => {
+                if (res && res.ok) {
+                    const curPending = getPendingSelections();
+                    if (curPending[id] && curPending[id].ts === entry.ts) {
+                        delete curPending[id];
+                        savePendingSelections(curPending);
+                    }
+                }
+            }).catch(() => {});
+        }
+    });
+
+    if (pendingChanged) savePendingSelections(pending);
+
+    selectedIds = Array.from(mergedSet);
     photos.forEach(p => {
         p.selected = selectedIds.includes(p.id);
     });
@@ -1922,12 +2003,30 @@
                     return;
                 }
 
-                const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
-                if (!res.ok) {
-                    throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${res.status}). Album có thể không tồn tại.`);
-                }
+                const coverCacheKey = `album_cover_cache_${albumSlug}`;
+                try {
+                    const cachedCover = JSON.parse(localStorage.getItem(coverCacheKey) || 'null');
+                    if (cachedCover && cachedCover.firstId) {
+                        document.title = cachedCover.folderName || 'VIP ALBUM';
+                        document.getElementById('albumTitle').innerText = cachedCover.folderName || 'VIP ALBUM';
+                        loadOverlay.style.display = 'none';
+                        setupDriveCoverImage(
+                            [{ id: cachedCover.firstId }, cachedCover.secondId ? { id: cachedCover.secondId } : null].filter(Boolean),
+                            {
+                                folderName: cachedCover.folderName,
+                                studio_name: cachedCover.studio_name,
+                                cover_image_id: cachedCover.coverId || ''
+                            }
+                        );
+                    }
+                } catch (e) {}
 
-                const rawData = await res.json();
+                const rawData = window.__earlyPhotosPromise
+                    ? await window.__earlyPhotosPromise
+                    : await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`).then(r => {
+                        if (!r.ok) throw new Error(`Máy chủ phản hồi lỗi (Mã trạng thái: ${r.status}). Album có thể không tồn tại.`);
+                        return r.json();
+                    });
                 let data = {};
                 let foundCoverId = '';
 
@@ -1989,6 +2088,17 @@
                     studio_name: finalStudioName,
                     cover_image_id: foundCoverId
                 });
+
+                try {
+                    localStorage.setItem(coverCacheKey, JSON.stringify({
+                        folderName: folderName,
+                        studio_name: finalStudioName,
+                        coverId: foundCoverId,
+                        firstId: photos[0] ? photos[0].id : '',
+                        secondId: photos[1] ? photos[1].id : ''
+                    }));
+                } catch (e) {}
+
                 applyStudioBranding(resolveStudioLabel(explicitStudioName, rawSlugValue, folderName));
 
                 setTimeout(() => initGrid(), 50);
