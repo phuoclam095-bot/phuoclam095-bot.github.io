@@ -235,27 +235,33 @@
          </button>
         </div>
 
-        <!-- Nội dung mô phỏng Cách 1 -->
-        <div id="prDemoBodyLink">
-         <div class="small fw-bold mb-1" id="prDemoLblLink"><i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive</div>
-         <div class="p-2.5 px-3 rounded-3 mb-3 font-mono-code small text-truncate" style="background: var(--soft); border: 1px solid var(--line); color: var(--muted);">
-          https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j_Wedding_Album
-         </div>
-        </div>
-
-        <!-- Nội dung mô phỏng Cách 2 -->
-        <div id="prDemoBodyUpload" style="display: none;">
-         <div class="p-2.5 px-3 rounded-3 mb-2 d-flex align-items-center justify-content-between gap-2" style="background: var(--soft); border: 1px solid var(--line);">
-          <span class="small fw-semibold text-truncate"><i class="fas fa-folder-open text-emerald me-1"></i> <span id="prDemoFolderTxt">PreWedding_MinhAnh_HoangNam (240 ảnh)</span></span>
-          <span class="badge-pill-emerald flex-shrink-0" style="font-size: 0.68rem;">2048px JPEG</span>
-         </div>
-         <div class="p-2.5 px-3 rounded-3 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
-          <div class="d-flex justify-content-between small fw-bold mb-1">
-           <span class="text-emerald" id="prDemoUpStatus">Đang đẩy thẳng lên Google Drive của Studio...</span>
-           <span class="font-mono-code">240 / 240</span>
+        <!-- Vùng nội dung 2 tab khóa cứng chiều cao chống giựt khung -->
+        <div class="mb-3 d-flex flex-column justify-content-center" style="min-height: 142px;">
+         <!-- Nội dung mô phỏng Cách 1 -->
+         <div id="prDemoBodyLink">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+           <span class="small fw-bold" id="prDemoLblLink"><i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive</span>
+           <span class="badge-hint" style="font-size: 0.68rem;">Anyone with link</span>
           </div>
-          <div class="progress" style="height: 6px; border-radius: 999px;">
-           <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
+          <div class="p-3 rounded-3 font-mono-code small text-truncate" style="background: var(--soft); border: 1px solid var(--line); color: var(--muted);">
+           https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j_Wedding_Album
+          </div>
+         </div>
+
+         <!-- Nội dung mô phỏng Cách 2 -->
+         <div id="prDemoBodyUpload" style="display: none;">
+          <div class="p-2.5 px-3 rounded-3 mb-2 d-flex align-items-center justify-content-between gap-2" style="background: var(--soft); border: 1px solid var(--line);">
+           <span class="small fw-semibold text-truncate"><i class="fas fa-folder-open text-emerald me-1"></i> <span id="prDemoFolderTxt">PreWedding_MinhAnh_HoangNam (240 ảnh)</span></span>
+           <span class="badge-pill-emerald flex-shrink-0" style="font-size: 0.68rem;">2048px JPEG</span>
+          </div>
+          <div class="p-2.5 px-3 rounded-3" style="background: var(--soft); border: 1px solid var(--line);">
+           <div class="d-flex justify-content-between small fw-bold mb-1">
+            <span class="text-emerald" id="prDemoUpStatus">Đang đẩy thẳng lên Google Drive của Studio...</span>
+            <span class="font-mono-code">240 / 240</span>
+           </div>
+           <div class="progress" style="height: 6px; border-radius: 999px;">
+            <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
+           </div>
           </div>
          </div>
         </div>
