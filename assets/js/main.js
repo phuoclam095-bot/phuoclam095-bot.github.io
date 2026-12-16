@@ -934,7 +934,10 @@ function setDriveConnectedUI(connected) {
     const txt = document.getElementById('btnAuthorizeDriveText');
     const statusTxt = document.getElementById('driveAuthStatusText');
     const authCard = btn ? btn.closest('.p-3') : null;
-
+    const noticeEl = document.getElementById('drivePermissionNotice');
+    if (noticeEl) {
+        noticeEl.style.display = connected ? 'none' : 'block';
+    }
     if (connected) {
         if (authCard) authCard.style.display = 'none';
         if (btn) {
