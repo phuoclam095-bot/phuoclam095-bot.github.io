@@ -31,6 +31,7 @@
 </noscript>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="./assets/css/style.css?v=3.0" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="./assets/js/core.js?v=31.0" defer></script>
 <script>
 (function(){
@@ -145,8 +146,8 @@
      alt="Cô dâu chú rể trong buổi chụp ảnh cưới">
   <div class="wrap"><div class="row align-items-center g-4 g-lg-5">
    <div class="col-lg-7">
-    <h1 data-i18n="v3_hero_title">Khách thả tim, studio nhận danh sách</h1>
-    <p class="lead2" data-i18n="v3_hero_desc">Dán link thư mục Google Drive, gửi khách qua Zalo. Khách chạm vào những tấm thích và ghi chú chỗ cần sửa. Bạn tải ZIP hoặc copy tên file để nhặt RAW trên ổ cứng.</p>
+   <h1 data-i18n="v3_hero_title">Khách thả tim, studio nhận danh sách</h1>
+    <p class="lead2" data-i18n="v3_hero_desc">Dán link Google Drive có sẵn hoặc chọn thẳng thư mục từ máy tính để tải lên Drive của bạn. Gửi link qua Zalo kèm mật khẩu bảo vệ để khách chạm chọn, ghi chú sửa ảnh và tải ZIP / nhặt RAW nhanh chóng.</p>
     <div class="d-flex flex-wrap gap-2">
      <button type="button" class="btn-primary-gradient" onclick="startGoogleLogin()"><i class="fab fa-google"></i><span data-i18n="idx_hero_btn_trial">Dùng Thử Miễn Phí 30 Ngày</span></button>
      <a href="#demo-gallery" class="btn-vip-ghost py-2 px-3"><i class="fas fa-heart" style="color:var(--heart)"></i><span data-i18n="idx_hero_btn_demo">Thử chọn ảnh ngay</span></a>
@@ -345,7 +346,7 @@
   <div class="wrap">
    <h2 class="h2s mb-4 pb-2" data-i18n="idx_step_title">Từ thư mục Drive đến file RAW cần chỉnh</h2>
    <div class="steps">
-    <div class="step"><div class="step-num-flat">1</div><h3 class="h5" data-i18n="idx_step1_title">Dán link thư mục Google Drive</h3><p data-i18n="idx_step1_desc">Upload ảnh JPEG lên Drive, bật quyền xem công khai rồi dán link vào <strong>Tạo Album</strong>. Chọn quyền tải ảnh, bình luận, giới hạn số ảnh, gắn logo.</p></div>
+    <div class="step"><div class="step-num-flat">1</div><h3 class="h5" data-i18n="idx_step1_title">Dán link Drive hoặc tải ảnh trực tiếp từ máy</h3><p data-i18n="idx_step1_desc">Dán link thư mục Drive có sẵn, hoặc chọn thẳng thư mục trên máy để tự động nén nhẹ &amp; tải lên Drive của bạn. Cài đặt mật khẩu album, giới hạn số ảnh, cho phép ghi chú và logo Studio.</p></div>
     <div class="step"><div class="step-num-flat">2</div><h3 class="h5" data-i18n="idx_step2_title">Khách chọn ảnh trên điện thoại</h3><p data-i18n="idx_step2_desc">Gửi link qua Zalo. Khách mở xem ngay, không cần đăng nhập, chạm chọn theo định mức và ghi chú chỉnh sửa trên từng tấm.</p></div>
     <div class="step"><div class="step-num-flat">3</div><h3 class="h5" data-i18n="idx_step3_title">Tải ZIP hoặc nhặt RAW gốc</h3><p data-i18n="idx_step3_desc">Trong <strong>Quản Lý</strong>, bấm <strong>Tải ZIP</strong> để lấy bộ ảnh khách chọn, hoặc <strong>Copy</strong> rồi dán sang tab <strong>Sao Chép</strong> để nhặt RAW trên ổ cứng.</p></div>
    </div>
@@ -413,7 +414,7 @@
     <div class="col-lg-7">
      <h2 class="h2s mb-3" data-i18n="idx_faq_title">Câu hỏi thường gặp</h2>
      <div class="faq-shell mt-3">
-      <div class="faq-item-box open"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q1">Tôi có cần upload lại ảnh lên website không?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a1">Không cần. Bạn upload ảnh lên Google Drive như mọi khi, bật quyền xem công khai rồi dán link vào hệ thống. Hệ thống tự đọc và dựng giao diện chọn ảnh, không tốn dung lượng lưu trữ của bạn.</div></div>
+      <div class="faq-item-box open"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q1">Tôi phải dùng link Drive có sẵn hay có thể tải thẳng ảnh từ máy?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a1">Hệ thống hỗ trợ song song cả 2 cách: bạn có thể dán link thư mục Google Drive đã upload sẵn như mọi khi, hoặc chọn thư mục ngay trên máy tính để web tự tạo thư mục và đẩy ảnh trực tiếp vào chính Google Drive của bạn (không tốn dung lượng máy chủ).</div></div>
       <div class="faq-item-box"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q2">Khách hàng có cần đăng nhập để chọn ảnh không?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a2">Không. Khách bấm vào link bạn gửi qua Zalo/Messenger là xem ảnh, chạm chọn và ghi chú chỉnh sửa được ngay trên điện thoại lẫn máy tính.</div></div>
       <div class="faq-item-box"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q3">Công cụ Lọc Ảnh CullPro có giới hạn số lượng ảnh không?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a3">Không giới hạn. Công cụ chạy hoàn toàn trên trình duyệt từ ổ cứng của bạn, lọc hàng nghìn file RAW/JPG miễn phí và ảnh không bị tải lên mạng.</div></div>
       <div class="faq-item-box"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q4">Làm sao để nhận 30 ngày dùng thử miễn phí?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a4">Bấm <strong>Đăng nhập</strong> bằng tài khoản Google ở góc trên bên phải. Hệ thống tự tặng 30 ngày dùng đầy đủ tính năng VIP, không yêu cầu thẻ thanh toán.</div></div>
@@ -431,23 +432,113 @@
    <div class="text-center mb-4">
     <div class="badge-pill-emerald mb-2"><i class="fas fa-bolt"></i><span data-i18n="speed_notice">Tốc độ cực nhanh - Chính xác 100%</span></div>
     <h1 class="studio-card-title" data-i18n="luxury_title">Thiết Lập Album VIP</h1>
-    <p class="studio-card-subtitle mt-2" data-i18n="idx_ws_sub">Kết nối thư mục Google Drive của Studio để tạo link chọn ảnh gửi khách hàng.</p>
+    <p class="studio-card-subtitle mt-2" data-i18n="idx_ws_sub">Kết nối thư mục Google Drive có sẵn hoặc tải ảnh trực tiếp từ máy tính lên Drive để tạo link gửi khách.</p>
    </div>
    <div id="accountStatusBanner" style="display:none" class="mb-4"></div>
    <div id="accountNotice" class="text-center mb-4" style="display:none;font-size:.86rem;font-weight:700;line-height:1.6"></div>
-   <div class="mb-4">
+
+   <!-- Bộ chuyển 2 phương thức (Khóa cứng chiều cao 46px chống CLS) -->
+   <div class="d-flex gap-2 p-1 rounded-pill mb-4" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 46px;">
+    <button type="button" id="tabModeLink" class="btn-primary-gradient flex-grow-1 py-2 rounded-pill justify-content-center" style="font-size: 0.82rem; height: 38px;" onclick="switchCreateAlbumMode('link')">
+     <i class="fas fa-link"></i> <span id="lblTabLink">Dán link Drive có sẵn</span>
+    </button>
+    <button type="button" id="tabModeUpload" class="btn-vip-ghost flex-grow-1 py-2 rounded-pill justify-content-center border-0" style="font-size: 0.82rem; height: 38px;" onclick="switchCreateAlbumMode('upload')">
+     <i class="fas fa-cloud-upload-alt"></i> <span id="lblTabUpload">Tải ảnh từ máy lên Drive</span>
+    </button>
+   </div>
+
+   <!-- CHẾ ĐỘ 1: DÁN LINK GOOGLE DRIVE CÓ SẴN (MẶC ĐỊNH - GIỮ NGUYÊN 100% LUỒNG CŨ) -->
+   <div id="modePasteLinkBox" class="mb-4">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
      <label for="driveLink" class="modern-label m-0" data-i18n="drive_label"><i class="fab fa-google-drive me-1 text-emerald"></i> Link Thư Mục Google Drive</label>
      <span class="badge-hint" data-i18n="idx_ws_public_hint">Chế độ công khai (Anyone with link)</span>
     </div>
     <div class="input-icon-group"><i class="fas fa-link input-left-icon"></i><input type="text" id="driveLink" class="modern-input ps-5" data-i18n-placeholder="drive_placeholder" placeholder="Dán link thư mục tại đây..." autocomplete="off"></div>
    </div>
+
+   <!-- CHẾ ĐỘ 2: TẢI ẢNH TRỰC TIẾP TỪ MÁY TÍNH LÊN GOOGLE DRIVE -->
+   <div id="modeDirectUploadBox" class="mb-4" style="display:none;">
+    <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+     <div class="d-flex align-items-center gap-2">
+      <div class="setting-icon"><i class="fab fa-google-drive text-emerald"></i></div>
+      <div>
+       <div class="fw-bold small" id="lblDriveAuthTitle">Quyền tải lên Google Drive</div>
+       <div class="text-muted-custom" style="font-size: 0.76rem;" id="driveAuthStatusText">Cấp quyền 1 lần để web tự tạo thư mục &amp; đẩy ảnh lên Drive của bạn</div>
+      </div>
+     </div>
+     <button type="button" id="btnAuthorizeDrive" class="btn-vip-login py-1 px-3" style="font-size: 0.78rem; min-height: 34px;" onclick="authorizeGoogleDriveUpload()">
+      <i class="fab fa-google"></i> <span id="btnAuthorizeDriveText">Cấp quyền Drive</span>
+     </button>
+    </div>
+
+    <div class="mb-3">
+     <label for="directAlbumName" class="modern-label mb-2" id="lblDirectAlbumName"><i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng</label>
+     <input type="text" id="directAlbumName" class="modern-input" placeholder="Ví dụ: Pre-Wedding Minh Anh &amp; Hoàng Nam" autocomplete="off">
+    </div>
+
+    <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between gap-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+     <div>
+      <div class="fw-semibold small" id="lblSmartCompress">Tối ưu ảnh xem trước (2048px JPEG nhẹ)</div>
+      <div class="text-muted-custom" style="font-size: 0.75rem;" id="descSmartCompress">Giảm ~85% dung lượng khi đẩy lên Drive, tải 300 ảnh chỉ mất ~20 giây</div>
+     </div>
+     <label class="modern-switch"><input type="checkbox" id="chkSmartCompress" checked><span class="modern-slider"></span></label>
+    </div>
+
+    <input type="file" id="directFolderInput" webkitdirectory directory multiple accept="image/*" style="display:none" onchange="handleDirectFilesPicked(event)">
+    <input type="file" id="directMultiFilesInput" multiple accept="image/*" style="display:none" onchange="handleDirectFilesPicked(event)">
+
+    <div class="p-4 rounded-4 text-center" style="background: var(--bg-input); border: 1.5px dashed var(--brand);">
+     <i class="fas fa-images fa-2x text-emerald mb-2"></i>
+     <div class="fw-bold small mb-1" id="lblDropZoneTitle">Chọn thư mục ảnh hoặc nhiều tấm ảnh từ máy tính</div>
+     <div class="text-muted-custom mb-3" style="font-size: 0.76rem;" id="lblDropZoneSub">Hỗ trợ JPG, PNG, WEBP, HEIC • Tự động đo kích thước &amp; chọn ảnh đầu làm bìa</div>
+     <div class="d-flex flex-wrap justify-content-center gap-2">
+      <button type="button" class="btn-vip-ghost py-2 px-3" onclick="triggerFilePicker('folder')">
+       <i class="fas fa-folder-open text-emerald"></i> <span id="btnPickFolder">Chọn cả thư mục</span>
+      </button>
+      <button type="button" class="btn-vip-ghost py-2 px-3" onclick="triggerFilePicker('files')">
+       <i class="fas fa-file-image text-emerald"></i> <span id="btnPickFiles">Chọn nhiều ảnh lẻ</span>
+      </button>
+     </div>
+
+     <div id="pickedFilesSummary" style="display:none; border-top: 1px solid var(--border-color);" class="mt-3 pt-3 text-start">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+       <span class="badge-pill-emerald" id="pickedCountBadge">0 ảnh sẵn sàng</span>
+       <button type="button" class="btn btn-sm btn-link text-danger text-decoration-none p-0 fw-bold" onclick="clearPickedDirectFiles()" id="btnClearPicked">Xóa chọn lại</button>
+      </div>
+      <div id="pickedPreviewStrip" class="d-flex gap-2 overflow-auto pb-2" style="min-height: 66px;"></div>
+      <div class="text-muted-custom mt-1" style="font-size: 0.72rem;" id="lblCoverHint"><i class="fas fa-star text-warning me-1"></i>Chạm vào ảnh nhỏ bên trên để chọn làm ảnh bìa album</div>
+     </div>
+    </div>
+
+    <div id="directUploadProgressBox" style="display:none; background: var(--bg-input); border: 1px solid var(--border-color);" class="mt-3 p-3 rounded-4">
+     <div class="d-flex justify-content-between align-items-center small fw-bold mb-2">
+      <span id="directUploadStatusText" class="text-emerald">Đang khởi tạo thư mục trên Google Drive...</span>
+      <span id="directUploadCounterText" class="font-mono-code">0 / 0</span>
+     </div>
+     <div class="progress" style="height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08);">
+      <div id="directUploadProgressBar" class="progress-bar" style="width: 0%; background: var(--brand); transition: width 0.2s ease;"></div>
+     </div>
+    </div>
+   </div>
+
+   <!-- CẤU HÌNH QUYỀN HẠN & MẬT KHẨU DÙNG CHUNG CHO CẢ 2 CHẾ ĐỘ -->
    <div class="settings-box mb-4">
-    <div class="settings-box-title" data-i18n="idx_ws_cfg_title">Quyền hạn & hiển thị</div>
+    <div class="settings-box-title" data-i18n="idx_ws_cfg_title">Quyền hạn &amp; hiển thị</div>
     <div class="setting-row"><div class="setting-info"><div class="setting-icon"><i class="fas fa-download"></i></div><div><div class="setting-name" data-i18n="lbl_download">Cho phép tải ảnh</div><div class="setting-desc" data-i18n="idx_ws_dl_desc">Khách tải trực tiếp file ảnh từ album</div></div></div><label class="modern-switch"><input type="checkbox" id="allowDownload"><span class="modern-slider"></span></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-icon"><i class="fas fa-comment-dots"></i></div><div><div class="setting-name" data-i18n="lbl_comment">Cho phép bình luận</div><div class="setting-desc" data-i18n="idx_ws_cm_desc">Khách ghi chú yêu cầu chỉnh sửa trên từng tấm</div></div></div><label class="modern-switch"><input type="checkbox" id="allowComment" checked><span class="modern-slider"></span></label></div>
     <div class="setting-row"><div class="setting-info"><div class="setting-icon"><i class="fas fa-images"></i></div><div><div class="setting-name" data-i18n="lbl_limit">Giới hạn số ảnh</div><div class="setting-desc" data-i18n="idx_ws_lm_desc">Khóa số ảnh tối đa khách được chọn theo gói</div></div></div><label class="modern-switch"><input type="checkbox" id="limitPhotos" onchange="toggleLimitInput()"><span class="modern-slider"></span></label></div>
     <div class="sub-panel-box" id="limitNumberContainer" style="display:none"><label for="limitPhotosInput" class="modern-label small mb-2" data-i18n="lbl_limit_sub">Nhập số lượng ảnh tối đa</label><input type="text" id="limitPhotosInput" class="modern-input" data-i18n-placeholder="limit_placeholder" placeholder="Ví dụ: 50" autocomplete="off"></div>
+
+    <!-- MẬT KHẨU BẢO VỆ ALBUM -->
+    <div class="setting-row"><div class="setting-info"><div class="setting-icon"><i class="fas fa-lock"></i></div><div><div class="setting-name" id="lblAlbumPwdName">Đặt mật khẩu Album</div><div class="setting-desc" id="descAlbumPwd">Khách phải nhập đúng mật khẩu mới xem và chọn ảnh được</div></div></div><label class="modern-switch"><input type="checkbox" id="enableAlbumPassword" onchange="toggleAlbumPasswordInput()"><span class="modern-slider"></span></label></div>
+    <div class="sub-panel-box" id="albumPasswordContainer" style="display:none">
+     <label for="albumPasswordInput" class="modern-label small mb-2" id="lblAlbumPwdSub">Mật khẩu mở Album (4 - 20 ký tự)</label>
+     <div class="input-group">
+      <input type="text" id="albumPasswordInput" class="modern-input" placeholder="Ví dụ: 1234 hoặc ngaycuoi2026" maxlength="20" autocomplete="off">
+      <button type="button" class="btn-vip-ghost px-3" onclick="generateRandomAlbumPin()" id="btnRandomPin" title="Tạo mã PIN ngẫu nhiên"><i class="fas fa-dice"></i></button>
+     </div>
+    </div>
+
     <div class="setting-row border-0 pb-0"><div class="setting-info"><div class="setting-icon"><i class="fas fa-stamp"></i></div><div><div class="setting-name" data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</div><div class="setting-desc" data-i18n="idx_ws_wm_desc">Chèn logo Studio lên ảnh xem trước</div></div></div><label class="modern-switch"><input type="checkbox" id="enableWatermark" onchange="toggleWatermarkInput()"><span class="modern-slider"></span></label></div>
     <div class="sub-panel-box mt-3 mb-0" id="logoUploadContainer" style="display:none">
      <label for="studioLogoFile" class="modern-label small mb-2" data-i18n="lbl_logo_upload">Tải ảnh Logo từ máy tính</label>
@@ -456,16 +547,30 @@
      <div class="mt-2"><img id="logoPreview" src="" alt="Logo Preview" class="logo-preview-thumb" style="display:none"></div>
     </div>
    </div>
+
    <div id="authReminder" class="auth-reminder-box mb-3" data-i18n="auth_reminder">Vui lòng đăng nhập để sử dụng</div>
    <div id="extraTextNotice" class="text-center mb-3" style="display:none;color:var(--brand);font-weight:700;font-size:.82rem"><i class="fas fa-bolt me-1"></i><span data-i18n="speed_notice">Tốc độ cực nhanh - Chính xác 100%</span></div>
+
    <div id="resultBox" class="result-success-box mb-4" style="display:none">
     <div class="d-flex align-items-center justify-content-center gap-2 mb-2"><i class="fas fa-check-circle text-emerald"></i><span id="resFolderName" class="fw-bold"></span></div>
+    <div id="resPasswordBadge" style="display:none;" class="mb-2 text-center">
+     <span class="badge-hint"><i class="fas fa-key me-1 text-warning"></i><span id="lblResPwdPrefix">Mật khẩu khách:</span> <strong id="resPasswordValue" class="font-mono-code"></strong></span>
+    </div>
     <div class="copy-link-bar"><a href="#" id="resClientLink" target="_blank" class="result-url-text">...</a><button type="button" class="btn-copy-action" id="btnCopyMain" onclick="copyFinalLink()" data-i18n="btn_copy">COPY LINK</button></div>
+    <div class="mt-2 text-center"><a href="managa" class="small text-emerald fw-bold text-decoration-none" id="lnkOpenManage"><i class="fas fa-arrow-right me-1"></i>Mở trong Quản Lý Album</a></div>
    </div>
+
+   <!-- Nút tạo cho chế độ Dán link Drive (mặc định hiển thị cho VIP, giữ nguyên id="btnCreate") -->
    <button type="button" class="btn-primary-gradient w-100 d-none" id="btnCreate" onclick="handleCreateAlbum()" data-i18n="btn_create">TẠO ALBUM</button>
+
+   <!-- Nút tạo cho chế độ Tải ảnh lên Drive -->
+   <button type="button" class="btn-primary-gradient w-100 d-none" id="btnCreateDirectUpload" onclick="executeDirectDriveUpload()">
+    <i class="fas fa-cloud-upload-alt"></i> <span id="btnCreateDirectUploadText">TẠO THƯ MỤC &amp; TẢI ẢNH LÊN DRIVE</span>
+   </button>
+
    <div id="vipSpeedNotice" class="mt-3 text-center" style="display:none;color:var(--brand);font-weight:700;font-size:.8rem"><i class="fas fa-bolt me-1"></i><span data-i18n="speed_notice">Tốc độ cực nhanh - Chính xác 100%</span></div>
    <div class="text-center mt-4 pt-3 d-flex flex-wrap justify-content-center gap-2" style="border-top:1px solid var(--line)">
-    <button type="button" class="btn-outline-pill" onclick="new bootstrap.Modal(document.getElementById('installAppModal')).show()"><i class="fas fa-download"></i><span data-i18n="btn_install_guide">Cài app lên điện thoại & máy tính</span></button>
+    <button type="button" class="btn-outline-pill" onclick="new bootstrap.Modal(document.getElementById('installAppModal')).show()"><i class="fas fa-download"></i><span data-i18n="btn_install_guide">Cài app lên điện thoại &amp; máy tính</span></button>
    </div>
   </div>
  </div></div></div>
@@ -587,26 +692,68 @@ function applyIndexMissingLang() {
     ).toLowerCase();
     const isEn = lang.startsWith('en');
 
-    const loginSpan = document.getElementById('idxLoginBtnText');
-    if (loginSpan) loginSpan.innerText = isEn ? 'Sign in' : 'Đăng nhập';
+    const setEl = (sel, val, isHtml = false) => {
+        const el = typeof sel === 'string' && sel.startsWith('#')
+            ? document.querySelector(sel)
+            : document.querySelector(`[data-i18n="${sel}"]`);
+        if (!el) return;
+        if (isHtml) el.innerHTML = val;
+        else el.innerText = val;
+    };
 
-    const heroTitle = document.querySelector('[data-i18n="v3_hero_title"]');
-    if (heroTitle) heroTitle.innerText = isEn
-        ? 'Clients pick favorites, studios get the list'
-        : 'Khách thả tim, studio nhận danh sách';
-
-    const heroDesc = document.querySelector('[data-i18n="v3_hero_desc"]');
-    if (heroDesc) heroDesc.innerText = isEn
-        ? 'Paste your Google Drive folder link and share it with clients. They tap their favorite shots and leave retouch notes. Download a ZIP or copy filenames to pull RAW files straight from your drive.'
-        : 'Dán link thư mục Google Drive, gửi khách qua Zalo. Khách chạm vào những tấm thích và ghi chú chỗ cần sửa. Bạn tải ZIP hoặc copy tên file để nhặt RAW trên ổ cứng.';
-
-    const phoneBar = document.getElementById('idxPhoneBarBtn');
-    if (phoneBar) phoneBar.innerHTML = isEn
+    setEl('#idxLoginBtnText', isEn ? 'Sign in' : 'Đăng nhập');
+    setEl('v3_hero_title', isEn ? 'Clients pick favorites, studios get the list' : 'Khách thả tim, studio nhận danh sách');
+    setEl('v3_hero_desc', isEn
+        ? 'Paste an existing Google Drive link or upload folders straight from your PC to your Drive. Share via Zalo with password protection so clients can heart picks, leave edit notes, and let you download ZIPs or pull RAW files fast.'
+        : 'Dán link Google Drive có sẵn hoặc chọn thẳng thư mục từ máy tính để tải lên Drive của bạn. Gửi link qua Zalo kèm mật khẩu bảo vệ để khách chạm chọn, ghi chú sửa ảnh và tải ZIP / nhặt RAW nhanh chóng.');
+    setEl('#idxPhoneBarBtn', isEn
         ? '<i class="fas fa-paper-plane me-1"></i> Submit selection to studio'
-        : '<i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio';
+        : '<i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio', true);
+    setEl('idx_mock_copy_raw', isEn ? 'Copy RAW filenames' : 'Copy nhặt file RAW');
 
-    const rawCopy = document.querySelector('[data-i18n="idx_mock_copy_raw"]');
-    if (rawCopy) rawCopy.innerText = isEn ? 'Copy RAW filenames' : 'Copy nhặt file RAW';
+    // PR song song 2 cách ở Quy trình & FAQ
+    setEl('idx_step1_title', isEn ? 'Paste Drive link or upload directly from PC' : 'Dán link Drive hoặc tải ảnh trực tiếp từ máy');
+    setEl('idx_step1_desc', isEn
+        ? 'Paste an existing Drive folder link, or select a local folder to auto-optimize & upload to your Google Drive. Set album password, photo cap, and studio watermark.'
+        : 'Dán link thư mục Drive có sẵn, hoặc chọn thẳng thư mục trên máy để tự động nén nhẹ & tải lên Drive của bạn. Cài đặt mật khẩu album, giới hạn số ảnh và logo Studio.', true);
+    setEl('idx_q1', isEn ? 'Should I use an existing Drive link or upload directly from my PC?' : 'Tôi phải dùng link Drive có sẵn hay có thể tải thẳng ảnh từ máy?');
+    setEl('idx_a1', isEn
+        ? 'Both methods are supported side by side: paste an existing Google Drive folder link as usual, or select a folder from your PC to auto-create a folder and upload directly to your own Google Drive (zero server storage).'
+        : 'Hệ thống hỗ trợ song song cả 2 cách: bạn có thể dán link thư mục Google Drive đã upload sẵn như mọi khi, hoặc chọn thư mục ngay trên máy tính để web tự tạo thư mục và đẩy ảnh trực tiếp vào chính Google Drive của bạn (không tốn dung lượng máy chủ).');
+
+    // Workspace 2 Tab + Upload + Password VI-EN
+    setEl('#lblTabLink', isEn ? 'Paste existing Drive link' : 'Dán link Drive có sẵn');
+    setEl('#lblTabUpload', isEn ? 'Upload PC photos to Drive' : 'Tải ảnh từ máy lên Drive');
+    setEl('#lblDriveAuthTitle', isEn ? 'Google Drive Upload Permission' : 'Quyền tải lên Google Drive');
+    if (!window._driveConnectedFlag) {
+        setEl('#driveAuthStatusText', isEn ? 'Grant permission once to auto-create folders & upload photos to your Drive' : 'Cấp quyền 1 lần để web tự tạo thư mục & đẩy ảnh lên Drive của bạn');
+        setEl('#btnAuthorizeDriveText', isEn ? 'Grant Drive Access' : 'Cấp quyền Drive');
+    } else {
+        setEl('#driveAuthStatusText', isEn ? 'Ready to create folders & upload photos directly to your Google Drive' : 'Sẵn sàng tạo thư mục & tải ảnh trực tiếp lên Google Drive của bạn');
+        setEl('#btnAuthorizeDriveText', isEn ? 'Drive Connected' : 'Đã kết nối Drive');
+    }
+    setEl('#lblDirectAlbumName', isEn ? '<i class="fas fa-folder-plus me-1 text-emerald"></i> Client Album Name' : '<i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng', true);
+    const albumInp = document.getElementById('directAlbumName');
+    if (albumInp) albumInp.placeholder = isEn ? 'e.g., Pre-Wedding Minh Anh & Hoang Nam' : 'Ví dụ: Pre-Wedding Minh Anh & Hoàng Nam';
+
+    setEl('#lblSmartCompress', isEn ? 'Optimize preview photos (2048px lightweight JPEG)' : 'Tối ưu ảnh xem trước (2048px JPEG nhẹ)');
+    setEl('#descSmartCompress', isEn ? 'Reduces ~85% upload size; 300 photos take ~20 seconds' : 'Giảm ~85% dung lượng khi đẩy lên Drive, tải 300 ảnh chỉ mất ~20 giây');
+    setEl('#lblDropZoneTitle', isEn ? 'Select a photo folder or multiple photos from your computer' : 'Chọn thư mục ảnh hoặc nhiều tấm ảnh từ máy tính');
+    setEl('#lblDropZoneSub', isEn ? 'Supports JPG, PNG, WEBP, HEIC • Auto-detects dimensions & sets first photo as cover' : 'Hỗ trợ JPG, PNG, WEBP, HEIC • Tự động đo kích thước & chọn ảnh đầu làm bìa');
+    setEl('#btnPickFolder', isEn ? 'Select Entire Folder' : 'Chọn cả thư mục');
+    setEl('#btnPickFiles', isEn ? 'Select Multiple Files' : 'Chọn nhiều ảnh lẻ');
+    setEl('#btnClearPicked', isEn ? 'Clear selection' : 'Xóa chọn lại');
+    setEl('#lblCoverHint', isEn ? '<i class="fas fa-star text-warning me-1"></i>Tap a thumbnail above to set as album cover' : '<i class="fas fa-star text-warning me-1"></i>Chạm vào ảnh nhỏ bên trên để chọn làm ảnh bìa album', true);
+
+    setEl('#lblAlbumPwdName', isEn ? 'Set Album Password' : 'Đặt mật khẩu Album');
+    setEl('#descAlbumPwd', isEn ? 'Clients must enter this password to view and select photos' : 'Khách phải nhập đúng mật khẩu mới xem và chọn ảnh được');
+    setEl('#lblAlbumPwdSub', isEn ? 'Album Unlock Password (4 - 20 characters)' : 'Mật khẩu mở Album (4 - 20 ký tự)');
+    const pwdInp = document.getElementById('albumPasswordInput');
+    if (pwdInp) pwdInp.placeholder = isEn ? 'e.g., 1234 or wedding2026' : 'Ví dụ: 1234 hoặc ngaycuoi2026';
+
+    setEl('#lblResPwdPrefix', isEn ? 'Client Password:' : 'Mật khẩu khách:');
+    setEl('#lnkOpenManage', isEn ? '<i class="fas fa-arrow-right me-1"></i>Open in Album Manager' : '<i class="fas fa-arrow-right me-1"></i>Mở trong Quản Lý Album', true);
+    setEl('#btnCreateDirectUploadText', isEn ? 'CREATE FOLDER & UPLOAD TO DRIVE' : 'TẠO THƯ MỤC & TẢI ẢNH LÊN DRIVE');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
