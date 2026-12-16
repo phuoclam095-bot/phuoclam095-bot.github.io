@@ -974,7 +974,9 @@
                 };
             }
         });
-       function enforceCrmVisibility() {
+       let _crmVisibilityObserver = null;
+
+        function enforceCrmVisibility() {
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const status = (localStorage.getItem('admin_status') || '').toLowerCase();
             const expiry = getCrmExpiryMs();
@@ -986,12 +988,37 @@
             if (isActiveVip) {
                 document.documentElement.classList.add('is-logged-in');
                 document.documentElement.classList.add('is-vip');
-                if (prBlock) prBlock.style.setProperty('display', 'none', 'important');
-                if (workGrid) workGrid.style.setProperty('display', 'block', 'important');
+                if (prBlock && prBlock.style.getPropertyValue('display') !== 'none') {
+                    prBlock.style.setProperty('display', 'none', 'important');
+                }
+                if (workGrid && workGrid.style.getPropertyValue('display') !== 'block') {
+                    workGrid.style.setProperty('display', 'block', 'important');
+                }
             } else {
                 document.documentElement.classList.remove('is-vip');
-                if (prBlock) prBlock.style.setProperty('display', isLoggedIn ? 'none' : 'block', 'important');
-                if (workGrid) workGrid.style.setProperty('display', isLoggedIn ? 'block' : 'none', 'important');
+                if (prBlock) {
+                    prBlock.style.setProperty('display', isLoggedIn ? 'none' : 'block', 'important');
+                }
+                if (workGrid) {
+                    workGrid.style.setProperty('display', isLoggedIn ? 'block' : 'none', 'important');
+                }
+            }
+
+            if (prBlock && !_crmVisibilityObserver && typeof MutationObserver === 'function') {
+                _crmVisibilityObserver = new MutationObserver(() => {
+                    const loggedInNow = localStorage.getItem('admin_is_logged_in') === 'true';
+                    const statusNow = (localStorage.getItem('admin_status') || '').toLowerCase();
+                    const expiryNow = getCrmExpiryMs();
+                    if (loggedInNow && statusNow === 'active' && expiryNow > Date.now()) {
+                        if (prBlock.style.getPropertyValue('display') !== 'none') {
+                            prBlock.style.setProperty('display', 'none', 'important');
+                        }
+                    }
+                });
+                _crmVisibilityObserver.observe(prBlock, {
+                    attributes: true,
+                    attributeFilter: ['style', 'class']
+                });
             }
         }
     </script>
