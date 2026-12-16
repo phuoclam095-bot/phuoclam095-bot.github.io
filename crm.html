@@ -30,13 +30,29 @@
     html:not(.is-vip) #mainWorkGrid,
     html:not(.is-vip) .workspace-header-bar { display: none !important; }
     html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
+    html.is-vip #vipExpiredBlockNotice { display: none !important; }
     </style>
     <script>
     (function(){
         const t = localStorage.getItem('site_theme') || 'dark';
         document.documentElement.setAttribute('data-theme', t);
-        if (localStorage.getItem('admin_is_logged_in') === 'true') {
+        const loggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+        if (loggedIn) {
             document.documentElement.classList.add('is-logged-in');
+            const status = localStorage.getItem('admin_status') || '';
+            const raw = localStorage.getItem('admin_expiry') || '';
+            let exp = 0;
+            if (raw && !isNaN(raw)) {
+                exp = parseInt(raw, 10) || 0;
+            } else if (raw.includes('/')) {
+                const p = raw.split(/[\s/:]+/);
+                if (p.length >= 3) exp = new Date(p[2], p[1] - 1, p[0], p[3] || 0, p[4] || 0, p[5] || 0).getTime();
+            } else if (raw) {
+                exp = Date.parse(raw) || 0;
+            }
+            if (status === 'active' && exp > Date.now()) {
+                document.documentElement.classList.add('is-vip');
+            }
         }
     })();
     </script>
