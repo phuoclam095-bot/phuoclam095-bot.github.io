@@ -969,6 +969,26 @@
                 };
             }
         });
+        function enforceCrmVisibility() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getCrmExpiryMs();
+            const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
+
+            const prBlock = document.getElementById('vipExpiredBlockNotice');
+            const workGrid = document.getElementById('mainWorkGrid');
+
+            if (isActiveVip) {
+                document.documentElement.classList.add('is-logged-in');
+                document.documentElement.classList.add('is-vip');
+                if (prBlock) prBlock.style.setProperty('display', 'none', 'important');
+                if (workGrid) workGrid.style.setProperty('display', 'block', 'important');
+            } else {
+                document.documentElement.classList.remove('is-vip');
+                if (prBlock) prBlock.style.setProperty('display', 'block', 'important');
+                if (workGrid) workGrid.style.setProperty('display', 'none', 'important');
+            }
+        }
     </script>
 </body>
 </html>
