@@ -226,13 +226,16 @@
             flex-direction: column;
             background: var(--bg);
         }
-
+        #photoGrid.grid-hidden {
+            visibility: hidden;
+        }
         #photoGrid {
             flex: 1;
             min-height: 0;
             width: 100%;
             overflow-y: auto;
             overflow-x: hidden;
+            overflow-anchor: none;
             padding: 10px;
             display: flex;
             flex-direction: row;
@@ -268,6 +271,9 @@
             overflow: hidden;
             background: var(--card-bg);
             border: 2px solid var(--border);
+            min-height: 120px;
+            content-visibility: auto;
+            contain-intrinsic-size: 220px 280px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             display: block;
             width: 100%;
@@ -279,7 +285,12 @@
             height: auto;
             object-fit: contain;
             display: block;
-            transition: transform 0.35s ease, opacity 0.25s ease;
+            opacity: 0;
+            transition: transform 0.35s ease, opacity 0.28s ease;
+        }
+
+        .grid-item img.loaded {
+            opacity: 1;
         }
 
         .grid-item:hover {
@@ -777,9 +788,11 @@
             align-items: center;
         }
 
-        #coverMainImage {
-            max-height: 48vh;
-            max-width: 82vw;
+       #coverMainImage {
+            width: min(360px, 82vw);
+            height: auto;
+            aspect-ratio: 4 / 3;
+            max-height: 46vh;
             border-radius: 24px;
             border: 2.5px solid var(--primary-bright);
             object-fit: cover;
@@ -982,7 +995,7 @@
                 </div>
                 </div>
                 <div class="modal-body p-4 text-center">
-                    <img id="modalNoteImg" src="" alt="Preview" style="width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); margin-bottom: 14px;">
+                    <img id="modalNoteImg" src="" alt="Preview" width="84" height="84" style="width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); margin-bottom: 14px;">
                     <div id="modalNoteContent" style="background: var(--surface-elevated); padding: 14px; border-radius: 12px; color: var(--text); font-size: 0.86rem; min-height: 56px; text-align: left; border-left: 3px solid var(--gold); word-break: break-word;">
                         Đang tải...
                     </div>
@@ -1041,7 +1054,7 @@
         <div id="coverBgBlur"></div>
         <div class="cover-glass-veil"></div>
         <div class="cover-content-box">
-            <img id="coverMainImage" src="" alt="Ảnh bìa album" fetchpriority="high" decoding="async">
+            <img id="coverMainImage" src="" alt="Ảnh bìa album" width="360" height="270" fetchpriority="high" decoding="async">
             <h2 id="coverAlbumTitle">PRE-WEDDING | MINH ANH & HOÀNG NAM</h2>
             <button type="button" class="btn-open-album" onclick="dismissWelcomeCover()">
                 <i class="fas fa-images me-2"></i>Mở Album Chọn Ảnh
@@ -1056,7 +1069,6 @@
         const albumSlug = urlParams.get('album');
         const studioSlug = urlParams.get('studio');
         let fid = '';
-        let isDemoMode = false;
         let albumSettings = { download: true, comment: true, limitPhotos: 0, watermark_enabled: true, watermark_logo: '' };
         let watermarkHTML = '';
         const PATHS = {
@@ -1065,23 +1077,9 @@
             DONE: '/api/finish-selection'
         };
         let photos = [], cur = 0, currentView = 'grid', selectedIds = [], isFiltering = false;
-        let imageCache = {};
         let resolvedStudioLabel = 'Studio';
 
-        const DEMO_PHOTOS = [
-            { id: 'demo_01', name: 'IMG_0842.JPG', thumb: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=480&q=68&fm=webp', cover: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=640&q=72&fm=webp', full: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=78&fm=webp', note: 'Chỉnh da sáng mịn tự nhiên giúp em nhé', selected: true },
-            { id: 'demo_02', name: 'IMG_0845.JPG', thumb: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=480&q=68&fm=webp', cover: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=200&q=45&fm=webp', full: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false },
-            { id: 'demo_03', name: 'IMG_0849.JPG', thumb: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: true },
-            { id: 'demo_04', name: 'IMG_0853.JPG', thumb: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false },
-            { id: 'demo_05', name: 'IMG_0858.JPG', thumb: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false },
-            { id: 'demo_06', name: 'IMG_0864.JPG', thumb: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=78&fm=webp', note: 'In phóng lớn 60x90 tấm này', selected: true },
-            { id: 'demo_07', name: 'IMG_0871.JPG', thumb: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false },
-            { id: 'demo_08', name: 'IMG_0876.JPG', thumb: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false },
-            { id: 'demo_09', name: 'IMG_0882.JPG', thumb: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false },
-            { id: 'demo_10', name: 'IMG_0889.JPG', thumb: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=480&q=68&fm=webp', full: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1200&q=78&fm=webp', note: '', selected: false }
-        ];
-
-       function getStorageKey() {
+        function getStorageKey() {
             const keyPart = albumSlug || window.fid || fid || 'default';
             return 'anh_da_chon_cua_khach_' + keyPart;
         }
@@ -1102,21 +1100,13 @@
         function getLink(id, sz) {
             if (!id) return '';
             const cleanId = String(id).trim();
-            if (isDemoMode || cleanId.startsWith('demo_')) {
-                const found = photos.find(x => x.id === cleanId);
-                if (found) {
-                    if (sz === 'cover' || sz === 'blur') return found.cover || found.thumb;
-                    return (sz === 's800' || sz === 'full') ? found.full : found.thumb;
-                }
-            }
-            if (sz === 'blur') return `https://lh3.googleusercontent.com/d/${cleanId}=w200`;
-            if (sz === 'cover') return `https://lh3.googleusercontent.com/d/${cleanId}=w640`;
-            if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w320`;
-            if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w640`;
-            if (sz === 's800') return `https://lh3.googleusercontent.com/d/${cleanId}=h1200`;
-            return `https://lh3.googleusercontent.com/d/${cleanId}=s1200`;
+            if (sz === 'blur') return `https://lh3.googleusercontent.com/d/${cleanId}=w120`;
+            if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w160`;
+            if (sz === 'cover') return `https://lh3.googleusercontent.com/d/${cleanId}=w560`;
+            if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w420`;
+            if (sz === 's800') return `https://lh3.googleusercontent.com/d/${cleanId}=w1280`;
+            return `https://lh3.googleusercontent.com/d/${cleanId}=w1280`;
         }
-
         function toggleMainZoom(e) {
             const img = document.getElementById('mainImg');
             if (!img) return;
@@ -1150,31 +1140,11 @@
             }
         }
         function layoutGridColumns() {
-            const gridEl = document.getElementById('photoGrid');
-            if (!gridEl) return;
-            const cols = Array.from(gridEl.querySelectorAll('.grid-col'));
-            if (cols.length === 0) return;
-
-            const colHeights = cols.map(() => 0);
             photos.forEach((p, i) => {
                 const el = document.getElementById(`item-${i}`);
                 if (!el) return;
                 const isSel = selectedIds.includes(p.id);
-                const shouldShow = !(isFiltering && !isSel);
-                el.style.display = shouldShow ? 'block' : 'none';
-
-                if (shouldShow) {
-                    let minIdx = 0;
-                    for (let c = 1; c < colHeights.length; c++) {
-                        if (colHeights[c] < colHeights[minIdx]) minIdx = c;
-                    }
-                    cols[minIdx].appendChild(el);
-                    const imgEl = el.querySelector('img');
-                    const ratio = (imgEl && imgEl.naturalWidth && imgEl.naturalHeight)
-                        ? (imgEl.naturalHeight / imgEl.naturalWidth)
-                        : 1.15;
-                    colHeights[minIdx] += ratio + 0.04;
-                }
+                el.style.display = (isFiltering && !isSel) ? 'none' : 'block';
             });
         }
         function syncGridUI() {
@@ -1217,6 +1187,56 @@
             showViewer();
         }
 
+        let _stripBuiltKey = '';
+
+        function preloadNeighborPhotos(centerIdx) {
+            if (!photos.length) return;
+            [-1, 1, 2].forEach(offset => {
+                const idx = (centerIdx + offset + photos.length) % photos.length;
+                const item = photos[idx];
+                if (!item) return;
+                const url = getLink(item.id, 's800');
+                if (!window._preloadedViewerUrls) window._preloadedViewerUrls = new Set();
+                if (!window._preloadedViewerUrls.has(url)) {
+                    window._preloadedViewerUrls.add(url);
+                    const img = new Image();
+                    img.decoding = 'async';
+                    img.src = url;
+                }
+            });
+        }
+
+        function ensureFilmstripBuilt() {
+            const strip = document.getElementById('strip');
+            if (!strip) return;
+            const buildKey = `${photos.length}_${isFiltering ? '1' : '0'}`;
+            if (_stripBuiltKey === buildKey && strip.children.length > 0) return;
+
+            _stripBuiltKey = buildKey;
+            const frag = document.createDocumentFragment();
+            photos.forEach((photoItem, i) => {
+                const isSelThumb = selectedIds.includes(photoItem.id);
+                if (isFiltering && !isSelThumb) return;
+
+                const th = document.createElement('div');
+                th.className = 'th-vip';
+                th.dataset.idx = String(i);
+                th.dataset.photoId = photoItem.id;
+
+                const thumbImg = document.createElement('img');
+                thumbImg.src = getLink(photoItem.id, 's100');
+                thumbImg.alt = photoItem.name || '';
+                thumbImg.loading = 'lazy';
+                thumbImg.decoding = 'async';
+                th.appendChild(thumbImg);
+
+                th.onclick = () => { cur = i; showViewer(); };
+                frag.appendChild(th);
+            });
+            strip.innerHTML = '';
+            strip.appendChild(frag);
+        }
+
         function showViewer(autoZoom = false) {
             const p = photos[cur];
             if (!p) return;
@@ -1226,12 +1246,10 @@
 
             const isSel = selectedIds.includes(p.id);
             const viewerHeart = document.getElementById('viewerHeartBtn');
-            if (viewerHeart) {
-                viewerHeart.classList.toggle('selected', isSel);
-            }
+            if (viewerHeart) viewerHeart.classList.toggle('selected', isSel);
 
             const watermarkContainer = document.getElementById('clientWatermarkContainer');
-            if (watermarkContainer) {
+            if (watermarkContainer && watermarkContainer.innerHTML !== watermarkHTML) {
                 watermarkContainer.innerHTML = watermarkHTML;
             }
 
@@ -1240,44 +1258,49 @@
                 mainImg.classList.remove('zoomed');
                 mainImg.style.transformOrigin = 'center center';
                 const targetUrl = getLink(p.id, 's800');
-                mainImg.src = targetUrl;
-                if (!imageCache[targetUrl]) {
-                    const preloader = new Image();
-                    preloader.src = targetUrl;
-                    preloader.onload = () => { imageCache[targetUrl] = true; };
+                if (mainImg.getAttribute('src') !== targetUrl) {
+                    mainImg.style.opacity = '0.55';
+                    mainImg.onload = () => { mainImg.style.opacity = '1'; };
+                    mainImg.src = targetUrl;
                 }
                 if (autoZoom) {
                     setTimeout(() => mainImg.classList.add('zoomed'), 60);
                 }
             }
 
+            ensureFilmstripBuilt();
             const strip = document.getElementById('strip');
-            strip.innerHTML = '';
-            photos.forEach((photoItem, i) => {
-                const isSelThumb = selectedIds.includes(photoItem.id);
-                const hasNote = photoItem.note && photoItem.note.trim() !== '';
-                if (isFiltering && !isSelThumb) return;
+            if (strip) {
+                Array.from(strip.children).forEach(th => {
+                    const idx = Number(th.dataset.idx);
+                    const photoItem = photos[idx];
+                    if (!photoItem) return;
+                    const isSelThumb = selectedIds.includes(photoItem.id);
+                    const hasNote = photoItem.note && photoItem.note.trim() !== '';
 
-                const th = document.createElement('div');
-                th.className = `th-vip ${i === cur ? 'act' : ''} ${isSelThumb ? 'sel' : ''}`;
+                    th.classList.toggle('act', idx === cur);
+                    th.classList.toggle('sel', isSelThumb);
 
-                const thumbImg = document.createElement('img');
-                thumbImg.src = getLink(photoItem.id, 's100');
-                th.appendChild(thumbImg);
+                    let dot = th.querySelector('.vip-dot');
+                    if (isSelThumb && !dot) {
+                        th.insertAdjacentHTML('beforeend', `<div class="vip-dot"><i class="fas fa-heart"></i></div>`);
+                    } else if (!isSelThumb && dot) {
+                        dot.remove();
+                    }
 
-                if (isSelThumb) {
-                    th.insertAdjacentHTML('beforeend', `<div class="vip-dot"><i class="fas fa-heart"></i></div>`);
-                }
-                if (hasNote) {
-                    th.insertAdjacentHTML('beforeend', `<div class="note-badge" style="padding: 2px 5px; font-size: 8px; bottom: 3px; left: 3px;" onclick="event.stopPropagation(); openViewNoteModal('${photoItem.id}');"><i class="fas fa-comment"></i></div>`);
-                }
+                    let noteEl = th.querySelector('.note-badge');
+                    if (hasNote && !noteEl) {
+                        th.insertAdjacentHTML('beforeend', `<div class="note-badge" style="padding: 2px 5px; font-size: 8px; bottom: 3px; left: 3px;" onclick="event.stopPropagation(); openViewNoteModal('${photoItem.id}');"><i class="fas fa-comment"></i></div>`);
+                    } else if (!hasNote && noteEl) {
+                        noteEl.remove();
+                    }
+                });
 
-                th.onclick = () => { cur = i; showViewer(); };
-                strip.appendChild(th);
-            });
+                const activeTh = strip.querySelector('.act');
+                if (activeTh) activeTh.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
 
-            const activeTh = strip.querySelector('.act');
-            if (activeTh) setTimeout(() => activeTh.scrollIntoView({ behavior: 'smooth', inline: 'center' }), 50);
+            preloadNeighborPhotos(cur);
             updateInfo();
         }
 
@@ -1287,62 +1310,131 @@
             return 2;
         }
 
-        function initGrid() {
-    const grid = document.getElementById('photoGrid');
-    if (!grid) return;
-    grid.innerHTML = '';
+        function rebalanceMasonryCols() {
+            const gridEl = document.getElementById('photoGrid');
+            if (!gridEl) return;
+            const cols = Array.from(gridEl.querySelectorAll('.grid-col'));
+            if (!cols.length) return;
 
-    const colCount = getGridColCount();
-    const cols = [];
-    for (let c = 0; c < colCount; c++) {
-        const colDiv = document.createElement('div');
-        colDiv.className = 'grid-col';
-        cols.push(colDiv);
-        grid.appendChild(colDiv);
-    }
-
-    photos.forEach((p, i) => {
-        const item = document.createElement('div');
-        item.className = 'grid-item';
-        item.id = `item-${i}`;
-
-        const isSel = selectedIds.includes(p.id);
-
-        item.innerHTML = `
-            <img src="${getLink(p.id, 's400')}" alt="${escapeHtmlText(p.name)}" loading="lazy" decoding="async">
-            <button type="button" class="heart-btn ${isSel ? 'selected' : ''}" aria-label="Chọn ảnh ${escapeHtmlText(p.name)}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
-                <i class="fas fa-heart"></i>
-            </button>
-        `;
-
-        const imgEl = item.querySelector('img');
-        if (imgEl) {
-            imgEl.addEventListener('load', () => {
-                clearTimeout(window._rebalanceTimer);
-                window._rebalanceTimer = setTimeout(() => layoutGridColumns(), 80);
-            }, { once: true });
+            const colHeights = cols.map(() => 0);
+            photos.forEach((p, i) => {
+                const el = document.getElementById(`item-${i}`);
+                if (!el) return;
+                const isSel = selectedIds.includes(p.id);
+                const show = !(isFiltering && !isSel);
+                el.style.display = show ? 'block' : 'none';
+                if (show) {
+                    let minIdx = 0;
+                    for (let c = 1; c < colHeights.length; c++) {
+                        if (colHeights[c] < colHeights[minIdx]) minIdx = c;
+                    }
+                    cols[minIdx].appendChild(el);
+                    const imgEl = el.querySelector('img');
+                    const w = (imgEl && imgEl.naturalWidth) || p.width || 400;
+                    const h = (imgEl && imgEl.naturalHeight) || p.height || 500;
+                    colHeights[minIdx] += (h / w) + 0.04;
+                }
+            });
         }
 
-        let lastTapTime = 0;
-        item.onclick = () => {
-            const now = Date.now();
-            cur = i;
-            syncGridUI();
-            if (now - lastTapTime < 320) {
-                lastTapTime = 0;
-                setView('viewer', false);
-            } else {
-                lastTapTime = now;
+        function initGrid() {
+            const grid = document.getElementById('photoGrid');
+            if (!grid) return;
+            const coverScreen = document.getElementById('welcomeCoverScreen');
+            if (coverScreen && coverScreen.style.display === 'flex') {
+                grid.classList.add('grid-hidden');
             }
-        };
-        item.ondblclick = () => { cur = i; setView('viewer', false); };
-        cols[i % colCount].appendChild(item);
-    });
-            layoutGridColumns();
-    syncGridUI();
-            
-}
+            grid.innerHTML = '';
 
+            const colCount = getGridColCount();
+            const frag = document.createDocumentFragment();
+            const cols = [];
+            for (let c = 0; c < colCount; c++) {
+                const colDiv = document.createElement('div');
+                colDiv.className = 'grid-col';
+                cols.push(colDiv);
+                frag.appendChild(colDiv);
+            }
+            photos.forEach((p, i) => {
+                const item = document.createElement('div');
+                item.className = 'grid-item';
+                item.id = `item-${i}`;
+
+                const isSel = selectedIds.includes(p.id);
+                const safeName = escapeHtmlText(p.name || 'Photo');
+                const initW = p.width || 400;
+                const initH = p.height || 500;
+                const loadAttr = i < 12 ? 'eager' : 'lazy';
+
+                item.innerHTML = `
+                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async">
+                    <button type="button" class="heart-btn ${isSel ? 'selected' : ''}" aria-label="Chọn ảnh ${safeName}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                `;
+
+                const imgEl = item.querySelector('img');
+                if (imgEl) {
+                    const onImgReady = () => {
+                        imgEl.classList.add('loaded');
+                        if (imgEl.naturalWidth && imgEl.naturalHeight) {
+                            imgEl.width = imgEl.naturalWidth;
+                            imgEl.height = imgEl.naturalHeight;
+                            p.width = imgEl.naturalWidth;
+                            p.height = imgEl.naturalHeight;
+                        }
+                        if (grid.classList.contains('grid-hidden')) {
+                            clearTimeout(window._rebalanceTimer);
+                            window._rebalanceTimer = setTimeout(rebalanceMasonryCols, 60);
+                        }
+                    };
+                    if (imgEl.complete && imgEl.naturalWidth > 0) {
+                        onImgReady();
+                    } else {
+                        imgEl.addEventListener('load', onImgReady, { once: true });
+                    }
+                }
+
+                let lastTapTime = 0;
+                item.onclick = () => {
+                    const now = Date.now();
+                    cur = i;
+                    syncGridUI();
+                    if (now - lastTapTime < 320) {
+                        lastTapTime = 0;
+                        setView('viewer', false);
+                    } else {
+                        lastTapTime = now;
+                    }
+                };
+                item.ondblclick = () => { cur = i; setView('viewer', false); };
+                cols[i % colCount].appendChild(item);
+            });
+
+            grid.appendChild(frag);
+            rebalanceMasonryCols();
+            syncGridUI();
+        }
+        (function bindViewerTouchSwipe() {
+            const stageEl = document.querySelector('#photoViewer .stage');
+            if (!stageEl || stageEl.dataset.swipeBound) return;
+            stageEl.dataset.swipeBound = '1';
+            let startX = 0, startY = 0;
+            stageEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            stageEl.addEventListener('touchend', (e) => {
+                const mainImg = document.getElementById('mainImg');
+                if ((mainImg && mainImg.classList.contains('zoomed')) || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    navigateViewer(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        })();
         let lastGridColCount = getGridColCount();
         window.addEventListener('resize', () => {
             clearTimeout(window._resizeGridTimer);
@@ -1779,7 +1871,7 @@
 }
 
         async function syncLatestSelectionsFromServer() {
-            if (isDemoMode || !albumSlug) return;
+            if (!albumSlug) return;
             try {
                 const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
                 if (!res.ok) return;
@@ -1803,27 +1895,7 @@
 
             try {
                 if (!albumSlug) {
-                    isDemoMode = true;
-                    photos = DEMO_PHOTOS.map(p => ({ ...p }));
-                    fid = 'demo_wedding_album';
-                    window.fid = fid;
-                    selectedIds = Array.from(new Set(
-                        photos.filter(p => p.selected === true).map(p => p.id)
-                    ));
-
-                    const folderName = "PRE-WEDDING | MINH ANH & HOÀNG NAM";
-                    document.title = folderName;
-                    document.getElementById('albumTitle').innerText = folderName;
-                    loadOverlay.style.display = 'none';
-
-                    watermarkHTML = `<div class="watermark-overlay"><div class="watermark-badge-demo">LAM PHUOC STUDIO</div></div>`;
-                    setupDriveCoverImage(photos, {
-                        folderName: folderName,
-                        studio_name: "LAM PHUOC STUDIO"
-                    });
-                    applyStudioBranding("LAM PHUOC STUDIO");
-                    setTimeout(() => initGrid(), 50);
-                    return;
+                    throw new Error("Đường dẫn album không hợp lệ hoặc thiếu mã album. Vui lòng mở đúng link Studio đã gửi cho bạn.");
                 }
 
                 const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
