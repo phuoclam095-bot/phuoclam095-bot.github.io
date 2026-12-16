@@ -479,6 +479,7 @@
 
  <!-- LỊCH -->
 <!-- LỊCH (ĐỒNG BỘ GIAO DIỆN RỘNG THOÁNG NHƯ GUIDE) -->
+ <!-- LỊCH (ĐẦY ĐỦ 4 TUẦN LỊCH, NÚT CÓ KHUNG & DẤU TÍCH THOÁNG) -->
  <section class="sec" id="feature-calendar">
   <div class="wrap">
    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
@@ -486,32 +487,34 @@
      <h2 class="h2s" data-i18n="idx_cal_title">Lịch Âm–Dương, hợp đồng và Google Calendar</h2>
      <p class="lead2 mb-0" data-i18n="idx_cal_desc">Quy đổi lịch Âm–Dương cho ngày ăn hỏi, rước dâu. Theo dõi doanh thu, tiền cọc, công nợ từng hợp đồng và đồng bộ lên Google Calendar của cả ekip.</p>
     </div>
-    <button type="button" class="btn-vip-ghost py-2 px-3 flex-shrink-0" onclick="startGoogleLogin()"><i class="fab fa-google"></i><span data-i18n="idx_cal_btn">Kết nối Google Calendar</span></button>
+    <button type="button" class="btn-vip-ghost py-2 px-3 rounded-pill flex-shrink-0" style="border: 1px solid var(--line); background: var(--soft);" onclick="startGoogleLogin()">
+     <i class="fab fa-google text-emerald me-1"></i><span data-i18n="idx_cal_btn">Kết nối Google Calendar</span>
+    </button>
    </div>
 
-   <!-- 3 lợi ích nằm ngang gọn gàng -->
+   <!-- 3 lợi ích nằm ngang (dùng gap-3 chuẩn Bootstrap 5 để dấu tích cách xa chữ) -->
    <div class="row g-3 mb-4">
     <div class="col-md-4">
-     <div class="p-3 rounded-4 h-100 d-flex align-items-start gap-2.5" style="background: var(--soft); border: 1px solid var(--line);">
-      <i class="fas fa-check text-emerald mt-1"></i>
-      <span class="small" data-i18n="idx_cal_li1"><strong>Lịch Vạn Niên song song Âm–Dương:</strong> tra nhanh ngày theo lịch Âm của khách.</span>
+     <div class="p-3 p-md-4 rounded-4 h-100 d-flex align-items-start gap-3" style="background: var(--soft); border: 1px solid var(--line);">
+      <i class="fas fa-check text-emerald mt-1 flex-shrink-0"></i>
+      <span class="small" style="line-height: 1.55;" data-i18n="idx_cal_li1"><strong>Lịch Vạn Niên song song Âm–Dương:</strong> tra nhanh ngày theo lịch Âm của khách.</span>
      </div>
     </div>
     <div class="col-md-4">
-     <div class="p-3 rounded-4 h-100 d-flex align-items-start gap-2.5" style="background: var(--soft); border: 1px solid var(--line);">
-      <i class="fas fa-check text-emerald mt-1"></i>
-      <span class="small" data-i18n="idx_cal_li2"><strong>Đồng bộ Google Calendar 1 chạm:</strong> nhắc lịch chụp trên điện thoại cho thợ chụp và make-up.</span>
+     <div class="p-3 p-md-4 rounded-4 h-100 d-flex align-items-start gap-3" style="background: var(--soft); border: 1px solid var(--line);">
+      <i class="fas fa-check text-emerald mt-1 flex-shrink-0"></i>
+      <span class="small" style="line-height: 1.55;" data-i18n="idx_cal_li2"><strong>Đồng bộ Google Calendar 1 chạm:</strong> nhắc lịch chụp trên điện thoại cho thợ chụp và make-up.</span>
      </div>
     </div>
     <div class="col-md-4">
-     <div class="p-3 rounded-4 h-100 d-flex align-items-start gap-2.5" style="background: var(--soft); border: 1px solid var(--line);">
-      <i class="fas fa-check text-emerald mt-1"></i>
-      <span class="small" data-i18n="idx_cal_li3"><strong>Thống kê dòng tiền:</strong> tổng doanh thu, tiền cọc đã nhận, công nợ phải thu.</span>
+     <div class="p-3 p-md-4 rounded-4 h-100 d-flex align-items-start gap-3" style="background: var(--soft); border: 1px solid var(--line);">
+      <i class="fas fa-check text-emerald mt-1 flex-shrink-0"></i>
+      <span class="small" style="line-height: 1.55;" data-i18n="idx_cal_li3"><strong>Thống kê dòng tiền:</strong> tổng doanh thu, tiền cọc đã nhận, công nợ phải thu.</span>
      </div>
     </div>
    </div>
 
-   <!-- Khung mô phỏng full chiều rộng giống trang Guide -->
+   <!-- Khung mô phỏng full chiều rộng giống trang Guide (đủ 4 tuần lịch) -->
    <div class="mac-win">
     <div class="mac-topbar">
      <div class="mac-dots"><span></span><span></span><span></span></div>
@@ -532,59 +535,76 @@
      </div>
 
      <div class="row g-3 align-items-stretch">
-      <!-- Cột trái 7 phần: Bảng Lịch Vạn Niên rộng rãi giống hệt trang Guide -->
+      <!-- Cột trái 7 phần: Bảng Lịch Vạn Niên đủ 4 tuần (ngày 01 đến 28) -->
       <div class="col-lg-7 d-flex">
        <div class="p-3 p-md-4 rounded-4 w-100 d-flex flex-column justify-content-between" style="background: var(--bg-surface); border: 1.5px solid rgba(245, 158, 11, 0.45);">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-         <span class="fw-bold" style="font-size: 0.88rem;" id="idxCalMonthLbl"><i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12/2026</span>
-         <span class="badge-warm" style="font-size: 0.72rem;" id="idxCalLunarToday">Hôm nay: 12/12/2026 • ÂL: 04/11/2026</span>
-        </div>
+        <div>
+         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <span class="fw-bold" style="font-size: 0.88rem;" id="idxCalMonthLbl"><i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12/2026</span>
+          <span class="badge-warm" style="font-size: 0.72rem;" id="idxCalLunarToday">Hôm nay: 12/12/2026 • ÂL: 04/11/2026</span>
+         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 6px;">
-         <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span style="color: var(--brand);">T7</span><span style="color: #ef4444;">CN</span>
+         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 6px;">
+          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span style="color: var(--brand);">T7</span><span style="color: #ef4444;">CN</span>
+         </div>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 0.78rem;">
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>01</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">23/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>02</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">24/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>03</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">25/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>04</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">26/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>05</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">27/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>06</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">28/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>07</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">29/10</div></div>
+         <!-- Tuần 1 -->
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>01</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">23/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>02</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">24/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>03</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">25/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>04</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">26/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>05</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">27/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>06</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">28/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>07</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">29/10</div></div>
 
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>08</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">30/10</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>09</b><div style="font-size:0.64rem;color:#ef4444;margin-top:2px;">01/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>10</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">02/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>11</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">03/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand); min-height: 54px;">
+         <!-- Tuần 2 -->
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>08</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">30/10</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>09</b><div style="font-size:0.64rem;color:#ef4444;margin-top:2px;">01/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>10</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">02/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>11</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">03/11</div></div>
+         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand); min-height: 52px;">
           <div class="d-flex justify-content-between align-items-center"><b class="text-emerald">12</b><span style="font-size:0.62rem;color:var(--brand);">04/11</span></div>
           <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">08:00 Chụp</div>
          </div>
-         <div class="p-2 rounded-3" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 54px;">
+         <div class="p-2 rounded-3" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 52px;">
           <div class="d-flex justify-content-between align-items-center"><b>13</b><span style="font-size:0.62rem;color:var(--muted);">05/11</span></div>
           <div class="mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.6rem; font-weight: 700;">14:00 Cưới</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>14</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">06/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>14</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">06/11</div></div>
 
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>15</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">07/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 54px;">
+         <!-- Tuần 3 -->
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>15</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">07/11</div></div>
+         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 52px;">
           <div class="d-flex justify-content-between align-items-center"><b>16</b><span style="font-size:0.62rem;color:var(--muted);">08/11</span></div>
           <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">19:00 Giao</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>17</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">09/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>18</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">10/11</div></div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>19</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">11/11</div></div>
-         <div class="p-2 rounded-3" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 54px;">
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>17</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">09/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>18</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">10/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>19</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">11/11</div></div>
+         <div class="p-2 rounded-3" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 52px;">
           <div class="d-flex justify-content-between align-items-center"><b>20</b><span style="font-size:0.62rem;color:var(--muted);">12/11</span></div>
           <div class="mt-1 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.6rem; font-weight: 700;">07:30 Hỏi</div>
          </div>
-         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 54px;"><b>21</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">13/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>21</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">13/11</div></div>
+
+         <!-- Tuần 4 (bổ sung đầy đủ 4 tuần) -->
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>22</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">14/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>23</b><div style="font-size:0.64rem;color:#ef4444;margin-top:2px;">15/11</div></div>
+         <div class="p-2 rounded-3" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 52px;">
+          <div class="d-flex justify-content-between align-items-center"><b>24</b><span style="font-size:0.62rem;color:var(--muted);">16/11</span></div>
+          <div class="mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.6rem; font-weight: 800;">09:00 Chụp</div>
+         </div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>25</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">17/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>26</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">18/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>27</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">19/11</div></div>
+         <div class="p-2 rounded-3" style="background: var(--soft); border: 1px solid var(--line); min-height: 52px;"><b>28</b><div style="font-size:0.64rem;color:var(--muted);margin-top:2px;">20/11</div></div>
         </div>
        </div>
       </div>
 
-      <!-- Cột phải 5 phần: 2 Hợp đồng + Khung Đồng bộ Google Calendar y hệt Guide -->
+      <!-- Cột phải 5 phần: 2 Hợp đồng + Khung Đồng bộ Google Calendar -->
       <div class="col-lg-5 d-flex flex-column justify-content-between gap-3">
        <!-- Hợp đồng 1 -->
        <div class="p-3 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--line);">
@@ -612,7 +632,7 @@
         </div>
        </div>
 
-       <!-- Khung Đồng bộ Google Calendar (giống hệt thẻ dưới bên phải trang Guide) -->
+       <!-- Khung Đồng bộ Google Calendar -->
        <div class="p-3 rounded-4 flex-grow-1 d-flex flex-column justify-content-center" style="background: var(--bg-surface); border: 1px solid var(--line);">
         <div class="fw-bold mb-1" style="font-size: 0.84rem;" id="idxCalSyncBoxTitle"><i class="fab fa-google text-emerald me-1"></i>Đồng Bộ Google Calendar</div>
         <div class="small text-muted-custom mb-2" style="line-height: 1.45;" id="idxCalSyncBoxDesc">Tự động tạo sự kiện trên Google Calendar kèm địa điểm, SĐT khách và giờ make-up.</div>
@@ -667,7 +687,12 @@
      <ul class="checks"><li><i class="fas fa-check"></i><span data-i18n="idx_p4_l1"><strong>Dùng trọn vẹn suốt 365 ngày</strong></span></li><li><i class="fas fa-check"></i><span data-i18n="idx_p4_l2">Ưu tiên cập nhật công cụ mới</span></li><li><i class="fas fa-check"></i><span data-i18n="idx_p4_l4">Chuyển tài khoản miễn phí trọn đời</span></li><li><i class="fas fa-check"></i><span data-i18n="idx_p4_l5">Chăm sóc 1-1 từ đội kỹ thuật</span></li></ul>
     </div>
    </div>
-   <div class="mt-4 pt-2 text-center"><button type="button" id="prSelectedPlanBtn" class="btn-primary-gradient px-4 py-2" onclick="startGoogleLogin()"><i class="fas fa-bolt"></i><span data-i18n="idx_price_btn">Đăng Ký Unlimited VIP (500.000đ) — Dùng Thử 30 Ngày</span></button></div>
+   <div class="mt-4 pt-2 text-center px-2">
+    <button type="button" id="prSelectedPlanBtn" class="btn-primary-gradient px-3 px-sm-4 py-2.5 justify-content-center text-center mx-auto" style="max-width: 100%; height: auto; min-height: 46px; white-space: normal; line-height: 1.35;" onclick="startGoogleLogin()">
+     <i class="fas fa-bolt flex-shrink-0"></i>
+     <span data-i18n="idx_price_btn">Đăng Ký Unlimited VIP (500.000đ) — Dùng Thử 30 Ngày</span>
+    </button>
+   </div>
   </div>
  </section>
 
@@ -951,7 +976,7 @@ function selectPrPlan(name,price,ev){
  document.querySelectorAll('.pr-tier-card').forEach(c=>c.classList.remove('selected-plan'));
  const t=(ev&&ev.currentTarget)||(window.event&&window.event.currentTarget);if(t)t.classList.add('selected-plan');
  const b=document.getElementById('prSelectedPlanBtn');
- if(b)b.innerHTML=`<i class="fas fa-bolt"></i><span>${tIdx('idx_plan_btn_tpl','Đăng Ký {name} ({price}) — Dùng Thử 30 Ngày').replace('{name}',name).replace('{price}',price)}</span>`;
+ if(b)b.innerHTML=`<i class="fas fa-bolt flex-shrink-0"></i><span>${tIdx('idx_plan_btn_tpl','Đăng Ký {name} ({price}) — Dùng Thử 30 Ngày').replace('{name}',name).replace('{price}',price)}</span>`;
 }
 const CULL=[
  {img:'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80',exif:'DSC_8941.ARW • 85mm f/1.4 • 1/1000s • ISO 100',status:'keep'},
