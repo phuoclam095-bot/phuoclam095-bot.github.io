@@ -535,7 +535,18 @@ const DEMO=[
 let onlyPicked=false,showWm=true;
 function renderDemoGallery(){
  const g=document.getElementById('demoGalleryGrid');if(!g)return;
- g.innerHTML=(onlyPicked?DEMO.filter(x=>x.picked):DEMO).map(i=>`<div class="col-6 col-md-4"><div class="demo-photo-card ${i.picked?'is-picked':''}" onclick="toggleDemoPhotoPick('${i.code}')"><img src="${i.url}" alt="${i.code}" width="300" height="205" loading="lazy" decoding="async">${showWm?'<div class="demo-wm-badge">© STUDIO VIP</div>':''}<span class="demo-heart"><i class="fas fa-heart"></i></span><span class="demo-code">${i.code}.JPG</span></div></div>`).join('');
+
+ if(!g.children.length){
+  g.innerHTML=DEMO.map(i=>`<div class="col-6 col-md-4" data-demo-col="${i.code}"><div class="demo-photo-card ${i.picked?'is-picked':''}" data-demo-card="${i.code}" onclick="toggleDemoPhotoPick('${i.code}')"><img src="${i.url}" alt="${i.code}" width="300" height="205" loading="lazy" decoding="async"><div class="demo-wm-badge">© STUDIO VIP</div><span class="demo-heart"><i class="fas fa-heart"></i></span><span class="demo-code">${i.code}.JPG</span></div></div>`).join('');
+ }
+ DEMO.forEach(i=>{
+  const col=g.querySelector(`[data-demo-col="${i.code}"]`);
+  const card=g.querySelector(`[data-demo-card="${i.code}"]`);
+  const wm=card?card.querySelector('.demo-wm-badge'):null;
+  if(col)col.classList.toggle('d-none',onlyPicked&&!i.picked);
+  if(card)card.classList.toggle('is-picked',i.picked);
+  if(wm)wm.classList.toggle('d-none',!showWm);
+ });
  const c=DEMO.filter(x=>x.picked).map(x=>x.code);
  const ce=document.getElementById('demoPickedCounter');
  if(ce)ce.innerText=tIdx('idx_demo_picked','Đã chọn: {n}/{total} ảnh').replace('{n}',c.length).replace('{total}',DEMO.length);
