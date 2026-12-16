@@ -1114,12 +1114,12 @@
         function getLink(id, sz) {
             if (!id) return '';
             const cleanId = String(id).trim();
-            if (sz === 'blur') return `https://lh3.googleusercontent.com/d/${cleanId}=w120`;
-            if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w160`;
-            if (sz === 'cover') return `https://lh3.googleusercontent.com/d/${cleanId}=w560`;
-            if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w420`;
-            if (sz === 's800') return `https://lh3.googleusercontent.com/d/${cleanId}=w1280`;
-            return `https://lh3.googleusercontent.com/d/${cleanId}=w1280`;
+            if (sz === 'blur') return `https://lh3.googleusercontent.com/d/${cleanId}=w120-l60-rw`;
+            if (sz === 's100') return `https://lh3.googleusercontent.com/d/${cleanId}=w160-l75-rw`;
+            if (sz === 'cover') return `https://lh3.googleusercontent.com/d/${cleanId}=w420-l80-rw`;
+            if (sz === 's400') return `https://lh3.googleusercontent.com/d/${cleanId}=w360-l80-rw`;
+            if (sz === 's800') return `https://lh3.googleusercontent.com/d/${cleanId}=w1280-l85-rw`;
+            return `https://lh3.googleusercontent.com/d/${cleanId}=w1280-l85-rw`;
         }
         function toggleMainZoom(e) {
             const img = document.getElementById('mainImg');
@@ -1384,7 +1384,7 @@
                 const loadAttr = i < 16 ? 'eager' : 'lazy';
 
                 item.innerHTML = `
-                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async" onerror="this.onerror=null; this.src='/api/thumb?id=${encodeURIComponent(p.id)}&sz=w420';">
+                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async" onerror="this.onerror=null; this.src='/api/thumb?id=${encodeURIComponent(p.id)}&sz=w360-l80-rw';">
                     <button type="button" class="heart-btn ${isSel ? 'selected' : ''}" aria-label="Chọn ảnh ${safeName}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
                         <i class="fas fa-heart"></i>
                     </button>
