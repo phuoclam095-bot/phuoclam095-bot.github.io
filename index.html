@@ -171,11 +171,127 @@
   </div></div>
  </section>
 
- <div class="wrap"><div class="facts">
+<div class="wrap"><div class="facts">
   <div><b>80%</b><span data-i18n="idx_metric_1">Thời gian hậu kỳ tiết kiệm</span></div>
   <div><b>0 GB</b><span data-i18n="idx_metric_2">Không tốn dung lượng host</span></div>
   <div><b>100%</b><span data-i18n="idx_metric_3">Chuẩn xác tên file RAW</span></div>
  </div></div>
+
+ <!-- PR SONG SONG 2 CÁCH TẠO ALBUM & MẬT KHẨU BẢO VỆ -->
+ <section class="sec" id="feature-dual-create" style="padding-bottom: 16px;">
+  <div class="wrap">
+   <div class="text-center mb-4">
+    <span class="badge-pill-emerald mb-2"><i class="fas fa-layer-group"></i> <span id="prDualBadge">LINH HOẠT 2 CÁCH TẠO ALBUM</span></span>
+    <h2 class="h2s" id="prDualTitle">Dán link Drive có sẵn hoặc tải thẳng từ máy tính</h2>
+    <p class="lead2 mx-auto" id="prDualDesc">Dù bạn đã upload sẵn lên Google Drive hay chưa, ChonAnhNhanh.vn đều hỗ trợ tạo link chọn ảnh kèm mật khẩu bảo vệ chỉ trong vài giây.</p>
+   </div>
+
+   <div class="row g-4 align-items-stretch">
+    <!-- Cột 1: Mô tả song song 2 phương thức -->
+    <div class="col-lg-5 d-flex flex-column gap-3">
+     <div id="prModeCardLink" class="p-4 rounded-4" style="background: var(--bg-surface); border: 1.5px solid var(--brand); cursor: pointer; transition: 0.2s;" onclick="switchPrCreateDemo('link')">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+       <span class="badge-pill-emerald" id="prCard1Tag"><i class="fas fa-link"></i> Cách 1 • Link có sẵn</span>
+       <i class="fas fa-arrow-right text-emerald"></i>
+      </div>
+      <h3 class="h5 fw-bold mb-1" id="prCard1Title">Dán link thư mục Google Drive</h3>
+      <p class="small text-muted-custom mb-0" id="prCard1Desc" style="line-height: 1.6;">Dành cho Studio đã upload ảnh lên Drive. Chỉ cần dán link công khai, hệ thống đọc tức thì hàng nghìn ảnh mà không tốn dung lượng máy chủ.</p>
+     </div>
+
+     <div id="prModeCardUpload" class="p-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color); cursor: pointer; transition: 0.2s;" onclick="switchPrCreateDemo('upload')">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+       <span class="badge-hint" id="prCard2Tag"><i class="fas fa-cloud-upload-alt text-emerald"></i> Cách 2 • Tải trực tiếp</span>
+       <i class="fas fa-arrow-right text-muted-custom"></i>
+      </div>
+      <h3 class="h5 fw-bold mb-1" id="prCard2Title">Chọn thư mục từ máy &amp; đẩy lên Drive</h3>
+      <p class="small text-muted-custom mb-0" id="prCard2Desc" style="line-height: 1.6;">Không cần mở Google Drive thủ công. Chọn thẳng thư mục trên máy, web tự nén nhẹ 2048px, tạo thư mục trên Drive của bạn và sinh link gửi khách.</p>
+     </div>
+
+     <div class="p-3 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+      <div class="setting-icon flex-shrink-0"><i class="fas fa-lock text-emerald"></i></div>
+      <div>
+       <div class="fw-bold small" id="prCard3Title">Khóa mật khẩu Album &amp; Đóng dấu Logo</div>
+       <div class="text-muted-custom" style="font-size: 0.78rem;" id="prCard3Desc">Bảo mật album riêng tư của khách bằng mã PIN và giới hạn số ảnh theo gói chụp.</div>
+      </div>
+     </div>
+    </div>
+
+    <!-- Cột 2: Khung xem trước giao diện tạo Album (Khóa cứng min-height chống nhảy CLS) -->
+    <div class="col-lg-7">
+     <div class="win h-100 d-flex flex-column" style="min-height: 360px;">
+      <div class="win-bar">
+       <span id="prWinBarTitle"><i class="fas fa-sliders-h me-1 text-emerald"></i> Thiết Lập Album VIP — Xem trước</span>
+       <span class="badge-warm" id="prWinBarMode">Link Drive có sẵn</span>
+      </div>
+      <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+       <!-- Tab giả lập trong khung PR -->
+       <div class="d-flex gap-2 p-1 rounded-pill mb-3" style="background: var(--soft); border: 1px solid var(--line);">
+        <button type="button" id="prDemoTabLink" class="btn-primary-gradient flex-grow-1 py-1.5 rounded-pill justify-content-center" style="font-size: 0.76rem;" onclick="switchPrCreateDemo('link')">
+         <i class="fas fa-link"></i> <span id="prDemoTabLinkTxt">Dán link Drive có sẵn</span>
+        </button>
+        <button type="button" id="prDemoTabUpload" class="btn-vip-ghost flex-grow-1 py-1.5 rounded-pill justify-content-center border-0" style="font-size: 0.76rem;" onclick="switchPrCreateDemo('upload')">
+         <i class="fas fa-cloud-upload-alt"></i> <span id="prDemoTabUploadTxt">Tải ảnh từ máy lên Drive</span>
+        </button>
+       </div>
+
+       <!-- Nội dung mô phỏng Cách 1 -->
+       <div id="prDemoBodyLink">
+        <div class="small fw-bold mb-1" id="prDemoLblLink"><i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive</div>
+        <div class="p-2.5 px-3 rounded-3 mb-3 font-mono-code small text-truncate" style="background: var(--soft); border: 1px solid var(--line); color: var(--muted);">
+         https://drive.google.com/drive/folders/1A2b3C4d5E6f7G8h9I0j_Wedding_Album
+        </div>
+       </div>
+
+       <!-- Nội dung mô phỏng Cách 2 -->
+       <div id="prDemoBodyUpload" style="display: none;">
+        <div class="p-2.5 px-3 rounded-3 mb-2 d-flex align-items-center justify-content-between" style="background: var(--soft); border: 1px solid var(--line);">
+         <span class="small fw-semibold"><i class="fas fa-folder-open text-emerald me-1"></i> <span id="prDemoFolderTxt">PreWedding_MinhAnh_HoangNam (240 ảnh)</span></span>
+         <span class="badge-pill-emerald" style="font-size: 0.68rem;">2048px WebP/JPG</span>
+        </div>
+        <div class="p-2.5 px-3 rounded-3 mb-3" style="background: var(--soft); border: 1px solid var(--line);">
+         <div class="d-flex justify-content-between small fw-bold mb-1">
+          <span class="text-emerald" id="prDemoUpStatus">Đang đẩy thẳng lên Google Drive của Studio...</span>
+          <span class="font-mono-code">240 / 240</span>
+         </div>
+         <div class="progress" style="height: 6px; border-radius: 999px;">
+          <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
+         </div>
+        </div>
+       </div>
+
+       <!-- Dải cấu hình chung mô phỏng -->
+       <div class="row g-2 mb-3">
+        <div class="col-4">
+         <div class="p-2 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
+          <div class="small fw-bold text-emerald"><i class="fas fa-lock me-1"></i>PIN: 2026</div>
+          <div style="font-size: 0.68rem; color: var(--muted);" id="prDemoOpt1">Mật khẩu album</div>
+         </div>
+        </div>
+        <div class="col-4">
+         <div class="p-2 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
+          <div class="small fw-bold"><i class="fas fa-images me-1 text-emerald"></i>Max: 60</div>
+          <div style="font-size: 0.68rem; color: var(--muted);" id="prDemoOpt2">Giới hạn chọn</div>
+         </div>
+        </div>
+        <div class="col-4">
+         <div class="p-2 rounded-3 text-center" style="background: var(--soft); border: 1px solid var(--line);">
+          <div class="small fw-bold"><i class="fas fa-stamp me-1 text-emerald"></i>Logo VIP</div>
+          <div style="font-size: 0.68rem; color: var(--muted);" id="prDemoOpt3">Đóng dấu ảnh</div>
+         </div>
+        </div>
+       </div>
+
+       <button type="button" class="btn-primary-gradient w-100 justify-content-center" onclick="startGoogleLogin()">
+        <i class="fab fa-google"></i> <span id="prDemoCtaBtn">Đăng Nhập Dùng Thử 30 Ngày Miễn Phí</span>
+       </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- SO SÁNH QUY TRÌNH (2 KHUNG) -->
 
  <!-- SO SÁNH QUY TRÌNH (2 KHUNG) -->
  <section class="sec">
@@ -754,6 +870,43 @@ function applyIndexMissingLang() {
     setEl('#lblResPwdPrefix', isEn ? 'Client Password:' : 'Mật khẩu khách:');
     setEl('#lnkOpenManage', isEn ? '<i class="fas fa-arrow-right me-1"></i>Open in Album Manager' : '<i class="fas fa-arrow-right me-1"></i>Mở trong Quản Lý Album', true);
     setEl('#btnCreateDirectUploadText', isEn ? 'CREATE FOLDER & UPLOAD TO DRIVE' : 'TẠO THƯ MỤC & TẢI ẢNH LÊN DRIVE');
+      // Dịch khối PR 2 chế độ (VI - EN)
+    const setPrTxt = (id, vi, en, isHtml = false) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isHtml) el.innerHTML = isEn ? en : vi;
+        else el.innerText = isEn ? en : vi;
+    };
+
+    setPrTxt('prDualBadge', 'LINH HOẠT 2 CÁCH TẠO ALBUM', '2 FLEXIBLE ALBUM MODES');
+    setPrTxt('prDualTitle', 'Dán link Drive có sẵn hoặc tải thẳng từ máy tính', 'Paste a Drive link or upload directly from your PC');
+    setPrTxt('prDualDesc',
+        'Dù bạn đã upload sẵn lên Google Drive hay chưa, ChonAnhNhanh.vn đều hỗ trợ tạo link chọn ảnh kèm mật khẩu bảo vệ chỉ trong vài giây.',
+        'Whether your photos are already on Google Drive or still on your hard drive, create password-protected client galleries in seconds.');
+    setPrTxt('prCard1Tag', '<i class="fas fa-link"></i> Cách 1 • Link có sẵn', '<i class="fas fa-link"></i> Mode 1 • Existing Link', true);
+    setPrTxt('prCard1Title', 'Dán link thư mục Google Drive', 'Paste Google Drive folder link');
+    setPrTxt('prCard1Desc',
+        'Dành cho Studio đã upload ảnh lên Drive. Chỉ cần dán link công khai, hệ thống đọc tức thì hàng nghìn ảnh mà không tốn dung lượng máy chủ.',
+        'For studios that already uploaded to Drive. Just paste the public link to load thousands of photos instantly with zero server storage.');
+    setPrTxt('prCard2Tag', '<i class="fas fa-cloud-upload-alt text-emerald"></i> Cách 2 • Tải trực tiếp', '<i class="fas fa-cloud-upload-alt text-emerald"></i> Mode 2 • Direct Upload', true);
+    setPrTxt('prCard2Title', 'Chọn thư mục từ máy & đẩy lên Drive', 'Pick a local folder & upload to Drive');
+    setPrTxt('prCard2Desc',
+        'Không cần mở Google Drive thủ công. Chọn thẳng thư mục trên máy, web tự nén nhẹ 2048px, tạo thư mục trên Drive của bạn và sinh link gửi khách.',
+        'No need to open Drive manually. Select a folder on your PC to auto-compress to 2048px, create a folder on your Drive, and generate a client link.');
+    setPrTxt('prCard3Title', 'Khóa mật khẩu Album & Đóng dấu Logo', 'Album Password Lock & Watermark');
+    setPrTxt('prCard3Desc',
+        'Bảo mật album riêng tư của khách bằng mã PIN và giới hạn số ảnh theo gói chụp.',
+        'Protect private client galleries with a PIN code and cap selectable photos by package.');
+    setPrTxt('prWinBarTitle', '<i class="fas fa-sliders-h me-1 text-emerald"></i> Thiết Lập Album VIP — Xem trước', '<i class="fas fa-sliders-h me-1 text-emerald"></i> VIP Album Setup — Preview', true);
+    setPrTxt('prDemoTabLinkTxt', 'Dán link Drive có sẵn', 'Paste existing Drive link');
+    setPrTxt('prDemoTabUploadTxt', 'Tải ảnh từ máy lên Drive', 'Upload PC photos to Drive');
+    setPrTxt('prDemoLblLink', '<i class="fab fa-google-drive text-emerald me-1"></i> Link Thư Mục Google Drive', '<i class="fab fa-google-drive text-emerald me-1"></i> Google Drive Folder Link', true);
+    setPrTxt('prDemoFolderTxt', 'PreWedding_MinhAnh_HoangNam (240 ảnh)', 'PreWedding_MinhAnh_HoangNam (240 photos)');
+    setPrTxt('prDemoUpStatus', 'Đang đẩy thẳng lên Google Drive của Studio...', 'Uploading directly to Studio Google Drive...');
+    setPrTxt('prDemoOpt1', 'Mật khẩu album', 'Album PIN');
+    setPrTxt('prDemoOpt2', 'Giới hạn chọn', 'Selection cap');
+    setPrTxt('prDemoOpt3', 'Đóng dấu ảnh', 'Watermark');
+    setPrTxt('prDemoCtaBtn', 'Đăng Nhập Dùng Thử 30 Ngày Miễn Phí', 'Sign In for 30-Day Free Trial');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -772,6 +925,35 @@ document.addEventListener('DOMContentLoaded', () => {
     applyIndexMissingLang();
     setTimeout(applyIndexMissingLang, 300);
 });
+
+      function switchPrCreateDemo(mode) {
+          const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi').toLowerCase().startsWith('en');
+          const cLink = document.getElementById('prModeCardLink');
+          const cUp = document.getElementById('prModeCardUpload');
+          const tLink = document.getElementById('prDemoTabLink');
+          const tUp = document.getElementById('prDemoTabUpload');
+          const bLink = document.getElementById('prDemoBodyLink');
+          const bUp = document.getElementById('prDemoBodyUpload');
+          const badge = document.getElementById('prWinBarMode');
+      
+          if (mode === 'upload') {
+              if (cUp) cUp.style.border = '1.5px solid var(--brand)';
+              if (cLink) cLink.style.border = '1px solid var(--border-color)';
+              if (tUp) tUp.className = 'btn-primary-gradient flex-grow-1 py-1.5 rounded-pill justify-content-center';
+              if (tLink) tLink.className = 'btn-vip-ghost flex-grow-1 py-1.5 rounded-pill justify-content-center border-0';
+              if (bUp) bUp.style.display = 'block';
+              if (bLink) bLink.style.display = 'none';
+              if (badge) badge.innerText = isEn ? 'Direct PC Upload' : 'Tải từ máy lên Drive';
+          } else {
+              if (cLink) cLink.style.border = '1.5px solid var(--brand)';
+              if (cUp) cUp.style.border = '1px solid var(--border-color)';
+              if (tLink) tLink.className = 'btn-primary-gradient flex-grow-1 py-1.5 rounded-pill justify-content-center';
+              if (tUp) tUp.className = 'btn-vip-ghost flex-grow-1 py-1.5 rounded-pill justify-content-center border-0';
+              if (bLink) bLink.style.display = 'block';
+              if (bUp) bUp.style.display = 'none';
+              if (badge) badge.innerText = isEn ? 'Paste Drive Link' : 'Link Drive có sẵn';
+          }
+      }
 </script>
 </body>
 </html>
