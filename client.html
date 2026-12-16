@@ -1604,7 +1604,7 @@
                     })
                 });
             } catch (e) {}
-            }
+            
 
             selectedIds = [];
             photos.forEach(p => { p.selected = false; });
@@ -1660,24 +1660,22 @@
 
             const finalSelectedIds = Array.from(new Set(selectedIds));
 
-            if (!isDemoMode) {
-                try {
-                    await fetch(PATHS.DONE, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            id: fid,
-                            folder_id: fid,
-                            album_slug: albumSlug || '',
-                            selected_ids: finalSelectedIds,
-                            count: finalSelectedIds.length,
-                            studio_name: resolvedStudioLabel,
-                            studio_slug: studioSlug || '',
-                            is_final: true
-                        })
-                    });
-                } catch (e) {}
-            }
+            try {
+                await fetch(PATHS.DONE, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id: fid,
+                        folder_id: fid,
+                        album_slug: albumSlug || '',
+                        selected_ids: finalSelectedIds,
+                        count: finalSelectedIds.length,
+                        studio_name: resolvedStudioLabel,
+                        studio_slug: studioSlug || '',
+                        is_final: true
+                    })
+                });
+            } catch (e) {}
 
             setTimeout(() => {
                 btn.disabled = false;
