@@ -1004,22 +1004,19 @@ function ensureDriveTokenClient() {
 }
 
 function authorizeGoogleDriveUpload() {
-    const ready = ensureDriveTokenClient();
-    if (!ready || !driveTokenClient) {
-        redirectToDriveOAuthFallback();
-        return false;
-    }
-
-    const adminEmail = (localStorage.getItem('admin_email') || '').trim().toLowerCase();
-    const alreadyGranted = adminEmail && localStorage.getItem('drive_auth_granted_' + adminEmail) === '1';
-
-    driveTokenClient.requestAccessToken({
-        prompt: alreadyGranted ? '' : 'consent',
-        login_hint: adminEmail || undefined
+    const adminEmail = (localStorage.getItem('admin_email') || '').trim();
+    const scope = 'openid profile email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.file';
+    const params = new URLSearchParams({
+        client_id: PATHS.CLIENT_ID,
+        redirect_uri: PATHS.OAUTH,
+        response_type: 'code',
+        scope: scope,
+        access_type: 'offline',
+        prompt: 'consent'
     });
-    return true;
+    if (adminEmail) params.set('login_hint', adminEmail);
+    window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
 }
-
 function triggerFilePicker(type) {
     if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
         const el = document.getElementById(type === 'folder' ? 'directFolderInput' : 'directMultiFilesInput');
