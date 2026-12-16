@@ -389,7 +389,7 @@
             const en = isEnLang();
             if (!userEmail) {
                 alert(en ? "Please sign in to your Studio account before renewing." : "Vui lòng đăng nhập tài khoản Studio trước khi gia hạn.");
-                window.location.href = 'index';
+                window.location.href = '/';
                 return;
             }
 
@@ -550,7 +550,12 @@
                     }
                 }
             } else {
-                window.location.href = 'index';
+                const navLinks = document.getElementById('adminNavLinks');
+                const loggedInNav = document.getElementById('loggedInNav');
+                const loggedOutNav = document.getElementById('loggedOutNav');
+                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
+                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
             }
         }
 
@@ -570,10 +575,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             updateHeaderUI();
-            if (!userEmail) {
-                window.location.href = 'index';
-                return;
-            }
             refreshDynamicPaymentLabels();
         });
     </script>
