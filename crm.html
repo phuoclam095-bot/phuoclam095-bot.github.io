@@ -217,47 +217,134 @@
                         </div>
                     </div>
 
-                    <!-- Cột phải: Bảng lịch trình mẫu đầy đặn, gọn gàng -->
+                    <!-- Cột phải: Giao diện Lịch Vạn Niên & 3 Hợp đồng (đồng bộ Guide & Index) -->
                     <div class="col-lg-6">
-                        <div class="p-3 p-xl-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
-                                <span class="small fw-bold text-uppercase text-muted-custom" id="crmDemoHeader">
-                                    <i class="fas fa-moon text-emerald me-1"></i> Lịch trình tuần này
+                        <div class="rounded-4 overflow-hidden" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                            <!-- Thanh tiêu đề khung mô phỏng -->
+                            <div class="px-3 py-2.5 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
+                                <span class="fw-bold text-uppercase" style="font-size: 0.74rem; letter-spacing: 0.3px;" id="crmDemoHeader">
+                                    QUẢN LÝ LỊCH TRÌNH &amp; HỢP ĐỒNG
                                 </span>
-                                <span class="badge-hint text-emerald flex-shrink-0" style="white-space: nowrap;">Google Calendar Sync</span>
+                                <div class="d-flex align-items-center gap-1.5">
+                                    <span class="badge-hint text-emerald" style="font-size: 0.66rem;" id="crmDemoSyncPill">
+                                        <i class="fab fa-google me-1"></i>Đồng bộ Google
+                                    </span>
+                                    <span class="badge-pill-emerald" style="font-size: 0.66rem; padding: 3px 8px;" id="crmDemoAddPill">
+                                        <i class="fas fa-plus me-1"></i>Thêm hợp đồng
+                                    </span>
+                                </div>
                             </div>
 
-                            <div class="d-flex flex-column gap-2.5">
-                                <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;" id="crmDemo1Title">Pre-Wedding — Chị Thảo</span>
-                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;" id="crmDemo1Time">08:00 • ÂL 04/11</span>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.8rem;">
-                                        <span id="crmDemo1Loc">Phim trường Paris</span>
-                                        <span id="crmDemo1Money">Cọc: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ</span>
-                                    </div>
-                                </div>
+                            <div class="p-3">
+                                <div class="row g-2 align-items-stretch">
+                                    <!-- Lưới Lịch Vạn Niên Âm-Dương -->
+                                    <div class="col-sm-7 d-flex">
+                                        <div class="p-2.5 rounded-3 w-100 d-flex flex-column justify-content-between" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                                <span class="fw-bold" style="font-size: 0.72rem;" id="crmCalMonthLbl">
+                                                    <i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12
+                                                </span>
+                                                <span class="badge-hint" style="font-size: 0.6rem;" id="crmCalLunarToday">ÂL: 04/11</span>
+                                            </div>
 
-                                <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;" id="crmDemo2Title">Phóng Sự Cưới — Ken Nguyen</span>
-                                        <span class="text-emerald fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap;" id="crmDemo2Time">14:00 • ÂL 05/11</span>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.8rem;">
-                                        <span id="crmDemo2Pkg">Gói VIP Trọn Gói</span>
-                                        <span class="text-emerald fw-semibold" id="crmDemo2Note">Đã nhắc lịch ekip</span>
-                                    </div>
-                                </div>
+                                            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 0.58rem; font-weight: 700; color: var(--muted); margin-bottom: 4px;">
+                                                <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span class="text-emerald">T7</span><span class="text-danger">CN</span>
+                                            </div>
 
-                                <div class="p-3 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
-                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                                        <span class="fw-bold text-truncate" style="font-size: 0.9rem;" id="crmDemo3Title">Bàn Giao Album — Minh & Lan</span>
-                                        <span class="fw-semibold flex-shrink-0" style="font-size: 0.8rem; white-space: nowrap; color: #f87171;" id="crmDemo3Debt">Còn nợ: 4.500.000đ</span>
+                                            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; font-size: 0.62rem;">
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>01</b><div style="font-size:0.5rem;color:var(--muted);">23/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>02</b><div style="font-size:0.5rem;color:var(--muted);">24/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>03</b><div style="font-size:0.5rem;color:var(--muted);">25/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>04</b><div style="font-size:0.5rem;color:var(--muted);">26/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>05</b><div style="font-size:0.5rem;color:var(--muted);">27/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>06</b><div style="font-size:0.5rem;color:var(--muted);">28/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>07</b><div style="font-size:0.5rem;color:var(--muted);">29/10</div></div>
+
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>08</b><div style="font-size:0.5rem;color:var(--muted);">30/10</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>09</b><div style="font-size:0.5rem;color:#ef4444;">01/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>10</b><div style="font-size:0.5rem;color:var(--muted);">02/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>11</b><div style="font-size:0.5rem;color:var(--muted);">03/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand);">
+                                                    <b class="text-emerald">12</b><div style="font-size:0.5rem;color:var(--brand);">04/11</div>
+                                                    <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.48rem; font-weight: 800;">08:00 Chụp</div>
+                                                </div>
+                                                <div class="p-1 rounded-2" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45);">
+                                                    <b>13</b><div style="font-size:0.5rem;color:var(--muted);">05/11</div>
+                                                    <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.48rem; font-weight: 700;">14:00 Cưới</div>
+                                                </div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>14</b><div style="font-size:0.5rem;color:var(--muted);">06/11</div></div>
+
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>15</b><div style="font-size:0.5rem;color:var(--muted);">07/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45);">
+                                                    <b>16</b><div style="font-size:0.5rem;color:var(--muted);">08/11</div>
+                                                    <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.48rem; font-weight: 800;">19:00 Giao</div>
+                                                </div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>17</b><div style="font-size:0.5rem;color:var(--muted);">09/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>18</b><div style="font-size:0.5rem;color:var(--muted);">10/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>19</b><div style="font-size:0.5rem;color:var(--muted);">11/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.45);">
+                                                    <b>20</b><div style="font-size:0.5rem;color:var(--muted);">12/11</div>
+                                                    <div class="mt-0.5 px-1 rounded-1 text-truncate" style="background: #10b981; color: #fff; font-size: 0.48rem; font-weight: 700;">07:30 Hỏi</div>
+                                                </div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>21</b><div style="font-size:0.5rem;color:var(--muted);">13/11</div></div>
+
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>22</b><div style="font-size:0.5rem;color:var(--muted);">14/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>23</b><div style="font-size:0.5rem;color:#ef4444;">15/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>24</b><div style="font-size:0.5rem;color:var(--muted);">16/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>25</b><div style="font-size:0.5rem;color:var(--muted);">17/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>26</b><div style="font-size:0.5rem;color:var(--muted);">18/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>27</b><div style="font-size:0.5rem;color:var(--muted);">19/11</div></div>
+                                                <div class="p-1 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);"><b>28</b><div style="font-size:0.5rem;color:var(--muted);">20/11</div></div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between gap-2 text-muted-custom" style="font-size: 0.8rem;">
-                                        <span id="crmDemo3Time">19:00 • ÂL 08/11</span>
-                                        <span id="crmDemo3Status">Hợp đồng đã ký</span>
+
+                                    <!-- 3 Hợp đồng + Thẻ Đồng bộ Google Calendar (full chiều cao bên phải) -->
+                                    <div class="col-sm-5 d-flex flex-column justify-content-between gap-2">
+                                        <!-- Hợp đồng 1 -->
+                                        <div class="p-2.5 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                                <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="crmDemoHd1Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng #01</span>
+                                                <span class="badge-hint" style="font-size: 0.58rem;" id="crmDemo1Time">12/12 • ÂL 04/11</span>
+                                            </div>
+                                            <div class="fw-bold text-truncate" style="font-size: 0.72rem;" id="crmDemo1Title">Minh &amp; Phương — Pre-Wedding</div>
+                                            <div class="d-flex justify-content-between mt-1" style="font-size: 0.62rem; color: var(--muted);">
+                                                <span id="crmDemo1Total">Tổng: 8.500.000đ</span>
+                                                <span class="text-emerald fw-bold" id="crmDemo1Dep">Cọc: 3.000.000đ</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hợp đồng 2 -->
+                                        <div class="p-2.5 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                                <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="crmDemoHd2Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng #02</span>
+                                                <span class="badge-hint" style="font-size: 0.58rem;" id="crmDemo2Time">13/12 • ÂL 05/11</span>
+                                            </div>
+                                            <div class="fw-bold text-truncate" style="font-size: 0.72rem;" id="crmDemo2Title">Ken Nguyen — Phóng Sự Cưới</div>
+                                            <div class="d-flex justify-content-between mt-1" style="font-size: 0.62rem; color: var(--muted);">
+                                                <span id="crmDemo2Total">Tổng: 12.000.000đ</span>
+                                                <span class="text-emerald fw-bold" id="crmDemo2Dep">Cọc: 5.000.000đ</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hợp đồng 3 -->
+                                        <div class="p-2.5 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                                <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="crmDemoHd3Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng #03</span>
+                                                <span class="badge-hint" style="font-size: 0.58rem;" id="crmDemo3Time">20/12 • ÂL 12/11</span>
+                                            </div>
+                                            <div class="fw-bold text-truncate" style="font-size: 0.72rem;" id="crmDemo3Title">Minh &amp; Lan — Lễ Ăn Hỏi VIP</div>
+                                            <div class="d-flex justify-content-between mt-1" style="font-size: 0.62rem; color: var(--muted);">
+                                                <span id="crmDemo3Total">Tổng: 9.500.000đ</span>
+                                                <span class="text-emerald fw-bold" id="crmDemo3Dep">Cọc: 4.500.000đ</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Thẻ Đồng bộ Google Calendar -->
+                                        <div class="p-2.5 rounded-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="fw-bold mb-0.5" style="font-size: 0.7rem;" id="crmDemoSyncTitle"><i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar</div>
+                                            <div style="font-size: 0.62rem; color: var(--muted); line-height: 1.4;" id="crmDemoSyncDesc">Tự đẩy toàn bộ lịch chụp &amp; nhắc hẹn ekip lên điện thoại.</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -712,25 +799,39 @@
                     : '<i class="fab fa-google text-emerald me-1"></i> <span>Tự động nhắc lịch trên điện thoại cho ekip chụp & make-up.</span>',
 
                 crmDemoHeader: isEn
-                    ? '<i class="fas fa-moon text-emerald me-1"></i> This Week Schedule'
-                    : '<i class="fas fa-moon text-emerald me-1"></i> Lịch trình tuần này',
-                crmDemo1Title: isEn ? 'Pre-Wedding — Thao' : 'Pre-Wedding — Chị Thảo',
-                crmDemo1Time: isEn ? '08:00 • Lunar 04/11' : '08:00 • ÂL 04/11',
-                crmDemo1Loc: isEn ? 'Paris Studio' : 'Phim trường Paris',
-                crmDemo1Money: isEn
-                    ? 'Deposit: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ'
-                    : 'Cọc: <strong style="color: var(--ink);">3.000.000đ</strong> / 8.500.000đ',
+                    ? 'SCHEDULE &amp; CONTRACT MANAGER'
+                    : 'QUẢN LÝ LỊCH TRÌNH &amp; HỢP ĐỒNG',
+                crmDemoSyncPill: isEn
+                    ? '<i class="fab fa-google me-1"></i>Google Sync'
+                    : '<i class="fab fa-google me-1"></i>Đồng bộ Google',
+                crmDemoAddPill: isEn
+                    ? '<i class="fas fa-plus me-1"></i>Add Contract'
+                    : '<i class="fas fa-plus me-1"></i>Thêm hợp đồng',
+                crmCalMonthLbl: isEn
+                    ? '<i class="far fa-calendar-alt text-emerald me-1"></i>December Lunar Calendar'
+                    : '<i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12',
+                crmCalLunarToday: isEn ? 'Lunar: 04/11' : 'ÂL: 04/11',
 
-                crmDemo2Title: 'Wedding Reportage — Ken Nguyen',
-                crmDemo2Time: isEn ? '14:00 • Lunar 05/11' : '14:00 • ÂL 05/11',
-                crmDemo2Pkg: isEn ? 'VIP Full Package' : 'Gói VIP Trọn Gói',
-                crmDemo2Note: isEn ? 'Team alerted' : 'Đã nhắc lịch ekip',
+                crmDemoHd1Tag: isEn ? '<i class="fas fa-file-signature me-1"></i>Contract #01' : '<i class="fas fa-file-signature me-1"></i>Hợp đồng #01',
+                crmDemo1Time: isEn ? 'Dec 12 • Lunar 04/11' : '12/12 • ÂL 04/11',
+                crmDemo1Title: isEn ? 'Minh &amp; Phuong — Pre-Wedding' : 'Minh &amp; Phương — Pre-Wedding',
+                crmDemo1Total: isEn ? 'Total: 8.5M' : 'Tổng: 8.500.000đ',
+                crmDemo1Dep: isEn ? 'Deposit: 3.0M' : 'Cọc: 3.000.000đ',
 
-                crmDemo3Title: isEn ? 'Album Handover — Minh & Lan' : 'Bàn Giao Album — Minh & Lan',
-                crmDemo3Debt: isEn ? 'Balance: 4.500.000đ' : 'Còn nợ: 4.500.000đ',
-                crmDemo3Time: isEn ? '19:00 • Lunar 08/11' : '19:00 • ÂL 08/11',
-                crmDemo3Status: isEn ? 'Contract signed' : 'Hợp đồng đã ký',
+                crmDemoHd2Tag: isEn ? '<i class="fas fa-file-signature me-1"></i>Contract #02' : '<i class="fas fa-file-signature me-1"></i>Hợp đồng #02',
+                crmDemo2Time: isEn ? 'Dec 13 • Lunar 05/11' : '13/12 • ÂL 05/11',
+                crmDemo2Title: isEn ? 'Ken Nguyen — Wedding Day' : 'Ken Nguyen — Phóng Sự Cưới',
+                crmDemo2Total: isEn ? 'Total: 12.0M' : 'Tổng: 12.000.000đ',
+                crmDemo2Dep: isEn ? 'Deposit: 5.0M' : 'Cọc: 5.000.000đ',
 
+                crmDemoHd3Tag: isEn ? '<i class="fas fa-file-signature me-1"></i>Contract #03' : '<i class="fas fa-file-signature me-1"></i>Hợp đồng #03',
+                crmDemo3Time: isEn ? 'Dec 20 • Lunar 12/11' : '20/12 • ÂL 12/11',
+                crmDemo3Title: isEn ? 'Minh &amp; Lan — Engagement VIP' : 'Minh &amp; Lan — Lễ Ăn Hỏi VIP',
+                crmDemo3Total: isEn ? 'Total: 9.5M' : 'Tổng: 9.500.000đ',
+                crmDemo3Dep: isEn ? 'Deposit: 4.5M' : 'Cọc: 4.500.000đ',
+
+                crmDemoSyncTitle: isEn ? '<i class="fab fa-google text-emerald me-1"></i>Google Calendar Sync' : '<i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar',
+                crmDemoSyncDesc: isEn ? 'Auto-push shoot schedules &amp; crew reminders to phones.' : 'Tự đẩy toàn bộ lịch chụp &amp; nhắc hẹn ekip lên điện thoại.',
                 crmF1Title: isEn ? 'Lunar–Solar Calendar' : 'Lịch Vạn Niên Âm–Dương',
                 crmF1Sub: isEn ? 'Enter lunar dates & convert instantly' : 'Nhập ngày Âm & quy đổi tức thì',
                 crmF2Title: isEn ? 'Google Calendar Sync' : 'Đồng Bộ Google Calendar',
