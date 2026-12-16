@@ -772,7 +772,10 @@
 
    <!-- CHẾ ĐỘ 2: TẢI ẢNH TRỰC TIẾP TỪ MÁY TÍNH LÊN GOOGLE DRIVE -->
    <div id="modeDirectUploadBox" class="mb-4" style="display:none;">
-
+      <div id="drivePermissionNotice" class="small text-muted-custom mb-3" style="font-size: 0.78rem;">
+             <i class="fas fa-info-circle text-emerald me-1"></i>
+             <span id="drivePermissionNoticeText">Khi chọn thư mục hoặc tải lên lần đầu, hệ thống sẽ chuyển qua Google để xin quyền tạo thư mục &amp; lưu ảnh trên Drive của bạn.</span>
+            </div>
     <div class="mb-3">
      <label for="directAlbumName" class="modern-label mb-2" id="lblDirectAlbumName"><i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng</label>
      <input type="text" id="directAlbumName" class="modern-input" placeholder="Ví dụ: Pre-Wedding Minh Anh &amp; Hoàng Nam" autocomplete="off">
@@ -1049,7 +1052,11 @@ function applyIndexMissingLang() {
         if (isHtml) el.innerHTML = isEn ? en : vi;
         else el.innerText = isEn ? en : vi;
     };
-
+      setEl('#lblTabLink', isEn ? 'Paste existing Drive link' : 'Dán link Drive có sẵn');
+    setEl('#lblTabUpload', isEn ? 'Upload PC photos to Drive' : 'Tải ảnh từ máy lên Drive');
+    setEl('#drivePermissionNoticeText', isEn
+        ? 'When selecting a folder or uploading for the first time, you will be redirected to Google to grant permission to create folders & save photos on your Drive.'
+        : 'Khi chọn thư mục hoặc tải lên lần đầu, hệ thống sẽ chuyển qua Google để xin quyền tạo thư mục & lưu ảnh trên Drive của bạn.');
     setPrTxt('prDualBadge', 'LINH HOẠT 2 CÁCH TẠO ALBUM', '2 FLEXIBLE ALBUM MODES');
     setPrTxt('prDualTitle', 'Dán link Drive có sẵn hoặc tải thẳng từ máy tính', 'Paste a Drive link or upload directly from your PC');
     setPrTxt('prDualDesc',
