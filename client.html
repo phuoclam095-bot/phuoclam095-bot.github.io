@@ -226,9 +226,6 @@
             flex-direction: column;
             background: var(--bg);
         }
-        #photoGrid.grid-hidden {
-            visibility: hidden;
-        }
         #photoGrid {
             flex: 1;
             min-height: 0;
@@ -285,7 +282,7 @@
             height: auto;
             object-fit: contain;
             display: block;
-            opacity: 0;
+            opacity: 1;
             transition: transform 0.35s ease, opacity 0.28s ease;
         }
 
@@ -1340,10 +1337,7 @@
         function initGrid() {
             const grid = document.getElementById('photoGrid');
             if (!grid) return;
-            const coverScreen = document.getElementById('welcomeCoverScreen');
-            if (coverScreen && coverScreen.style.display === 'flex') {
-                grid.classList.add('grid-hidden');
-            }
+            grid.classList.remove('grid-hidden');
             grid.innerHTML = '';
 
             const colCount = getGridColCount();
@@ -1355,6 +1349,7 @@
                 cols.push(colDiv);
                 frag.appendChild(colDiv);
             }
+
             photos.forEach((p, i) => {
                 const item = document.createElement('div');
                 item.className = 'grid-item';
@@ -1367,7 +1362,7 @@
                 const loadAttr = i < 12 ? 'eager' : 'lazy';
 
                 item.innerHTML = `
-                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async">
+                    <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async" onerror="this.onerror=null; this.src='/api/thumb?id=${encodeURIComponent(p.id)}&sz=w420';">
                     <button type="button" class="heart-btn ${isSel ? 'selected' : ''}" aria-label="Chọn ảnh ${safeName}" onclick="event.stopPropagation(); quickToggleSel('${p.id}')">
                         <i class="fas fa-heart"></i>
                     </button>
@@ -1376,14 +1371,14 @@
                 const imgEl = item.querySelector('img');
                 if (imgEl) {
                     const onImgReady = () => {
-                        imgEl.classList.add('loaded');
                         if (imgEl.naturalWidth && imgEl.naturalHeight) {
                             imgEl.width = imgEl.naturalWidth;
                             imgEl.height = imgEl.naturalHeight;
                             p.width = imgEl.naturalWidth;
                             p.height = imgEl.naturalHeight;
                         }
-                        if (grid.classList.contains('grid-hidden')) {
+                        const coverEl = document.getElementById('welcomeCoverScreen');
+                        if (coverEl && coverEl.style.display === 'flex') {
                             clearTimeout(window._rebalanceTimer);
                             window._rebalanceTimer = setTimeout(rebalanceMasonryCols, 60);
                         }
@@ -1744,6 +1739,11 @@
 
         function dismissWelcomeCover() {
             const coverScreen = document.getElementById('welcomeCoverScreen');
+            const grid = document.getElementById('photoGrid');
+            if (grid) {
+                grid.classList.remove('grid-hidden');
+                rebalanceMasonryCols();
+            }
             if (!coverScreen) return;
             coverScreen.style.opacity = '0';
             setTimeout(() => {
