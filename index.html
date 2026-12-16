@@ -335,9 +335,6 @@
    </div>
  </section>
 
- <!-- SO SÁNH QUY TRÌNH (2 KHUNG) -->
-
- <!-- SO SÁNH QUY TRÌNH (2 KHUNG) -->
  <section class="sec">
   <div class="wrap">
    <div class="text-center mb-4 pb-2">
@@ -775,18 +772,6 @@
 
    <!-- CHẾ ĐỘ 2: TẢI ẢNH TRỰC TIẾP TỪ MÁY TÍNH LÊN GOOGLE DRIVE -->
    <div id="modeDirectUploadBox" class="mb-4" style="display:none;">
-    <div class="p-3 rounded-4 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
-     <div class="d-flex align-items-center gap-2">
-      <div class="setting-icon"><i class="fab fa-google-drive text-emerald"></i></div>
-      <div>
-       <div class="fw-bold small" id="lblDriveAuthTitle">Quyền tải lên Google Drive</div>
-       <div class="text-muted-custom" style="font-size: 0.76rem;" id="driveAuthStatusText">Cấp quyền 1 lần để web tự tạo thư mục &amp; đẩy ảnh lên Drive của bạn</div>
-      </div>
-     </div>
-     <button type="button" id="btnAuthorizeDrive" class="btn-vip-login py-1 px-3" style="font-size: 0.78rem; min-height: 34px;" onclick="authorizeGoogleDriveUpload()">
-      <i class="fab fa-google"></i> <span id="btnAuthorizeDriveText">Cấp quyền Drive</span>
-     </button>
-    </div>
 
     <div class="mb-3">
      <label for="directAlbumName" class="modern-label mb-2" id="lblDirectAlbumName"><i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng</label>
@@ -944,7 +929,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-<script src="./assets/js/main.js?v=49.3" defer></script>
+<script src="./assets/js/main.js?v=49.4" defer></script>
 <script>
 function tIdx(k,f){const l=(typeof getActiveLang==='function')?getActiveLang():'vi';try{return JSON.parse(localStorage.getItem('i18n_dict_'+l)||'{}')[k]||f}catch(e){return f}}
 const DEMO=[
@@ -980,12 +965,6 @@ function toggleDemoGalleryFilter(){onlyPicked=!onlyPicked;document.getElementByI
 function toggleDemoWatermark(){showWm=!showWm;document.getElementById('demoWmBtn').innerHTML=`<i class="fas fa-stamp"></i><span>${showWm?tIdx('idx_demo_wm_on','Watermark: BẬT'):tIdx('idx_demo_wm_off','Watermark: TẮT')}</span>`;renderDemoGallery()}
 function exportDemoLightroom(){copyDemoExportCodes()}
 function copyDemoExportCodes(){navigator.clipboard.writeText(document.getElementById('demoExportString').innerText).then(()=>{const b=document.getElementById('btnCopyDemoCodes');b.innerHTML=`<i class="fas fa-check"></i><span>${tIdx('idx_demo_copied','Đã sao chép!')}</span>`;setTimeout(()=>{b.innerHTML=`<i class="far fa-copy"></i><span>${tIdx('idx_demo_copy_btn','Copy danh sách')}</span>`},2000)})}
-function selectPrPlan(name,price,ev){
- document.querySelectorAll('.pr-tier-card').forEach(c=>c.classList.remove('selected-plan'));
- const t=(ev&&ev.currentTarget)||(window.event&&window.event.currentTarget);if(t)t.classList.add('selected-plan');
- const b=document.getElementById('prSelectedPlanBtn');
- if(b)b.innerHTML=`<i class="fas fa-bolt flex-shrink-0"></i><span>${tIdx('idx_plan_btn_tpl','Đăng Ký {name} ({price}) — Dùng Thử 30 Ngày').replace('{name}',name).replace('{price}',price)}</span>`;
-}
 const CULL=[
  {img:'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80',exif:'DSC_8941.ARW • 85mm f/1.4 • 1/1000s • ISO 100',status:'keep'},
  {img:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',exif:'DSC_8942.ARW • 35mm f/1.8 • 1/640s • ISO 200',status:'keep'},
@@ -1041,14 +1020,6 @@ function applyIndexMissingLang() {
     // Workspace 2 Tab + Upload + Password VI-EN
     setEl('#lblTabLink', isEn ? 'Paste existing Drive link' : 'Dán link Drive có sẵn');
     setEl('#lblTabUpload', isEn ? 'Upload PC photos to Drive' : 'Tải ảnh từ máy lên Drive');
-    setEl('#lblDriveAuthTitle', isEn ? 'Google Drive Upload Permission' : 'Quyền tải lên Google Drive');
-    if (!window._driveConnectedFlag) {
-        setEl('#driveAuthStatusText', isEn ? 'Grant permission once to auto-create folders & upload photos to your Drive' : 'Cấp quyền 1 lần để web tự tạo thư mục & đẩy ảnh lên Drive của bạn');
-        setEl('#btnAuthorizeDriveText', isEn ? 'Grant Drive Access' : 'Cấp quyền Drive');
-    } else {
-        setEl('#driveAuthStatusText', isEn ? 'Ready to create folders & upload photos directly to your Google Drive' : 'Sẵn sàng tạo thư mục & tải ảnh trực tiếp lên Google Drive của bạn');
-        setEl('#btnAuthorizeDriveText', isEn ? 'Drive Connected' : 'Đã kết nối Drive');
-    }
     setEl('#lblDirectAlbumName', isEn ? '<i class="fas fa-folder-plus me-1 text-emerald"></i> Client Album Name' : '<i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng', true);
     const albumInp = document.getElementById('directAlbumName');
     if (albumInp) albumInp.placeholder = isEn ? 'e.g., Pre-Wedding Minh Anh & Hoang Nam' : 'Ví dụ: Pre-Wedding Minh Anh & Hoàng Nam';
