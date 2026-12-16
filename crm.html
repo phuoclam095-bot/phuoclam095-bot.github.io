@@ -25,12 +25,13 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js" defer></script>
     <script src="./assets/js/core.js?v=31.0" defer></script>
-    <style>
+   <style>
     html:not(.is-logged-in) #mainWorkGrid,
     html:not(.is-vip) #mainWorkGrid,
     html:not(.is-vip) .workspace-header-bar { display: none !important; }
     html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
-    html.is-vip #vipExpiredBlockNotice { display: none !important; }
+    html.is-vip body #vipExpiredBlockNotice,
+    html.is-vip body #vipExpiredBlockNotice * { display: none !important; }
     </style>
     <script>
     (function(){
@@ -975,45 +976,15 @@
             return Date.parse(raw) || 0;
         }
 
-        let _crmVisibilityObserver = null;
+      function enforceCrmVisibility() {
+         const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+         const status = (localStorage.getItem('admin_status') || '').toLowerCase();
+         const expiry = getCrmExpiryMs();
+         const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
 
-        function enforceCrmVisibility() {
-            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const status = (localStorage.getItem('admin_status') || '').toLowerCase();
-            const expiry = getCrmExpiryMs();
-            const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
-
-            const prBlock = document.getElementById('vipExpiredBlockNotice');
-            const workGrid = document.getElementById('mainWorkGrid');
-
-            if (isActiveVip) {
-                document.documentElement.classList.add('is-logged-in');
-                document.documentElement.classList.add('is-vip');
-                if (prBlock) prBlock.style.setProperty('display', 'none', 'important');
-                if (workGrid) workGrid.style.setProperty('display', 'block', 'important');
-            } else {
-                document.documentElement.classList.remove('is-vip');
-                if (prBlock) prBlock.style.setProperty('display', isLoggedIn ? 'none' : 'block', 'important');
-                if (workGrid) workGrid.style.setProperty('display', isLoggedIn ? 'block' : 'none', 'important');
-            }
-
-            if (prBlock && !_crmVisibilityObserver && typeof MutationObserver === 'function') {
-                _crmVisibilityObserver = new MutationObserver(() => {
-                    const loggedInNow = localStorage.getItem('admin_is_logged_in') === 'true';
-                    const statusNow = (localStorage.getItem('admin_status') || '').toLowerCase();
-                    const expiryNow = getCrmExpiryMs();
-                    if (loggedInNow && statusNow === 'active' && expiryNow > Date.now()) {
-                        if (prBlock.style.getPropertyValue('display') !== 'none') {
-                            prBlock.style.setProperty('display', 'none', 'important');
-                        }
-                    }
-                });
-                _crmVisibilityObserver.observe(prBlock, {
-                    attributes: true,
-                    attributeFilter: ['style', 'class']
-                });
-            }
-        }
+         document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
+         document.documentElement.classList.toggle('is-vip', isActiveVip);
+     }
     </script>
 </body>
 </html>
