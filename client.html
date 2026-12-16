@@ -268,9 +268,6 @@
             overflow: hidden;
             background: var(--card-bg);
             border: 2px solid var(--border);
-            min-height: 120px;
-            content-visibility: auto;
-            contain-intrinsic-size: 220px 280px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             display: block;
             width: 100%;
@@ -1350,6 +1347,11 @@
                 frag.appendChild(colDiv);
             }
 
+            const scheduleRebalance = () => {
+                clearTimeout(window._rebalanceTimer);
+                window._rebalanceTimer = setTimeout(rebalanceMasonryCols, 80);
+            };
+
             photos.forEach((p, i) => {
                 const item = document.createElement('div');
                 item.className = 'grid-item';
@@ -1359,7 +1361,7 @@
                 const safeName = escapeHtmlText(p.name || 'Photo');
                 const initW = p.width || 400;
                 const initH = p.height || 500;
-                const loadAttr = i < 12 ? 'eager' : 'lazy';
+                const loadAttr = i < 16 ? 'eager' : 'lazy';
 
                 item.innerHTML = `
                     <img src="${getLink(p.id, 's400')}" alt="${safeName}" width="${initW}" height="${initH}" loading="${loadAttr}" decoding="async" onerror="this.onerror=null; this.src='/api/thumb?id=${encodeURIComponent(p.id)}&sz=w420';">
@@ -1377,16 +1379,13 @@
                             p.width = imgEl.naturalWidth;
                             p.height = imgEl.naturalHeight;
                         }
-                        const coverEl = document.getElementById('welcomeCoverScreen');
-                        if (coverEl && coverEl.style.display === 'flex') {
-                            clearTimeout(window._rebalanceTimer);
-                            window._rebalanceTimer = setTimeout(rebalanceMasonryCols, 60);
-                        }
+                        scheduleRebalance();
                     };
                     if (imgEl.complete && imgEl.naturalWidth > 0) {
                         onImgReady();
                     } else {
                         imgEl.addEventListener('load', onImgReady, { once: true });
+                        imgEl.addEventListener('error', scheduleRebalance, { once: true });
                     }
                 }
 
@@ -1895,7 +1894,12 @@
 
             try {
                 if (!albumSlug) {
-                    throw new Error("Đường dẫn album không hợp lệ hoặc thiếu mã album. Vui lòng mở đúng link Studio đã gửi cho bạn.");
+                    loadOverlay.style.display = 'none';
+                    if (errorText) {
+                        errorText.innerText = "Vui lòng mở đúng đường dẫn album do Studio gửi cho bạn (ví dụ: chonanhnhanh.vn/ten-studio/ten-album).";
+                    }
+                    if (errorBox) errorBox.style.setProperty('display', 'flex', 'important');
+                    return;
                 }
 
                 const res = await fetch(`${PATHS.GET}?studio=${encodeURIComponent(studioSlug)}&album=${encodeURIComponent(albumSlug)}`);
@@ -1989,7 +1993,6 @@
                 if (btnCommentEl) btnCommentEl.style.setProperty('display', albumSettings.comment ? 'flex' : 'none', 'important');
 
             } catch (e) {
-                console.error(e);
                 loadOverlay.style.display = 'none';
                 if (errorText) errorText.innerText = e.message || "Không tìm thấy album hoặc tên đường dẫn không tồn tại.";
                 if (errorBox) errorBox.style.setProperty('display', 'flex', 'important');
