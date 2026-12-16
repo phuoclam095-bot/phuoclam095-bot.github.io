@@ -448,10 +448,23 @@
                             <input class="form-check-input" type="checkbox" id="editAllowComment">
                             <label class="form-check-label fw-semibold small" for="editAllowComment" data-i18n="lbl_allow_comment">Cho phép khách viết ghi chú / bình luận</label>
                         </div>
-                        <div class="form-check form-switch mb-0">
+                        <div class="form-check form-switch mb-3">
                             <input class="form-check-input" type="checkbox" id="editWatermarkEnabled" onchange="toggleEditWatermarkInput()">
                             <label class="form-check-label fw-semibold small" for="editWatermarkEnabled" data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</label>
                         </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="editAlbumPasswordEnabled" onchange="toggleEditAlbumPasswordInput()">
+                            <label class="form-check-label fw-semibold small" for="editAlbumPasswordEnabled">Đặt mật khẩu Album</label>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-panel-box mb-3" id="editAlbumPasswordContainer" style="display: none;">
+                        <label for="editAlbumPasswordInput" class="modern-label small mb-1">Mật khẩu mở Album (4 - 20 ký tự)</label>
+                        <div class="input-group">
+                            <input type="text" id="editAlbumPasswordInput" class="modern-input" placeholder="Nhập mật khẩu hoặc bỏ trống để gỡ khóa" maxlength="20" autocomplete="off">
+                            <button type="button" class="btn-vip-ghost px-3" onclick="generateRandomEditAlbumPin()" title="Tạo mã PIN ngẫu nhiên"><i class="fas fa-dice"></i></button>
+                        </div>
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;">Tắt công tắc hoặc xóa trống mật khẩu rồi bấm Lưu để mở album tự do.</div>
                     </div>
 
                     <div class="sub-panel-box mb-3" id="editLogoUploadContainer" style="display: none;">
@@ -794,6 +807,83 @@
             setTimeout(updateStatus, 400);
         });
     })();
+        function toggleEditAlbumPasswordInput() {
+    const chk = document.getElementById('editAlbumPasswordEnabled');
+    const box = document.getElementById('editAlbumPasswordContainer');
+    const inp = document.getElementById('editAlbumPasswordInput');
+    if (box) box.style.display = chk && chk.checked ? 'block' : 'none';
+    if (chk && chk.checked && inp && !inp.value.trim()) {
+        inp.value = String(Math.floor(1000 + Math.random() * 9000));
+    }
+}
+
+function generateRandomEditAlbumPin() {
+    const inp = document.getElementById('editAlbumPasswordInput');
+    if (inp) inp.value = String(Math.floor(1000 + Math.random() * 9000));
+}
+
+function getEditAlbumPasswordValue() {
+    const chk = document.getElementById('editAlbumPasswordEnabled');
+    const inp = document.getElementById('editAlbumPasswordInput');
+    if (!chk || !chk.checked) return '';
+    return String(inp ? inp.value : '').trim();
+}
+
+(function hookManageAlbumPassword() {
+    const settingsModalEl = document.getElementById('settingsModal');
+    if (settingsModalEl) {
+        settingsModalEl.addEventListener('show.bs.modal', () => {
+            const folderId = (document.getElementById('editFolderId')?.value || '').trim();
+            const chk = document.getElementById('editAlbumPasswordEnabled');
+            const box = document.getElementById('editAlbumPasswordContainer');
+            const inp = document.getElementById('editAlbumPasswordInput');
+            if (!chk || !box || !inp) return;
+
+            let existingPwd = '';
+            const listSource = window.albumsData || window.allAlbums || window.albumsList || [];
+            if (Array.isArray(listSource) && folderId) {
+                const found = listSource.find(
+                    a => String(a.folder_id || a.folderId || a.id || '').trim() === folderId
+                );
+                if (found) {
+                    existingPwd = String(found.album_password || found.password || '').trim();
+                }
+            }
+
+            chk.checked = Boolean(existingPwd);
+            box.style.display = existingPwd ? 'block' : 'none';
+            inp.value = existingPwd;
+        });
+    }
+
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function') {
+        window.fetch = function(input, init) {
+            try {
+                const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+                const isUpdateSettings =
+                    urlStr.includes('update-album') ||
+                    urlStr.includes('save-album') ||
+                    urlStr.includes('album-settings') ||
+                    urlStr.includes('create-album-auto');
+
+                if (isUpdateSettings && init && typeof init.body === 'string') {
+                    const parsed = JSON.parse(init.body);
+                    if (parsed && typeof parsed === 'object') {
+                        const nextPwd = getEditAlbumPasswordValue();
+                        parsed.album_password = nextPwd;
+                        if (parsed.settings && typeof parsed.settings === 'object') {
+                            parsed.settings.password = nextPwd;
+                            parsed.settings.album_password = nextPwd;
+                        }
+                        init = { ...init, body: JSON.stringify(parsed) };
+                    }
+                }
+            } catch (e) {}
+            return origFetch.call(this, input, init);
+        };
+    }
+})();
     </script>
 </body>
 </html>
