@@ -553,41 +553,33 @@
        </div>
       </div>
 
-      <!-- Phần 2: 3 Hợp đồng xếp hàng ngang 3 cột cân đối -->
+      <!-- Phần 2: 2 Hợp đồng xếp 2 cột rộng rãi, không dùng # -->
       <div class="row g-2 mb-2">
-       <div class="col-sm-4">
+       <div class="col-sm-6">
         <div class="p-2.5 rounded-3 h-100" style="background: var(--soft); border: 1px solid var(--line);">
          <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
-          <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="idxCalHd1Tag">#01</span>
-          <span class="badge-warm" style="font-size: 0.58rem;" id="idxCalHd1Date">ÂL 04/11</span>
+          <span class="fw-bold text-emerald" style="font-size: 0.68rem;" id="idxCalHd1Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng cưới</span>
+          <span class="badge-warm" style="font-size: 0.6rem;" id="idxCalHd1Date">12/12 • ÂL 04/11</span>
          </div>
-         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev1_title">Minh &amp; Phương</div>
-         <div class="mt-1" style="font-size: 0.64rem; color: var(--muted);" id="idxCalHd1Total">Tổng: 8.500.000đ</div>
-         <div class="text-emerald fw-bold" style="font-size: 0.64rem;" id="idxCalHd1Dep">Cọc: 3.000.000đ</div>
+         <div class="fw-bold text-truncate" style="font-size: 0.78rem;" id="idxCalHd1Name">Minh &amp; Phương — Pre-Wedding</div>
+         <div class="d-flex justify-content-between align-items-center mt-1.5 pt-1" style="font-size: 0.68rem; color: var(--muted); border-top: 1px dashed var(--line);">
+          <span id="idxCalHd1Total">Tổng: 8.500.000đ</span>
+          <span class="text-emerald fw-bold" id="idxCalHd1Dep">Cọc: 3.000.000đ</span>
+         </div>
         </div>
        </div>
 
-       <div class="col-sm-4">
+       <div class="col-sm-6">
         <div class="p-2.5 rounded-3 h-100" style="background: var(--soft); border: 1px solid var(--line);">
          <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
-          <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="idxCalHd2Tag">#02</span>
-          <span class="badge-hint" style="font-size: 0.58rem;" id="idxCalHd2Date">ÂL 05/11</span>
+          <span class="fw-bold text-emerald" style="font-size: 0.68rem;" id="idxCalHd2Tag"><i class="fas fa-file-signature me-1"></i>Hợp đồng VIP</span>
+          <span class="badge-hint" style="font-size: 0.6rem;" id="idxCalHd2Date">13/12 • ÂL 05/11</span>
          </div>
-         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev2_title">Ken Nguyen VIP</div>
-         <div class="mt-1" style="font-size: 0.64rem; color: var(--muted);" id="idxCalHd2Total">Tổng: 12.000.000đ</div>
-         <div class="text-emerald fw-bold" style="font-size: 0.64rem;" id="idxCalHd2Dep">Cọc: 5.000.000đ</div>
-        </div>
-       </div>
-
-       <div class="col-sm-4">
-        <div class="p-2.5 rounded-3 h-100" style="background: var(--soft); border: 1px solid var(--line);">
-         <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
-          <span class="fw-bold text-emerald" style="font-size: 0.66rem;" id="idxCalHd3Tag">#03</span>
-          <span class="badge-hint" style="font-size: 0.58rem;" id="idxCalHd3Date">ÂL 12/11</span>
+         <div class="fw-bold text-truncate" style="font-size: 0.78rem;" id="idxCalHd2Name">Ken Nguyen — Phóng Sự Cưới</div>
+         <div class="d-flex justify-content-between align-items-center mt-1.5 pt-1" style="font-size: 0.68rem; color: var(--muted); border-top: 1px dashed var(--line);">
+          <span id="idxCalHd2Total">Tổng: 12.000.000đ</span>
+          <span class="text-emerald fw-bold" id="idxCalHd2Dep">Cọc: 5.000.000đ</span>
          </div>
-         <div class="fw-bold text-truncate" style="font-size: 0.74rem;" data-i18n="idx_cal_ev3_title">Minh &amp; Lan</div>
-         <div class="mt-1" style="font-size: 0.64rem; color: var(--muted);" id="idxCalHd3Total">Tổng: 9.500.000đ</div>
-         <div class="text-emerald fw-bold" style="font-size: 0.64rem;" id="idxCalHd3Dep">Cọc: 4.500.000đ</div>
         </div>
        </div>
       </div>
@@ -1065,18 +1057,17 @@ function applyIndexMissingLang() {
     setPrTxt('idxCalNewContractBadge', '<i class="fas fa-plus me-1"></i>Thêm hợp đồng', '<i class="fas fa-plus me-1"></i>Add Contract', true);
     setPrTxt('idxCalMonthLbl', '<i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12', '<i class="far fa-calendar-alt text-emerald me-1"></i>December Lunar Calendar', true);
     setPrTxt('idxCalLunarToday', 'ÂL: 04/11', 'Lunar: 04/11');
-    setPrTxt('idxCalHd1Tag', '<i class="fas fa-file-signature me-1"></i>Hợp đồng #01', '<i class="fas fa-file-signature me-1"></i>Contract #01', true);
+    setPrTxt('idxCalHd1Tag', '<i class="fas fa-file-signature me-1"></i>Hợp đồng cưới', '<i class="fas fa-file-signature me-1"></i>Wedding Contract', true);
     setPrTxt('idxCalHd1Date', '12/12 • ÂL 04/11', 'Dec 12 • Lunar 04/11');
+    setPrTxt('idxCalHd1Name', 'Minh & Phương — Pre-Wedding', 'Minh & Phuong — Pre-Wedding');
     setPrTxt('idxCalHd1Total', 'Tổng: 8.500.000đ', 'Total: 8.5M');
     setPrTxt('idxCalHd1Dep', 'Cọc: 3.000.000đ', 'Deposit: 3.0M');
-    setPrTxt('idxCalHd2Tag', '<i class="fas fa-file-signature me-1"></i>Hợp đồng #02', '<i class="fas fa-file-signature me-1"></i>Contract #02', true);
+
+    setPrTxt('idxCalHd2Tag', '<i class="fas fa-file-signature me-1"></i>Hợp đồng VIP', '<i class="fas fa-file-signature me-1"></i>VIP Contract', true);
     setPrTxt('idxCalHd2Date', '13/12 • ÂL 05/11', 'Dec 13 • Lunar 05/11');
+    setPrTxt('idxCalHd2Name', 'Ken Nguyen — Phóng Sự Cưới', 'Ken Nguyen — Wedding Day');
     setPrTxt('idxCalHd2Total', 'Tổng: 12.000.000đ', 'Total: 12.0M');
     setPrTxt('idxCalHd2Dep', 'Cọc: 5.000.000đ', 'Deposit: 5.0M');
-    setPrTxt('idxCalHd3Tag', '<i class="fas fa-file-signature me-1"></i>Hợp đồng #03', '<i class="fas fa-file-signature me-1"></i>Contract #03', true);
-    setPrTxt('idxCalHd3Date', '20/12 • ÂL 12/11', 'Dec 20 • Lunar 12/11');
-    setPrTxt('idxCalHd3Total', 'Tổng: 9.500.000đ', 'Total: 9.5M');
-    setPrTxt('idxCalHd3Dep', 'Cọc: 4.500.000đ', 'Deposit: 4.5M');
     setPrTxt('idxCalSyncBoxTitle', '<i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar', '<i class="fab fa-google text-emerald me-1"></i>Google Calendar Sync', true);
     setPrTxt('idxCalSyncBoxDesc', 'Tự đẩy toàn bộ lịch chụp & nhắc hẹn ekip lên điện thoại.', 'Auto-push shoot schedules & crew reminders to phones.');
 }
