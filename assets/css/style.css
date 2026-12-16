@@ -1607,3 +1607,22 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 .editorial-blog-title{
   min-height:48px;
 }
+/* Tăng độ tương phản chữ Chủ Nhật (CN) */
+[data-theme="light"] #vipExpiredBlockNotice .text-danger,
+[data-theme="light"] .lunar-weekdays-row .text-danger {
+    color: #b91c1c !important;
+}
+
+[data-theme="dark"] #vipExpiredBlockNotice .text-danger,
+[data-theme="dark"] .lunar-weekdays-row .text-danger {
+    color: #f87171 !important;
+}
+
+/* Làm rõ chữ phụ (ngày Âm, chú thích) bên trong khung lịch */
+[data-theme="light"] #vipExpiredBlockNotice {
+    --muted: #475569;
+}
+
+[data-theme="dark"] #vipExpiredBlockNotice {
+    --muted: #cbd5e1;
+}
