@@ -659,6 +659,43 @@ window.onload = () => {
 
         const sSlug = params.get('studio_slug');
         if (sSlug) localStorage.setItem('admin_studio_slug', sSlug);
+
+        // SỬA/THÊM: Đọc drive_token và drive_expires_in do n8n trả về ở URL callback
+        const dToken = params.get('drive_token');
+        const dExp = Number(params.get('drive_expires_in') || 3500);
+        if (dToken) {
+            const emailKey = (params.get('user_email') || localStorage.getItem('admin_email') || '').trim().toLowerCase();
+            driveAccessToken = dToken;
+            driveTokenExpiresAt = Date.now() + (dExp - 180) * 1000;
+            window._driveConnectedFlag = true;
+            if (emailKey) {
+                localStorage.setItem('drive_auth_granted_' + emailKey, '1');
+            }
+            if (typeof setDriveConnectedUI === 'function') {
+                setDriveConnectedUI(true);
+            }
+        }
+
+        // SỬA/THÊM: Khôi phục tên album và mật khẩu nếu vừa chuyển trang đi xin quyền xong
+        const savedAlbumName = sessionStorage.getItem('pending_direct_album_name');
+        const savedAlbumPwd = sessionStorage.getItem('pending_direct_album_pwd');
+        if (savedAlbumName) {
+            const inpName = document.getElementById('directAlbumName');
+            if (inpName && !inpName.value) inpName.value = savedAlbumName;
+        }
+        if (savedAlbumPwd) {
+            const chkPwd = document.getElementById('enableAlbumPassword');
+            const inpPwd = document.getElementById('albumPasswordInput');
+            if (chkPwd && !chkPwd.checked) {
+                chkPwd.checked = true;
+                if (typeof toggleAlbumPasswordInput === 'function') toggleAlbumPasswordInput();
+            }
+            if (inpPwd && !inpPwd.value) inpPwd.value = savedAlbumPwd;
+        }
+        if ((dToken || savedAlbumName || savedAlbumPwd) && typeof switchCreateAlbumMode === 'function') {
+            switchCreateAlbumMode('upload');
+        }
+
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 
@@ -1198,12 +1235,12 @@ async function executeDirectDriveUpload() {
         return;
     }
 
-    if (!driveAccessToken || Date.now() >= driveTokenExpiresAt) {
-        window._resumeDirectUploadAfterAuth = true;
+   if (!driveAccessToken || Date.now() >= driveTokenExpiresAt) {
+        sessionStorage.setItem('pending_direct_album_name', albumName);
+        if (passwordVal) sessionStorage.setItem('pending_direct_album_pwd', passwordVal);
         authorizeGoogleDriveUpload();
         return;
     }
-
     const btn = document.getElementById('btnCreateDirectUpload');
     const btnText = document.getElementById('btnCreateDirectUploadText');
     const progressBox = document.getElementById('directUploadProgressBox');
@@ -1284,6 +1321,8 @@ async function executeDirectDriveUpload() {
         const clientLink = resultObj?.clientLink || `https://chonanhnhanh.vn/${studioSlug}/${finalSlug}`;
 
         localStorage.removeItem('cache_albums_' + adminEmail);
+        sessionStorage.removeItem('pending_direct_album_name');
+        sessionStorage.removeItem('pending_direct_album_pwd');
 
         if (statusText) statusText.innerText = en ? 'Done! Album created.' : 'Hoàn tất! Đã tạo xong album.';
         showResultWithOptionalPassword(`${albumName} (${uploadedPhotos.length} ${en ? 'photos' : 'ảnh'})`, clientLink, passwordVal);
