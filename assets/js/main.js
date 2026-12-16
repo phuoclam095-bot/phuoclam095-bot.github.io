@@ -863,18 +863,23 @@ function switchCreateAlbumMode(mode) {
 }
 
 function ensureDriveTokenClient() {
-    if (driveTokenClient || !window.google?.accounts?.oauth2) return;
+    if (driveTokenClient) return true;
+    if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+        return false;
+    }
     driveTokenClient = google.accounts.oauth2.initTokenClient({
         client_id: PATHS.CLIENT_ID,
         scope: 'https://www.googleapis.com/auth/drive.file',
         error_callback: (err) => {
+            console.error('GIS Drive error:', err);
             pendingPickerType = '';
+            window._resumeDirectUploadAfterAuth = false;
             const btn = document.getElementById('btnCreateDirectUpload');
             if (btn) btn.disabled = false;
             showInlineMessage(
                 isEnLang()
-                    ? 'Google popup was closed or blocked. Please allow popups and try again.'
-                    : 'Cửa sổ cấp quyền Google bị đóng hoặc bị chặn. Vui lòng cho phép popup và thử lại!',
+                    ? 'Google sign-in popup was blocked or closed. Please allow popups for chonanhnhanh.vn and try again.'
+                    : 'Cửa sổ cấp quyền Google bị chặn hoặc bị đóng. Hãy cho phép popup cho chonanhnhanh.vn và bấm lại!',
                 'error'
             );
         },
@@ -884,7 +889,7 @@ function ensureDriveTokenClient() {
                 window._driveConnectedFlag = true;
                 driveAccessToken = resp.access_token;
                 driveTokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) - 180) * 1000;
-                localStorage.setItem('drive_auth_granted_' + adminEmail, '1');
+                if (adminEmail) localStorage.setItem('drive_auth_granted_' + adminEmail, '1');
 
                 const btn = document.getElementById('btnAuthorizeDrive');
                 const txt = document.getElementById('btnAuthorizeDriveText');
@@ -921,21 +926,22 @@ function ensureDriveTokenClient() {
             }
         }
     });
+    return true;
 }
 
 function authorizeGoogleDriveUpload() {
-    ensureDriveTokenClient();
-    if (!driveTokenClient) {
+    const ready = ensureDriveTokenClient();
+    if (!ready || !driveTokenClient) {
         showInlineMessage(
             isEnLang()
-                ? 'Loading Google connection, please try again in 1 second!'
-                : 'Đang tải kết nối Google, vui lòng bấm lại sau 1 giây!',
+                ? 'Google Identity script is still loading or blocked. Please wait 1s and try again.'
+                : 'Thư viện đăng nhập Google đang tải hoặc bị chặn. Vui lòng đợi 1 giây rồi bấm lại!',
             'error'
         );
         return;
     }
     const adminEmail = (localStorage.getItem('admin_email') || '').toLowerCase();
-    const alreadyGranted = localStorage.getItem('drive_auth_granted_' + adminEmail) === '1';
+    const alreadyGranted = adminEmail && localStorage.getItem('drive_auth_granted_' + adminEmail) === '1';
 
     driveTokenClient.requestAccessToken({
         prompt: alreadyGranted ? '' : 'consent',
