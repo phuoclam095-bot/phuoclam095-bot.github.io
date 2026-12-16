@@ -649,6 +649,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 window.onload = () => {
     const params = new URLSearchParams(window.location.search);
+    let dToken = '';
+
     if (params.get('auth_status') === 'success') {
         localStorage.setItem('admin_is_logged_in', 'true');
         localStorage.setItem('admin_email', params.get('user_email') || '');
@@ -660,8 +662,7 @@ window.onload = () => {
         const sSlug = params.get('studio_slug');
         if (sSlug) localStorage.setItem('admin_studio_slug', sSlug);
 
-        // SỬA/THÊM: Đọc drive_token và drive_expires_in do n8n trả về ở URL callback
-        const dToken = params.get('drive_token');
+        dToken = params.get('drive_token') || '';
         const dExp = Number(params.get('drive_expires_in') || 3500);
         if (dToken) {
             const emailKey = (params.get('user_email') || localStorage.getItem('admin_email') || '').trim().toLowerCase();
@@ -676,37 +677,40 @@ window.onload = () => {
             }
         }
 
-        // SỬA/THÊM: Khôi phục tên album và mật khẩu nếu vừa chuyển trang đi xin quyền xong
-        const savedAlbumName = sessionStorage.getItem('pending_direct_album_name');
-        const savedAlbumPwd = sessionStorage.getItem('pending_direct_album_pwd');
-        if (savedAlbumName) {
-            const inpName = document.getElementById('directAlbumName');
-            if (inpName && !inpName.value) inpName.value = savedAlbumName;
-        }
-        if (savedAlbumPwd) {
-            const chkPwd = document.getElementById('enableAlbumPassword');
-            const inpPwd = document.getElementById('albumPasswordInput');
-            if (chkPwd && !chkPwd.checked) {
-                chkPwd.checked = true;
-                if (typeof toggleAlbumPasswordInput === 'function') toggleAlbumPasswordInput();
-            }
-            if (inpPwd && !inpPwd.value) inpPwd.value = savedAlbumPwd;
-        }
-        if ((dToken || savedAlbumName || savedAlbumPwd) && typeof switchCreateAlbumMode === 'function') {
-            switchCreateAlbumMode('upload');
-        }
-
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 
     updateUI();
-    if (sessionStorage.getItem('active_create_mode') === 'upload' || localStorage.getItem('drive_auth_granted_' + ((localStorage.getItem('admin_email') || '').trim().toLowerCase())) === '1') {
-        if (typeof switchCreateAlbumMode === 'function') {
-            switchCreateAlbumMode('upload');
-        }
-        sessionStorage.removeItem('active_create_mode');
+
+    const savedAlbumName = sessionStorage.getItem('pending_direct_album_name');
+    const savedAlbumPwd = sessionStorage.getItem('pending_direct_album_pwd');
+    const shouldOpenUploadTab =
+        Boolean(dToken) ||
+        Boolean(savedAlbumName) ||
+        Boolean(savedAlbumPwd) ||
+        sessionStorage.getItem('active_create_mode') === 'upload';
+
+    if (shouldOpenUploadTab && typeof switchCreateAlbumMode === 'function') {
+        switchCreateAlbumMode('upload');
     }
-    
+
+    if (savedAlbumName) {
+        const inpName = document.getElementById('directAlbumName');
+        if (inpName && !inpName.value) inpName.value = savedAlbumName;
+    }
+
+    if (savedAlbumPwd) {
+        const chkPwd = document.getElementById('enableAlbumPassword');
+        const inpPwd = document.getElementById('albumPasswordInput');
+        if (chkPwd && !chkPwd.checked) {
+            chkPwd.checked = true;
+            if (typeof toggleAlbumPasswordInput === 'function') toggleAlbumPasswordInput();
+        }
+        if (inpPwd && !inpPwd.value) inpPwd.value = savedAlbumPwd;
+    }
+
+    sessionStorage.removeItem('active_create_mode');
+
     if (localStorage.getItem('admin_is_logged_in') === 'true') {
         checkAccountStatusLive();
     }
