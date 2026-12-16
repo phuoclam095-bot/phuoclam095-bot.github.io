@@ -30,6 +30,17 @@
         document.documentElement.setAttribute('data-theme', t);
     })();
     </script>
+    <style>
+    .toc-link-item.active .toc-badge-num {
+        background: #34d399 !important;
+        color: #052e16 !important;
+    }
+    .mock-cal-event {
+        background: #065f46 !important;
+        color: #ecfdf5 !important;
+    }
+    </style>
+</head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
 
@@ -287,31 +298,21 @@
                                             <span class="mock-pointer-badge">Phím tắt: P • X • 1–5 ★</span>
                                         </div>
                                         <div class="row g-2">
-                                            <div class="col-6 col-sm-3">
-                                                <div class="mock-card p-2 mock-focus-ring">
+                                           <div class="col-6 col-sm-3">
+                                                <div class="mock-card p-2">
                                                     <div class="position-relative mb-1">
-                                                        <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">GIỮ LẠI</span>
-                                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh giữ lại" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
-                                                    </div>
-                                                    <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4012.CR3</div>
-                                                    <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 94.2 • 5★</div>
-                                                </div>
-                                            </div>
-                                            <div class="col-6 col-sm-3">
-                                                <div class="mock-card p-2" style="opacity: 0.65;">
-                                                    <div class="position-relative mb-1">
-                                                        <span class="badge bg-secondary position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">TRÙNG</span>
-                                                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh trùng" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
+                                                        <span class="badge position-absolute top-0 start-0 m-1" style="font-size: 0.56rem; background: #334155; color: #f8fafc; z-index: 1;">TRÙNG</span>
+                                                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh trùng" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4013.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">Nét 87.5</div>
                                                 </div>
                                             </div>
                                             <div class="col-6 col-sm-3">
-                                                <div class="mock-card p-2" style="opacity: 0.65;">
+                                                <div class="mock-card p-2">
                                                     <div class="position-relative mb-1">
-                                                        <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size: 0.56rem;">NHẮM MẮT</span>
-                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh nhắm mắt" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo">
+                                                        <span class="badge position-absolute top-0 start-0 m-1" style="font-size: 0.56rem; background: #b91c1c; color: #ffffff; z-index: 1;">NHẮM MẮT</span>
+                                                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=320&q=65&fm=webp" alt="Ảnh nhắm mắt" width="240" height="140" loading="lazy" decoding="async" class="mock-real-photo" style="opacity: 0.65;">
                                                     </div>
                                                     <div class="fw-bold text-truncate" style="font-size: 0.68rem;">IMG_4014.CR3</div>
                                                     <div class="text-muted-custom" style="font-size: 0.62rem;">1 nhắm mắt</div>
@@ -636,7 +637,7 @@
                                                 <div class="mock-cal-head">T5</div>
                                                 <div class="mock-cal-head">T6</div>
                                                 <div class="mock-cal-head text-emerald">T7</div>
-                                                <div class="mock-cal-head text-danger">CN</div>
+                                                <div class="mock-cal-head" style="color: #f87171;">CN</div>
 
                                                 <div class="mock-cal-cell">
                                                     <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>07</b><span class="text-muted-custom">29/10</span></div>
