@@ -911,30 +911,53 @@ function setDriveConnectedUI(connected) {
     }
 }
 
+function redirectToDriveOAuthFallback() {
+    const adminEmail = (localStorage.getItem('admin_email') || '').trim();
+    const scope = 'openid profile email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.file';
+    const params = new URLSearchParams({
+        client_id: PATHS.CLIENT_ID,
+        redirect_uri: PATHS.OAUTH,
+        response_type: 'code',
+        scope: scope,
+        access_type: 'offline',
+        prompt: 'consent'
+    });
+    if (adminEmail) params.set('login_hint', adminEmail);
+    window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
+}
+
 function ensureDriveTokenClient() {
     if (driveTokenClient) return true;
-    if (!window.google?.accounts?.oauth2?.initTokenClient) return false;
+    if (!window.google || !window.google.accounts || !window.google.accounts.oauth2 || typeof window.google.accounts.oauth2.initTokenClient !== 'function') {
+        return false;
+    }
 
-    driveTokenClient = google.accounts.oauth2.initTokenClient({
+    driveTokenClient = window.google.accounts.oauth2.initTokenClient({
         client_id: PATHS.CLIENT_ID,
         scope: 'https://www.googleapis.com/auth/drive.file',
         error_callback: (err) => {
-            console.error('GIS Drive OAuth error:', err);
+            console.error('GIS Drive OAuth error detail:', JSON.stringify(err), err);
             pendingPickerType = '';
             window._resumeDirectUploadAfterAuth = false;
 
             const btnDirect = document.getElementById('btnCreateDirectUpload');
             if (btnDirect) btnDirect.disabled = false;
 
-            const isPopupIssue = err?.type === 'popup_failed_to_open' || err?.type === 'popup_closed';
+            if (err && (err.type === 'popup_failed_to_open' || err.type === 'popup_closed')) {
+                showInlineMessage(
+                    isEnLang()
+                        ? 'Popup blocked by browser. Redirecting to Google authorization...'
+                        : 'Trình duyệt chặn popup. Đang chuyển sang trang cấp quyền Google...',
+                    'error'
+                );
+                setTimeout(redirectToDriveOAuthFallback, 300);
+                return;
+            }
+
             showInlineMessage(
                 isEnLang()
-                    ? (isPopupIssue
-                        ? 'Google popup was blocked or closed. Allow popups for chonanhnhanh.vn and try again.'
-                        : `Google Drive auth failed (${err?.type || 'error'}).`)
-                    : (isPopupIssue
-                        ? 'Cửa sổ cấp quyền Google bị chặn hoặc bị đóng. Hãy bật cho phép popup cho chonanhnhanh.vn rồi bấm lại!'
-                        : `Lỗi cấp quyền Google Drive (${err?.type || 'không xác định'}).`),
+                    ? `Google Drive auth error: ${err?.message || err?.type || 'unknown'}`
+                    : `Lỗi cấp quyền Google Drive: ${err?.message || err?.type || 'không xác định'}`,
                 'error'
             );
         },
@@ -973,15 +996,6 @@ function ensureDriveTokenClient() {
                     window._resumeDirectUploadAfterAuth = false;
                     executeDirectDriveUpload();
                 }
-            } else {
-                pendingPickerType = '';
-                window._resumeDirectUploadAfterAuth = false;
-                showInlineMessage(
-                    isEnLang()
-                        ? 'No access token returned by Google.'
-                        : 'Google không trả về mã truy cập Drive.',
-                    'error'
-                );
             }
         }
     });
@@ -989,15 +1003,10 @@ function ensureDriveTokenClient() {
     return true;
 }
 
-async function authorizeGoogleDriveUpload() {
-    const ready = ensureDriveTokenClient() || await waitForGoogleOAuth(4000);
+function authorizeGoogleDriveUpload() {
+    const ready = ensureDriveTokenClient();
     if (!ready || !driveTokenClient) {
-        showInlineMessage(
-            isEnLang()
-                ? 'Cannot load Google OAuth client. Check adblock/extension or network and retry.'
-                : 'Không tải được thư viện Google OAuth. Kiểm tra extension chặn quảng cáo/mạng rồi thử lại!',
-            'error'
-        );
+        redirectToDriveOAuthFallback();
         return false;
     }
 
@@ -1020,6 +1029,10 @@ function triggerFilePicker(type) {
     pendingPickerType = type;
     authorizeGoogleDriveUpload();
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => ensureDriveTokenClient(), 500);
+});
 
 function handleDirectFilesPicked(event) {
     const rawList = Array.from(event.target.files || []);
