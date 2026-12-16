@@ -673,6 +673,11 @@
 
         /* ==================== BOTTOM ACTION BAR ==================== */
         .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
             height: var(--footer-h);
             min-height: var(--footer-h);
             max-height: var(--footer-h);
@@ -687,7 +692,6 @@
             align-items: center;
             justify-content: space-between;
             z-index: 5000;
-            flex-shrink: 0;
             line-height: 1 !important;
         }
         .bottom-bar > div,
@@ -1099,8 +1103,8 @@
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn-action btn-sq bg-danger-vip" onclick="clearAll()" title="Bỏ chọn tất cả" aria-label="Bỏ chọn tất cả"><i class="fas fa-undo-alt"></i></button>
             <button type="button" class="btn-action btn-sq bg-gray" id="btnFilter" onclick="toggleFilter()" title="Lọc xem ảnh đã chọn" aria-label="Lọc xem ảnh đã chọn"><i class="fas fa-heart"></i></button>
-            <button type="button" class="btn-action btn-sq bg-gray" id="btnDownload" onclick="downloadPhoto()" title="Tải ảnh gốc" aria-label="Tải ảnh gốc"><i class="fas fa-download"></i></button>
-            <button type="button" class="btn-action btn-sq bg-gray" id="btnComment" onclick="commentPhoto()" title="Thêm ghi chú chỉnh sửa" aria-label="Thêm ghi chú chỉnh sửa"><i class="fas fa-comment-dots"></i></button>
+            <button type="button" class="btn-action btn-sq bg-gray" id="btnDownload" style="display: none !important;" onclick="downloadPhoto()" title="Tải ảnh gốc" aria-label="Tải ảnh gốc"><i class="fas fa-download"></i></button>
+            <button type="button" class="btn-action btn-sq bg-gray" id="btnComment" style="display: none !important;" onclick="commentPhoto()" title="Thêm ghi chú chỉnh sửa" aria-label="Thêm ghi chú chỉnh sửa"><i class="fas fa-comment-dots"></i></button>
         </div>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn-action btn-text bg-gradient-vip" onclick="finalCommit()">
