@@ -571,30 +571,75 @@
                                 <span class="small text-muted-custom fw-bold" style="font-size: 0.66rem;">Local File System Access</span>
                             </div>
                             <div class="mac-body">
-                                <div class="row g-2 mb-2">
-                                    <div class="col-md-6">
-                                        <div class="p-2 rounded-3 mock-focus-ring d-flex align-items-center justify-content-between" style="font-size: 0.74rem;">
-                                            <span class="text-truncate"><i class="fas fa-folder-open text-emerald me-1"></i> Nguồn: <strong>/Volumes/SSD_Studio/RAW_Goc</strong></span>
-                                            <span class="text-emerald fw-bold">✔</span>
+                                <div class="row g-3">
+                                    <!-- Cột trái: Thao tác chọn thư mục & danh sách file -->
+                                    <div class="col-lg-7">
+                                        <div class="row g-2 mb-2">
+                                            <div class="col-sm-6">
+                                                <div class="mock-card p-2 mock-focus-ring d-flex align-items-center gap-2">
+                                                    <i class="fas fa-folder-open text-emerald"></i>
+                                                    <div class="overflow-hidden">
+                                                        <div class="fw-bold" style="font-size: 0.68rem; color: var(--ink);">1. Thư Mục Nguồn</div>
+                                                        <div class="text-emerald fw-semibold text-truncate" style="font-size: 0.66rem;">✔ /SSD_Studio/RAW_Goc</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="mock-card p-2 mock-focus-ring d-flex align-items-center gap-2">
+                                                    <i class="fas fa-folder-plus text-emerald"></i>
+                                                    <div class="overflow-hidden">
+                                                        <div class="fw-bold" style="font-size: 0.68rem; color: var(--ink);">2. Thư Mục Đích</div>
+                                                        <div class="text-emerald fw-semibold text-truncate" style="font-size: 0.66rem;">✔ /Desktop/Khach_Chon_RAW</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                                            <span class="fw-bold" style="font-size: 0.68rem; color: var(--ink);">3. Danh sách tên file (<span class="text-emerald">80</span> file)</span>
+                                            <span class="text-muted-custom" style="font-size: 0.66rem;">Đổi đuôi file: <span class="kbd-chip text-emerald">CR3</span></span>
+                                        </div>
+
+                                        <div class="p-2 rounded-3 font-mono-code mb-2" style="background: var(--soft); border: 1px solid var(--line); font-size: 0.68rem; line-height: 1.6; color: var(--ink);">
+                                            IMG_0412.CR3, IMG_0418.CR3, IMG_0425.CR3,<br>
+                                            IMG_0431.CR3, IMG_0440.CR3, IMG_0452.CR3...
+                                        </div>
+
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="btn-primary-gradient px-3 py-1 flex-grow-1 text-center fw-bold" style="font-size: 0.7rem; pointer-events: none;">
+                                                <i class="fas fa-copy me-1"></i> BẮT ĐẦU SAO CHÉP NGAY
+                                            </span>
+                                            <a href="copy_local" class="btn-vip-ghost px-3 text-decoration-none d-inline-flex align-items-center" style="min-height: 28px; font-size: 0.7rem;">
+                                                Mở công cụ →
+                                            </a>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="p-2 rounded-3 mock-focus-ring d-flex align-items-center justify-content-between" style="font-size: 0.74rem;">
-                                            <span class="text-truncate"><i class="fas fa-folder-plus text-emerald me-1"></i> Đích: <strong>/Desktop/Khach_Chon_RAW</strong></span>
-                                            <span class="text-emerald fw-bold">✔</span>
+
+                                    <!-- Cột phải: Nhật ký tiến trình -->
+                                    <div class="col-lg-5">
+                                        <div class="mock-card p-3 h-100 d-flex flex-column">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="fw-bold text-uppercase" style="font-size: 0.68rem; color: var(--ink);">
+                                                    <i class="fas fa-terminal text-emerald me-1"></i> Nhật Ký Tiến Trình
+                                                </span>
+                                                <span class="badge-editorial-pill" style="font-size: 0.62rem;">80 file (100%)</span>
+                                            </div>
+                                            <div class="progress mb-2" style="height: 5px;">
+                                                <div class="progress-bar" style="width: 100%; background: var(--brand);"></div>
+                                            </div>
+                                            <div class="d-flex flex-column gap-1 font-mono-code flex-grow-1" style="font-size: 0.65rem;">
+                                                <div class="text-muted-custom">📂 Nguồn: RAW_Goc</div>
+                                                <div class="text-muted-custom">📁 Đích: Khach_Chon_RAW</div>
+                                                <div class="text-emerald">[1] ✔ IMG_0412 → IMG_0412.CR3</div>
+                                                <div class="text-emerald">[2] ✔ IMG_0418 → IMG_0418.CR3</div>
+                                                <div class="text-emerald">[3] ✔ IMG_0425 → IMG_0425.CR3</div>
+                                                <div class="text-emerald">[4] ✔ IMG_0431 → IMG_0431.CR3</div>
+                                                <div class="text-muted-custom mt-auto pt-1 border-top border-subtle">
+                                                    Hoàn tất: khớp 80/80 ảnh trong 3.8 giây.
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="mock-card d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 px-3">
-                                    <div class="small">
-                                        <span class="text-muted-custom">Tự động chuyển đuôi:</span>
-                                        <span class="kbd-chip ms-1">.JPG</span>
-                                        <i class="fas fa-arrow-right mx-1 text-emerald small"></i>
-                                        <span class="kbd-chip text-emerald">.CR3</span>
-                                    </div>
-                                    <span class="btn-primary-gradient px-3 py-1" style="font-size: 0.72rem; pointer-events: none;">
-                                        <i class="fas fa-check-circle me-1"></i> Hoàn tất: 80/80 tệp (100%)
-                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -664,6 +709,7 @@
                                                 <div class="mock-cal-head text-emerald">T7</div>
                                                 <div class="mock-cal-head" style="color: #f87171;">CN</div>
 
+                                                <!-- Tuần 1: 07 - 13/12 -->
                                                 <div class="mock-cal-cell">
                                                     <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>07</b><span class="text-muted-custom">29/10</span></div>
                                                 </div>
@@ -686,6 +732,80 @@
                                                 <div class="mock-cal-cell">
                                                     <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>13</b><span class="text-muted-custom">05/11</span></div>
                                                     <div class="mock-cal-event">08:30 Ken Nguyen</div>
+                                                </div>
+
+                                                <!-- Tuần 2: 14 - 20/12 -->
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>14</b><span class="text-muted-custom">06/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>15</b><span class="text-muted-custom">07/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>16</b><span class="text-muted-custom">08/11</span></div>
+                                                    <div class="mock-cal-event">19:00 Giao Album</div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>17</b><span class="text-muted-custom">09/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>18</b><span class="text-muted-custom">10/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>19</b><span class="text-muted-custom">11/11</span></div>
+                                                    <div class="mock-cal-event">07:30 Rước Dâu</div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>20</b><span class="text-muted-custom">12/11</span></div>
+                                                    <div class="mock-cal-event">14:00 Minh &amp; Lan</div>
+                                                </div>
+
+                                                <!-- Tuần 3: 21 - 27/12 -->
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>21</b><span class="text-muted-custom">13/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>22</b><span class="text-muted-custom">14/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>23</b><span class="text-emerald fw-bold">15/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>24</b><span class="text-muted-custom">16/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>25</b><span class="text-muted-custom">17/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>26</b><span class="text-muted-custom">18/11</span></div>
+                                                    <div class="mock-cal-event">09:00 Pre-Wedding</div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>27</b><span class="text-muted-custom">19/11</span></div>
+                                                </div>
+
+                                                <!-- Tuần 4: 28 - 31/12 & đầu tháng 01 -->
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>28</b><span class="text-muted-custom">20/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>29</b><span class="text-muted-custom">21/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>30</b><span class="text-muted-custom">22/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>31</b><span class="text-muted-custom">23/11</span></div>
+                                                    <div class="mock-cal-event">16:00 Trả File Gốc</div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">01/01</span><span class="text-muted-custom">24/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">02/01</span><span class="text-muted-custom">25/11</span></div>
+                                                </div>
+                                                <div class="mock-cal-cell">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">03/01</span><span class="text-muted-custom">26/11</span></div>
                                                 </div>
                                             </div>
                                         </div>
