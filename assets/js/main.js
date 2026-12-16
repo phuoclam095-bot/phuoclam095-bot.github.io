@@ -158,17 +158,53 @@ function updateUI() {
             if (statusBanner) {
                 statusBanner.style.display = 'block';
                 statusBanner.innerHTML = isEn ? `
-                    <div class="status-alert-card expired">
-                        <div style="font-size:0.86rem; font-weight:700; line-height:1.6;">
-                            <span class="text-danger">Account <strong id="userName">${name}</strong> has expired.</span><br>
-                            Please <a href="payment" class="text-emerald text-decoration-none fw-bold">Renew</a> to continue using the service.
+                    <div class="status-alert-card">
+                        <div class="mb-2" style="font-size:0.86rem; font-weight:600; line-height:1.6;">
+                            Hello <strong id="userName" class="text-emerald">${name}</strong>, your account is not activated yet.<br>
+                            Claim your <span class="text-emerald fw-bold">30-day free trial</span> to unlock both album creation modes:
+                        </div>
+                        <div class="row g-2 text-start my-3">
+                            <div class="col-sm-6">
+                                <div class="p-2.5 rounded-3 h-100" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                    <div class="fw-bold small text-emerald"><i class="fas fa-link me-1"></i>Paste Drive Link</div>
+                                    <div class="text-muted-custom" style="font-size: 0.74rem;">Sync existing Google Drive folders instantly with zero server storage.</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-2.5 rounded-3 h-100" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                    <div class="fw-bold small text-emerald"><i class="fas fa-cloud-upload-alt me-1"></i>Direct PC Upload</div>
+                                    <div class="text-muted-custom" style="font-size: 0.74rem;">Pick a local folder to auto-compress &amp; upload straight to your Drive + PIN lock.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-primary-gradient mb-2" onclick="activateFreeTrial()">START 30-DAY FREE TRIAL</button>
+                        <div class="small text-muted-custom">
+                            Or <a href="payment" class="text-emerald fw-bold text-decoration-none">Renew now</a> for long-term access.
                         </div>
                     </div>
                 ` : `
-                    <div class="status-alert-card expired">
-                        <div style="font-size:0.86rem; font-weight:700; line-height:1.6;">
-                            <span class="text-danger">Tài khoản của <strong id="userName">${name}</strong> đã hết hạn.</span><br>
-                            Vui lòng <a href="payment" class="text-emerald text-decoration-none fw-bold">Gia hạn</a> để tiếp tục sử dụng dịch vụ ạ.
+                    <div class="status-alert-card">
+                        <div class="mb-2" style="font-size:0.86rem; font-weight:600; line-height:1.6;">
+                            Chào <strong id="userName" class="text-emerald">${name}</strong>, tài khoản của bạn chưa kích hoạt.<br>
+                            Nhận ngay <span class="text-emerald fw-bold">30 ngày dùng thử miễn phí</span> để mở khóa trọn bộ 2 cách tạo Album:
+                        </div>
+                        <div class="row g-2 text-start my-3">
+                            <div class="col-sm-6">
+                                <div class="p-2.5 rounded-3 h-100" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                    <div class="fw-bold small text-emerald"><i class="fas fa-link me-1"></i>Dán link Drive có sẵn</div>
+                                    <div class="text-muted-custom" style="font-size: 0.74rem;">Đồng bộ tức thì thư mục Drive đã tải lên, không tốn dung lượng máy chủ.</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-2.5 rounded-3 h-100" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                    <div class="fw-bold small text-emerald"><i class="fas fa-cloud-upload-alt me-1"></i>Tải ảnh từ máy lên Drive</div>
+                                    <div class="text-muted-custom" style="font-size: 0.74rem;">Chọn thư mục trên máy, tự nén nhẹ đẩy lên Drive của bạn &amp; đặt mật khẩu album.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-primary-gradient mb-2" onclick="activateFreeTrial()">DÙNG THỬ 30 NGÀY MIỄN PHÍ</button>
+                        <div class="small text-muted-custom">
+                            Hoặc <a href="payment" class="text-emerald fw-bold text-decoration-none">Gia hạn ngay</a> để sử dụng lâu dài ạ.
                         </div>
                     </div>
                 `;
