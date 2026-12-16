@@ -234,7 +234,6 @@ function updateUI() {
         }
     }, 1500);
 }
-// Chuyển đổi xem PR Overview ngay cả khi đã đăng nhập
 function togglePrPreviewMode(showPr) {
     const landingPrSection = document.getElementById('landingPrSection');
     const studioWorkspaceSection = document.getElementById('studioWorkspaceSection');
@@ -298,13 +297,10 @@ function formatChatMarkdown(rawText) {
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-    // Biến **chữ** thành in đậm <strong>chữ</strong>
     safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-    // Biến đầu dòng - hoặc * thành dấu •
     safe = safe.replace(/^[\-\*]\s+/gm, '• ');
 
-    // Giữ nguyên xuống dòng
     return safe.replace(/\n/g, '<br>');
 }
 
@@ -336,7 +332,7 @@ async function sendChat() {
         });
         const data = await response.json();
         const rawAiMsg = data.reply || data.output || "Dạ, em đang bận một chút ạ!";
-        const aiMsg = formatChatMarkdown(rawAiMsg); // <-- Đã xử lý Markdown ở đây
+        const aiMsg = formatChatMarkdown(rawAiMsg); 
         statusText.style.display = 'none';
         body.innerHTML += `<div class="chat-row"><div class="chat-avatar"><img src="/favicon-96x96.png" alt="AI"></div><div class="msg-bubble msg-ai">${aiMsg}</div></div>`;
     } catch (e) {
@@ -633,7 +629,11 @@ function startGoogleLogin() {
 }
 
 function logoutAdmin() {
+    driveAccessToken = '';
+    driveTokenExpiresAt = 0;
+    window._driveConnectedFlag = false;
     localStorage.clear();
+    sessionStorage.clear();
     window.location.reload();
 }
 
@@ -666,8 +666,11 @@ window.onload = () => {
         const dExp = Number(params.get('drive_expires_in') || 3500);
         if (dToken) {
             const emailKey = (params.get('user_email') || localStorage.getItem('admin_email') || '').trim().toLowerCase();
+            const expAt = Date.now() + (dExp - 180) * 1000;
             driveAccessToken = dToken;
-            driveTokenExpiresAt = Date.now() + (dExp - 180) * 1000;
+            driveTokenExpiresAt = expAt;
+            sessionStorage.setItem('drive_access_token', dToken);
+            sessionStorage.setItem('drive_token_expires_at', String(expAt));
             window._driveConnectedFlag = true;
             if (emailKey) {
                 localStorage.setItem('drive_auth_granted_' + emailKey, '1');
@@ -680,8 +683,20 @@ window.onload = () => {
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    updateUI();
+    if (!driveAccessToken) {
+        const savedTok = sessionStorage.getItem('drive_access_token') || '';
+        const savedExp = Number(sessionStorage.getItem('drive_token_expires_at') || '0');
+        if (savedTok && Date.now() < savedExp) {
+            driveAccessToken = savedTok;
+            driveTokenExpiresAt = savedExp;
+            window._driveConnectedFlag = true;
+            if (typeof setDriveConnectedUI === 'function') {
+                setDriveConnectedUI(true);
+            }
+        }
+    }
 
+    updateUI();
     const savedAlbumName = sessionStorage.getItem('pending_direct_album_name');
     const savedAlbumPwd = sessionStorage.getItem('pending_direct_album_pwd');
     const shouldOpenUploadTab =
@@ -762,7 +777,6 @@ async function checkAccountStatusLive() {
     }
 }
 
-// --- PWA INSTALL ---
 let globalDeferredPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -818,7 +832,6 @@ if ('serviceWorker' in navigator) {
     }).catch(() => {});
 }
 
-// --- PR PAGE INTERACTIVE DEMOS ---
 function selectPrPlan(planName, priceText) {
     document.querySelectorAll('.pricing-card').forEach(c => c.classList.remove('selected-plan'));
     const card = document.querySelector(`[data-plan="${planName}"]`);
@@ -828,7 +841,7 @@ function selectPrPlan(planName, priceText) {
         ctaBtn.innerHTML = `<i class="fas fa-bolt me-2"></i>ĐĂNG KÝ ${planName.toUpperCase()} (${priceText}) — DÙNG THỬ 30 NGÀY`;
     }
 }
-// ==================== DIRECT DRIVE UPLOAD & ALBUM PASSWORD ====================
+
 window._createAlbumMode = 'link';
 window._driveConnectedFlag = false;
 let driveTokenClient = null;
@@ -1208,6 +1221,7 @@ async function createDriveFolderPublic(albumName) {
 }
 
 let failedDirectUploadFiles = [];
+let _refreshTokenPromise = null;
 
 function sleepMs(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -1217,13 +1231,52 @@ function isTokenExpiredOrNearExpiry() {
     return !driveAccessToken || Date.now() >= driveTokenExpiresAt;
 }
 
+async function refreshDriveTokenSilently() {
+    if (_refreshTokenPromise) return _refreshTokenPromise;
+
+    _refreshTokenPromise = (async () => {
+        const email = (localStorage.getItem('admin_email') || '').trim();
+        if (!email) return false;
+
+        try {
+            const res = await fetch(PATHS.OAUTH, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'refresh_drive_token', email })
+            });
+            if (!res.ok) return false;
+            const data = await res.json();
+            const newToken = data.access_token || data.drive_token || '';
+            const expiresIn = Number(data.expires_in || 3500);
+            if (!newToken) return false;
+
+            driveAccessToken = newToken;
+            driveTokenExpiresAt = Date.now() + (expiresIn - 180) * 1000;
+            sessionStorage.setItem('drive_access_token', driveAccessToken);
+            sessionStorage.setItem('drive_token_expires_at', String(driveTokenExpiresAt));
+            window._driveConnectedFlag = true;
+            if (typeof setDriveConnectedUI === 'function') {
+                setDriveConnectedUI(true);
+            }
+            return true;
+        } catch (e) {
+            return false;
+        } finally {
+            _refreshTokenPromise = null;
+        }
+    })();
+
+    return _refreshTokenPromise;
+}
+
 async function uploadOnePhotoToDrive(file, folderId, shouldCompress, maxRetries = 3) {
     const prepared = await prepareUploadBlob(file, shouldCompress);
     const metadata = { name: prepared.fileName, parents: [folderId] };
 
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
         if (isTokenExpiredOrNearExpiry()) {
-            throw new Error('TOKEN_EXPIRED');
+            const ok = await refreshDriveTokenSilently();
+            if (!ok) throw new Error('TOKEN_EXPIRED');
         }
 
         try {
@@ -1239,7 +1292,9 @@ async function uploadOnePhotoToDrive(file, folderId, shouldCompress, maxRetries 
 
             if (res.status === 401) {
                 driveTokenExpiresAt = 0;
-                throw new Error('TOKEN_EXPIRED');
+                const ok = await refreshDriveTokenSilently();
+                if (!ok) throw new Error('TOKEN_EXPIRED');
+                continue;
             }
 
             if (res.ok) {
@@ -1300,10 +1355,13 @@ async function executeDirectDriveUpload(customFilesList = null) {
     }
 
     if (isTokenExpiredOrNearExpiry()) {
-        sessionStorage.setItem('pending_direct_album_name', albumName);
-        if (passwordVal) sessionStorage.setItem('pending_direct_album_pwd', passwordVal);
-        authorizeGoogleDriveUpload();
-        return;
+        const ok = await refreshDriveTokenSilently();
+        if (!ok) {
+            sessionStorage.setItem('pending_direct_album_name', albumName);
+            if (passwordVal) sessionStorage.setItem('pending_direct_album_pwd', passwordVal);
+            authorizeGoogleDriveUpload();
+            return;
+        }
     }
 
     const btn = document.getElementById('btnCreateDirectUpload');
@@ -1340,8 +1398,11 @@ async function executeDirectDriveUpload(customFilesList = null) {
         async function runWorker() {
             while (cursor < sourceFiles.length && !tokenExpiredMidBatch) {
                 if (isTokenExpiredOrNearExpiry()) {
-                    tokenExpiredMidBatch = true;
-                    break;
+                    const ok = await refreshDriveTokenSilently();
+                    if (!ok) {
+                        tokenExpiredMidBatch = true;
+                        break;
+                    }
                 }
                 const idx = cursor++;
                 const file = sourceFiles[idx];
@@ -1350,12 +1411,23 @@ async function executeDirectDriveUpload(customFilesList = null) {
                     uploadedPhotos.push(info);
                 } catch (err) {
                     if (err && err.message === 'TOKEN_EXPIRED') {
-                        tokenExpiredMidBatch = true;
+                        const ok = await refreshDriveTokenSilently();
+                        if (!ok) {
+                            tokenExpiredMidBatch = true;
+                            failedDirectUploadFiles.push(file);
+                            break;
+                        }
+                        try {
+                            const infoRetry = await uploadOnePhotoToDrive(file, folderId, shouldCompress);
+                            uploadedPhotos.push(infoRetry);
+                        } catch (retryErr) {
+                            console.warn('File upload failed after refresh:', file.name, retryErr);
+                            failedDirectUploadFiles.push(file);
+                        }
+                    } else {
+                        console.warn('File upload failed:', file.name, err);
                         failedDirectUploadFiles.push(file);
-                        break;
                     }
-                    console.warn('File upload failed:', file.name, err);
-                    failedDirectUploadFiles.push(file);
                 } finally {
                     completed++;
                     const pct = Math.min(100, Math.round((completed / sourceFiles.length) * 100));
@@ -1364,7 +1436,6 @@ async function executeDirectDriveUpload(customFilesList = null) {
                 }
             }
         }
-
         await Promise.all(
             Array.from({ length: Math.min(concurrency, sourceFiles.length) }, () => runWorker())
         );
