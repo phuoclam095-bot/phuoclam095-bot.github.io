@@ -700,6 +700,13 @@ window.onload = () => {
     }
 
     updateUI();
+    if (sessionStorage.getItem('active_create_mode') === 'upload' || localStorage.getItem('drive_auth_granted_' + ((localStorage.getItem('admin_email') || '').trim().toLowerCase())) === '1') {
+        if (typeof switchCreateAlbumMode === 'function') {
+            switchCreateAlbumMode('upload');
+        }
+        sessionStorage.removeItem('active_create_mode');
+    }
+    
     if (localStorage.getItem('admin_is_logged_in') === 'true') {
         checkAccountStatusLive();
     }
@@ -922,8 +929,10 @@ function setDriveConnectedUI(connected) {
     const btn = document.getElementById('btnAuthorizeDrive');
     const txt = document.getElementById('btnAuthorizeDriveText');
     const statusTxt = document.getElementById('driveAuthStatusText');
+    const authCard = btn ? btn.closest('.p-3') : null;
 
     if (connected) {
+        if (authCard) authCard.style.display = 'none';
         if (btn) {
             btn.style.background = 'var(--brand)';
             btn.style.color = '#11131a';
@@ -935,6 +944,7 @@ function setDriveConnectedUI(connected) {
                 : 'Sẵn sàng tạo thư mục & tải ảnh trực tiếp lên Google Drive của bạn';
         }
     } else {
+        if (authCard) authCard.style.display = '';
         if (btn) {
             btn.style.background = '';
             btn.style.color = '';
@@ -1041,6 +1051,7 @@ function ensureDriveTokenClient() {
 }
 
 function authorizeGoogleDriveUpload() {
+    sessionStorage.setItem('active_create_mode', 'upload');
     const adminEmail = (localStorage.getItem('admin_email') || '').trim();
     const scope = 'openid profile email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.file';
     const params = new URLSearchParams({
@@ -1189,25 +1200,67 @@ async function createDriveFolderPublic(albumName) {
     return folder.id;
 }
 
-async function uploadOnePhotoToDrive(file, folderId, shouldCompress) {
-    const prepared = await prepareUploadBlob(file, shouldCompress);
-    const metadata = { name: prepared.fileName, parents: [folderId] };
-    const form = new FormData();
-    form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-    form.append('file', prepared.blob, prepared.fileName);
+let failedDirectUploadFiles = [];
 
-    const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name', {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${driveAccessToken}` },
-        body: form
-    });
-    if (!res.ok) throw new Error(`Upload failed: ${prepared.fileName}`);
-    const uploaded = await res.json();
-
-    return { id: uploaded.id, name: uploaded.name, width: prepared.width, height: prepared.height };
+function sleepMs(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function executeDirectDriveUpload() {
+function isTokenExpiredOrNearExpiry() {
+    return !driveAccessToken || Date.now() >= driveTokenExpiresAt;
+}
+
+async function uploadOnePhotoToDrive(file, folderId, shouldCompress, maxRetries = 3) {
+    const prepared = await prepareUploadBlob(file, shouldCompress);
+    const metadata = { name: prepared.fileName, parents: [folderId] };
+
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        if (isTokenExpiredOrNearExpiry()) {
+            throw new Error('TOKEN_EXPIRED');
+        }
+
+        try {
+            const form = new FormData();
+            form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+            form.append('file', prepared.blob, prepared.fileName);
+
+            const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${driveAccessToken}` },
+                body: form
+            });
+
+            if (res.status === 401) {
+                driveTokenExpiresAt = 0;
+                throw new Error('TOKEN_EXPIRED');
+            }
+
+            if (res.ok) {
+                const uploaded = await res.json();
+                return {
+                    id: uploaded.id,
+                    name: uploaded.name,
+                    width: prepared.width,
+                    height: prepared.height
+                };
+            }
+
+            const retryable = res.status === 403 || res.status === 429 || res.status >= 500;
+            const errText = await res.text().catch(() => '');
+            if (!retryable || attempt === maxRetries) {
+                throw new Error(`Upload failed (${res.status}) ${prepared.fileName}: ${errText}`);
+            }
+        } catch (err) {
+            if (err && err.message === 'TOKEN_EXPIRED') throw err;
+            if (attempt === maxRetries) throw err;
+        }
+
+        const backoff = Math.pow(2, attempt) * 800 + Math.floor(Math.random() * 400);
+        await sleepMs(backoff);
+    }
+}
+
+async function executeDirectDriveUpload(customFilesList = null) {
     const en = isEnLang();
     const status = localStorage.getItem('admin_status');
     const expiry = getExpiryTimestamp();
@@ -1216,6 +1269,10 @@ async function executeDirectDriveUpload() {
         return;
     }
 
+    const sourceFiles = Array.isArray(customFilesList) && customFilesList.length
+        ? customFilesList
+        : pickedDirectFiles;
+
     const albumName = (document.getElementById('directAlbumName')?.value || '').trim();
     if (!albumName) {
         showInlineMessage(en ? 'Please enter an Album Name before uploading!' : 'Vui lòng nhập Tên Album trước khi tải lên!', 'error');
@@ -1223,7 +1280,7 @@ async function executeDirectDriveUpload() {
         return;
     }
 
-    if (!pickedDirectFiles.length) {
+    if (!sourceFiles.length) {
         showInlineMessage(en ? 'Please select a photo folder or multiple photos!' : 'Vui lòng chọn thư mục ảnh hoặc nhiều ảnh từ máy tính!', 'error');
         return;
     }
@@ -1235,12 +1292,13 @@ async function executeDirectDriveUpload() {
         return;
     }
 
-   if (!driveAccessToken || Date.now() >= driveTokenExpiresAt) {
+    if (isTokenExpiredOrNearExpiry()) {
         sessionStorage.setItem('pending_direct_album_name', albumName);
         if (passwordVal) sessionStorage.setItem('pending_direct_album_pwd', passwordVal);
         authorizeGoogleDriveUpload();
         return;
     }
+
     const btn = document.getElementById('btnCreateDirectUpload');
     const btnText = document.getElementById('btnCreateDirectUploadText');
     const progressBox = document.getElementById('directUploadProgressBox');
@@ -1250,36 +1308,84 @@ async function executeDirectDriveUpload() {
     const shouldCompress = Boolean(document.getElementById('chkSmartCompress')?.checked);
 
     btn.disabled = true;
+    failedDirectUploadFiles = [];
     if (btnText) btnText.innerText = en ? 'UPLOADING TO GOOGLE DRIVE...' : 'ĐANG TẢI LÊN GOOGLE DRIVE...';
     if (progressBox) progressBox.style.display = 'block';
     if (statusText) statusText.innerText = en ? 'Creating folder on Google Drive...' : 'Đang tạo thư mục trên Google Drive...';
-    if (counterText) counterText.innerText = `0 / ${pickedDirectFiles.length}`;
+    if (counterText) counterText.innerText = `0 / ${sourceFiles.length}`;
     if (progressBar) progressBar.style.width = '2%';
+
+    let tokenExpiredMidBatch = false;
 
     try {
         const folderId = await createDriveFolderPublic(albumName);
-        const uploadedPhotos = new Array(pickedDirectFiles.length);
+        const uploadedPhotos = [];
         let completed = 0;
         let cursor = 0;
-        const concurrency = 4;
+        const concurrency = 3;
 
-        if (statusText) statusText.innerText = en ? 'Uploading photos to Drive (4 parallel streams)...' : 'Đang đẩy ảnh lên Drive (4 luồng song song)...';
+        if (statusText) {
+            statusText.innerText = en
+                ? 'Uploading photos to Drive (3 parallel streams)...'
+                : 'Đang đẩy ảnh lên Drive (3 luồng song song)...';
+        }
 
         async function runWorker() {
-            while (cursor < pickedDirectFiles.length) {
+            while (cursor < sourceFiles.length && !tokenExpiredMidBatch) {
+                if (isTokenExpiredOrNearExpiry()) {
+                    tokenExpiredMidBatch = true;
+                    break;
+                }
                 const idx = cursor++;
-                const file = pickedDirectFiles[idx];
-                uploadedPhotos[idx] = await uploadOnePhotoToDrive(file, folderId, shouldCompress);
-                completed++;
-                const pct = Math.round((completed / pickedDirectFiles.length) * 100);
-                if (progressBar) progressBar.style.width = `${pct}%`;
-                if (counterText) counterText.innerText = `${completed} / ${pickedDirectFiles.length}`;
+                const file = sourceFiles[idx];
+                try {
+                    const info = await uploadOnePhotoToDrive(file, folderId, shouldCompress);
+                    uploadedPhotos.push(info);
+                } catch (err) {
+                    if (err && err.message === 'TOKEN_EXPIRED') {
+                        tokenExpiredMidBatch = true;
+                        failedDirectUploadFiles.push(file);
+                        break;
+                    }
+                    console.warn('File upload failed:', file.name, err);
+                    failedDirectUploadFiles.push(file);
+                } finally {
+                    completed++;
+                    const pct = Math.min(100, Math.round((completed / sourceFiles.length) * 100));
+                    if (progressBar) progressBar.style.width = `${pct}%`;
+                    if (counterText) counterText.innerText = `${completed} / ${sourceFiles.length}`;
+                }
             }
         }
 
-        await Promise.all(Array.from({ length: Math.min(concurrency, pickedDirectFiles.length) }, () => runWorker()));
+        await Promise.all(
+            Array.from({ length: Math.min(concurrency, sourceFiles.length) }, () => runWorker())
+        );
 
-        if (statusText) statusText.innerText = en ? 'Generating client gallery link...' : 'Đang khởi tạo link chọn ảnh cho khách...';
+        if (tokenExpiredMidBatch) {
+            sessionStorage.setItem('pending_direct_album_name', albumName);
+            if (passwordVal) sessionStorage.setItem('pending_direct_album_pwd', passwordVal);
+            showInlineMessage(
+                en
+                    ? 'Google session is expiring. Re-authorizing Drive access...'
+                    : 'Phiên Google sắp hết hạn. Đang xin lại quyền Drive...',
+                'error'
+            );
+            setTimeout(authorizeGoogleDriveUpload, 400);
+            return;
+        }
+
+        if (!uploadedPhotos.length) {
+            throw new Error(
+                en
+                    ? 'No photos could be uploaded to Google Drive.'
+                    : 'Không tải được ảnh nào lên Google Drive.'
+            );
+        }
+
+        if (statusText) {
+            statusText.innerText = en ? 'Generating client gallery link...' : 'Đang khởi tạo link chọn ảnh cho khách...';
+        }
 
         const adminEmail = localStorage.getItem('admin_email') || '';
         const rawStudio = localStorage.getItem('admin_studio_slug') || 'studio';
@@ -1305,7 +1411,9 @@ async function executeDirectDriveUpload() {
                     download: Boolean(document.getElementById('allowDownload')?.checked),
                     comment: Boolean(document.getElementById('allowComment')?.checked),
                     limitPhotos: Boolean(document.getElementById('limitPhotos')?.checked),
-                    limitPhotosValue: Boolean(document.getElementById('limitPhotos')?.checked) ? (parseInt(document.getElementById('limitPhotosInput')?.value, 10) || 0) : 0,
+                    limitPhotosValue: Boolean(document.getElementById('limitPhotos')?.checked)
+                        ? (parseInt(document.getElementById('limitPhotosInput')?.value, 10) || 0)
+                        : 0,
                     password: passwordVal,
                     watermarkEnabled: isWatermarkChecked,
                     watermarkLogo: currentLogo
@@ -1324,17 +1432,40 @@ async function executeDirectDriveUpload() {
         sessionStorage.removeItem('pending_direct_album_name');
         sessionStorage.removeItem('pending_direct_album_pwd');
 
-        if (statusText) statusText.innerText = en ? 'Done! Album created.' : 'Hoàn tất! Đã tạo xong album.';
-        showResultWithOptionalPassword(`${albumName} (${uploadedPhotos.length} ${en ? 'photos' : 'ảnh'})`, clientLink, passwordVal);
-        showInlineMessage(en ? 'Uploaded to Drive & created album!' : 'Tải ảnh lên Drive & Khởi tạo Album thành công!', 'success');
+        if (statusText) {
+            statusText.innerText = en ? 'Done! Album created.' : 'Hoàn tất! Đã tạo xong album.';
+        }
+        showResultWithOptionalPassword(
+            `${albumName} (${uploadedPhotos.length} ${en ? 'photos' : 'ảnh'})`,
+            clientLink,
+            passwordVal
+        );
 
-        clearPickedDirectFiles();
-        document.getElementById('directAlbumName').value = '';
+        if (failedDirectUploadFiles.length > 0) {
+            showInlineMessage(
+                en
+                    ? `Uploaded ${uploadedPhotos.length} photos; ${failedDirectUploadFiles.length} failed.`
+                    : `Đã tải ${uploadedPhotos.length} ảnh, còn ${failedDirectUploadFiles.length} ảnh bị lỗi.`,
+                'error'
+            );
+        } else {
+            showInlineMessage(
+                en ? 'Uploaded to Drive & created album!' : 'Tải ảnh lên Drive & Khởi tạo Album thành công!',
+                'success'
+            );
+            clearPickedDirectFiles();
+            document.getElementById('directAlbumName').value = '';
+        }
     } catch (err) {
         console.error(err);
-        showInlineMessage(err.message || (en ? 'Error uploading to Google Drive.' : 'Có lỗi xảy ra khi tải ảnh lên Google Drive.'), 'error');
+        showInlineMessage(
+            err.message || (en ? 'Error uploading to Google Drive.' : 'Có lỗi xảy ra khi tải ảnh lên Google Drive.'),
+            'error'
+        );
     } finally {
         btn.disabled = false;
-        if (btnText) btnText.innerText = en ? 'CREATE FOLDER & UPLOAD TO DRIVE' : 'TẠO THƯ MỤC & TẢI ẢNH LÊN DRIVE';
+        if (btnText) {
+            btnText.innerText = en ? 'CREATE FOLDER & UPLOAD TO DRIVE' : 'TẠO THƯ MỤC & TẢI ẢNH LÊN DRIVE';
+        }
     }
 }
