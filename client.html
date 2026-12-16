@@ -105,10 +105,13 @@
         }
 
         body {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             background-color: var(--bg);
             color: var(--text);
             font-family: var(--font-sans);
-            height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -674,7 +677,7 @@
             min-height: var(--footer-h);
             max-height: var(--footer-h);
             overflow: hidden;
-            contain: layout style;
+            contain: strict;
             background: var(--navbar-bg);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -685,7 +688,7 @@
             justify-content: space-between;
             z-index: 5000;
             flex-shrink: 0;
-            line-height: 1;
+            line-height: 1 !important;
         }
         .bottom-bar > div,
         .navbar > div:last-child {
@@ -694,18 +697,6 @@
             gap: 8px;
             flex-shrink: 0;
         }
-        .btn-action {
-            height: 42px;
-            border-radius: 12px;
-            font-weight: 800;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            font-size: 0.74rem;
-            cursor: pointer;
-        }
 
         .btn-sq {
             width: 42px;
@@ -713,13 +704,28 @@
             position: relative;
         }
 
+        .btn-action {
+            height: 42px !important;
+            margin: 0 !important;
+            line-height: 1 !important;
+            border-radius: 12px;
+            font-weight: 800;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 11.5px !important;
+            cursor: pointer;
+        }
+
         .btn-text {
-            width: 168px;
-            min-width: 168px;
-            max-width: 168px;
-            height: 42px;
-            line-height: 1;
-            padding: 0 16px;
+            width: 168px !important;
+            min-width: 168px !important;
+            max-width: 168px !important;
+            height: 42px !important;
+            line-height: 1 !important;
+            padding: 0 16px !important;
             border-radius: 999px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
