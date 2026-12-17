@@ -368,10 +368,13 @@ async function openNoteModal(folderId, albumName) {
             const contentNote = p.note;
             if (contentNote && String(contentNote).trim() !== '') {
                 hasNote = true;
+                const cleanPhotoId = p.id ? String(p.id).trim() : '';
+                const thumbSrc = cleanPhotoId ? `/api/thumb?id=${encodeURIComponent(cleanPhotoId)}&sz=w100` : '';
+                const thumbFallback = cleanPhotoId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(cleanPhotoId)}&sz=w100` : '';
                 container.innerHTML += `
                     <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); padding: 15px; border-radius: 15px; margin-bottom: 10px;">
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                            <img src="https://drive.google.com/thumbnail?id=${p.id}&sz=w100" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary);">
+                            <img src="${thumbSrc}" onerror="if(!this.dataset.t1 && '${thumbFallback}'){this.dataset.t1='1';this.src='${thumbFallback}';}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary);" alt="${p.name || ''}">
                             <div style="font-size: 0.8rem; color: var(--primary); font-weight: 800;">📷 Tên ảnh: ${p.name}</div>
                         </div>
                         <div style="font-size: 0.9rem; color: #fff; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; border-left: 3px solid var(--primary);">
@@ -1072,7 +1075,7 @@ async function init() {
 }
 
 window.addEventListener('storage', (e) => {
-    if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+    if (e.key === null || e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
         if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
             window.location.href = '/';
             return;
