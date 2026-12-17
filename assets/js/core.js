@@ -67,7 +67,7 @@ function applyTranslations(lang) {
             const translations = JSON.parse(cached);
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
-                if (translations[key]) el.innerHTML = translations[key];
+                if (translations[key] && el.innerHTML !== translations[key]) el.innerHTML = translations[key];
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-i18n-placeholder');
@@ -107,12 +107,8 @@ async function changeLanguage(lang) {
         console.error("Lỗi tải từ điển ngôn ngữ:", e);
     }
 
-    const bubble = document.getElementById('aiSuggestion');
-    if (bubble && bubble.style.display === 'block') {
-        const userName = localStorage.getItem('admin_name') || (lang === 'en' ? 'there' : 'Anh/Chị');
-        bubble.innerHTML = lang === 'en'
-            ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
-            : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
+    if (typeof window.renderAiGreetingBubble === 'function') {
+        window.renderAiGreetingBubble(lang);
     }
 }
 
