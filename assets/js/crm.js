@@ -104,7 +104,10 @@ function updateHeaderUI() {
 
     const studioSlug = localStorage.getItem('admin_studio_slug') || 'studio';
     try {
-        const res = await fetch(`${PATHS.GET_CONTRACTS}?studio_slug=${encodeURIComponent(studioSlug)}&admin_email=${encodeURIComponent(adminEmail)}`);
+        const sessionToken = localStorage.getItem('admin_session_token') || '';
+        const res = await fetch(
+            `${PATHS.GET_CONTRACTS}?studio_slug=${encodeURIComponent(studioSlug)}&admin_email=${encodeURIComponent(adminEmail)}&session_token=${encodeURIComponent(sessionToken)}`
+        );
         if (!res.ok) {
             throw new Error("Lỗi máy chủ HTTP: " + res.status);
         }
@@ -295,7 +298,13 @@ function updateHeaderUI() {
                 const res = await fetch('/api/hide-contract', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id: id, is_hidden: hideStatus, studio_slug: currentSlug,admin_email: currentEmail })
+                    body: JSON.stringify({
+                        id: id,
+                        is_hidden: hideStatus,
+                        studio_slug: currentSlug,
+                        admin_email: currentEmail,
+                        sessionToken: localStorage.getItem('admin_session_token') || ''
+                    })
                 });
                 if(res.ok) {
                     showToast(hideStatus ? "Đã ẩn hợp đồng thành công!" : "Đã khôi phục hợp đồng!");
@@ -580,12 +589,12 @@ async function printContract(c) {
                 const res = await fetch('/api/delete-contract', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        id: id, 
+                    body: JSON.stringify({
+                        id: id,
                         studio_slug: currentSlug,
-                        admin_email: currentEmail
+                        admin_email: currentEmail,
+                        sessionToken: localStorage.getItem('admin_session_token') || ''
                     })
-                    
                 });
                 if(res.ok) {
                     showToast("Đã xóa vĩnh viễn hợp đồng!");
@@ -767,42 +776,42 @@ function getLocalizedMsg(viMsg, enMsg) {
     showToast("Đang cập nhật hợp đồng...");
 
     try {
-        const res = await fetch('/api/update-contract', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
+        fetch('/api/update-contract'
+                
+                if(res.ok) {
+                    showToast("Đã cập nhật hợp đồng thành công!");
         
-        if(res.ok) {
-            showToast("Đã cập nhật hợp đồng thành công!");
-
-            let editModalEl = bootstrap.Modal.getInstance(document.getElementById('editContractModal'));
-            if(editModalEl) editModalEl.hide();
-            await loadContracts();
-            if (currentCalendarView === 'grid') {
-                renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-            } else {
-                renderModalAgendaList(modalCurrentYear, modalCurrentMonth);
+                    let editModalEl = bootstrap.Modal.getInstance(document.getElementById('editContractModal'));
+                    if(editModalEl) editModalEl.hide();
+                    await loadContracts();
+                    if (currentCalendarView === 'grid') {
+                        renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+                    } else {
+                        renderModalAgendaList(modalCurrentYear, modalCurrentMonth);
+                    }
+                } else {
+                    alert('Lỗi cập nhật trên máy chủ!');
+                }
+            } catch(e) {
+                console.error(e);
+                alert('Lỗi kết nối webhook n8n!');
             }
-        } else {
-            alert('Lỗi cập nhật trên máy chủ!');
         }
-    } catch(e) {
-        console.error(e);
-        alert('Lỗi kết nối webhook n8n!');
-    }
-}
         async function settleContract(contractId) {
             if(!confirm("Xác nhận khách đã thanh toán toàn bộ phần còn lại (bao gồm tổng tiền và chi phí phát sinh) để tất toán hợp đồng?")) return;
             const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
             const currentEmail = localStorage.getItem('admin_email') || '';
             showToast("Đang cập nhật tất toán...");
             try {
-                const res = await fetch(PATHS.SETTLE_CONTRACT, {
+               const res = await fetch(PATHS.SETTLE_CONTRACT, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id: contractId, studio_slug: currentSlug,
-                admin_email: currentEmail })
+                    body: JSON.stringify({
+                        id: contractId,
+                        studio_slug: currentSlug,
+                        admin_email: currentEmail,
+                        sessionToken: localStorage.getItem('admin_session_token') || ''
+                    })
                 });
                 if(res.ok) {
                     showToast("Đã tất toán thành công!");
@@ -857,6 +866,7 @@ function getLocalizedMsg(viMsg, enMsg) {
     const data = {
         studio_email: adminEmail,
         studio_slug: localStorage.getItem('admin_studio_slug') || 'studio',
+        sessionToken: localStorage.getItem('admin_session_token') || ''
         customer_name: document.getElementById('custName').value,
         customer_phone: document.getElementById('custPhone').value,
         customer_email: document.getElementById('custEmail').value,
@@ -1318,7 +1328,10 @@ async function triggerSyncAndCheckToken() {
         const res = await fetch('/api/save-calendar-token', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ studio_email: adminEmail })
+            body: JSON.stringify({
+                studio_email: adminEmail,
+                sessionToken: localStorage.getItem('admin_session_token') || ''
+            })
         });
         
         const result = await res.json();
