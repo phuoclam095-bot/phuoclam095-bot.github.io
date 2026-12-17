@@ -4,6 +4,25 @@ const PATHS = {
     SETTLE_CONTRACT: '/api/settle-contract'
 };
 
+function handleSessionExpired(msg) {
+    alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = '/';
+}
+
+function hasValidSessionOrRedirect() {
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+    const token = localStorage.getItem('admin_session_token');
+    if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = '/';
+        return false;
+    }
+    return true;
+}
+
 function getExpiryTimestamp() {
     let raw = localStorage.getItem('admin_expiry');
     if (!raw) return 0;
@@ -62,42 +81,46 @@ function updateHeaderUI() {
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
     }
 }
-        function logoutAdmin() { 
-            localStorage.clear(); 
-            window.location.href = '/'; 
-        }
 
-        function showToast(msg) {
-            const t = document.getElementById('toastNotice');
-            t.innerText = msg;
-            t.style.display = 'block';
-            setTimeout(() => { t.style.display = 'none'; }, 2500);
-        }
+function logoutAdmin() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = '/';
+}
 
-        function autoCalculate() {
-            const total = parseFloat(document.getElementById('totalAmt').value) || 0;
-            const deposit = parseFloat(document.getElementById('depositAmt').value) || 0;
-            const extra = parseFloat(document.getElementById('extraFee').value) || 0;
-            
-            const grandTotal = total + extra;
-            const remaining = grandTotal - deposit;
-            
-            document.getElementById('remainingPreview').innerText = remaining.toLocaleString('vi-VN') + ' VNĐ';
+function showToast(msg) {
+    const t = document.getElementById('toastNotice');
+    t.innerText = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
 
-            const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-            const statusInput = document.getElementById('paymentStatus');
-            
-            if (deposit <= 0) {
-                statusInput.value = (currentLang === 'en') ? "Unpaid" : "Chưa cọc";
-            } else if (remaining <= 0) {
-                statusInput.value = (currentLang === 'en') ? "Settled" : "Đã tất toán";
-            } else {
-                statusInput.value = (currentLang === 'en') ? "Deposited" : "Đã cọc ";
-            }
-        }
-        let allContractsGlobal = []; 
+function autoCalculate() {
+    const total = parseFloat(document.getElementById('totalAmt').value) || 0;
+    const deposit = parseFloat(document.getElementById('depositAmt').value) || 0;
+    const extra = parseFloat(document.getElementById('extraFee').value) || 0;
 
-        async function loadContracts() {
+    const grandTotal = total + extra;
+    const remaining = grandTotal - deposit;
+
+    document.getElementById('remainingPreview').innerText = remaining.toLocaleString('vi-VN') + ' VNĐ';
+
+    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    const statusInput = document.getElementById('paymentStatus');
+
+    if (deposit <= 0) {
+        statusInput.value = (currentLang === 'en') ? "Unpaid" : "Chưa cọc";
+    } else if (remaining <= 0) {
+        statusInput.value = (currentLang === 'en') ? "Settled" : "Đã tất toán";
+    } else {
+        statusInput.value = (currentLang === 'en') ? "Deposited" : "Đã cọc ";
+    }
+}
+
+let allContractsGlobal = [];
+
+async function loadContracts() {
+    if (!hasValidSessionOrRedirect()) return;
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const adminEmail = localStorage.getItem('admin_email') || '';
     if (!isLoggedIn || !adminEmail) return;
@@ -108,6 +131,10 @@ function updateHeaderUI() {
         const res = await fetch(
             `${PATHS.GET_CONTRACTS}?studio_slug=${encodeURIComponent(studioSlug)}&admin_email=${encodeURIComponent(adminEmail)}&session_token=${encodeURIComponent(sessionToken)}`
         );
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         if (!res.ok) {
             throw new Error("Lỗi máy chủ HTTP: " + res.status);
         }
@@ -122,200 +149,205 @@ function updateHeaderUI() {
         }
 
         allContractsGlobal.sort((a, b) => new Date(a.event_date) - new Date(b.event_date));
-        
+
         populateMonthFilter(allContractsGlobal);
         renderTable(allContractsGlobal);
 
-    } catch(e) {
+    } catch (e) {
         console.error("Lỗi tải hợp đồng:", e);
         document.getElementById('contractsTableBody').innerHTML = `<tr><td colspan="9" class="text-center text-danger py-4">Lỗi kết nối lấy dữ liệu từ máy chủ!</td></tr>`;
     }
 }
-        
-        function populateMonthFilter(contracts = allContractsGlobal) {
-            if (!Array.isArray(contracts)) contracts = allContractsGlobal || [];
-            const monthSelect = document.getElementById('monthFilter');
-            const currentValue = monthSelect.value;
-            
-            const monthsSet = new Set();
-            contracts.forEach(c => {
-                if (c.event_date) {
-                    const cleanDate = c.event_date.replace('T', ' ');
-                    const ym = cleanDate.substring(0, 7); 
-                    if (ym.length === 7) monthsSet.add(ym);
-                }
-            });
-        
-            const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-            const allMonthsText = (currentLang === 'en') ? 'All Months' : 'Tất cả các tháng';
-            const monthLabel = (currentLang === 'en') ? 'Month' : 'Tháng';
 
-            let optionsHTML = `<option value="">${allMonthsText}</option>`;
-            Array.from(monthsSet).sort().forEach(ym => {
-                let parts = ym.split('-');
-                optionsHTML += `<option value="${ym}">${monthLabel} ${parts[1]} / ${parts[0]}</option>`;
-            });
-        
-            monthSelect.innerHTML = optionsHTML;
-            monthSelect.value = currentValue;
+function populateMonthFilter(contracts = allContractsGlobal) {
+    if (!Array.isArray(contracts)) contracts = allContractsGlobal || [];
+    const monthSelect = document.getElementById('monthFilter');
+    const currentValue = monthSelect.value;
+
+    const monthsSet = new Set();
+    contracts.forEach(c => {
+        if (c.event_date) {
+            const cleanDate = c.event_date.replace('T', ' ');
+            const ym = cleanDate.substring(0, 7);
+            if (ym.length === 7) monthsSet.add(ym);
         }
-        
-        let showHiddenMode = false; 
+    });
 
-        function toggleShowHidden() {
-            showHiddenMode = !showHiddenMode;
-            const btn = document.getElementById('btnToggleHidden');
-            if (showHiddenMode) {
-                btn.innerHTML = `<i class="fas fa-eye me-1"></i> Thoát xem ẩn`;
-                btn.className = "btn btn-sm btn-warning fw-bold text-uppercase";
-            } else {
-                btn.innerHTML = `<i class="fas fa-eye-slash me-1"></i> Xem ẩn (<span id="hiddenCount">0</span>)`;
-                btn.className = "btn btn-sm btn-outline-warning fw-bold text-uppercase";
-            }
-            filterContracts();
+    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    const allMonthsText = (currentLang === 'en') ? 'All Months' : 'Tất cả các tháng';
+    const monthLabel = (currentLang === 'en') ? 'Month' : 'Tháng';
+
+    let optionsHTML = `<option value="">${allMonthsText}</option>`;
+    Array.from(monthsSet).sort().forEach(ym => {
+        let parts = ym.split('-');
+        optionsHTML += `<option value="${ym}">${monthLabel} ${parts[1]} / ${parts[0]}</option>`;
+    });
+
+    monthSelect.innerHTML = optionsHTML;
+    monthSelect.value = currentValue;
+}
+
+let showHiddenMode = false;
+
+function toggleShowHidden() {
+    showHiddenMode = !showHiddenMode;
+    const btn = document.getElementById('btnToggleHidden');
+    if (showHiddenMode) {
+        btn.innerHTML = `<i class="fas fa-eye me-1"></i> Thoát xem ẩn`;
+        btn.className = "btn btn-sm btn-warning fw-bold text-uppercase";
+    } else {
+        btn.innerHTML = `<i class="fas fa-eye-slash me-1"></i> Xem ẩn (<span id="hiddenCount">0</span>)`;
+        btn.className = "btn btn-sm btn-outline-warning fw-bold text-uppercase";
+    }
+    filterContracts();
+}
+
+function renderTable(contracts) {
+    let currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    const tbody = document.getElementById('contractsTableBody');
+    tbody.innerHTML = '';
+    let displayedContracts = contracts.filter(c => showHiddenMode ? c.is_hidden === true : c.is_hidden !== true);
+    let totalHidden = contracts.filter(c => c.is_hidden === true).length;
+    if (document.getElementById('hiddenCount')) {
+        document.getElementById('hiddenCount').innerText = totalHidden;
+    }
+    if (displayedContracts.length === 0) {
+        let emptyText = (currentLang === 'en') ? 'No contracts found.' : 'Chưa có hợp đồng nào.';
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-5">${emptyText}</td></tr>`;
+        return;
+    }
+    let totalRev = 0;
+    let totalDep = 0;
+    let totalRem = 0;
+    displayedContracts.forEach(c => {
+        const safeId = String(c.id ?? '').replace(/'/g, "\\'");
+        const total = parseFloat(c.total_amount) || 0;
+        const deposit = parseFloat(c.deposit_amount) || 0;
+        const extra = parseFloat(c.extra_fee) || 0;
+        const grandTotal = total + extra;
+        const remaining = grandTotal - deposit;
+        totalRev += grandTotal;
+        totalDep += deposit;
+        if (c.payment_status !== 'Đã tất toán') {
+            totalRem += remaining;
         }
+        const formattedDate = c.event_date ? (() => {
+            let cleanStr = c.event_date.replace('T', ' ');
+            let datePart = cleanStr.split(' ')[0];
+            let timePart = cleanStr.split(' ')[1];
 
-        function renderTable(contracts) {
-            let currentLang = localStorage.getItem('preferred_lang') || 'vi';
-            const tbody = document.getElementById('contractsTableBody');
-            tbody.innerHTML = '';
-            let displayedContracts = contracts.filter(c => showHiddenMode ? c.is_hidden === true : c.is_hidden !== true);
-            let totalHidden = contracts.filter(c => c.is_hidden === true).length;
-            if(document.getElementById('hiddenCount')) {
-                document.getElementById('hiddenCount').innerText = totalHidden;
-            }
-            if (displayedContracts.length === 0) {
-                let emptyText = (currentLang === 'en') ? 'No contracts found.' : 'Chưa có hợp đồng nào.';
-                tbody.innerHTML = `<tr><td colspan="9" class="text-center text-secondary py-5">${emptyText}</td></tr>`;
-                return;
-            }
-            let totalRev = 0;
-            let totalDep = 0;
-            let totalRem = 0;
-            displayedContracts.forEach(c => {
-                const safeId = String(c.id ?? '').replace(/'/g, "\\'");
-                const total = parseFloat(c.total_amount) || 0;
-                const deposit = parseFloat(c.deposit_amount) || 0;
-                const extra = parseFloat(c.extra_fee) || 0;
-                const grandTotal = total + extra;
-                const remaining = grandTotal - deposit;
-                totalRev += grandTotal;
-                totalDep += deposit;
-                if (c.payment_status !== 'Đã tất toán') {
-                    totalRem += remaining;
-                }
-                const formattedDate = c.event_date ? (() => {
-                    let cleanStr = c.event_date.replace('T', ' ');
-                    let datePart = cleanStr.split(' ')[0]; 
-                    let timePart = cleanStr.split(' ')[1];
-                    
-                    let [year, month, day] = datePart.split('-');
-                    let hourMin = timePart ? timePart.substring(0, 5) : '00:00'; 
-                    
-                    let solarStr = `${day}/${month}/${year} - ${hourMin}`;
-                    
-                    try {
-                        let solarObj = Solar.fromYmd(parseInt(year), parseInt(month), parseInt(day));
-                        let lunarObj = solarObj.getLunar();
-                        let lD = lunarObj.getDay();
-                        let lM = Math.abs(lunarObj.getMonth());
-                        let lY = lunarObj.getYear();
-                        let isLeap = lunarObj.getMonth() < 0;
-                        let leapStr = isLeap ? ' (nhuận)' : '';
-                        
-                        let lunarLabel = (currentLang === 'en') ? 'Lunar' : 'Âm';
-                        return `${solarStr}<br><span style="font-size:0.72rem; color: #f0c300; font-weight:700;"><i class="fas fa-moon me-1"></i>${lunarLabel}: ${lD}/${lM}${leapStr}/${lY}</span>`;
-                    } catch(e) {
-                        return solarStr;
-                    }
-                })() : '';
-                let actionButtons = '';
-                let settleText = (currentLang === 'en') ? 'Settle' : 'Tất toán';
-                if (c.payment_status !== 'Đã tất toán') {
-                    actionButtons += `<button class="btn-settle me-1" onclick="settleContract(${c.id})">${settleText}</button>`;
-                }
-        
-                let tipUnhide = (currentLang === 'en') ? 'Restore schedule' : 'Bỏ ẩn';
-                let tipHide = (currentLang === 'en') ? 'Hide schedule' : 'Ẩn lịch';
-                let tipEdit = (currentLang === 'en') ? 'Edit information' : 'Chỉnh sửa thông tin';
-                let tipPrint = (currentLang === 'en') ? 'Export contract' : 'Xuất hợp đồng';
-                let tipDelete = (currentLang === 'en') ? 'Delete permanently' : 'Xóa vĩnh viễn';
+            let [year, month, day] = datePart.split('-');
+            let hourMin = timePart ? timePart.substring(0, 5) : '00:00';
 
-                if (c.is_hidden) {
-                    actionButtons += `<button class="btn btn-sm btn-outline-info p-1 px-2 me-1" style="font-size:0.65rem;" onclick="toggleHideContract(${c.id}, false)" title="${tipUnhide}"><i class="fas fa-eye"></i></button>`;
-                } else {
-                    actionButtons += `<button class="btn btn-sm btn-outline-secondary p-1 px-2 me-1" style="font-size:0.65rem;" onclick="toggleHideContract(${c.id}, true)" title="${tipHide}"><i class="fas fa-eye-slash"></i></button>`;
-                }
-                actionButtons += `<button type="button" class="btn btn-sm btn-outline-info p-1 px-2 me-1" style="font-size:0.65rem;" onclick="openEditModalById('${safeId}')" title="${tipEdit}"><i class="fas fa-pen"></i></button>`;
-                actionButtons += `<button class="btn btn-sm btn-outline-warning p-1 px-2 me-1" style="font-size:0.65rem;" onclick='printContract(${JSON.stringify(c)})' title="${tipPrint}"><i class="fas fa-file-pdf"></i></button>`;
-                actionButtons += `<button class="btn btn-sm btn-outline-danger p-1 px-2" style="font-size:0.65rem;" onclick="deleteContract(${c.id})" title="${tipDelete}"><i class="fas fa-trash"></i></button>`;
-        
-                let rawStatus = c.payment_status || 'Chưa cọc';
-                let displayStatus = rawStatus;
-                if (currentLang === 'en') {
-                    if (rawStatus === 'Đã tất toán') displayStatus = 'Settled';
-                    else if (rawStatus === 'Chưa cọc') displayStatus = 'Unpaid';
-                    else if (rawStatus.includes('Đã cọc')) displayStatus = 'Deposited';
-                }
+            let solarStr = `${day}/${month}/${year} - ${hourMin}`;
 
-                let displayPhone = (c.customer_phone && c.customer_phone.trim() !== '') ? c.customer_phone : ((currentLang === 'en') ? 'No phone' : 'Chưa có SĐT');
-                let displayLocation = (c.event_location && c.event_location.trim() !== '') ? c.event_location : ((currentLang === 'en') ? 'At studio' : 'Tại studio');
-                let displayCustomer = (c.customer_name && c.customer_name.trim() !== '') ? c.customer_name : ((currentLang === 'en') ? 'Retail customer' : 'Khách lẻ');
-                let displayPackage = (c.service_package && c.service_package.trim() !== '') ? c.service_package : ((currentLang === 'en') ? 'Photo package' : 'Gói chụp');
-
-                tbody.innerHTML += `
-                    <tr>
-                        <td>
-                            <div class="fw-bold text-white">${displayCustomer}</div>
-                            <div class="text-bright-sub"><i class="fas fa-phone-alt me-1 text-primary" style="font-size: 0.7rem;"></i>${displayPhone}</div>
-                        </td>
-                        <td>
-                            <div class="fw-bold text-white">${displayPackage}</div>
-                            <div class="text-bright-sub"><i class="fas fa-map-marker-alt me-1 text-danger" style="font-size: 0.7rem;"></i>${displayLocation}</div>
-                        </td>
-                        <td>${formattedDate}</td>
-                        <td>${grandTotal.toLocaleString('vi-VN')} ₫</td>
-                        <td>${deposit.toLocaleString('vi-VN')} ₫</td>
-                        <td class="text-warning fw-bold">${remaining > 0 ? remaining.toLocaleString('vi-VN') + ' ₫' : '0 ₫'}</td>
-                        <td>${extra > 0 ? extra.toLocaleString('vi-VN') + ' ₫' : '0 ₫'}</td>
-                        <td><span class="badge ${rawStatus === 'Đã tất toán' ? 'bg-success' : 'bg-info'} text-dark">${displayStatus}</span></td>
-                        <td class="text-end text-nowrap">
-                            ${actionButtons}
-                        </td>
-                    </tr>
-                `;
-            });
-        
-            document.getElementById('statTotalRevenue').innerText = totalRev.toLocaleString('vi-VN') + ' VNĐ';
-            document.getElementById('statTotalDeposit').innerText = totalDep.toLocaleString('vi-VN') + ' VNĐ';
-            document.getElementById('statTotalRemaining').innerText = totalRem.toLocaleString('vi-VN') + ' VNĐ';
-        }
-        
-        async function toggleHideContract(id, hideStatus) {
-            const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
-            const currentEmail = localStorage.getItem('admin_email') || '';
             try {
-                const res = await fetch('/api/hide-contract', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        id: id,
-                        is_hidden: hideStatus,
-                        studio_slug: currentSlug,
-                        admin_email: currentEmail,
-                        sessionToken: localStorage.getItem('admin_session_token') || ''
-                    })
-                });
-                if(res.ok) {
-                    showToast(hideStatus ? "Đã ẩn hợp đồng thành công!" : "Đã khôi phục hợp đồng!");
-                    loadContracts();
-                } else {
-                    alert("Lỗi cập nhật trên máy chủ!");
-                }
-            } catch(e) {
-                alert("Lỗi kết nối máy chủ!");
+                let solarObj = Solar.fromYmd(parseInt(year), parseInt(month), parseInt(day));
+                let lunarObj = solarObj.getLunar();
+                let lD = lunarObj.getDay();
+                let lM = Math.abs(lunarObj.getMonth());
+                let lY = lunarObj.getYear();
+                let isLeap = lunarObj.getMonth() < 0;
+                let leapStr = isLeap ? ' (nhuận)' : '';
+
+                let lunarLabel = (currentLang === 'en') ? 'Lunar' : 'Âm';
+                return `${solarStr}<br><span style="font-size:0.72rem; color: #f0c300; font-weight:700;"><i class="fas fa-moon me-1"></i>${lunarLabel}: ${lD}/${lM}${leapStr}/${lY}</span>`;
+            } catch (e) {
+                return solarStr;
             }
+        })() : '';
+        let actionButtons = '';
+        let settleText = (currentLang === 'en') ? 'Settle' : 'Tất toán';
+        if (c.payment_status !== 'Đã tất toán') {
+            actionButtons += `<button class="btn-settle me-1" onclick="settleContract(${c.id})">${settleText}</button>`;
         }
+
+        let tipUnhide = (currentLang === 'en') ? 'Restore schedule' : 'Bỏ ẩn';
+        let tipHide = (currentLang === 'en') ? 'Hide schedule' : 'Ẩn lịch';
+        let tipEdit = (currentLang === 'en') ? 'Edit information' : 'Chỉnh sửa thông tin';
+        let tipPrint = (currentLang === 'en') ? 'Export contract' : 'Xuất hợp đồng';
+        let tipDelete = (currentLang === 'en') ? 'Delete permanently' : 'Xóa vĩnh viễn';
+
+        if (c.is_hidden) {
+            actionButtons += `<button class="btn btn-sm btn-outline-info p-1 px-2 me-1" style="font-size:0.65rem;" onclick="toggleHideContract(${c.id}, false)" title="${tipUnhide}"><i class="fas fa-eye"></i></button>`;
+        } else {
+            actionButtons += `<button class="btn btn-sm btn-outline-secondary p-1 px-2 me-1" style="font-size:0.65rem;" onclick="toggleHideContract(${c.id}, true)" title="${tipHide}"><i class="fas fa-eye-slash"></i></button>`;
+        }
+        actionButtons += `<button type="button" class="btn btn-sm btn-outline-info p-1 px-2 me-1" style="font-size:0.65rem;" onclick="openEditModalById('${safeId}')" title="${tipEdit}"><i class="fas fa-pen"></i></button>`;
+        actionButtons += `<button class="btn btn-sm btn-outline-warning p-1 px-2 me-1" style="font-size:0.65rem;" onclick='printContract(${JSON.stringify(c)})' title="${tipPrint}"><i class="fas fa-file-pdf"></i></button>`;
+        actionButtons += `<button class="btn btn-sm btn-outline-danger p-1 px-2" style="font-size:0.65rem;" onclick="deleteContract(${c.id})" title="${tipDelete}"><i class="fas fa-trash"></i></button>`;
+
+        let rawStatus = c.payment_status || 'Chưa cọc';
+        let displayStatus = rawStatus;
+        if (currentLang === 'en') {
+            if (rawStatus === 'Đã tất toán') displayStatus = 'Settled';
+            else if (rawStatus === 'Chưa cọc') displayStatus = 'Unpaid';
+            else if (rawStatus.includes('Đã cọc')) displayStatus = 'Deposited';
+        }
+
+        let displayPhone = (c.customer_phone && c.customer_phone.trim() !== '') ? c.customer_phone : ((currentLang === 'en') ? 'No phone' : 'Chưa có SĐT');
+        let displayLocation = (c.event_location && c.event_location.trim() !== '') ? c.event_location : ((currentLang === 'en') ? 'At studio' : 'Tại studio');
+        let displayCustomer = (c.customer_name && c.customer_name.trim() !== '') ? c.customer_name : ((currentLang === 'en') ? 'Retail customer' : 'Khách lẻ');
+        let displayPackage = (c.service_package && c.service_package.trim() !== '') ? c.service_package : ((currentLang === 'en') ? 'Photo package' : 'Gói chụp');
+
+        tbody.innerHTML += `
+            <tr>
+                <td>
+                    <div class="fw-bold text-white">${displayCustomer}</div>
+                    <div class="text-bright-sub"><i class="fas fa-phone-alt me-1 text-primary" style="font-size: 0.7rem;"></i>${displayPhone}</div>
+                </td>
+                <td>
+                    <div class="fw-bold text-white">${displayPackage}</div>
+                    <div class="text-bright-sub"><i class="fas fa-map-marker-alt me-1 text-danger" style="font-size: 0.7rem;"></i>${displayLocation}</div>
+                </td>
+                <td>${formattedDate}</td>
+                <td>${grandTotal.toLocaleString('vi-VN')} ₫</td>
+                <td>${deposit.toLocaleString('vi-VN')} ₫</td>
+                <td class="text-warning fw-bold">${remaining > 0 ? remaining.toLocaleString('vi-VN') + ' ₫' : '0 ₫'}</td>
+                <td>${extra > 0 ? extra.toLocaleString('vi-VN') + ' ₫' : '0 ₫'}</td>
+                <td><span class="badge ${rawStatus === 'Đã tất toán' ? 'bg-success' : 'bg-info'} text-dark">${displayStatus}</span></td>
+                <td class="text-end text-nowrap">
+                    ${actionButtons}
+                </td>
+            </tr>
+        `;
+    });
+
+    document.getElementById('statTotalRevenue').innerText = totalRev.toLocaleString('vi-VN') + ' VNĐ';
+    document.getElementById('statTotalDeposit').innerText = totalDep.toLocaleString('vi-VN') + ' VNĐ';
+    document.getElementById('statTotalRemaining').innerText = totalRem.toLocaleString('vi-VN') + ' VNĐ';
+}
+
+async function toggleHideContract(id, hideStatus) {
+    const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
+    const currentEmail = localStorage.getItem('admin_email') || '';
+    try {
+        const res = await fetch('/api/hide-contract', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id: id,
+                is_hidden: hideStatus,
+                studio_slug: currentSlug,
+                admin_email: currentEmail,
+                sessionToken: localStorage.getItem('admin_session_token') || ''
+            })
+        });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+        if (res.ok) {
+            showToast(hideStatus ? "Đã ẩn hợp đồng thành công!" : "Đã khôi phục hợp đồng!");
+            loadContracts();
+        } else {
+            alert("Lỗi cập nhật trên máy chủ!");
+        }
+    } catch (e) {
+        alert("Lỗi kết nối máy chủ!");
+    }
+}
+
 async function printContract(c) {
     let printWindow = window.open('', '_blank', 'width=950,height=850');
     if (!printWindow) {
@@ -532,9 +564,14 @@ async function printContract(c) {
         const res = await fetch(
             `/api/get-studio-info?studio_slug=${encodeURIComponent(studioSlug)}&admin_email=${encodeURIComponent(adminEmail)}&session_token=${encodeURIComponent(sessionToken)}`
         );
+        if (res.status === 401 || res.status === 403) {
+            printWindow.close();
+            handleSessionExpired();
+            return;
+        }
         let data = await res.json();
         let info = Array.isArray(data) ? data[0] : (data.data || data);
-        
+
         if (info) {
             sName = info.studio_name || sName;
             sPhone = info.studio_phone || sPhone;
@@ -558,14 +595,14 @@ async function printContract(c) {
         let inputs = doc.querySelectorAll('.price-input');
         let sum = 0;
         inputs.forEach(inp => {
-            let val = parseFloat(inp.value.replace(/[^0-9.-]+/g,"")) || 0;
+            let val = parseFloat(inp.value.replace(/[^0-9.-]+/g, "")) || 0;
             sum += val;
         });
         let remaining = sum - depositAmt;
         doc.getElementById('grandTotalDisplay').innerText = formatMoney(sum) + ' ₫';
         doc.getElementById('remainingDisplay').innerText = (remaining > 0 ? formatMoney(remaining) : '0') + ' ₫';
     }
-    doc.getElementById('btnAddRow').onclick = function() {
+    doc.getElementById('btnAddRow').onclick = function () {
         let tbody = doc.getElementById('priceTableBody');
         let tr = doc.createElement('tr');
         tr.innerHTML = `
@@ -584,151 +621,160 @@ async function printContract(c) {
     updateCalc();
     printWindow.document.close();
 }
-        async function deleteContract(id) {
-            if(!confirm("⚠️ Thao tác này sẽ xóa vĩnh viễn hợp đồng khỏi hệ thống và không thể hoàn tác.\n\nℹ️ Lưu ý: Lịch trên Google Calendar của bạn sẽ được giữ nguyên vì lý do bảo mật.\n\nBạn có chắc chắn muốn tiếp tục xóa?")) return;
-            const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
-            const currentEmail = localStorage.getItem('admin_email') || '';
-            try {
-                const res = await fetch('/api/delete-contract', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        id: id,
-                        studio_slug: currentSlug,
-                        admin_email: currentEmail,
-                        sessionToken: localStorage.getItem('admin_session_token') || ''
-                    })
-                });
-                if(res.ok) {
-                    showToast("Đã xóa vĩnh viễn hợp đồng!");
-                    loadContracts();
-                } else {
-                    alert("Lỗi xóa trên máy chủ!");
-                }
-            } catch(e) {
-                alert("Lỗi kết nối máy chủ!");
-            }
-        }
-        
-            function filterContracts() {
-                const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
-                const selectedMonth = document.getElementById('monthFilter').value; 
-            
-                let filtered = allContractsGlobal.filter(c => {
-                    const name = (c.customer_name || '').toLowerCase();
-                    const phone = (c.customer_phone || '').toLowerCase();
-                    const dateStr = (c.event_date || '').toLowerCase();
-                    const packageStr = (c.service_package || '').toLowerCase();
-                    const matchKeyword = name.includes(keyword) || phone.includes(keyword) || dateStr.includes(keyword) || packageStr.includes(keyword);
-                    let matchMonth = true;
-                    if (selectedMonth && c.event_date) {
-                        const cleanDate = c.event_date.replace('T', ' ');
-                        matchMonth = cleanDate.startsWith(selectedMonth);
-                    }
-            
-                    return matchKeyword && matchMonth;
-                });
-            
-                renderTable(filtered);
-            }
-            function openEditModalById(id) {
-                if (!Array.isArray(allContractsGlobal) || allContractsGlobal.length === 0) {
-                    alert("Danh sách hợp đồng chưa sẵn sàng, vui lòng thử lại!");
-                    return;
-                }
-            
-                const found = allContractsGlobal.find(item => String(item.id) === String(id));
-                if (!found) {
-                    alert("Không tìm thấy dữ liệu hợp đồng #" + id);
-                    return;
-                }
-            
-                openEditModal(found);
-            }
-            function openEditModal(c) {
-                document.getElementById('editContractId').value = c.id || '';
-                document.getElementById('editCustName').value = c.customer_name || '';
-                document.getElementById('editCustPhone').value = c.customer_phone || '';
-                document.getElementById('editCustEmail').value = c.customer_email || '';
-                document.getElementById('editServicePkg').value = c.service_package || '';
-                document.getElementById('editEventLocation').value = c.event_location || '';
-                document.getElementById('editTotalAmt').value = Math.round(parseFloat(c.total_amount) || 0);
-                document.getElementById('editDepositAmt').value = Math.round(parseFloat(c.deposit_amount) || 0);
-                document.getElementById('editExtraFee').value = Math.round(parseFloat(c.extra_fee) || 0);
-                document.getElementById('editEventNote').value = c.note || '';
-                
-                if (c.event_date) {
-                    let cleanDt = c.event_date.replace(' ', 'T').substring(0, 16);
-                    document.getElementById('editEventDate').value = cleanDt;
-                }
-                document.getElementById('editIsLunarEvent').checked = false;
-                toggleEditEventDateInputMode();
-                autoCalculateEdit();
-                let editModal = new bootstrap.Modal(document.getElementById('editContractModal'), {
-                    backdrop: 'static'
-                });
-                editModal.show();
-            }
 
-        function autoCalculateEdit() {
-            const total = parseFloat(document.getElementById('editTotalAmt').value) || 0;
-            const deposit = parseFloat(document.getElementById('editDepositAmt').value) || 0;
-            const extra = parseFloat(document.getElementById('editExtraFee').value) || 0;
-            
-            const grandTotal = total + extra;
-            const remaining = grandTotal - deposit;
-            
-            document.getElementById('editRemainingPreview').innerText = remaining.toLocaleString('vi-VN') + ' VNĐ';
-        
-            const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-            const statusInput = document.getElementById('editPaymentStatus');
-            
-            if (deposit <= 0) {
-                statusInput.value = (currentLang === 'en') ? "Unpaid" : "Chưa cọc";
-            } else if (remaining <= 0) {
-                statusInput.value = (currentLang === 'en') ? "Settled" : "Đã tất toán";
-            } else {
-                statusInput.value = (currentLang === 'en') ? "Deposited" : "Đã cọc ";
-            }
+async function deleteContract(id) {
+    if (!confirm("⚠️ Thao tác này sẽ xóa vĩnh viễn hợp đồng khỏi hệ thống và không thể hoàn tác.\n\nℹ️ Lưu ý: Lịch trên Google Calendar của bạn sẽ được giữ nguyên vì lý do bảo mật.\n\nBạn có chắc chắn muốn tiếp tục xóa?")) return;
+    const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
+    const currentEmail = localStorage.getItem('admin_email') || '';
+    try {
+        const res = await fetch('/api/delete-contract', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id: id,
+                studio_slug: currentSlug,
+                admin_email: currentEmail,
+                sessionToken: localStorage.getItem('admin_session_token') || ''
+            })
+        });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
         }
+        if (res.ok) {
+            showToast("Đã xóa vĩnh viễn hợp đồng!");
+            loadContracts();
+        } else {
+            alert("Lỗi xóa trên máy chủ!");
+        }
+    } catch (e) {
+        alert("Lỗi kết nối máy chủ!");
+    }
+}
+
+function filterContracts() {
+    const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+    const selectedMonth = document.getElementById('monthFilter').value;
+
+    let filtered = allContractsGlobal.filter(c => {
+        const name = (c.customer_name || '').toLowerCase();
+        const phone = (c.customer_phone || '').toLowerCase();
+        const dateStr = (c.event_date || '').toLowerCase();
+        const packageStr = (c.service_package || '').toLowerCase();
+        const matchKeyword = name.includes(keyword) || phone.includes(keyword) || dateStr.includes(keyword) || packageStr.includes(keyword);
+        let matchMonth = true;
+        if (selectedMonth && c.event_date) {
+            const cleanDate = c.event_date.replace('T', ' ');
+            matchMonth = cleanDate.startsWith(selectedMonth);
+        }
+
+        return matchKeyword && matchMonth;
+    });
+
+    renderTable(filtered);
+}
+
+function openEditModalById(id) {
+    if (!Array.isArray(allContractsGlobal) || allContractsGlobal.length === 0) {
+        alert("Danh sách hợp đồng chưa sẵn sàng, vui lòng thử lại!");
+        return;
+    }
+
+    const found = allContractsGlobal.find(item => String(item.id) === String(id));
+    if (!found) {
+        alert("Không tìm thấy dữ liệu hợp đồng #" + id);
+        return;
+    }
+
+    openEditModal(found);
+}
+
+function openEditModal(c) {
+    document.getElementById('editContractId').value = c.id || '';
+    document.getElementById('editCustName').value = c.customer_name || '';
+    document.getElementById('editCustPhone').value = c.customer_phone || '';
+    document.getElementById('editCustEmail').value = c.customer_email || '';
+    document.getElementById('editServicePkg').value = c.service_package || '';
+    document.getElementById('editEventLocation').value = c.event_location || '';
+    document.getElementById('editTotalAmt').value = Math.round(parseFloat(c.total_amount) || 0);
+    document.getElementById('editDepositAmt').value = Math.round(parseFloat(c.deposit_amount) || 0);
+    document.getElementById('editExtraFee').value = Math.round(parseFloat(c.extra_fee) || 0);
+    document.getElementById('editEventNote').value = c.note || '';
+
+    if (c.event_date) {
+        let cleanDt = c.event_date.replace(' ', 'T').substring(0, 16);
+        document.getElementById('editEventDate').value = cleanDt;
+    }
+    document.getElementById('editIsLunarEvent').checked = false;
+    toggleEditEventDateInputMode();
+    autoCalculateEdit();
+    let editModal = new bootstrap.Modal(document.getElementById('editContractModal'), {
+        backdrop: 'static'
+    });
+    editModal.show();
+}
+
+function autoCalculateEdit() {
+    const total = parseFloat(document.getElementById('editTotalAmt').value) || 0;
+    const deposit = parseFloat(document.getElementById('editDepositAmt').value) || 0;
+    const extra = parseFloat(document.getElementById('editExtraFee').value) || 0;
+
+    const grandTotal = total + extra;
+    const remaining = grandTotal - deposit;
+
+    document.getElementById('editRemainingPreview').innerText = remaining.toLocaleString('vi-VN') + ' VNĐ';
+
+    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    const statusInput = document.getElementById('editPaymentStatus');
+
+    if (deposit <= 0) {
+        statusInput.value = (currentLang === 'en') ? "Unpaid" : "Chưa cọc";
+    } else if (remaining <= 0) {
+        statusInput.value = (currentLang === 'en') ? "Settled" : "Đã tất toán";
+    } else {
+        statusInput.value = (currentLang === 'en') ? "Deposited" : "Đã cọc ";
+    }
+}
+
 function getLocalizedMsg(viMsg, enMsg) {
     const currentLang = localStorage.getItem('preferred_lang') || 'vi';
     return (currentLang === 'en') ? enMsg : viMsg;
 }
-    
-        function toggleEditEventDateInputMode() {
-            const isLunar = document.getElementById('editIsLunarEvent').checked;
-            const noteEl = document.getElementById('editEventDateNotes');
-            noteEl.innerHTML = isLunar ? `🌙 Nhập ngày Âm lịch, hệ thống sẽ tự quy đổi sang Dương.` : `📅 Ngày Dương lịch chuẩn cho sự kiện.`;
-            previewEditLunarSolarEventDate();
-        }
 
-        function previewEditLunarSolarEventDate() {
-            const val = document.getElementById('editEventDate').value;
-            const noteEl = document.getElementById('editEventDateNotes');
-            const isLunar = document.getElementById('editIsLunarEvent').checked;
-            if (!val) return;
-            try {
-                let parts = val.split('T');
-                let dateParts = parts[0].split('-');
-                let y = parseInt(dateParts[0]), m = parseInt(dateParts[1]), d = parseInt(dateParts[2]);
-                let timePart = parts[1] || '00:00';
-        
-                if (isLunar) {
-                    let lunarObj = Lunar.fromYmd(y, m, d);
-                    let solarObj = lunarObj.getSolar();
-                    let sY = solarObj.getYear();
-                    let sM = String(solarObj.getMonth()).padStart(2, '0');
-                    let sD = String(solarObj.getDay()).padStart(2, '0');
-                    noteEl.innerHTML = `✅ ÂL: <b>${d}/${m}/${y}</b> ➔ Dương lịch: <span class="text-success fw-bold">${sD}/${sM}/${sY} ${timePart}</span>`;
-                } else {
-                    let solarObj = Solar.fromYmd(y, m, d);
-                    let lunarObj = solarObj.getLunar();
-                    noteEl.innerHTML = `🌙 DL: <b>${d}/${m}/${y}</b> ➔ Âm lịch: <span class="text-warning fw-bold">Ngày ${lunarObj.getDay()} Tháng ${Math.abs(lunarObj.getMonth())} Năm ${lunarObj.getYear()}</span>`;
-                }
-            } catch (e) { console.error(e); }
+function toggleEditEventDateInputMode() {
+    const isLunar = document.getElementById('editIsLunarEvent').checked;
+    const noteEl = document.getElementById('editEventDateNotes');
+    noteEl.innerHTML = isLunar ? `🌙 Nhập ngày Âm lịch, hệ thống sẽ tự quy đổi sang Dương.` : `📅 Ngày Dương lịch chuẩn cho sự kiện.`;
+    previewEditLunarSolarEventDate();
+}
+
+function previewEditLunarSolarEventDate() {
+    const val = document.getElementById('editEventDate').value;
+    const noteEl = document.getElementById('editEventDateNotes');
+    const isLunar = document.getElementById('editIsLunarEvent').checked;
+    if (!val) return;
+    try {
+        let parts = val.split('T');
+        let dateParts = parts[0].split('-');
+        let y = parseInt(dateParts[0]), m = parseInt(dateParts[1]), d = parseInt(dateParts[2]);
+        let timePart = parts[1] || '00:00';
+
+        if (isLunar) {
+            let lunarObj = Lunar.fromYmd(y, m, d);
+            let solarObj = lunarObj.getSolar();
+            let sY = solarObj.getYear();
+            let sM = String(solarObj.getMonth()).padStart(2, '0');
+            let sD = String(solarObj.getDay()).padStart(2, '0');
+            noteEl.innerHTML = `✅ ÂL: <b>${d}/${m}/${y}</b> ➔ Dương lịch: <span class="text-success fw-bold">${sD}/${sM}/${sY} ${timePart}</span>`;
+        } else {
+            let solarObj = Solar.fromYmd(y, m, d);
+            let lunarObj = solarObj.getLunar();
+            noteEl.innerHTML = `🌙 DL: <b>${d}/${m}/${y}</b> ➔ Âm lịch: <span class="text-warning fw-bold">Ngày ${lunarObj.getDay()} Tháng ${Math.abs(lunarObj.getMonth())} Năm ${lunarObj.getYear()}</span>`;
         }
-       async function updateContract() {
+    } catch (e) { console.error(e); }
+}
+
+async function updateContract() {
     let rawDateVal = document.getElementById('editEventDate').value;
     const isLunar = document.getElementById('editIsLunarEvent').checked;
     let finalEventDate = rawDateVal;
@@ -758,6 +804,7 @@ function getLocalizedMsg(viMsg, enMsg) {
         id: document.getElementById('editContractId').value,
         studio_slug: localStorage.getItem('admin_studio_slug') || 'studio',
         admin_email: localStorage.getItem('admin_email') || '',
+        sessionToken: localStorage.getItem('admin_session_token') || '',
         customer_name: document.getElementById('editCustName').value,
         customer_phone: document.getElementById('editCustPhone').value,
         customer_email: document.getElementById('editCustEmail').value,
@@ -772,65 +819,79 @@ function getLocalizedMsg(viMsg, enMsg) {
         note: document.getElementById('editEventNote').value
     };
 
-    if(!data.customer_name || !data.event_date) {
+    if (!data.customer_name || !data.event_date) {
         return alert('Vui lòng nhập Tên khách hàng và Ngày giờ sự kiện!');
     }
 
     showToast("Đang cập nhật hợp đồng...");
 
     try {
-        fetch('/api/update-contract'
-                
-                if(res.ok) {
-                    showToast("Đã cập nhật hợp đồng thành công!");
-        
-                    let editModalEl = bootstrap.Modal.getInstance(document.getElementById('editContractModal'));
-                    if(editModalEl) editModalEl.hide();
-                    await loadContracts();
-                    if (currentCalendarView === 'grid') {
-                        renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-                    } else {
-                        renderModalAgendaList(modalCurrentYear, modalCurrentMonth);
-                    }
-                } else {
-                    alert('Lỗi cập nhật trên máy chủ!');
-                }
-            } catch(e) {
-                console.error(e);
-                alert('Lỗi kết nối webhook n8n!');
-            }
-        }
-        async function settleContract(contractId) {
-            if(!confirm("Xác nhận khách đã thanh toán toàn bộ phần còn lại (bao gồm tổng tiền và chi phí phát sinh) để tất toán hợp đồng?")) return;
-            const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
-            const currentEmail = localStorage.getItem('admin_email') || '';
-            showToast("Đang cập nhật tất toán...");
-            try {
-               const res = await fetch(PATHS.SETTLE_CONTRACT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        id: contractId,
-                        studio_slug: currentSlug,
-                        admin_email: currentEmail,
-                        sessionToken: localStorage.getItem('admin_session_token') || ''
-                    })
-                });
-                if(res.ok) {
-                    showToast("Đã tất toán thành công!");
-                    setTimeout(() => loadContracts(), 1000);
-                } else {
-                    alert("Lỗi cập nhật trên máy chủ!");
-                }
-            } catch(e) {
-                alert("Lỗi kết nối máy chủ!");
-            }
+        const res = await fetch('/api/update-contract', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
         }
 
-       async function saveContract() {
+        if (res.ok) {
+            showToast("Đã cập nhật hợp đồng thành công!");
+
+            let editModalEl = bootstrap.Modal.getInstance(document.getElementById('editContractModal'));
+            if (editModalEl) editModalEl.hide();
+            await loadContracts();
+            if (currentCalendarView === 'grid') {
+                renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+            } else {
+                renderModalAgendaList(modalCurrentYear, modalCurrentMonth);
+            }
+        } else {
+            alert('Lỗi cập nhật trên máy chủ!');
+        }
+    } catch (e) {
+        console.error(e);
+        alert('Lỗi kết nối webhook n8n!');
+    }
+}
+
+async function settleContract(contractId) {
+    if (!confirm("Xác nhận khách đã thanh toán toàn bộ phần còn lại (bao gồm tổng tiền và chi phí phát sinh) để tất toán hợp đồng?")) return;
+    const currentSlug = localStorage.getItem('admin_studio_slug') || 'studio';
+    const currentEmail = localStorage.getItem('admin_email') || '';
+    showToast("Đang cập nhật tất toán...");
+    try {
+        const res = await fetch(PATHS.SETTLE_CONTRACT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id: contractId,
+                studio_slug: currentSlug,
+                admin_email: currentEmail,
+                sessionToken: localStorage.getItem('admin_session_token') || ''
+            })
+        });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+        if (res.ok) {
+            showToast("Đã tất toán thành công!");
+            setTimeout(() => loadContracts(), 1000);
+        } else {
+            alert("Lỗi cập nhật trên máy chủ!");
+        }
+    } catch (e) {
+        alert("Lỗi kết nối máy chủ!");
+    }
+}
+
+async function saveContract() {
     const adminEmail = localStorage.getItem('admin_email') || "";
     const syncChecked = document.getElementById('syncGoogleCalendar').checked;
-    
+
     let rawDateVal = document.getElementById('eventDate').value;
     const isLunar = document.getElementById('isLunarEvent').checked;
     let finalEventDate = rawDateVal;
@@ -869,13 +930,13 @@ function getLocalizedMsg(viMsg, enMsg) {
     const data = {
         studio_email: adminEmail,
         studio_slug: localStorage.getItem('admin_studio_slug') || 'studio',
-        sessionToken: localStorage.getItem('admin_session_token') || ''
+        sessionToken: localStorage.getItem('admin_session_token') || '',
         customer_name: document.getElementById('custName').value,
         customer_phone: document.getElementById('custPhone').value,
         customer_email: document.getElementById('custEmail').value,
         service_package: document.getElementById('servicePkg').value,
         event_date: finalEventDate,
-        lunar_date: lunarDateStr, 
+        lunar_date: lunarDateStr,
         event_location: document.getElementById('eventLocation').value,
         total_amount: document.getElementById('totalAmt').value,
         deposit_amount: document.getElementById('depositAmt').value,
@@ -884,33 +945,38 @@ function getLocalizedMsg(viMsg, enMsg) {
         note: document.getElementById('eventNote').value,
         sync_calendar: syncChecked
     };
-    
-    if(!data.customer_name || !data.event_date) {
+
+    if (!data.customer_name || !data.event_date) {
         return alert('Vui lòng nhập Tên khách hàng và Ngày giờ sự kiện!');
     }
-    
+
     showToast("Đang lưu hợp đồng và đồng bộ lịch ngầm...");
-    
+
     try {
         const res = await fetch('/api/save-contract', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
         });
-        
+
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+
         const result = await res.json();
-        
+
         if (result.status === 'token_expired' || result.error === 'invalid_grant') {
             if (confirm("Quyền kết nối Google Calendar của bạn đã hết hạn.\n\nVui Lòng kết nối lại tài khoản để đồng bộ.")) {
                 requestCalendarPermission();
             }
             return;
         }
-        
-        if(res.ok) {
+
+        if (res.ok) {
             showToast("Đã lưu hợp đồng và đồng bộ thành công!");
             let addModalEl = bootstrap.Modal.getInstance(document.getElementById('addContractModal'));
-            if(addModalEl) addModalEl.hide();
+            if (addModalEl) addModalEl.hide();
             document.getElementById('contractForm').reset();
             await loadContracts();
             if (currentCalendarView === 'grid') {
@@ -921,65 +987,71 @@ function getLocalizedMsg(viMsg, enMsg) {
         } else {
             alert('Lỗi lưu hợp đồng trên máy chủ!');
         }
-    } catch(e) {
+    } catch (e) {
         console.error(e);
         alert('Lỗi kết nối webhook!');
     }
 }
-        document.addEventListener('DOMContentLoaded', () => {
-            updateHeaderUI();
-            loadContracts();
-        });
-        function connectGoogleCalendar() {
-            const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
-            const redirectUri = '/api/save-calendar-token'; 
-            const scope = 'https://www.googleapis.com/auth/calendar.events';
-            
-            const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline&prompt=consent`;
-            window.location.href = authUrl;
-        }
-        function requestCalendarPermission() {
-            const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
-            const redirectUri = '/api/save-calendar-token'; 
-            const scope = 'https://www.googleapis.com/auth/calendar.events';
-            const currentEmail = localStorage.getItem('admin_email') || '';
-            
-            let authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline&prompt=consent`;
-            
-            if (currentEmail) {
-                authUrl += `&login_hint=${encodeURIComponent(currentEmail)}`;
-                authUrl += `&state=${encodeURIComponent(currentEmail)}`;
-            }
-            
-            window.location.href = authUrl;
-        }
-       let modalToday = new Date();
-    let modalCurrentYear = modalToday.getFullYear();
-    let modalCurrentMonth = modalToday.getMonth();
 
-    function initModalCalendarYears() {
-        const yearSel = document.getElementById('modalSelectYear');
-        if (yearSel && yearSel.children.length === 0) {
-            for (let y = 2020; y <= 2050; y++) {
-                let opt = document.createElement('option');
-                opt.value = y;
-                opt.innerText = y;
-                opt.className = "bg-dark text-primary";
-                if (y === modalCurrentYear) opt.selected = true;
-                yearSel.appendChild(opt);
-            }
-        }
-        const monthSel = document.getElementById('modalSelectMonth');
-        if (monthSel) monthSel.value = modalCurrentMonth;
-        if (yearSel) yearSel.value = modalCurrentYear;
+document.addEventListener('DOMContentLoaded', () => {
+    if (!hasValidSessionOrRedirect()) return;
+    updateHeaderUI();
+    loadContracts();
+});
+
+function connectGoogleCalendar() {
+    const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
+    const redirectUri = '/api/save-calendar-token';
+    const scope = 'https://www.googleapis.com/auth/calendar.events';
+
+    const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline&prompt=consent`;
+    window.location.href = authUrl;
+}
+
+function requestCalendarPermission() {
+    const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
+    const redirectUri = '/api/save-calendar-token';
+    const scope = 'https://www.googleapis.com/auth/calendar.events';
+    const currentEmail = localStorage.getItem('admin_email') || '';
+
+    let authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline&prompt=consent`;
+
+    if (currentEmail) {
+        authUrl += `&login_hint=${encodeURIComponent(currentEmail)}`;
+        authUrl += `&state=${encodeURIComponent(currentEmail)}`;
     }
-    let currentCalendarView = 'grid'; 
+
+    window.location.href = authUrl;
+}
+
+let modalToday = new Date();
+let modalCurrentYear = modalToday.getFullYear();
+let modalCurrentMonth = modalToday.getMonth();
+
+function initModalCalendarYears() {
+    const yearSel = document.getElementById('modalSelectYear');
+    if (yearSel && yearSel.children.length === 0) {
+        for (let y = 2020; y <= 2050; y++) {
+            let opt = document.createElement('option');
+            opt.value = y;
+            opt.innerText = y;
+            opt.className = "bg-dark text-primary";
+            if (y === modalCurrentYear) opt.selected = true;
+            yearSel.appendChild(opt);
+        }
+    }
+    const monthSel = document.getElementById('modalSelectMonth');
+    if (monthSel) monthSel.value = modalCurrentMonth;
+    if (yearSel) yearSel.value = modalCurrentYear;
+}
+
+let currentCalendarView = 'grid';
 
 function switchCalendarView(viewType) {
     currentCalendarView = viewType;
     const gridContainer = document.getElementById('calendarGridViewContainer');
     const listContainer = document.getElementById('calendarListViewContainer');
-    
+
     if (viewType === 'grid') {
         gridContainer.style.display = 'block';
         listContainer.style.display = 'none';
@@ -991,13 +1063,12 @@ function switchCalendarView(viewType) {
     }
 }
 
-
 function renderModalCalendar(year, month) {
     initModalCalendarYears();
     const container = document.getElementById('modalCalendarDaysContainer');
     if (!container) return;
     container.innerHTML = '';
-    
+
     const monthSel = document.getElementById('modalSelectMonth');
     const yearSel = document.getElementById('modalSelectYear');
     if (monthSel) monthSel.value = month;
@@ -1025,19 +1096,21 @@ function renderModalCalendar(year, month) {
         renderModalAgendaList(year, month);
     }
 }
+
 function handleDayCellClick(year, month, day) {
     let formattedMonth = String(month).padStart(2, '0');
     let formattedDay = String(day).padStart(2, '0');
     let defaultTimeInput = `${year}-${formattedMonth}-${formattedDay}T08:00`;
-    
+
     document.getElementById('eventDate').value = defaultTimeInput;
     document.getElementById('isLunarEvent').checked = false;
     if (typeof toggleEventDateInputMode === 'function') toggleEventDateInputMode();
     let addModal = new bootstrap.Modal(document.getElementById('addContractModal'), {
-        backdrop: 'static' 
+        backdrop: 'static'
     });
     addModal.show();
 }
+
 let selectedMobileCalDate = null;
 
 function selectMobileCalendarDay(year, month, day) {
@@ -1072,7 +1145,7 @@ function renderMobileDayDetailPanel(year, month, day) {
             const cleanDt = c.event_date.replace('T', ' ');
             const timePart = cleanDt.split(' ')[1] ? cleanDt.split(' ')[1].substring(0, 5) : '00:00';
             listHtml += `
-                    <div class="mobile-day-event-row" onclick="openEditModalById('${safeId}')">
+                <div class="mobile-day-event-row" onclick="openEditModalById('${safeId}')">
                     <div class="d-flex align-items-center gap-2 min-width-0">
                         <span class="agenda-time-badge">${timePart}</span>
                         <div class="text-truncate">
@@ -1186,6 +1259,7 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
 
     return cell;
 }
+
 function renderModalAgendaList(year, month) {
     const listBody = document.getElementById('modalCalendarAgendaBody');
     if (!listBody) return;
@@ -1270,54 +1344,54 @@ function renderModalAgendaList(year, month) {
     });
 }
 
-
-
-    function changeMonthModal(direction) {
-        modalCurrentMonth += direction;
-        if (modalCurrentMonth > 11) {
-            modalCurrentMonth = 0;
-            modalCurrentYear++;
-        } else if (modalCurrentMonth < 0) {
-            modalCurrentMonth = 11;
-            modalCurrentYear--;
-        }
-        const yearSel = document.getElementById('modalSelectYear');
-        if (yearSel) {
-            yearSel.value = modalCurrentYear;
-        }
-        renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+function changeMonthModal(direction) {
+    modalCurrentMonth += direction;
+    if (modalCurrentMonth > 11) {
+        modalCurrentMonth = 0;
+        modalCurrentYear++;
+    } else if (modalCurrentMonth < 0) {
+        modalCurrentMonth = 11;
+        modalCurrentYear--;
     }
-
-    function jumpToMonthModal() {
-        modalCurrentMonth = parseInt(document.getElementById('modalSelectMonth').value);
-        modalCurrentYear = parseInt(document.getElementById('modalSelectYear').value);
-        renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+    const yearSel = document.getElementById('modalSelectYear');
+    if (yearSel) {
+        yearSel.value = modalCurrentYear;
     }
+    renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+}
 
-    function jumpToToday() {
-        modalCurrentYear = modalToday.getFullYear();
-        modalCurrentMonth = modalToday.getMonth();
-        renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-    }
+function jumpToMonthModal() {
+    modalCurrentMonth = parseInt(document.getElementById('modalSelectMonth').value);
+    modalCurrentYear = parseInt(document.getElementById('modalSelectYear').value);
+    renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+}
 
-  function switchConvertMode() {
+function jumpToToday() {
+    modalCurrentYear = modalToday.getFullYear();
+    modalCurrentMonth = modalToday.getMonth();
+    renderModalCalendar(modalCurrentYear, modalCurrentMonth);
+}
+
+function switchConvertMode() {
     performModalConversion();
 }
+
 function redirectToGoogleAuth() {
     const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
-    const redirectUri = 'https://chonanhnhanh.vn/api/save-calendar-token'; 
+    const redirectUri = 'https://chonanhnhanh.vn/api/save-calendar-token';
     const scope = 'https://www.googleapis.com/auth/calendar.events';
     const currentEmail = localStorage.getItem('admin_email') || '';
-    
+
     let authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scope)}&access_type=offline&prompt=consent`;
-    
+
     if (currentEmail) {
         authUrl += `&login_hint=${encodeURIComponent(currentEmail)}`;
         authUrl += `&state=${encodeURIComponent(currentEmail)}`;
     }
-    
+
     window.location.href = authUrl;
 }
+
 async function triggerSyncAndCheckToken() {
     const adminEmail = localStorage.getItem('admin_email') || "";
     if (!adminEmail) {
@@ -1336,7 +1410,12 @@ async function triggerSyncAndCheckToken() {
                 sessionToken: localStorage.getItem('admin_session_token') || ''
             })
         });
-        
+
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+
         const result = await res.json();
 
         if (result.status === 'token_expired' || result.error === 'invalid_grant') {
@@ -1360,16 +1439,17 @@ async function triggerSyncAndCheckToken() {
         alert("Lỗi kết nối máy chủ khi thực hiện đồng bộ lịch!");
     }
 }
-    function performModalConversion() {
+
+function performModalConversion() {
     const isLunarToSolar = document.getElementById('typeLunarToSolar').checked;
     const resultEl = document.getElementById('modalConversionResult');
     const dateInput = document.getElementById('modalConvertDate');
-    if(!resultEl || !dateInput || !dateInput.value) return;
+    if (!resultEl || !dateInput || !dateInput.value) return;
 
     try {
         let parts = dateInput.value.split('-');
         let y = parseInt(parts[0]), m = parseInt(parts[1]), d = parseInt(parts[2]);
-        
+
         if (!isLunarToSolar) {
             let solarObj = Solar.fromYmd(y, m, d);
             let lunarObj = solarObj.getLunar();
@@ -1386,12 +1466,12 @@ async function triggerSyncAndCheckToken() {
             let sY = solarObj.getYear();
             resultEl.innerHTML = `<span class="text-info">➔ DL: ${sD}/${sM}/${sY}</span>`;
         }
-    } catch(e) {
+    } catch (e) {
         resultEl.innerHTML = `<span class="text-danger">Lỗi định dạng!</span>`;
     }
 }
 
-   document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
     initModalCalendarYears();
     const modalEl = document.getElementById('lunarCalendarModal');
     if (modalEl) {
@@ -1415,7 +1495,8 @@ async function triggerSyncAndCheckToken() {
         });
     }
 });
-        document.addEventListener('DOMContentLoaded', () => {
+
+document.addEventListener('DOMContentLoaded', () => {
     const syncCheckbox = document.getElementById('syncGoogleCalendar');
     const syncStatusText = document.getElementById('syncStatusText');
     const saveBtn = document.getElementById('saveContractBtn');
@@ -1444,65 +1525,87 @@ async function triggerSyncAndCheckToken() {
         syncCheckbox.addEventListener('change', updateSyncUI);
     }
 });
-    function toggleEventDateInputMode() {
-        const isLunar = document.getElementById('isLunarEvent').checked;
-        const noteEl = document.getElementById('eventDateNotes');
+
+function toggleEventDateInputMode() {
+    const isLunar = document.getElementById('isLunarEvent').checked;
+    const noteEl = document.getElementById('eventDateNotes');
+    if (isLunar) {
+        noteEl.innerHTML = `🌙 Bạn đang chọn chế độ <b>nhập ngày Âm lịch</b>. Hệ thống sẽ tự động quy đổi sang ngày Dương để lưu lịch trình.`;
+    } else {
+        noteEl.innerHTML = `📅 Ngày Dương lịch chuẩn cho sự kiện.`;
+    }
+    previewLunarSolarEventDate();
+}
+
+function previewLunarSolarEventDate() {
+    const val = document.getElementById('eventDate').value;
+    const noteEl = document.getElementById('eventDateNotes');
+    const isLunar = document.getElementById('isLunarEvent').checked;
+
+    if (!val) return;
+
+    try {
+        let parts = val.split('T');
+        let dateParts = parts[0].split('-');
+        let y = parseInt(dateParts[0]), m = parseInt(dateParts[1]), d = parseInt(dateParts[2]);
+        let timePart = parts[1] || '00:00';
+
         if (isLunar) {
-            noteEl.innerHTML = `🌙 Bạn đang chọn chế độ <b>nhập ngày Âm lịch</b>. Hệ thống sẽ tự động quy đổi sang ngày Dương để lưu lịch trình.`;
+            let lunarObj = Lunar.fromYmd(y, m, d);
+            let solarObj = lunarObj.getSolar();
+
+            let sY = solarObj.getYear();
+            let sM = String(solarObj.getMonth()).padStart(2, '0');
+            let sD = String(solarObj.getDay()).padStart(2, '0');
+
+            noteEl.innerHTML = `✅ ÂL: <b>${d}/${m}/${y}</b> ➔ Tương ứng Dương lịch: <span class="text-success fw-bold">${sD}/${sM}/${sY} ${timePart}</span> (Sẽ lưu ngày này vào hệ thống)`;
         } else {
-            noteEl.innerHTML = `📅 Ngày Dương lịch chuẩn cho sự kiện.`;
+            let solarObj = Solar.fromYmd(y, m, d);
+            let lunarObj = solarObj.getLunar();
+
+            let lD = lunarObj.getDay();
+            let lM = Math.abs(lunarObj.getMonth());
+            let lY = lunarObj.getYear();
+            let isLeap = lunarObj.getMonth() < 0;
+            let leapStr = isLeap ? ' (nhuận)' : '';
+
+            noteEl.innerHTML = `🌙 DL: <b>${d}/${m}/${y}</b> ➔ Tương ứng Âm lịch: <span class="text-warning fw-bold">Ngày ${lD} Tháng ${lM}${leapStr} Năm ${lY}</span>`;
         }
-        previewLunarSolarEventDate();
+    } catch (e) {
+        console.error(e);
     }
-    function previewLunarSolarEventDate() {
-        const val = document.getElementById('eventDate').value;
-        const noteEl = document.getElementById('eventDateNotes');
-        const isLunar = document.getElementById('isLunarEvent').checked;
+}
 
-        if (!val) return;
-
-        try {
-            let parts = val.split('T');
-            let dateParts = parts[0].split('-');
-            let y = parseInt(dateParts[0]), m = parseInt(dateParts[1]), d = parseInt(dateParts[2]);
-            let timePart = parts[1] || '00:00';
-
-            if (isLunar) {
-                let lunarObj = Lunar.fromYmd(y, m, d);
-                let solarObj = lunarObj.getSolar();
-                
-                let sY = solarObj.getYear();
-                let sM = String(solarObj.getMonth()).padStart(2, '0');
-                let sD = String(solarObj.getDay()).padStart(2, '0');
-
-                noteEl.innerHTML = `✅ ÂL: <b>${d}/${m}/${y}</b> ➔ Tương ứng Dương lịch: <span class="text-success fw-bold">${sD}/${sM}/${sY} ${timePart}</span> (Sẽ lưu ngày này vào hệ thống)`;
-            } else {
-                let solarObj = Solar.fromYmd(y, m, d);
-                let lunarObj = solarObj.getLunar();
-                
-                let lD = lunarObj.getDay();
-                let lM = Math.abs(lunarObj.getMonth());
-                let lY = lunarObj.getYear();
-                let isLeap = lunarObj.getMonth() < 0;
-                let leapStr = isLeap ? ' (nhuận)' : '';
-
-                noteEl.innerHTML = `🌙 DL: <b>${d}/${m}/${y}</b> ➔ Tương ứng Âm lịch: <span class="text-warning fw-bold">Ngày ${lD} Tháng ${lM}${leapStr} Năm ${lY}</span>`;
-            }
-        } catch (e) {
-            console.error(e);
-        }
-    }
-        function fixModalBackdrop() {
+function fixModalBackdrop() {
     document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
     document.body.style.paddingRight = '';
 }
-        document.addEventListener('DOMContentLoaded', () => {
+
+document.addEventListener('DOMContentLoaded', () => {
     const calendarModalEl = document.getElementById('lunarCalendarModal');
     if (calendarModalEl) {
         calendarModalEl.addEventListener('show.bs.modal', () => {
             fixModalBackdrop();
         });
+    }
+});
+
+window.addEventListener('storage', (e) => {
+    if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+        if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
+            window.location.href = '/';
+            return;
+        }
+        updateHeaderUI();
+        loadContracts();
+    }
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
+        if (!hasValidSessionOrRedirect()) return;
+        updateHeaderUI();
     }
 });
