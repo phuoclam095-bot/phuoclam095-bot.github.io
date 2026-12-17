@@ -317,40 +317,32 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
     }
 
     async function fetchOriginalBlobById(photo, index) {
-        const cleanId = String(photo.id || photo.fileId || photo.file_id || '').trim();
-        if (!cleanId) return { blob: null, source: 'missing_id' };
+    const cleanId = String(photo.id || photo.fileId || photo.file_id || '').trim();
+    if (!cleanId) return { blob: null, source: 'missing_id' };
 
-        const customOriginalUrl = photo.downloadUrl || photo.originalUrl || '';
-        const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(cleanId)}`;
-        const fallbackThumbUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w2000`;
+    const customOriginalUrl =
+        photo.downloadUrl ||
+        photo.originalUrl ||
+        photo.webContentLink ||
+        photo.url ||
+        '';
+    const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(cleanId)}`;
 
-        // 1. Thử tải file gốc theo ID
-        const originalCandidates = [customOriginalUrl, driveDownloadUrl].filter(Boolean);
-        for (const url of originalCandidates) {
-            try {
-                const resp = await fetch(url);
-                if (!resp.ok) continue;
-                const b = await resp.blob();
-                // Tránh nhận nhầm trang HTML xác nhận/lỗi của Drive
-                if (b && b.size > 0 && !String(b.type || '').includes('text/html')) {
-                    return { blob: b, source: 'original' };
-                }
-            } catch (_) {}
-        }
-
-        // 2. Dự phòng nếu link gốc bị chặn CORS hoặc lỗi mạng tạm thời
+    const originalCandidates = [customOriginalUrl, driveDownloadUrl].filter(Boolean);
+    for (const url of originalCandidates) {
         try {
-            const rThumb = await fetch(fallbackThumbUrl);
-            if (rThumb.ok) {
-                const bThumb = await rThumb.blob();
-                if (bThumb && bThumb.size > 0 && !String(bThumb.type || '').includes('text/html')) {
-                    return { blob: bThumb, source: 'fallback' };
-                }
+            const resp = await fetch(url);
+            if (!resp.ok) continue;
+            const b = await resp.blob();
+            // Chỉ nhận file thực sự, không nhận trang HTML xác nhận/lỗi
+            if (b && b.size > 0 && !String(b.type || '').includes('text/html')) {
+                return { blob: b, source: 'original' };
             }
         } catch (_) {}
-
-        return { blob: null, source: 'failed', index };
     }
+
+    return { blob: null, source: 'failed', index };
+}
 
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
