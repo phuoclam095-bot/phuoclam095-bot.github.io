@@ -334,7 +334,7 @@
   "idx_cal_li2": "<strong>Đồng bộ Google Calendar 1 chạm:</strong> Tự động nhắc lịch chụp trên điện thoại cho thợ chụp và make-up.",
   "idx_cal_li3": "<strong>Kiểm soát dòng tiền Studio:</strong> Thống kê tự động Tổng doanh thu, Tiền cọc thực nhận và Công nợ phải thu.",
   "idx_cal_bar": "LỊCH VẠN NIÊN & ĐỒNG BỘ GOOGLE",
-  "idx_cal_sync_btn": "Đồng bộ ngay",
+  "idx_cal_sync_btn": "Đồng bộ Google",
   "idx_cal_syncing": "Đang đồng bộ...",
   "idx_cal_synced_btn": "Đã đồng bộ Google!",
   "idx_cal_ev1_title": "Chụp Pre-Wedding Ngoại Cảnh — Chị Thảo",
@@ -431,7 +431,6 @@
   "copy_log_err": "[{i}] ✖ Không tìm thấy hoặc lỗi: {name}",
   "copy_alert_clipboard": "Trình duyệt chưa cấp quyền đọc bộ nhớ tạm, bạn vui lòng bấm Ctrl + V vào ô danh sách.",
   "copy_alert_done": "Hoàn tất sao chép: {ok}/{total} ảnh.",
-  "copy_page_sub": "Tự động nhặt và sao chép hàng loạt file RAW / JPG từ ổ cứng theo danh sách khách hàng đã chọn — không tải lên mạng, bảo mật tuyệt đối.",
   "cull_subtitle": "Phân loại ảnh mờ, nhắm mắt và trùng góc trực tiếp trên trình duyệt — hỗ trợ RAW & JPEG",
   "cull_btn_add": "Thêm ảnh",
   "cull_btn_folder": "Mở thư mục",
@@ -790,3 +789,5 @@
   "studio_cfg_logo_hint": "Khuyên dùng PNG nền trong suốt (Dung lượng < 1MB).",
   "studio_cfg_save": "LƯU THÔNG TIN"
   }
+"v3_hero_title": "Khách thả tim, studio nhận danh sách",
+"v3_hero_desc": "Dán link Google Drive có sẵn hoặc chọn thẳng thư mục từ máy tính để tải lên Drive của bạn. Gửi link qua Zalo kèm mật khẩu bảo vệ để khách chạm chọn, ghi chú sửa ảnh và tải ZIP / nhặt RAW nhanh chóng.",
