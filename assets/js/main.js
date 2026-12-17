@@ -652,6 +652,8 @@ window.onload = () => {
     let dToken = '';
 
     if (params.get('auth_status') === 'success') {
+        const sToken = params.get('session_token') || '';
+        if (sToken) localStorage.setItem('admin_session_token', sToken);
         localStorage.setItem('admin_is_logged_in', 'true');
         localStorage.setItem('admin_email', params.get('user_email') || '');
         localStorage.setItem('admin_name', decodeURIComponent(params.get('user_name') || ''));
@@ -1328,7 +1330,11 @@ async function refreshDriveTokenSilently() {
             const res = await fetch(PATHS.OAUTH, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'refresh_drive_token', email })
+                body: JSON.stringify({
+                    action: 'refresh_drive_token',
+                    email,
+                    sessionToken: localStorage.getItem('admin_session_token') || ''
+                })
             });
             if (!res.ok) return false;
             const data = await res.json();
