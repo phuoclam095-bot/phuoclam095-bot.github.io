@@ -126,7 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
     updateLangUI(currentLang);
 
     // Chỉ gọi fetch khi cần hoặc áp dụng ngay từ localStorage để không nháy màn hình
-    if (currentLang === 'en' || localStorage.getItem(`i18n_dict_${currentLang}`)) {
+    if (localStorage.getItem(`i18n_dict_${currentLang}`)) {
+        // Chỉ áp dụng ngay từ cache, không gọi fetch ghi đè lại gây giật layout
+        applyTranslations(currentLang);
+    } else if (currentLang === 'en') {
         changeLanguage(currentLang);
     } else {
         // Nạp ngầm vi.json vào cache cho các lần chuyển đổi sau
