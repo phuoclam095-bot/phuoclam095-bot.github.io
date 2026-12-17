@@ -1030,8 +1030,22 @@ function applyIndexMissingLang() {
             ? document.querySelector(sel)
             : document.querySelector(`[data-i18n="${sel}"]`);
         if (!el) return;
-        if (isHtml) el.innerHTML = val;
-        else el.innerText = val;
+        if (isHtml) {
+            if (el.innerHTML !== val) el.innerHTML = val;
+        } else {
+            if (el.innerText !== val) el.innerText = val;
+        }
+    };
+
+    const setPrTxt = (id, vi, en, isHtml = false) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const val = isEn ? en : vi;
+        if (isHtml) {
+            if (el.innerHTML !== val) el.innerHTML = val;
+        } else {
+            if (el.innerText !== val) el.innerText = val;
+        }
     };
 
     setEl('#idxLoginBtnText', isEn ? 'Sign in' : 'Đăng nhập');
@@ -1042,19 +1056,7 @@ function applyIndexMissingLang() {
     setEl('#idxPhoneBarBtn', isEn
         ? '<i class="fas fa-paper-plane me-1"></i> Submit selection to studio'
         : '<i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio', true);
-    setEl('idx_mock_copy_raw', isEn ? 'Copy RAW filenames' : 'Copy nhặt file RAW');
 
-    // PR song song 2 cách ở Quy trình & FAQ
-    setEl('idx_step1_title', isEn ? 'Paste Drive link or upload directly from PC' : 'Dán link Drive hoặc tải ảnh trực tiếp từ máy');
-    setEl('idx_step1_desc', isEn
-        ? 'Paste an existing Drive folder link, or select a local folder to auto-optimize & upload to your Google Drive. Set album password, photo cap, and studio watermark.'
-        : 'Dán link thư mục Drive có sẵn, hoặc chọn thẳng thư mục trên máy để tự động nén nhẹ & tải lên Drive của bạn. Cài đặt mật khẩu album, giới hạn số ảnh và logo Studio.', true);
-    setEl('idx_q1', isEn ? 'Should I use an existing Drive link or upload directly from my PC?' : 'Tôi phải dùng link Drive có sẵn hay có thể tải thẳng ảnh từ máy?');
-    setEl('idx_a1', isEn
-        ? 'Both methods are supported side by side: paste an existing Google Drive folder link as usual, or select a folder from your PC to auto-create a folder and upload directly to your own Google Drive (zero server storage).'
-        : 'Hệ thống hỗ trợ song song cả 2 cách: bạn có thể dán link thư mục Google Drive đã upload sẵn như mọi khi, hoặc chọn thư mục ngay trên máy tính để web tự tạo thư mục và đẩy ảnh trực tiếp vào chính Google Drive của bạn (không tốn dung lượng máy chủ).');
-
-    // Workspace 2 Tab + Upload + Password VI-EN
     setEl('#lblTabLink', isEn ? 'Paste existing Drive link' : 'Dán link Drive có sẵn');
     setEl('#lblTabUpload', isEn ? 'Upload PC photos to Drive' : 'Tải ảnh từ máy lên Drive');
     setEl('#lblDirectAlbumName', isEn ? '<i class="fas fa-folder-plus me-1 text-emerald"></i> Client Album Name' : '<i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng', true);
@@ -1079,16 +1081,10 @@ function applyIndexMissingLang() {
     setEl('#lblResPwdPrefix', isEn ? 'Client Password:' : 'Mật khẩu khách:');
     setEl('#lnkOpenManage', isEn ? '<i class="fas fa-arrow-right me-1"></i>Open in Album Manager' : '<i class="fas fa-arrow-right me-1"></i>Mở trong Quản Lý Album', true);
     setEl('#btnCreateDirectUploadText', isEn ? 'CREATE FOLDER & UPLOAD TO DRIVE' : 'TẠO THƯ MỤC & TẢI ẢNH LÊN DRIVE');
-      // Dịch khối PR 2 chế độ (VI - EN)
-    const setPrTxt = (id, vi, en, isHtml = false) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (isHtml) el.innerHTML = isEn ? en : vi;
-        else el.innerText = isEn ? en : vi;
-    };
     setEl('#drivePermissionNoticeText', isEn
         ? 'When selecting a folder or uploading for the first time, you will be redirected to Google to grant permission to create folders & save photos on your Drive.'
         : 'Khi chọn thư mục hoặc tải lên lần đầu, hệ thống sẽ chuyển qua Google để xin quyền tạo thư mục & lưu ảnh trên Drive của bạn.');
+
     setPrTxt('prDualBadge', 'LINH HOẠT 2 CÁCH TẠO ALBUM', '2 FLEXIBLE ALBUM MODES');
     setPrTxt('prDualTitle', 'Dán link Drive có sẵn hoặc tải thẳng từ máy tính', 'Paste a Drive link or upload directly from your PC');
     setPrTxt('prDualDesc',
@@ -1125,7 +1121,7 @@ function applyIndexMissingLang() {
     setPrTxt('prOpt4Desc', 'Bảo mật album riêng tư bằng mã PIN truy cập', 'Protect private albums with an access PIN');
     setPrTxt('prOpt5Title', 'Đóng dấu bản quyền Logo', 'Logo Watermark');
     setPrTxt('prOpt5Desc', 'Tự lồng logo Studio lên ảnh xem trước', 'Overlay Studio logo on preview photos');
-    // Dịch khối mô phỏng Lịch & 3 Hợp đồng (đồng bộ trang Guide)
+
     setPrTxt('idxCalMacBadge', 'CRM & Lịch Vạn Niên', 'CRM & Lunar Calendar');
     setPrTxt('idxCalWinTitle', 'QUẢN LÝ LỊCH TRÌNH & HỢP ĐỒNG', 'SCHEDULE & CONTRACT MANAGER');
     setPrTxt('idxCalLunarBtn', '<i class="fas fa-moon text-emerald me-1"></i>Lịch Vạn Niên', '<i class="fas fa-moon text-emerald me-1"></i>Lunar Calendar', true);
@@ -1161,40 +1157,40 @@ document.addEventListener('DOMContentLoaded', () => {
             applyIndexMissingLang();
         };
     }
-
     renderDemoGallery();
     applyIndexMissingLang();
-    setTimeout(applyIndexMissingLang, 300);
 });
 
-      function switchPrCreateDemo(mode) {
-          const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi').toLowerCase().startsWith('en');
-          const cLink = document.getElementById('prModeCardLink');
-          const cUp = document.getElementById('prModeCardUpload');
-          const tLink = document.getElementById('prDemoTabLink');
-          const tUp = document.getElementById('prDemoTabUpload');
-          const bLink = document.getElementById('prDemoBodyLink');
-          const bUp = document.getElementById('prDemoBodyUpload');
-          const badge = document.getElementById('prWinBarMode');
-      
-          if (mode === 'upload') {
-              if (cUp) cUp.style.border = '1.5px solid var(--brand)';
-              if (cLink) cLink.style.border = '1px solid var(--border-color)';
-              if (tUp) tUp.className = 'btn-primary-gradient flex-grow-1 py-1.5 rounded-pill justify-content-center';
-              if (tLink) tLink.className = 'btn-vip-ghost flex-grow-1 py-1.5 rounded-pill justify-content-center border-0';
-              if (bUp) bUp.style.display = 'block';
-              if (bLink) bLink.style.display = 'none';
-              if (badge) badge.innerText = isEn ? 'Direct PC Upload' : 'Tải từ máy lên Drive';
-          } else {
-              if (cLink) cLink.style.border = '1.5px solid var(--brand)';
-              if (cUp) cUp.style.border = '1px solid var(--border-color)';
-              if (tLink) tLink.className = 'btn-primary-gradient flex-grow-1 py-1.5 rounded-pill justify-content-center';
-              if (tUp) tUp.className = 'btn-vip-ghost flex-grow-1 py-1.5 rounded-pill justify-content-center border-0';
-              if (bLink) bLink.style.display = 'block';
-              if (bUp) bUp.style.display = 'none';
-              if (badge) badge.innerText = isEn ? 'Paste Drive Link' : 'Link Drive có sẵn';
-          }
-      }
-</script>
+function switchPrCreateDemo(mode) {
+    const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi').toLowerCase().startsWith('en');
+    const cLink = document.getElementById('prModeCardLink');
+    const cUp = document.getElementById('prModeCardUpload');
+    const tLink = document.getElementById('prDemoTabLink');
+    const tUp = document.getElementById('prDemoTabUpload');
+    const bLink = document.getElementById('prDemoBodyLink');
+    const bUp = document.getElementById('prDemoBodyUpload');
+    const badge = document.getElementById('prWinBarMode');
+
+    const activeCls = 'btn-primary-gradient flex-grow-1 py-2 px-2 rounded-3 justify-content-center text-center';
+    const idleCls = 'btn-vip-ghost flex-grow-1 py-2 px-2 rounded-3 justify-content-center text-center border-0';
+
+    if (mode === 'upload') {
+        if (cUp) cUp.style.border = '1.5px solid var(--brand)';
+        if (cLink) cLink.style.border = '1px solid var(--border-color)';
+        if (tUp) tUp.className = activeCls;
+        if (tLink) tLink.className = idleCls;
+        if (bUp) bUp.style.display = 'block';
+        if (bLink) bLink.style.display = 'none';
+        if (badge) badge.innerText = isEn ? 'Direct PC Upload' : 'Tải từ máy lên Drive';
+    } else {
+        if (cLink) cLink.style.border = '1.5px solid var(--brand)';
+        if (cUp) cUp.style.border = '1px solid var(--border-color)';
+        if (tLink) tLink.className = activeCls;
+        if (tUp) tUp.className = idleCls;
+        if (bLink) bLink.style.display = 'block';
+        if (bUp) bUp.style.display = 'none';
+        if (badge) badge.innerText = isEn ? 'Paste Drive Link' : 'Link Drive có sẵn';
+    }
+}</script>
 </body>
 </html>
