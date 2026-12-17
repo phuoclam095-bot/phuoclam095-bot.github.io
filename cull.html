@@ -304,6 +304,25 @@
         }
         const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
 
+        function handleSessionExpired(msg) {
+            alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = '/';
+        }
+
+        function hasValidSessionOrRedirect() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const token = localStorage.getItem('admin_session_token');
+            if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = '/';
+                return false;
+            }
+            return true;
+        }
+
         function getExpiryTimestamp() {
             let raw = localStorage.getItem('admin_expiry');
             if (!raw) return 0;
@@ -354,7 +373,7 @@
                     }
                 }
             } else {
-                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
                 if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
                 if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
             }
@@ -362,10 +381,29 @@
 
         function logoutAdmin() {
             localStorage.clear();
+            sessionStorage.clear();
             window.location.href = '/';
         }
 
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+                if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
+                    window.location.href = '/';
+                    return;
+                }
+                updateHeaderUI();
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
+                if (!hasValidSessionOrRedirect()) return;
+                updateHeaderUI();
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
+            if (!hasValidSessionOrRedirect()) return;
             updateHeaderUI();
         });
 
