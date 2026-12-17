@@ -687,10 +687,16 @@ function copyFinalLink() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('auth_status') === 'success') {
+        const sToken = params.get('session_token') || '';
+        if (sToken) localStorage.setItem('admin_session_token', sToken);
+        updateUI();
+        return;
+    }
     if (!hasValidSessionOrRedirect()) return;
     updateUI();
 });
-
 window.onload = () => {
     const params = new URLSearchParams(window.location.search);
     let dToken = '';
