@@ -409,7 +409,11 @@ function closeZipLoading() {
         const res = await fetch(PATHS.DELETE, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ folderId: id, adminEmail: adminEmail })
+            body: JSON.stringify({
+                folderId: id,
+                adminEmail: localStorage.getItem('admin_email') || '',
+                sessionToken: localStorage.getItem('admin_session_token') || ''
+            })
         });
         const data = await res.json();
 
