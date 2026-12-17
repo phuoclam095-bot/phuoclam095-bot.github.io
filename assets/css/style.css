@@ -1608,3 +1608,39 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
   min-height:48px;
 }
 
+/* Chống tràn ngang & giữ công tắc nằm gọn trong khung trên điện thoại */
+@media (max-width: 575.98px) {
+    .form-check.form-switch,
+    .form-switch {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .form-switch .form-check-input {
+        flex-shrink: 0;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .form-switch .form-check-label,
+    .form-switch > div {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow-wrap: anywhere;
+    }
+
+    /* Đảm bảo card / khung cấu hình không bị đẩy tràn ra mép màn hình */
+    .card,
+    .settings-card,
+    .config-card,
+    main,
+    .container,
+    .container-fluid {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+}
