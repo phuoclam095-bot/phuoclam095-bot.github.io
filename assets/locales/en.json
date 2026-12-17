@@ -334,7 +334,7 @@
   "idx_cal_li2": "<strong>One-click Google Calendar Sync:</strong> Automatically remind photographers and makeup artists on mobile.",
   "idx_cal_li3": "<strong>Studio Cashflow Tracking:</strong> Auto-calculates total revenue, deposits received, and remaining balance.",
   "idx_cal_bar": "LUNAR CALENDAR & GOOGLE SYNC",
-  "idx_cal_sync_btn": "Sync now",
+  "idx_cal_sync_btn": "Sync Google",
   "idx_cal_syncing": "Syncing...",
   "idx_cal_synced_btn": "Synced with Google!",
   "idx_cal_ev1_title": "Outdoor Pre-Wedding Shoot — Ms. Thao",
@@ -432,7 +432,6 @@
   "copy_log_err": "[{i}] ✖ Not found or error: {name}",
   "copy_alert_clipboard": "Clipboard access denied. Please press Ctrl + V inside the list box.",
   "copy_alert_done": "Copy completed: {ok}/{total} files.",
-  "copy_page_sub": "Automatically pick and batch-copy RAW / JPG files from your hard drive based on the client's selection list — zero uploads, complete privacy.",
 
   "cull_subtitle": "Filter blurry, closed-eye, and duplicate shots right in your browser — supports RAW & JPEG",
   "cull_btn_add": "Add Photos",
@@ -791,3 +790,5 @@
   "studio_cfg_logo_hint": "Transparent PNG recommended (Size < 1MB).",
   "studio_cfg_save": "SAVE SETTINGS"
   }
+"v3_hero_title": "Clients pick favorites, studios get the list",
+"v3_hero_desc": "Paste an existing Google Drive link or upload folders straight from your PC to your Drive. Share via Zalo with password protection so clients can heart picks, leave edit notes, and let you download ZIPs or pull RAW files fast.",
