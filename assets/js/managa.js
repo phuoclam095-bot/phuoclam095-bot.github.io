@@ -201,48 +201,7 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
         btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Đang nén ZIP...`;
     }
 
-    const loadingModal = document.getElementById('zipLoadingModal');
-    if (loadingModal) loadingModal.style.display = 'flex';
-
-    try {
-        const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
-        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-        const response = await fetch(
-            `${PATH_ZIP_DOWNLOAD}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
-        );
-
-        if (!response.ok) {
-            throw new Error(`Lỗi máy chủ: ${response.status}`);
-        }
-
-        const blob = await response.blob();
-        if (blob.size < 100) {
-            throw new Error("File ZIP trả về trống hoặc không có dữ liệu!");
-        }
-
-        const downloadUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = `${albumName || 'album'}_chon_anh.zip`;
-        document.body.appendChild(a);
-        a.click();
-
-        a.remove();
-        window.URL.revokeObjectURL(downloadUrl);
-
-        showToast("Tải file ZIP thành công!");
-    } catch (error) {
-        console.error("Lỗi tải ZIP:", error);
-        alert(`Không thể tải file ZIP: ${error.message}`);
-    } finally {
-        if (loadingModal) loadingModal.style.display = 'none';
-        if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = oldBtnContent;
-        }
-    }
-}
-
+    
     const loadingModal = document.getElementById('zipLoadingModal');
     const statusText = document.getElementById('zipStatusText');
     if (loadingModal) loadingModal.style.display = 'flex';
@@ -322,7 +281,11 @@ function closeZipLoading() {
         async function openSelectedPhotosModal(folderId, albumName) {
     showToast("Đang tải danh sách ảnh đã chọn...");
     try {
-        const res = await fetch(`${PATHS.SELECTED_PHOTOS}?folderId=${folderId}`);
+        const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
+        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
+        const res = await fetch(
+            `${PATHS.SELECTED_PHOTOS}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
+        );
         const data = await res.json();
 
         currentLightboxPhotos = Array.isArray(data) ? data : (data.photos || data.data || data.items || []);
@@ -622,7 +585,8 @@ async function saveAlbumSettings() {
                 watermarkLogo,
                 album_password: albumPassword,
                 password: albumPassword,
-                adminEmail
+                adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
+                sessionToken: localStorage.getItem('admin_session_token') || ''
             })
         });
         const result = await res.json();
@@ -802,10 +766,11 @@ async function selectThisAsCover(photoId) {
         const res = await fetch('/api/update-album-settings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                folderId: currentCoverFolderId, 
+            body: JSON.stringify({
+                folderId: currentCoverFolderId,
                 coverImageId: photoId,
-                adminEmail: adminEmail
+                adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
+                sessionToken: localStorage.getItem('admin_session_token') || ''
             })
         });
         const result = await res.json();
@@ -942,9 +907,12 @@ async function selectThisAsCover(photoId) {
             }
 
             try {
+                const currentSessionToken = localStorage.getItem('admin_session_token') || '';
                 const rawText = window.__earlyAlbumListPromise
                     ? await window.__earlyAlbumListPromise
-                    : await fetch(`${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}`).then(r => r.ok ? r.text() : '');
+                    : await fetch(
+                        `${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}&sessionToken=${encodeURIComponent(currentSessionToken)}`
+                      ).then(r => r.ok ? r.text() : '');
 
                 if (!rawText || !rawText.trim()) {
                     hideLoadOverlay();
