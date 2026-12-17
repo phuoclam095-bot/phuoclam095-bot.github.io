@@ -214,8 +214,8 @@ function updateUI() {
         if (landingPrSection) landingPrSection.style.display = 'block';
         if (studioWorkspaceSection) studioWorkspaceSection.style.display = 'none';
 
-        if (marquee) marquee.style.setProperty('display', 'flex', 'important');
-        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+        if (marquee) marquee.style.setProperty('display', 'none', 'important');
+        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
         if (mobileMenuBtn) mobileMenuBtn.style.setProperty('display', 'none', 'important');
