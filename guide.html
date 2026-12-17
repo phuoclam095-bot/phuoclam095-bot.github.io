@@ -79,7 +79,99 @@
             background: #10b981 !important;
         }
     }
-        
+     .guide-crm-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.guide-crm-day-cell {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 5px 6px;
+    min-height: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.guide-crm-day-cell.is-today {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1.5px solid var(--brand);
+}
+
+.guide-crm-day-cell.has-event {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.guide-crm-day-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.guide-crm-lunar-num {
+    font-size: 0.58rem;
+    line-height: 1.1;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.guide-crm-event-tag {
+    display: none;
+    margin-top: 4px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.56rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.guide-crm-event-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-top: 4px;
+}
+
+@media (min-width: 768px) {
+    .guide-crm-day-cell {
+        min-height: 58px;
+        padding: 6px 7px;
+    }
+    .guide-crm-event-tag {
+        display: block;
+    }
+    .guide-crm-event-dot {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .guide-crm-cal-grid {
+        gap: 3px;
+    }
+    .guide-crm-day-cell {
+        min-height: 46px;
+        padding: 4px 2px;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+    }
+    .guide-crm-lunar-num {
+        margin-top: 3px;
+        font-size: 0.55rem;
+    }
+    .guide-crm-event-dot {
+        margin-top: 3px;
+    }
+}   
     </style>
     <script src="./assets/js/core.js?v=31.0" defer></script>
     <script>
@@ -738,180 +830,105 @@
                                     <div class="col-lg-8">
                                         <div class="mock-card mock-focus-ring p-3 h-100">
                                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2 pb-2 border-bottom border-subtle">
-                                                <span class="fw-bold" style="font-size: 0.75rem; color: var(--ink);">
-                                                    <i class="fas fa-calendar-check text-emerald me-1"></i> Lịch Vạn Niên Tháng 12/2026
+                                                <span class="fw-bold" style="font-size: 0.76rem; color: var(--ink);">
+                                                    <i class="far fa-calendar-alt text-emerald me-1"></i> Lịch Vạn Niên Tháng 12/2026
                                                 </span>
                                                 <span class="badge-editorial-pill" style="font-size: 0.64rem;">
-                                                    Dương 12/12/2026 ➔ ÂL: 04/11/2026
+                                                    Hôm nay • ÂL 04/11
                                                 </span>
                                             </div>
-
-                                            <div class="mock-cal-grid mb-1">
-                                                <div class="mock-cal-head">T2</div>
-                                                <div class="mock-cal-head">T3</div>
-                                                <div class="mock-cal-head">T4</div>
-                                                <div class="mock-cal-head">T5</div>
-                                                <div class="mock-cal-head">T6</div>
-                                                <div class="mock-cal-head text-emerald">T7</div>
-                                                <div class="mock-cal-head" style="color: #f87171;">CN</div>
-
+                                        
+                                            <div class="guide-crm-cal-grid mb-1 text-center" style="font-size: 0.66rem; font-weight: 700; color: var(--muted);">
+                                                <div>T2</div>
+                                                <div>T3</div>
+                                                <div>T4</div>
+                                                <div>T5</div>
+                                                <div>T6</div>
+                                                <div class="text-emerald">T7</div>
+                                                <div style="color: #b91c1c;">CN</div>
+                                            </div>
+                                        
+                                            <div class="guide-crm-cal-grid">
                                                 <!-- Tuần 1: 30/11 - 06/12 -->
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><span class="text-muted-custom">30/11</span></span>
-                                                    <span class="mock-lunar-sub">22/10</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>01</b></span>
-                                                    <span class="mock-lunar-sub">23/10</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>02</b></span>
-                                                    <span class="mock-lunar-sub">24/10</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>03</b></span>
-                                                    <span class="mock-lunar-sub">25/10</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>04</b></span>
-                                                    <span class="mock-lunar-sub">26/10</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>05</b></span>
-                                                    <span class="mock-lunar-sub">27/10</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>06</b></span>
-                                                    <span class="mock-lunar-sub">28/10</span>
-                                                </div>
-
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num text-muted-custom">30/11</span><span class="guide-crm-lunar-num">22/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">01</span><span class="guide-crm-lunar-num">23/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">02</span><span class="guide-crm-lunar-num">24/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">03</span><span class="guide-crm-lunar-num">25/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">04</span><span class="guide-crm-lunar-num">26/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">05</span><span class="guide-crm-lunar-num">27/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">06</span><span class="guide-crm-lunar-num">28/10</span></div>
+                                        
                                                 <!-- Tuần 2: 07 - 13/12 -->
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>07</b></span>
-                                                    <span class="mock-lunar-sub">29/10</span>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">07</span><span class="guide-crm-lunar-num">29/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">08</span><span class="guide-crm-lunar-num">30/10</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">09</span><span class="guide-crm-lunar-num text-emerald fw-bold">01/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">10</span><span class="guide-crm-lunar-num">02/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">11</span><span class="guide-crm-lunar-num">03/11</span></div>
+                                                <div class="guide-crm-day-cell is-today">
+                                                    <span class="guide-crm-day-num text-emerald">12</span>
+                                                    <span class="guide-crm-lunar-num" style="color: var(--brand);">04/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: var(--brand);"></span>
+                                                    <div class="guide-crm-event-tag" style="background: var(--brand); color: #111827;">08:00 Khánh Trần</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>08</b></span>
-                                                    <span class="mock-lunar-sub">30/10</span>
+                                                <div class="guide-crm-day-cell has-event">
+                                                    <span class="guide-crm-day-num">13</span>
+                                                    <span class="guide-crm-lunar-num">05/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: #047857;"></span>
+                                                    <div class="guide-crm-event-tag" style="background: #047857; color: #ffffff;">08:30 Ken Nguyen</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>09</b></span>
-                                                    <span class="mock-lunar-sub text-emerald fw-bold">01/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>10</b></span>
-                                                    <span class="mock-lunar-sub">02/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>11</b></span>
-                                                    <span class="mock-lunar-sub">03/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell today">
-                                                    <span class="mock-day-top"><b class="text-emerald">12</b></span>
-                                                    <span class="mock-lunar-sub" style="color: var(--brand);">04/11</span>
-                                                    <div class="mock-cal-event">08:00 Khánh Trần</div>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>13</b></span>
-                                                    <span class="mock-lunar-sub">05/11</span>
-                                                    <div class="mock-cal-event">08:30 Ken Nguyen</div>
-                                                </div>
-
+                                        
                                                 <!-- Tuần 3: 14 - 20/12 -->
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>14</b></span>
-                                                    <span class="mock-lunar-sub">06/11</span>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">14</span><span class="guide-crm-lunar-num">06/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">15</span><span class="guide-crm-lunar-num">07/11</span></div>
+                                                <div class="guide-crm-day-cell has-event">
+                                                    <span class="guide-crm-day-num">16</span>
+                                                    <span class="guide-crm-lunar-num">08/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: var(--brand);"></span>
+                                                    <div class="guide-crm-event-tag" style="background: var(--brand); color: #111827;">19:00 Giao Album</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>15</b></span>
-                                                    <span class="mock-lunar-sub">07/11</span>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">17</span><span class="guide-crm-lunar-num">09/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">18</span><span class="guide-crm-lunar-num">10/11</span></div>
+                                                <div class="guide-crm-day-cell has-event">
+                                                    <span class="guide-crm-day-num">19</span>
+                                                    <span class="guide-crm-lunar-num">11/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: #047857;"></span>
+                                                    <div class="guide-crm-event-tag" style="background: #047857; color: #ffffff;">07:30 Rước Dâu</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>16</b></span>
-                                                    <span class="mock-lunar-sub">08/11</span>
-                                                    <div class="mock-cal-event">19:00 Giao Album</div>
+                                                <div class="guide-crm-day-cell has-event">
+                                                    <span class="guide-crm-day-num">20</span>
+                                                    <span class="guide-crm-lunar-num">12/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: #047857;"></span>
+                                                    <div class="guide-crm-event-tag" style="background: #047857; color: #ffffff;">14:00 Minh &amp; Lan</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>17</b></span>
-                                                    <span class="mock-lunar-sub">09/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>18</b></span>
-                                                    <span class="mock-lunar-sub">10/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>19</b></span>
-                                                    <span class="mock-lunar-sub">11/11</span>
-                                                    <div class="mock-cal-event">07:30 Rước Dâu</div>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>20</b></span>
-                                                    <span class="mock-lunar-sub">12/11</span>
-                                                    <div class="mock-cal-event">14:00 Minh &amp; Lan</div>
-                                                </div>
-
+                                        
                                                 <!-- Tuần 4: 21 - 27/12 -->
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>21</b></span>
-                                                    <span class="mock-lunar-sub">13/11</span>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">21</span><span class="guide-crm-lunar-num">13/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">22</span><span class="guide-crm-lunar-num">14/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">23</span><span class="guide-crm-lunar-num text-emerald fw-bold">15/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">24</span><span class="guide-crm-lunar-num">16/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">25</span><span class="guide-crm-lunar-num">17/11</span></div>
+                                                <div class="guide-crm-day-cell has-event">
+                                                    <span class="guide-crm-day-num">26</span>
+                                                    <span class="guide-crm-lunar-num">18/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: var(--brand);"></span>
+                                                    <div class="guide-crm-event-tag" style="background: var(--brand); color: #111827;">09:00 Pre-Wedding</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>22</b></span>
-                                                    <span class="mock-lunar-sub">14/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>23</b></span>
-                                                    <span class="mock-lunar-sub text-emerald fw-bold">15/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>24</b></span>
-                                                    <span class="mock-lunar-sub">16/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>25</b></span>
-                                                    <span class="mock-lunar-sub">17/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>26</b></span>
-                                                    <span class="mock-lunar-sub">18/11</span>
-                                                    <div class="mock-cal-event">09:00 Pre-Wedding</div>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>27</b></span>
-                                                    <span class="mock-lunar-sub">19/11</span>
-                                                </div>
-
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">27</span><span class="guide-crm-lunar-num">19/11</span></div>
+                                        
                                                 <!-- Tuần 5: 28 - 31/12 & đầu tháng 01 -->
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>28</b></span>
-                                                    <span class="mock-lunar-sub">20/11</span>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">28</span><span class="guide-crm-lunar-num">20/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">29</span><span class="guide-crm-lunar-num">21/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num">30</span><span class="guide-crm-lunar-num">22/11</span></div>
+                                                <div class="guide-crm-day-cell has-event">
+                                                    <span class="guide-crm-day-num">31</span>
+                                                    <span class="guide-crm-lunar-num">23/11</span>
+                                                    <span class="guide-crm-event-dot" style="background: var(--brand);"></span>
+                                                    <div class="guide-crm-event-tag" style="background: var(--brand); color: #111827;">16:00 Trả File Gốc</div>
                                                 </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>29</b></span>
-                                                    <span class="mock-lunar-sub">21/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>30</b></span>
-                                                    <span class="mock-lunar-sub">22/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><b>31</b></span>
-                                                    <span class="mock-lunar-sub">23/11</span>
-                                                    <div class="mock-cal-event">16:00 Trả File Gốc</div>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><span class="text-muted-custom">01/01</span></span>
-                                                    <span class="mock-lunar-sub">24/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><span class="text-muted-custom">02/01</span></span>
-                                                    <span class="mock-lunar-sub">25/11</span>
-                                                </div>
-                                                <div class="mock-cal-cell">
-                                                    <span class="mock-day-top"><span class="text-muted-custom">03/01</span></span>
-                                                    <span class="mock-lunar-sub">26/11</span>
-                                                </div>
-                                            </div>  
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num text-muted-custom">01/01</span><span class="guide-crm-lunar-num">24/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num text-muted-custom">02/01</span><span class="guide-crm-lunar-num">25/11</span></div>
+                                                <div class="guide-crm-day-cell"><span class="guide-crm-day-num text-muted-custom">03/01</span><span class="guide-crm-lunar-num">26/11</span></div>
+                                            </div>
                                         </div>
                                      </div>
                                     <div class="col-lg-4 d-flex flex-column gap-2">
