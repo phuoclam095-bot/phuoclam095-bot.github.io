@@ -528,7 +528,10 @@ async function printContract(c) {
 
     try {
         const adminEmail = localStorage.getItem('admin_email') || '';
-        const res = await fetch(`/api/get-studio-info?studio_slug=${studioSlug}&admin_email=${encodeURIComponent(adminEmail)}`);
+        const sessionToken = localStorage.getItem('admin_session_token') || '';
+        const res = await fetch(
+            `/api/get-studio-info?studio_slug=${encodeURIComponent(studioSlug)}&admin_email=${encodeURIComponent(adminEmail)}&session_token=${encodeURIComponent(sessionToken)}`
+        );
         let data = await res.json();
         let info = Array.isArray(data) ? data[0] : (data.data || data);
         
