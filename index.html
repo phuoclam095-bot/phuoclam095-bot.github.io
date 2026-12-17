@@ -76,8 +76,14 @@
   const t = localStorage.getItem('site_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', t);
   const p = new URLSearchParams(location.search);
-  if(p.get('auth_status')==='success'||localStorage.getItem('admin_is_logged_in')==='true')
+  const loggedIn = p.get('auth_status') === 'success' || localStorage.getItem('admin_is_logged_in') === 'true';
+  if (loggedIn) {
     document.documentElement.classList.add('is-logged-in');
+    const st = document.createElement('style');
+    st.id = 'instantWorkspaceState';
+    st.textContent = '#landingPrSection{display:none!important}#studioWorkspaceSection{display:block!important}';
+    document.head.appendChild(st);
+  }
 })();
 </script>
 </head>
