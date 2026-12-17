@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi" data-theme="light">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ChonAnhNhanh.vn - CullPro Studio lọc ảnh mờ, nhắm mắt và trùng góc tự động trực tiếp trên trình duyệt cho RAW & JPEG.">
-    <title>CHONANHNHANH.VN - LỌC ẢNH TỰ ĐỘNG (CULLPRO)</title>
+    <meta name="description" content="ChonAnhNhanh.vn - Quản lý lịch trình chụp ảnh Âm-Dương, hợp đồng, tiền cọc, công nợ và đồng bộ Google Calendar cho Studio.">
+    <title>CHONANHNHANH.VN - QUẢN LÝ LỊCH TRÌNH</title>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest?v=2" />
-    <link rel="canonical" href="https://chonanhnhanh.vn/cull">
+    <link rel="canonical" href="https://chonanhnhanh.vn/crm">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
@@ -21,9 +21,61 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     </noscript>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css?v=12.8">
+    <link rel="stylesheet" href="./assets/css/style.css?v=12.6">
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js" defer></script>
     <script src="./assets/js/core.js?v=31.0" defer></script>
+   <style>
+    html:not(.is-logged-in) #mainWorkGrid,
+    html:not(.is-vip) #mainWorkGrid,
+    html:not(.is-vip) .workspace-header-bar { display: none !important; }
+    html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
+    html.is-vip body #vipExpiredBlockNotice,
+    html.is-vip #vipExpiredBlockNotice { display: none !important; }
+   [data-theme="light"] #vipExpiredBlockNotice .text-danger,
+    [data-theme="light"] .lunar-weekdays-row .text-danger {
+        color: #b91c1c !important;
+    }
+    
+    [data-theme="dark"] #vipExpiredBlockNotice .text-danger,
+    [data-theme="dark"] .lunar-weekdays-row .text-danger {
+        color: #f87171 !important;
+    }
+    
+    /* Làm rõ chữ phụ (ngày Âm, chú thích) bên trong khung lịch */
+    [data-theme="light"] #vipExpiredBlockNotice {
+        --muted: #475569;
+    }
+    
+    [data-theme="dark"] #vipExpiredBlockNotice {
+        --muted: #cbd5e1;
+    }
+
+    </style>
+    <script>
+    (function(){
+        const t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        const loggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+        if (loggedIn) {
+            document.documentElement.classList.add('is-logged-in');
+            const status = localStorage.getItem('admin_status') || '';
+            const raw = localStorage.getItem('admin_expiry') || '';
+            let exp = 0;
+            if (raw && !isNaN(raw)) {
+                exp = parseInt(raw, 10) || 0;
+            } else if (raw.includes('/')) {
+                const p = raw.split(/[\s/:]+/);
+                if (p.length >= 3) exp = new Date(p[2], p[1] - 1, p[0], p[3] || 0, p[4] || 0, p[5] || 0).getTime();
+            } else if (raw) {
+                exp = Date.parse(raw) || 0;
+            }
+            if (status === 'active' && exp > Date.now()) {
+                document.documentElement.classList.add('is-vip');
+            }
+        }
+    })();
+    </script>
 </head>
 <body>
     <div id="toastNotice" data-i18n="toast_processing">Đang xử lý...</div>
@@ -42,9 +94,9 @@
                     <ul class="modern-nav-list" id="adminNavLinks">
                         <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
                         <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
-                        <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                        <li><a href="crm" class="modern-nav-link active" data-i18n="nav_calendar">Lịch</a></li>
                         <li><a href="copy_local" class="modern-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
-                        <li><a href="cull" class="modern-nav-link active" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                        <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                         <li><a href="recovery" class="modern-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
                         <li><a href="blog" class="modern-nav-link" data-i18n="nav_blog">Blog</a></li>
                         <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
@@ -103,9 +155,9 @@
             <ul class="list-unstyled d-flex flex-column gap-1">
                 <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
                 <li><a href="managa" class="mobile-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
-                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="crm" class="mobile-nav-link active" data-i18n="nav_calendar">Lịch</a></li>
                 <li><a href="copy_local" class="mobile-nav-link" data-i18n="nav_copy">Sao Chép</a></li>
-                <li><a href="cull" class="mobile-nav-link active" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
                 <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
                 <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
                 <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
@@ -122,578 +174,853 @@
         </div>
     </div>
 
-    <!-- ==================== MAIN WORKSPACE ==================== -->
-    <div class="container-fluid px-3 px-xl-4 cull-pro-shell" style="flex: 1;">
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 44px; flex: 1;">
 
-        <!-- Thanh công cụ đầu trang -->
-        <div class="cull-toolbar">
-            <div class="cull-title-group">
-                <div class="cull-mark"><i class="fas fa-sliders-h"></i></div>
-                <div>
-                    <h1>CullPro Studio</h1>
-                    <p data-i18n="cull_subtitle">Phân loại ảnh mờ, nhắm mắt và trùng góc trực tiếp trên trình duyệt — hỗ trợ RAW & JPEG</p>
-                </div>
+        <!-- Header Bar -->
+        <div class="workspace-header-bar">
+            <div>
+                <h1 class="supreme-title-clean" data-i18n="crm_schedule_management">QUẢN LÝ LỊCH TRÌNH</h1>
+                <p class="mb-0 mt-1 small text-muted-custom" data-i18n="crm_page_sub">Quản lý hợp đồng chụp ảnh, theo dõi tiền cọc, công nợ và đồng bộ lịch trực tiếp lên Google Calendar.</p>
             </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button type="button" class="btn-crm-luxury" data-bs-toggle="modal" data-bs-target="#lunarCalendarModal">
+                    <span class="btn-icon-badge indigo"><i class="fas fa-moon"></i></span>
+                    <span data-i18n="crm_lunar_calendar">Lịch Vạn Niên</span>
+                </button>
 
-            <div class="d-flex align-items-center gap-2 flex-wrap ms-auto">
-                <div class="cull-metrics" id="pills"></div>
-                <button type="button" class="cull-btn cull-btn-primary" id="bF"><i class="fas fa-plus"></i> <span data-i18n="cull_btn_add">Thêm ảnh</span></button>
-                <button type="button" class="cull-btn" id="bD"><i class="fas fa-folder-open"></i> <span data-i18n="cull_btn_folder">Mở thư mục</span></button>
-                <input id="fF" type="file" accept="image/*" multiple hidden>
-                <input id="fD" type="file" webkitdirectory multiple hidden>
+                <button type="button" class="btn-crm-luxury" onclick="triggerSyncAndCheckToken()">
+                    <span class="btn-icon-badge google">
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    </span>
+                    <span data-i18n="crm_sync_calendar">Đồng Bộ Google Calendar</span>
+                </button>
+
+                <button type="button" class="btn-create-toolbar border-0" data-bs-toggle="modal" data-bs-target="#addContractModal">
+                    <i class="fas fa-plus"></i> <span data-i18n="crm_add_contract">Thêm Hợp Đồng Mới</span>
+                </button>
             </div>
         </div>
 
-        <div class="cull-layout">
-            <!-- Cột Inspector bên trái -->
-            <aside class="cull-inspector">
-                <div class="cull-control-row">
-                    <label for="pr" data-i18n="cull_preset_lbl">Chế độ chụp (Preset)</label>
-                    <select id="pr" class="mt-1">
-                        <option value="" data-i18n="cull_preset_custom">Tùy chỉnh thông số</option>
-                        <option value="wed" data-i18n="cull_preset_wed">Tiệc cưới / Phóng sự</option>
-                        <option value="evt" data-i18n="cull_preset_evt">Sự kiện / Hội nghị</option>
-                        <option value="spo" data-i18n="cull_preset_spo">Thể thao / Chuyển động</option>
-                        <option value="por" data-i18n="cull_preset_por">Chân dung Studio</option>
-                        <option value="pro" data-i18n="cull_preset_pro">Sản phẩm / Phong cảnh</option>
-                    </select>
-                </div>
+        <!-- Khối khóa khi hết hạn VIP -->
+        <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+        <div id="vipExpiredBlockNotice">
+            <div class="pr-card p-4 p-xl-5 mb-3">
+                <div class="row align-items-center g-4">
+                    <!-- Cột trái: Thông điệp & CTA -->
+                    <div class="col-lg-6">
+                        <span class="badge-pill-emerald mb-2" id="crmPrBadge">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>CRM & LỊCH VẠN NIÊN STUDIO VIP</span>
+                        </span>
 
-                <div class="cull-sec-title" data-i18n="cull_sec_threshold">Ngưỡng phân tích</div>
+                        <h2 class="fw-bold mb-2" id="crmPrTitle" style="font-size: clamp(1.45rem, 2.3vw, 1.9rem); line-height: 1.28; max-width: 100%; text-wrap: balance;">
+                            Quản lý lịch chụp Âm–Dương, hợp đồng & công nợ <span class="text-emerald">gọn trên một màn hình</span>
+                        </h2>
 
-                <div class="cull-control-row">
-                    <label for="sB"><span data-i18n="cull_blur_lbl">Độ nhạy phát hiện mờ</span><b id="vB">30</b></label>
-                    <input type="range" id="sB" aria-label="Độ nhạy phát hiện mờ" min="5" max="200" value="30">
-                    <p class="cull-hint" data-i18n="cull_blur_hint">Ảnh có điểm nét thấp hơn ngưỡng này sẽ chuyển sang mục Mờ.</p>
-                </div>
+                        <p class="text-muted-custom mb-4" id="crmPrDesc" style="font-size: 0.94rem; line-height: 1.65;">
+                            Quy đổi ngày Âm–Dương tức thì cho lễ cưới hỏi, theo dõi tiền cọc – công nợ tự động và đồng bộ lịch chụp 1 chạm lên Google Calendar.
+                        </p>
 
-                <div class="cull-control-row">
-                    <label for="sS"><span data-i18n="cull_sim_lbl">Độ nhạy gom trùng</span><b id="vS">20</b></label>
-                    <input type="range" id="sS" aria-label="Độ nhạy gom trùng" min="2" max="50" value="20">
-                    <p class="cull-hint" data-i18n="cull_sim_hint">Tăng giá trị để gom nhiều khung hình giống nhau thành 1 nhóm.</p>
-                </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <a id="crmPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="crmPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-3 py-2" id="crmPrBackBtn">
+                                <i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>
+                            </a>
+                        </div>
 
-                <div class="cull-control-row">
-                    <label for="sW"><span data-i18n="cull_win_lbl">Phạm vi đối chiếu</span><b id="vW">30</b></label>
-                    <input type="range" id="sW" aria-label="Phạm vi đối chiếu" min="5" max="100" value="30">
-                    <p class="cull-hint" data-i18n="cull_win_hint">Số lượng ảnh liền kề được quét để tìm khung hình trùng.</p>
-                </div>
-
-                <div class="cull-control-row">
-                    <label for="sT"><span data-i18n="cull_cpu_lbl">Luồng xử lý CPU</span><b id="vT">4</b></label>
-                    <input type="range" id="sT" aria-label="Luồng xử lý CPU" min="1" max="16" value="4">
-                    <p class="cull-hint" id="tn" data-i18n="cull_cpu_hint">Áp dụng cho lượt nạp ảnh tiếp theo.</p>
-                </div>
-
-                <div class="cull-control-row">
-                    <label for="sM"><span data-i18n="cull_gap_lbl">Khoảng cách Burst (giây)</span><b id="vM">10</b></label>
-                    <input type="range" id="sM" aria-label="Khoảng cách Burst (giây)" min="1" max="60" value="10">
-                    <p class="cull-hint" data-i18n="cull_gap_hint">Ảnh chụp cách nhau lâu hơn mức này sẽ không tính là trùng.</p>
-                    <label for="so" class="mt-2" data-i18n="cull_sort_lbl">Thứ tự hiển thị</label>
-                    <select id="so" class="mt-1">
-                        <option value="t" data-i18n="cull_sort_t">Thời gian chụp (EXIF)</option>
-                        <option value="n" data-i18n="cull_sort_n">Tên tệp tin (A-Z)</option>
-                    </select>
-                </div>
-
-                <div class="cull-control-row">
-                    <label class="cull-check-line"><input type="checkbox" id="cE" checked> <span data-i18n="cull_chk_exp">Loại ảnh cháy sáng / thiếu sáng</span></label>
-                    <label class="cull-check-line"><input type="checkbox" id="cY" checked> <span data-i18n="cull_chk_eyes">Loại ảnh nhắm mắt</span></label>
-                    <label class="cull-check-line"><input type="checkbox" id="cF"> <span data-i18n="cull_chk_focus">Cảnh báo lệch nét khuôn mặt</span></label>
-                    <p class="cull-hint mt-1" id="fst" data-i18n="cull_face_init">Đang khởi tạo mô hình nhận diện khuôn mặt...</p>
-                </div>
-
-                <div class="cull-sec-title"><span data-i18n="cull_sec_actions">Thao tác nhanh</span> <span id="sc" class="text-emerald"></span></div>
-                <button type="button" class="cull-btn cull-btn-primary w-100" id="aQ"><i class="fas fa-play"></i> <span data-i18n="cull_btn_quick">Duyệt toàn màn hình (P / X / 1-5)</span></button>
-                <button type="button" class="cull-btn w-100" id="aC"><i class="fas fa-columns"></i> <span data-i18n="cull_btn_compare">So sánh song song (2–4 ảnh)</span></button>
-                <div class="cull-btn-grid-2">
-                    <button type="button" class="cull-btn" id="aA" data-i18n="cull_btn_sel_all">Chọn tất cả</button>
-                    <button type="button" class="cull-btn" id="aN" data-i18n="cull_btn_sel_none">Bỏ chọn</button>
-                    <button type="button" class="cull-btn" id="aK" data-i18n="cull_btn_mark_keep">Đánh dấu Giữ</button>
-                    <button type="button" class="cull-btn" id="aR" data-i18n="cull_btn_mark_rej">Đánh dấu Loại</button>
-                </div>
-
-                <div class="cull-sec-title" data-i18n="cull_sec_export">Xuất dữ liệu</div>
-                <div class="cull-control-row">
-                    <label for="xs" data-i18n="cull_scope_lbl">Phạm vi xuất file</label>
-                    <select id="xs" class="mt-1">
-                        <option value="r" data-i18n="cull_scope_all">Tất cả ảnh Giữ lại</option>
-                        <option value="s" data-i18n="cull_scope_sel">Chỉ các ảnh đang tick chọn</option>
-                    </select>
-                    <p class="cull-hint" data-i18n="cull_scope_hint">Áp dụng khi chia thư mục, xuất danh sách .txt và file XMP.</p>
-                </div>
-
-                <button type="button" class="cull-btn cull-btn-primary w-100" id="xC"><i class="fas fa-folder-tree"></i> <span data-i18n="cull_btn_exp_dir">Xuất vào Giu_lai / Loai_bo</span></button>
-                <button type="button" class="cull-btn w-100" id="xX"><i class="fas fa-file-archive"></i> <span data-i18n="cull_btn_exp_xmp">Xuất gói XMP (Lightroom)</span></button>
-                <div class="cull-btn-grid-2">
-                    <button type="button" class="cull-btn" id="xT" data-i18n="cull_btn_exp_txt">Danh sách .txt</button>
-                    <button type="button" class="cull-btn" id="xV" data-i18n="cull_btn_exp_csv">Báo cáo .csv</button>
-                </div>
-                <button type="button" class="cull-btn w-100" id="xK" data-i18n="cull_btn_clear_cache">Xóa cache phiên làm việc</button>
-            </aside>
-
-            <!-- Vùng hiển thị chính -->
-            <main class="min-width-0">
-                <div id="drop" class="cull-dropzone">
-                    <div class="cull-drop-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-                    <h2 data-i18n="cull_drop_title">Kéo thả thư mục hoặc tệp ảnh vào đây</h2>
-                    <p data-i18n="cull_drop_desc">Hỗ trợ JPEG, PNG, WebP và các định dạng RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2). File RAW được đọc trực tiếp từ ảnh xem trước nhúng bên trong nên xử lý tức thì.</p>
-                    <div class="d-flex justify-content-center gap-2 flex-wrap">
-                        <button type="button" class="cull-btn cull-btn-primary" id="bF2"><i class="fas fa-images"></i> <span data-i18n="cull_drop_btn_file">Chọn tệp ảnh</span></button>
-                        <button type="button" class="cull-btn" id="bD2"><i class="fas fa-folder-open"></i> <span data-i18n="cull_drop_btn_dir">Chọn cả thư mục</span></button>
-                    </div>
-                </div>
-
-                <div id="prog" style="display:none; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:12px;">
-                    <div id="pt" class="small fw-semibold"></div>
-                    <div style="height:5px; background:var(--soft); border-radius:4px; overflow:hidden; margin-top:8px;">
-                        <i id="pb" style="display:block; height:100%; width:0; background:var(--brand); transition:width 0.15s;"></i>
-                    </div>
-                </div>
-
-                <div id="res" style="display:none">
-                    <div class="cull-filter-bar">
-                        <div class="cull-tab-strip" id="tabs"></div>
-                        <div style="width: 240px; max-width: 100%;">
-                            <input type="search" id="q" aria-label="Tìm theo tên tệp" class="cull-search-input" data-i18n-placeholder="cull_search_plc" placeholder="Tìm theo tên tệp...">
+                        <div class="small text-muted-custom mt-2" id="crmPrNote" style="font-size: 0.82rem;">
+                            <i class="fab fa-google text-emerald me-1"></i>
+                            <span>Tự động nhắc lịch trên điện thoại cho ekip chụp & make-up.</span>
                         </div>
                     </div>
-                    <div id="out"></div>
+
+                    <!-- Cột phải: Giao diện Lịch Vạn Niên 4 tuần & 2 Hợp đồng (đồng bộ Guide & Index) -->
+                    <div class="col-lg-6">
+                        <div class="rounded-4 overflow-hidden" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                            <!-- Thanh tiêu đề khung mô phỏng -->
+                            <div class="px-3 py-2 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
+                                <span class="fw-bold text-uppercase" style="font-size: 0.76rem; letter-spacing: 0.3px;" id="crmDemoHeader">
+                                    QUẢN LÝ LỊCH TRÌNH &amp; HỢP ĐỒNG
+                                </span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge-hint text-emerald" style="font-size: 0.68rem;" id="crmDemoSyncPill">
+                                        <i class="fab fa-google me-1"></i>Đồng bộ Google
+                                    </span>
+                                    <span class="badge-pill-emerald" style="font-size: 0.68rem; padding: 3px 9px;" id="crmDemoAddPill">
+                                        <i class="fas fa-plus me-1"></i>Thêm hợp đồng
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-3">
+                                <!-- Phần 1: Bảng Lịch Vạn Niên 4 tuần (bố cục ô đồng bộ, chấm tròn trên mobile) -->
+                                <div class="p-3 rounded-3 mb-3" style="background: var(--bg-surface); border: 1.5px solid rgba(245, 158, 11, 0.4);">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                        <span class="fw-bold" style="font-size: 0.78rem;" id="crmCalMonthLbl">
+                                            <i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12/2026
+                                        </span>
+                                        <span class="badge-warm" style="font-size: 0.64rem;" id="crmCalLunarToday">Hôm nay • ÂL 04/11</span>
+                                    </div>
+
+                                    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 0.66rem; font-weight: 700; color: var(--muted); margin-bottom: 5px;">
+                                        <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span class="text-emerald">T7</span><span class="text-danger">CN</span>
+                                    </div>
+
+                                    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font-size: 0.72rem;">
+                                        <!-- Tuần 1: 30/11 - 06/12 -->
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b class="text-muted-custom">30/11</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">22/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>01</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">23/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>02</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">24/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>03</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">25/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>04</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">26/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>05</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">27/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>06</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">28/10</div></div>
+
+                                        <!-- Tuần 2: 07 - 13/12 -->
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>07</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">29/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>08</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">30/10</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>09</b><div style="font-size:0.6rem;color:#b91c1c;margin-top:2px;">01/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>10</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">02/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>11</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">03/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--brand); min-height: 48px;">
+                                            <b class="text-emerald">12</b>
+                                            <div style="font-size:0.6rem;color:var(--brand);margin-top:2px;">04/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.56rem; font-weight: 800;">08:00 Chụp</div>
+                                        </div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 48px;">
+                                            <b>13</b>
+                                            <div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">05/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: #10b981;"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: #047857; color: #fff; font-size: 0.62rem; font-weight: 700;">14:00 Cưới</div>
+                                        </div>
+
+                                        <!-- Tuần 3: 14 - 20/12 -->
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>14</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">06/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>15</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">07/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 48px;">
+                                            <b>16</b>
+                                            <div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">08/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.56rem; font-weight: 800;">19:00 Giao</div>
+                                        </div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>17</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">09/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>18</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">10/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 48px;">
+                                            <b>19</b>
+                                            <div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">11/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: #10b981;"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: #047857; color: #fff; font-size: 0.62rem; font-weight: 700;">07:30 Hỏi</div>
+                                        </div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45); min-height: 48px;">
+                                            <b>20</b>
+                                            <div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">12/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: #10b981;"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: #047857; color: #fff; font-size: 0.62rem; font-weight: 700;">14:00 Cưới</div>
+                                        </div>
+
+                                        <!-- Tuần 4: 21 - 27/12 -->
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>21</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">13/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>22</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">14/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>23</b><div style="font-size:0.6rem;color:#b91c1c;margin-top:2px;">15/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>24</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">16/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>25</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">17/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 48px;">
+                                            <b>26</b>
+                                            <div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">18/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.56rem; font-weight: 800;">09:00 Chụp</div>
+                                        </div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>27</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">19/11</div></div>
+
+                                        <!-- Tuần 5: 28/12 - 03/01 -->
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>28</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">20/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>29</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">21/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b>30</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">22/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.45); min-height: 48px;">
+                                            <b>31</b>
+                                            <div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">23/11</div>
+                                            <span class="d-inline-block d-md-none rounded-circle mt-1" style="width: 6px; height: 6px; background: var(--brand);"></span>
+                                            <div class="d-none d-md-block mt-1 px-1 rounded-1 text-truncate" style="background: var(--brand); color: #111; font-size: 0.56rem; font-weight: 800;">16:00 Trả</div>
+                                        </div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b class="text-muted-custom">01/01</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">24/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b class="text-muted-custom">02/01</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">25/11</div></div>
+                                        <div class="p-1 p-md-2 rounded-3 text-center text-md-start" style="background: var(--bg-input); border: 1px solid var(--border-color); min-height: 48px;"><b class="text-muted-custom">03/01</b><div style="font-size:0.6rem;color:var(--muted);margin-top:2px;">26/11</div></div>
+                                    </div>
+                                </div>
+                                <!-- Phần 2: 2 Hợp đồng xếp 2 cột thoáng rộng (không dùng #) -->
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-6">
+                                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
+                                                <span class="fw-bold text-emerald" style="font-size: 0.72rem;" id="crmDemoHd1Tag"><i class="fas fa-plus-circle me-1"></i>Thêm Hợp Đồng Mới</span>
+                                                <span class="badge-hint text-emerald" style="font-size: 0.62rem;" id="crmDemo1Time">12/12 • ÂL 04/11</span>
+                                            </div>
+                                            <div class="fw-bold text-truncate mb-2" style="font-size: 0.78rem;" id="crmDemo1Title">Khách: Minh &amp; Phương — Pre-Wedding</div>
+                                            <div class="d-flex justify-content-between align-items-center pt-1" style="font-size: 0.68rem; color: var(--muted); border-top: 1px dashed var(--border-color);">
+                                                <span id="crmDemo1Total">Tổng: 8.500.000đ</span>
+                                                <span class="text-emerald fw-bold" id="crmDemo1Dep">Cọc: 3.000.000đ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="p-3 rounded-3 h-100" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                            <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
+                                                <span class="fw-bold text-emerald" style="font-size: 0.72rem;" id="crmDemoHd2Tag"><i class="fas fa-file-signature me-1"></i>Hợp Đồng VIP</span>
+                                                <span class="badge-hint" style="font-size: 0.62rem;" id="crmDemo2Time">13/12 • ÂL 05/11</span>
+                                            </div>
+                                            <div class="fw-bold text-truncate mb-2" style="font-size: 0.78rem;" id="crmDemo2Title">Khách: Ken Nguyen — Phóng Sự Cưới</div>
+                                            <div class="d-flex justify-content-between align-items-center pt-1" style="font-size: 0.68rem; color: var(--muted); border-top: 1px dashed var(--border-color);">
+                                                <span id="crmDemo2Total">Tổng: 12.000.000đ</span>
+                                                <span class="text-emerald fw-bold" id="crmDemo2Dep">Cọc: 5.000.000đ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Phần 3: Thanh Đồng bộ Google Calendar -->
+                                <div class="px-3 py-2 rounded-3 d-flex align-items-center justify-content-between flex-wrap gap-2" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                    <span class="fw-bold" style="font-size: 0.74rem;" id="crmDemoSyncTitle"><i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar</span>
+                                    <span style="font-size: 0.68rem; color: var(--muted);" id="crmDemoSyncDesc">Tự nhắc lịch chụp &amp; giờ make-up trên điện thoại ekip.</span>
+                                </div>
+                            </div>
+                         </div>
+                    </div>                       
                 </div>
-            </main>
+            </div>
+
+            <!-- 3 thẻ lợi ích có khung nhẹ -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-xl-4 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-moon"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="crmF1Title" style="font-size: 0.94rem;">Lịch Vạn Niên Âm–Dương</div>
+                            <div class="text-muted-custom text-truncate mt-0.5" id="crmF1Sub" style="font-size: 0.82rem;">Nhập ngày Âm & quy đổi tức thì</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-xl-4 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon emerald flex-shrink-0"><i class="fab fa-google"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="crmF2Title" style="font-size: 0.94rem;">Đồng Bộ Google Calendar</div>
+                            <div class="text-muted-custom text-truncate mt-0.5" id="crmF2Sub" style="font-size: 0.82rem;">Đẩy lịch chụp & thông tin khách 1 chạm</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-xl-4 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon amber flex-shrink-0"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="crmF3Title" style="font-size: 0.94rem;">Doanh Thu & Công Nợ</div>
+                            <div class="text-muted-custom text-truncate mt-0.5" id="crmF3Sub" style="font-size: 0.82rem;">Tự tính cọc, phát sinh & dư nợ từng tháng</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dải quy trình 3 bước cân đối phần dưới -->
+            <div class="p-3 p-xl-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                <div class="row g-3 align-items-center text-center text-md-start">
+                    <div class="col-md-4">
+                        <span class="badge-hint text-emerald me-2">01</span>
+                        <span class="fw-semibold small" id="crmStep1">Nhập lịch Âm/Dương & giá trị hợp đồng</span>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="badge-hint text-emerald me-2">02</span>
+                        <span class="fw-semibold small" id="crmStep2">Đồng bộ Google Calendar nhắc giờ ekip</span>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="badge-hint text-emerald me-2">03</span>
+                        <span class="fw-semibold small" id="crmStep3">Theo dõi cọc, phát sinh & công nợ từng tháng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khu vực làm việc CRM -->
+        <div id="mainWorkGrid">
+            <!-- 3 Thẻ Thống Kê Tài Chính -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="crm-stat-card">
+                        <div>
+                            <span class="small fw-bold text-uppercase text-muted-custom" data-i18n="crm_total_revenue">Tổng Doanh Thu Hợp Đồng</span>
+                            <div class="crm-stat-value text-emerald" id="statTotalRevenue">0 VNĐ</div>
+                        </div>
+                        <div class="crm-stat-icon rev"><i class="fas fa-coins"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="crm-stat-card">
+                        <div>
+                            <span class="small fw-bold text-uppercase text-muted-custom" data-i18n="crm_total_deposit">Tiền Cọc Thực Nhận</span>
+                            <div class="crm-stat-value" id="statTotalDeposit">0 VNĐ</div>
+                        </div>
+                        <div class="crm-stat-icon dep"><i class="fas fa-hand-holding-usd"></i></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="crm-stat-card">
+                        <div>
+                            <span class="small fw-bold text-uppercase text-muted-custom" data-i18n="crm_total_remaining">Công Nợ Phải Thu</span>
+                            <div class="crm-stat-value text-danger" id="statTotalRemaining">0 VNĐ</div>
+                        </div>
+                        <div class="crm-stat-icon rem"><i class="fas fa-file-invoice-dollar"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng Hợp Đồng -->
+            <div class="crm-panel-card">
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-3">
+                    <h2 class="fw-bold mb-0" style="font-size: 1rem;" data-i18n="crm_contract_management_title">QUẢN LÝ HỢP ĐỒNG & LỊCH TRÌNH STUDIO</h2>
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <input type="text" id="searchInput" class="form-control crm-toolbar-input" aria-label="Tìm kiếm hợp đồng" placeholder="Tìm tên, SĐT, ngày..." data-i18n-placeholder="crm_search_placeholder" style="width: 220px;" oninput="filterContracts()">
+                        <select id="monthFilter" class="form-select crm-toolbar-select" aria-label="Lọc theo tháng" style="width: 165px;" onchange="filterContracts()">
+                            <option value="" data-i18n="crm_all_months">Tất cả các tháng</option>
+                        </select>
+                        <button type="button" class="btn-vip-ghost" style="height: 38px;" id="btnToggleHidden" onclick="toggleShowHidden()">
+                            <i class="fas fa-eye-slash"></i> <span data-i18n="crm_view_hidden">Xem ẩn</span> (<span id="hiddenCount">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="crm-table mb-0">
+                        <thead>
+                            <tr>
+                                <th data-i18n="col_customer">Khách Hàng & Liên Hệ</th>
+                                <th data-i18n="col_service_location">Gói Dịch Vụ & Địa Điểm</th>
+                                <th data-i18n="col_event_date">Ngày Giờ Diễn Ra</th>
+                                <th data-i18n="col_total_amount">Tổng Tiền</th>
+                                <th data-i18n="col_deposit">Đã Cọc</th>
+                                <th data-i18n="col_remaining">Còn Lại</th>
+                                <th data-i18n="col_extra_fee">Phát Sinh</th>
+                                <th data-i18n="col_status">Trạng Thái</th>
+                                <th class="text-end" data-i18n="col_actions">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contractsTableBody">
+                            <tr>
+                                <td colspan="9" class="text-center text-muted-custom py-5" data-i18n="crm_loading_data">Đang tải dữ liệu thực tế từ hệ thống...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL: THÊM HỢP ĐỒNG ==================== -->
+    <div class="modal fade" id="addContractModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_add_title">THÊM HỢP ĐỒNG & LỊCH TRÌNH MỚI</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="contractForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="custName" class="modern-label small mb-1"><span data-i18n="label_cust_name">TÊN KHÁCH HÀNG</span> <span class="text-danger">*</span></label>
+                                <input type="text" id="custName" name="custName" class="form-control" placeholder="VD: Anh Minh & Chị Lan" data-i18n-placeholder="placeholder_cust_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="custPhone" class="modern-label small mb-1" data-i18n="label_cust_phone">SỐ ĐIỆN THOẠI</label>
+                                <input type="text" id="custPhone" name="custPhone" class="form-control" placeholder="VD: 0912345678" data-i18n-placeholder="placeholder_cust_phone">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="custEmail" class="modern-label small mb-1" data-i18n="label_cust_email">EMAIL KHÁCH HÀNG (Nhận thông báo)</label>
+                                <input type="email" id="custEmail" name="custEmail" class="form-control" placeholder="VD: customer@gmail.com (Không bắt buộc)" data-i18n-placeholder="placeholder_cust_email">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="servicePkg" class="modern-label small mb-1" data-i18n="label_service_pkg">GÓI DỊCH VỤ</label>
+                                <input type="text" id="servicePkg" name="servicePkg" class="form-control" placeholder="VD: Cưới VIP Studio trọn gói" data-i18n-placeholder="placeholder_service_pkg">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="eventDate" class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
+                                    <div class="form-check form-switch m-0" style="min-height: auto;">
+                                        <input class="form-check-input" type="checkbox" id="isLunarEvent" onchange="toggleEventDateInputMode()" style="cursor: pointer;">
+                                        <label class="form-check-label text-emerald small fw-bold ms-1" for="isLunarEvent" style="cursor: pointer; font-size: 0.72rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
+                                    </div>
+                                </div>
+                                <input type="datetime-local" id="eventDate" name="eventDate" class="form-control" lang="vi" step="60" onchange="previewLunarSolarEventDate()" required>
+                                <div id="eventDateNotes" class="form-text text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="note_solar_date">
+                                    📅 Ngày Dương lịch chuẩn cho sự kiện.
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="eventLocation" class="modern-label small mb-1" data-i18n="label_event_location">ĐỊA ĐIỂM CHỤP / TỔ CHỨC</label>
+                                <input type="text" id="eventLocation" name="eventLocation" class="form-control" placeholder="VD: Phim trường Paris hoặc Khách sạn" data-i18n-placeholder="placeholder_event_location">
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-3 mb-3" style="background: var(--brand-soft); border: 1px solid var(--border-primary);">
+                            <div class="form-check d-flex align-items-center m-0 ps-0">
+                                <input class="form-check-input mt-0" type="checkbox" id="syncGoogleCalendar" checked style="width: 20px; height: 20px; min-width: 20px; cursor: pointer; accent-color: var(--brand);">
+                                <label class="form-check-label fw-bold ms-3" for="syncGoogleCalendar" style="cursor: pointer; font-size: 0.85rem;">
+                                    <i class="fab fa-google text-emerald me-1"></i>
+                                    <span class="text-emerald" data-i18n="sync_calendar_text">Tích vào nếu bạn muốn thêm lịch này vào lịch Google</span>
+                                    <div id="syncStatusText" class="text-muted-custom fw-semibold mt-1" style="font-size: 0.75rem;" data-i18n="sync_status_ready">
+                                        ⚡ Trạng thái: Sẽ tự động đồng bộ lịch khi lưu.
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="totalAmt" class="modern-label small mb-1" data-i18n="label_total_amt">TỔNG GIÁ TRỊ (VNĐ)</label>
+                                <input type="number" id="totalAmt" name="totalAmt" class="form-control" value="0" oninput="autoCalculate()">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="depositAmt" class="modern-label small mb-1" data-i18n="label_deposit_amt">TIỀN ĐÃ CỌC (VNĐ)</label>
+                                <input type="number" id="depositAmt" name="depositAmt" class="form-control" value="0" oninput="autoCalculate()">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="extraFee" class="modern-label small mb-1" data-i18n="label_extra_fee">CHI PHÍ PHÁT SINH (VNĐ)</label>
+                                <input type="number" id="extraFee" name="extraFee" class="form-control" value="0" placeholder="VD: Thuê thêm váy, phụ phí..." data-i18n-placeholder="placeholder_extra_fee" oninput="autoCalculate()">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="paymentStatus" class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN (TỰ ĐỘNG CẬP NHẬT)</label>
+                            <input type="text" id="paymentStatus" name="paymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
+                        </div>
+                        <div class="mb-3">
+                            <label for="eventNote" class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ CHI PHÍ / YÊU CẦU PHÁT SINH</label>
+                            <textarea id="eventNote" name="eventNote" class="form-control" rows="2" placeholder="Ghi chú chi tiết nội dung phát sinh hoặc yêu cầu của khách..." data-i18n-placeholder="placeholder_event_note"></textarea>
+                        </div>
+                        <div class="mb-4 p-3 rounded-3" style="background: var(--soft); border: 1px dashed var(--border-primary);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small fw-bold text-muted-custom" data-i18n="label_remaining_debt">CÔNG NỢ CÒN LẠI PHẢI THU:</span>
+                                <span id="remainingPreview" class="text-emerald fw-bold fs-5 font-mono-code">0 VNĐ</span>
+                            </div>
+                        </div>
+                        <button type="button" id="saveContractBtn" class="btn-primary-gradient w-100"
+                            style="white-space: normal; height: auto; min-height: 48px; line-height: 1.35; padding: 12px 16px; text-align: center;"
+                            onclick="saveContract()" data-i18n="btn_save_contract">
+                            LƯU HỢP ĐỒNG & ĐỒNG BỘ LỊCH GOOGLE CALENDAR
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Modal So Sánh Ảnh -->
-    <div id="cmp">
-        <div class="ch">
-            <b data-i18n="cull_cmp_title">So sánh chi tiết — Cuộn đồng bộ tất cả khung hình</b>
-            <button type="button" class="cull-btn" id="cz" data-i18n="cull_cmp_zoom">Zoom 100%</button>
-            <button type="button" class="cull-btn" id="cx" data-i18n="cull_cmp_close">Đóng</button>
+    <!-- ==================== MODAL: LỊCH VẠN NIÊN ==================== -->
+    <div class="modal fade" id="lunarCalendarModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 95vw; width: 95vw;">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-bottom border-subtle position-relative py-3 px-4">
+                    <h2 class="modal-title fw-bold m-0 w-100 text-center" style="font-size: 1.05rem;">
+                        <i class="fas fa-calendar-alt text-emerald me-2"></i> <span data-i18n="lunar_modal_title">Lịch Vạn Niên & Lịch Trình Studio</span>
+                    </h2>
+                    <button type="button" class="btn-close position-absolute end-0 me-4" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body p-2 p-md-4">
+                    <div class="lunar-cal-toolbar d-flex flex-wrap flex-lg-nowrap justify-content-between align-items-center mb-3 gap-2">
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <button type="button" class="btn-today-quick px-2 px-lg-3 py-1 fw-bold text-uppercase" style="font-size: 0.74rem;" onclick="jumpToToday()" data-i18n="btn_today">Hôm nay</button>
+                            <div class="d-flex align-items-center gap-1">
+                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(-1)" aria-label="Tháng trước"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="control-icon-btn" style="width:30px; height:30px;" onclick="changeMonthModal(1)" aria-label="Tháng sau"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 fw-bold">
+                                <select id="modalSelectMonth" aria-label="Chọn tháng" class="form-select form-select-sm fw-bold shadow-none py-1" style="width: auto; min-height: 36px;" onchange="jumpToMonthModal()">
+                                    <option value="0" data-i18n="month_1">Tháng 1</option><option value="1" data-i18n="month_2">Tháng 2</option>
+                                    <option value="2" data-i18n="month_3">Tháng 3</option><option value="3" data-i18n="month_4">Tháng 4</option>
+                                    <option value="4" data-i18n="month_5">Tháng 5</option><option value="5" data-i18n="month_6">Tháng 6</option>
+                                    <option value="6" data-i18n="month_7">Tháng 7</option><option value="7" data-i18n="month_8">Tháng 8</option>
+                                    <option value="8" data-i18n="month_9">Tháng 9</option><option value="9" data-i18n="month_10">Tháng 10</option>
+                                    <option value="10" data-i18n="month_11">Tháng 11</option><option value="11" data-i18n="month_12">Tháng 12</option>
+                                </select>
+                                <select id="modalSelectYear" aria-label="Chọn năm" class="form-select form-select-sm fw-bold shadow-none py-1" style="width: auto; min-height: 36px;" onchange="jumpToMonthModal()"></select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-1 flex-shrink-0 order-lg-3" role="group" aria-label="Chế độ xem lịch">
+                            <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeGrid" checked onclick="switchCalendarView('grid')">
+                            <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeGrid"><i class="fas fa-th me-1"></i> <span data-i18n="view_grid">Lưới</span></label>
+
+                            <input type="radio" class="btn-check" name="calendarViewMode" id="viewModeList" onclick="switchCalendarView('list')">
+                            <label class="btn btn-sm btn-outline-secondary px-2 px-lg-3 py-1 fw-bold m-0" style="font-size: 0.76rem;" for="viewModeList"><i class="fas fa-list me-1"></i> <span data-i18n="view_list">Danh Sách</span></label>
+                        </div>
+
+                        <div class="lunar-convert-strip d-flex flex-wrap flex-lg-nowrap align-items-center gap-2 order-lg-2">
+                            <div class="d-flex align-items-center gap-1 flex-nowrap w-100 w-lg-auto">
+                                <div class="btn-group btn-group-sm flex-shrink-0" role="group" aria-label="Loại quy đổi lịch">
+                                    <input type="radio" class="btn-check" name="convertType" id="typeSolarToLunar" checked onclick="switchConvertMode()">
+                                    <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.74rem;" for="typeSolarToLunar" data-i18n="convert_solar_lunar">Dương ➔ Âm</label>
+                                    <input type="radio" class="btn-check" name="convertType" id="typeLunarToSolar" onclick="switchConvertMode()">
+                                    <label class="btn btn-outline-secondary py-1 px-2 fw-semibold" style="font-size:0.74rem;" for="typeLunarToSolar" data-i18n="convert_lunar_solar">Âm ➔ Dương</label>
+                                </div>
+                                <input type="date" id="modalConvertDate" aria-label="Chọn ngày quy đổi" class="form-control form-control-sm text-center fw-semibold flex-grow-1 flex-lg-grow-0" style="font-size: 0.76rem; min-width: 120px; max-width: 145px; padding: 4px 6px;" onchange="performModalConversion()">
+                            </div>
+                            <div id="modalConversionResult" class="lunar-result-pill" data-i18n="convert_select_date_hint">
+                                ➔ ÂL: Chọn ngày
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="calendarGridViewContainer">
+                        <div class="lunar-weekdays-row">
+                            <div data-i18n="weekday_mon">T2</div>
+                            <div data-i18n="weekday_tue">T3</div>
+                            <div data-i18n="weekday_wed">T4</div>
+                            <div data-i18n="weekday_thu">T5</div>
+                            <div data-i18n="weekday_fri">T6</div>
+                            <div class="text-emerald" data-i18n="weekday_sat">T7</div>
+                            <div class="text-danger" data-i18n="weekday_sun">CN</div>
+                        </div>
+                        <div id="modalCalendarDaysContainer" class="lunar-days-grid"></div>
+                        <div id="mobileSelectedDayPanel" class="d-md-none mt-3"></div>
+                    </div>
+
+                    <div id="calendarListViewContainer" style="display: none; max-height: 65vh; overflow-y: auto; padding-right: 4px;">
+                        <div id="modalCalendarAgendaBody"></div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div id="cg"></div>
     </div>
 
-    <!-- Modal Lightbox Xem & Chấm Sao Nhanh -->
-    <div id="lb">
-        <img id="li" alt="">
-        <p id="lt"></p>
-        <p data-i18n="cull_lb_hint"><kbd>←</kbd> <kbd>→</kbd> chuyển · <kbd>P</kbd> giữ · <kbd>X</kbd> loại · <kbd>1</kbd>–<kbd>5</kbd> chấm sao · <kbd>Esc</kbd> đóng</p>
+    <!-- ==================== MODAL: CHỈNH SỬA HỢP ĐỒNG ==================== -->
+    <div class="modal fade" id="editContractModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_edit_title">CHỈNH SỬA HỢP ĐỒNG & LỊCH TRÌNH</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="editContractForm">
+                        <input type="hidden" id="editContractId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editCustName" class="modern-label small mb-1"><span data-i18n="label_cust_name">TÊN KHÁCH HÀNG</span> <span class="text-danger">*</span></label>
+                                <input type="text" id="editCustName" name="editCustName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editCustPhone" class="modern-label small mb-1" data-i18n="label_cust_phone">SỐ ĐIỆN THOẠI</label>
+                                <input type="text" id="editCustPhone" name="editCustPhone" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="editCustEmail" class="modern-label small mb-1" data-i18n="label_cust_email">EMAIL KHÁCH HÀNG</label>
+                                <input type="email" id="editCustEmail" name="editCustEmail" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editServicePkg" class="modern-label small mb-1" data-i18n="label_service_pkg">GÓI DỊCH VỤ</label>
+                                <input type="text" id="editServicePkg" name="editServicePkg" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="editEventDate" class="modern-label small m-0"><span data-i18n="label_event_date">NGÀY GIỜ SỰ KIỆN</span> <span class="text-danger">*</span></label>
+                                    <div class="form-check form-switch m-0" style="min-height: auto;">
+                                        <input class="form-check-input" type="checkbox" id="editIsLunarEvent" onchange="toggleEditEventDateInputMode()" style="cursor: pointer;">
+                                        <label class="form-check-label text-emerald small fw-bold ms-1" for="editIsLunarEvent" style="cursor: pointer; font-size: 0.72rem;" data-i18n="label_lunar_input">Nhập bằng Lịch Âm</label>
+                                    </div>
+                                </div>
+                                <input type="datetime-local" id="editEventDate" name="editEventDate" class="form-control" lang="vi" step="60" onchange="previewEditLunarSolarEventDate()" required>
+                                <div id="editEventDateNotes" class="form-text text-muted-custom fw-semibold mt-1" style="font-size: 0.74rem;" data-i18n="note_solar_date">
+                                    📅 Ngày Dương lịch chuẩn cho sự kiện.
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="editEventLocation" class="modern-label small mb-1" data-i18n="label_event_location">ĐỊA ĐIỂM CHỤP / TỔ CHỨC</label>
+                                <input type="text" id="editEventLocation" name="editEventLocation" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="editTotalAmt" class="modern-label small mb-1" data-i18n="label_total_amt">TỔNG GIÁ TRỊ (VNĐ)</label>
+                                <input type="number" id="editTotalAmt" name="editTotalAmt" class="form-control" value="0" oninput="autoCalculateEdit()">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="editDepositAmt" class="modern-label small mb-1" data-i18n="label_deposit_amt">TIỀN ĐÃ CỌC (VNĐ)</label>
+                                <input type="number" id="editDepositAmt" name="editDepositAmt" class="form-control" value="0" oninput="autoCalculateEdit()">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="editExtraFee" class="modern-label small mb-1" data-i18n="label_extra_fee">CHI PHÍ PHÁT SINH (VNĐ)</label>
+                                <input type="number" id="editExtraFee" name="editExtraFee" class="form-control" value="0" oninput="autoCalculateEdit()">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editPaymentStatus" class="modern-label small mb-1" data-i18n="label_payment_status">TRẠNG THÁI THANH TOÁN</label>
+                            <input type="text" id="editPaymentStatus" name="editPaymentStatus" class="form-control fw-bold" readonly value="Chưa cọc" data-i18n-value="status_unpaid">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editEventNote" class="modern-label small mb-1" data-i18n="label_event_note">GHI CHÚ / YÊU CẦU PHÁT SINH</label>
+                            <textarea id="editEventNote" name="editEventNote" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="mb-4 p-3 rounded-3" style="background: var(--soft); border: 1px dashed var(--border-primary);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small fw-bold text-muted-custom" data-i18n="label_remaining_debt">CÔNG NỢ CÒN LẠI PHẢI THU:</span>
+                                <span id="editRemainingPreview" class="text-emerald fw-bold fs-5 font-mono-code">0 VNĐ</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-primary-gradient w-100 py-3" onclick="updateContract()" data-i18n="btn_update_contract">LƯU CẬP NHẬT HỢP ĐỒNG</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
     <!-- ==================== FOOTER ==================== -->
     <footer class="app-footer">
         <div class="container text-center">
             <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
             <p class="mb-0 footer-desc">
-                Local-first photo culling and RAW preview engine built for professional photography studios.
+                This platform is strictly designed for professional photography studios to manage schedules, CRM, and client photo selections via Google Drive integration.
             </p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/crm.js?v=6.8" defer></script>
     <script>
-        function tCull(key, fallback) {
-            const lang = (typeof getActiveLang === 'function') ? getActiveLang() : 'vi';
-            try {
-                const dict = JSON.parse(localStorage.getItem(`i18n_dict_${lang}`) || '{}');
-                return dict[key] || fallback;
-            } catch (e) {
-                return fallback;
-            }
-        }
-        const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
-
-        function handleSessionExpired(msg) {
-            alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
-            localStorage.clear();
-            sessionStorage.clear();
-            window.location.href = '/';
+        
+        function isCrmEnglishSelected() {
+            const lang = (
+                localStorage.getItem('preferred_lang') ||
+                localStorage.getItem('site_lang') ||
+                localStorage.getItem('lang') ||
+                document.documentElement.getAttribute('lang') ||
+                'vi'
+            ).toLowerCase();
+            return lang.startsWith('en');
         }
 
-        function hasValidSessionOrRedirect() {
-            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const token = localStorage.getItem('admin_session_token');
-            if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
-                localStorage.clear();
-                sessionStorage.clear();
-                window.location.href = '/';
-                return false;
-            }
-            return true;
+        function applyCrmPrLang(isEn) {
+            const map = {
+                crmPrBadge: isEn
+                    ? '<i class="fas fa-calendar-check"></i> <span>STUDIO CRM & LUNAR CALENDAR VIP</span>'
+                    : '<i class="fas fa-calendar-check"></i> <span>CRM & LỊCH VẠN NIÊN STUDIO VIP</span>',
+                crmPrTitle: isEn
+                    ? 'Manage lunar schedules, contracts & balance <span class="text-emerald">in one view</span>'
+                    : 'Quản lý lịch chụp Âm–Dương, hợp đồng & công nợ <span class="text-emerald">gọn trên một màn hình</span>',
+                crmPrDesc: isEn
+                    ? 'Convert lunar/solar dates instantly, track deposits & remaining balance automatically, and sync shoots to Google Calendar in 1 click.'
+                    : 'Quy đổi ngày Âm–Dương tức thì cho lễ cưới hỏi, theo dõi tiền cọc – công nợ tự động và đồng bộ lịch chụp 1 chạm lên Google Calendar.',
+                crmPrBackBtn: isEn
+                    ? '<i class="fas fa-arrow-left me-1"></i> <span>Create Album</span>'
+                    : '<i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>',
+                crmPrNote: isEn
+                    ? '<i class="fab fa-google text-emerald me-1"></i> <span>Auto phone reminders for photographers & makeup artists.</span>'
+                    : '<i class="fab fa-google text-emerald me-1"></i> <span>Tự động nhắc lịch trên điện thoại cho ekip chụp & make-up.</span>',
+
+                crmDemoHeader: isEn
+                    ? 'SCHEDULE &amp; CONTRACT MANAGER'
+                    : 'QUẢN LÝ LỊCH TRÌNH &amp; HỢP ĐỒNG',
+                crmDemoSyncPill: isEn
+                    ? '<i class="fab fa-google me-1"></i>Google Sync'
+                    : '<i class="fab fa-google me-1"></i>Đồng bộ Google',
+                crmDemoAddPill: isEn
+                    ? '<i class="fas fa-plus me-1"></i>Add Contract'
+                    : '<i class="fas fa-plus me-1"></i>Thêm hợp đồng',
+                crmCalMonthLbl: isEn
+                    ? '<i class="far fa-calendar-alt text-emerald me-1"></i>December 2026 Lunar Calendar'
+                    : '<i class="far fa-calendar-alt text-emerald me-1"></i>Lịch Vạn Niên Tháng 12/2026',
+                crmCalLunarToday: isEn ? 'Today • Lunar 04/11' : 'Hôm nay • ÂL 04/11',
+
+                crmDemoHd1Tag: isEn ? '<i class="fas fa-plus-circle me-1"></i>New Wedding Contract' : '<i class="fas fa-plus-circle me-1"></i>Thêm Hợp Đồng Mới',
+                crmDemo1Time: isEn ? 'Dec 12 • Lunar 04/11' : '12/12 • ÂL 04/11',
+                crmDemo1Title: isEn ? 'Client: Minh &amp; Phuong — Pre-Wedding' : 'Khách: Minh &amp; Phương — Pre-Wedding',
+                crmDemo1Total: isEn ? 'Total: 8.5M' : 'Tổng: 8.500.000đ',
+                crmDemo1Dep: isEn ? 'Deposit: 3.0M' : 'Cọc: 3.000.000đ',
+
+                crmDemoHd2Tag: isEn ? '<i class="fas fa-file-signature me-1"></i>VIP Contract' : '<i class="fas fa-file-signature me-1"></i>Hợp Đồng VIP',
+                crmDemo2Time: isEn ? 'Dec 13 • Lunar 05/11' : '13/12 • ÂL 05/11',
+                crmDemo2Title: isEn ? 'Client: Ken Nguyen — Wedding Day' : 'Khách: Ken Nguyen — Phóng Sự Cưới',
+                crmDemo2Total: isEn ? 'Total: 12.0M' : 'Tổng: 12.000.000đ',
+                crmDemo2Dep: isEn ? 'Deposit: 5.0M' : 'Cọc: 5.000.000đ',
+
+                crmDemoSyncTitle: isEn ? '<i class="fab fa-google text-emerald me-1"></i>Google Calendar Sync' : '<i class="fab fa-google text-emerald me-1"></i>Đồng bộ Google Calendar',
+                crmDemoSyncDesc: isEn ? 'Auto phone reminders for photographers &amp; makeup artists.' : 'Tự nhắc lịch chụp &amp; giờ make-up trên điện thoại ekip.',
+                crmF1Title: isEn ? 'Lunar–Solar Calendar' : 'Lịch Vạn Niên Âm–Dương',
+                crmF1Sub: isEn ? 'Enter lunar dates & convert instantly' : 'Nhập ngày Âm & quy đổi tức thì',
+                crmF2Title: isEn ? 'Google Calendar Sync' : 'Đồng Bộ Google Calendar',
+                crmF2Sub: isEn ? 'Push shoots & client info in 1 click' : 'Đẩy lịch chụp & thông tin khách 1 chạm',
+                crmF3Title: isEn ? 'Revenue & Balance' : 'Doanh Thu & Công Nợ',
+                crmF3Sub: isEn ? 'Auto deposits, extras & debt by month' : 'Tự tính cọc, phát sinh & dư nợ từng tháng',
+
+                crmStep1: isEn ? 'Enter lunar/solar dates & contract value' : 'Nhập lịch Âm/Dương & giá trị hợp đồng',
+                crmStep2: isEn ? 'Sync Google Calendar to alert your team' : 'Đồng bộ Google Calendar nhắc giờ ekip',
+                crmStep3: isEn ? 'Track deposits, extras & balance by month' : 'Theo dõi cọc, phát sinh & công nợ từng tháng'
+            };
+
+            Object.keys(map).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = map[id];
+            });
         }
 
-        function getExpiryTimestamp() {
-            let raw = localStorage.getItem('admin_expiry');
-            if (!raw) return 0;
-            if (raw.includes('/')) {
-                let parts = raw.split(/[\s/:]+/);
-                if (parts.length >= 3) {
-                    return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
-                }
-            }
-            return parseInt(raw) || 0;
-        }
+        function syncCrmPrCta() {
+            enforceCrmVisibility();
+            const isEn = isCrmEnglishSelected();
+            applyCrmPrLang(isEn);
 
-        function updateHeaderUI() {
+            const ctaBtn = document.getElementById('crmPrCtaBtn');
+            const ctaText = document.getElementById('crmPrCtaText');
+            if (!ctaBtn || !ctaText) return;
+
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const status = localStorage.getItem('admin_status') || 'new';
-            const expiry = getExpiryTimestamp();
-            const name = localStorage.getItem('admin_name') || 'Anh/Chị';
-            const isVIP = (status === 'active' && expiry > Date.now());
+            const expiry = getCrmExpiryMs();
 
-            const navLinks = document.getElementById('adminNavLinks');
-            const loggedInNav = document.getElementById('loggedInNav');
-            const loggedOutNav = document.getElementById('loggedOutNav');
+            if (!isLoggedIn) {
+                ctaBtn.removeAttribute('href');
+                ctaBtn.style.cursor = 'pointer';
+                ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
+                ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+                return;
+            }
 
-            if (isLoggedIn) {
-                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-                if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
-
-                const nameEl = document.getElementById('userNameDisplay');
-                if (nameEl) nameEl.innerText = name;
-
-                const av = localStorage.getItem('admin_avatar');
-                const avatarEl = document.getElementById('avatarPlaceholder');
-                if (avatarEl) {
-                    avatarEl.innerHTML = av && av !== 'null'
-                        ? `<img src="${av}" alt="Avatar">`
-                        : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
-                }
-
-                const statusEl = document.getElementById('userStatusDisplay');
-                if (statusEl) {
-                    if (isVIP) {
-                        statusEl.className = 'status-tag-inline';
-                        statusEl.innerText = `${isEnLang() ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
-                    } else {
-                        statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
-                        statusEl.innerText = status === 'new' ? (isEnLang() ? 'NEW' : 'MỚI') : (isEnLang() ? 'EXPIRED' : 'HẾT HẠN');
-                    }
-                }
+            if (status === 'new' && expiry <= 0) {
+                ctaBtn.removeAttribute('href');
+                ctaBtn.style.cursor = 'pointer';
+                ctaBtn.onclick = activateCrmFreeTrial;
+                ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
             } else {
-                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-                if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-                if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
+                ctaBtn.href = 'payment';
+                ctaBtn.onclick = null;
+                ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
             }
         }
 
-        function logoutAdmin() {
-            localStorage.clear();
-            sessionStorage.clear();
-            window.location.href = '/';
-        }
+        async function activateCrmFreeTrial() {
+            const userEmail = localStorage.getItem('admin_email');
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getCrmExpiryMs();
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
-                if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
-                    window.location.href = '/';
-                    return;
+            if (!userEmail) {
+                alert("Không tìm thấy thông tin tài khoản, vui lòng đăng nhập lại!");
+                return;
+            }
+            if (status !== 'new' || expiry > 0) {
+                window.location.href = 'payment';
+                return;
+            }
+
+            const ctaBtn = document.getElementById('crmPrCtaBtn');
+            const ctaText = document.getElementById('crmPrCtaText');
+            if (ctaBtn) ctaBtn.style.pointerEvents = 'none';
+            if (ctaText) ctaText.innerText = 'ĐANG KÍCH HOẠT...';
+
+            try {
+                const res = await fetch('/api/activate-free-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail, days: 30 })
+                });
+                const data = await res.json();
+
+                if (res.ok && (data.status === 'active' || data.success)) {
+                    const newExpiry = data.expiry_timestamp || (Date.now() + 30 * 24 * 60 * 60 * 1000);
+                    localStorage.setItem('admin_status', 'active');
+                    localStorage.setItem('admin_expiry', newExpiry);
+                    alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
+                    window.location.reload();
+                } else {
+                    alert(data.message || "Tài khoản đã từng dùng thử hoặc không đủ điều kiện. Vui lòng gia hạn VIP!");
+                    window.location.href = 'payment';
                 }
-                updateHeaderUI();
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối máy chủ khi kích hoạt dùng thử!");
+                if (ctaBtn) ctaBtn.style.pointerEvents = 'auto';
+                syncCrmPrCta();
             }
-        });
+        }
 
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
-                if (!hasValidSessionOrRedirect()) return;
-                updateHeaderUI();
-            }
+        document.addEventListener('click', function(e) {
+            const langBtn = e.target.closest('#btnVi, #btnEn');
+            if (!langBtn) return;
+            const nextLang = langBtn.id === 'btnEn' ? 'en' : 'vi';
+            localStorage.setItem('preferred_lang', nextLang);
+            localStorage.setItem('site_lang', nextLang);
+            setTimeout(syncCrmPrCta, 30);
         });
 
         document.addEventListener('DOMContentLoaded', () => {
-            if (!hasValidSessionOrRedirect()) return;
-            updateHeaderUI();
+            syncCrmPrCta();
+            setTimeout(syncCrmPrCta, 300);
+            enforceCrmVisibility();
+            setTimeout(enforceCrmVisibility, 400);
+            setTimeout(enforceCrmVisibility, 1200);
+
+            const origChangeLang = window.changeLanguage;
+            if (typeof origChangeLang === 'function') {
+                window.changeLanguage = async function(lang) {
+                    await origChangeLang(lang);
+                    syncCrmPrCta();
+                    enforceCrmVisibility();
+
+                    const isEn = isCrmEnglishSelected();
+
+                    const monthSelect = document.getElementById('monthFilter');
+                    if (monthSelect && monthSelect.options.length > 0) {
+                        monthSelect.options[0].text = isEn ? 'All months' : 'Tất cả các tháng';
+                    }
+
+                    if (typeof populateMonthFilter === 'function') populateMonthFilter(typeof allContractsGlobal !== 'undefined' ? allContractsGlobal : undefined);
+                    if (typeof filterContracts === 'function') filterContracts();
+                    else if (typeof renderContracts === 'function') renderContracts();
+                    if (typeof autoCalculate === 'function') autoCalculate();
+                    if (typeof autoCalculateEdit === 'function') autoCalculateEdit();
+
+                    if (typeof renderModalCalendar === 'function') renderModalCalendar(typeof modalCurrentYear !== 'undefined' ? modalCurrentYear : undefined, typeof modalCurrentMonth !== 'undefined' ? modalCurrentMonth : undefined);
+                    if (typeof renderCalendarModal === 'function') renderCalendarModal();
+                    if (typeof performModalConversion === 'function') performModalConversion();
+                    if (typeof previewLunarSolarEventDate === 'function') previewLunarSolarEventDate();
+                    if (typeof previewEditLunarSolarEventDate === 'function') previewEditLunarSolarEventDate();
+                    if (typeof renderModalAgendaList === 'function') renderModalAgendaList(typeof modalCurrentYear !== 'undefined' ? modalCurrentYear : undefined, typeof modalCurrentMonth !== 'undefined' ? modalCurrentMonth : undefined);
+                    if (typeof selectedMobileCalDate === 'string' && selectedMobileCalDate && typeof renderMobileDayDetailPanel === 'function') {
+                        const [sy, sm, sd] = selectedMobileCalDate.split('-').map(Number);
+                        renderMobileDayDetailPanel(sy, sm, sd);
+                    }
+                };
+            }
         });
-
-        /* ==================== LÕI XỬ LÝ CULLPRO STUDIO ==================== */
-        const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-        let items=[],groups=[],view='all',cur=-1,filt='',sel=new Set();
-        const S={blur:30,sim:20,win:30,gap:10,exp:true,eyes:true,focus:false};let dirty=0;
-        const ST_COLOR={keep:'--ok',dup:'--wa',blur:'--no',exp:'--bl',eyes:'--no',focus:'--wa',man:'--ng',err:'--ng'};
-        const stLabel=k=>({
-            keep:isEnLang()?'Keep':'Giữ lại',
-            dup:isEnLang()?'Duplicate':'Trùng',
-            blur:isEnLang()?'Blurry':'Mờ',
-            exp:isEnLang()?'Exposure':'Sáng/tối',
-            eyes:isEnLang()?'Eyes closed':'Nhắm mắt',
-            focus:isEnLang()?'Soft focus':'Sai nét',
-            man:isEnLang()?'Rejected':'Đã loại',
-            err:isEnLang()?'Unreadable':'Không đọc'
-        }[k]||k);
-        const rej=it=>['dup','blur','exp','eyes','focus','man'].includes(it.st);
-
-        function core(){
-         const cells=(g,w,h,cx,cy)=>{const o=[];for(let y=0;y<cy;y++)for(let x=0;x<cx;x++){let s=0,c=0;const y1=((y+1)*h/cy)|0,x1=((x+1)*w/cx)|0;for(let yy=(y*h/cy)|0;yy<y1;yy++)for(let xx=(x*w/cx)|0;xx<x1;xx++){s+=g[yy*w+xx];c++}o.push(s/(c||1))}return o};
-         const RAW=/\.(cr2|cr3|nef|nrw|arw|srf|sr2|dng|raf|orf|rw2|pef|3fr|erf|kdc|mrw|srw)$/i;
-         const tiff=(dv,b)=>{try{const le=dv.getUint16(b)===0x4949,u16=o=>dv.getUint16(o,le),u32=o=>dv.getUint32(o,le),r={};
-          const ifd=off=>{const n=u16(off);for(let i=0;i<n;i++){const e=off+2+i*12,tg=u16(e),ty=u16(e+2),c=u32(e+4),sz=c*({1:1,2:1,3:2,4:4,5:8}[ty]||1),vo=sz<=4?e+8:b+u32(e+8);
-           const v=ty===3?u16(vo):ty===4?u32(vo):ty===5?u32(vo)/u32(vo+4):ty===2?String.fromCharCode(...new Uint8Array(dv.buffer,dv.byteOffset+vo,Math.min(c,32))).replace(/\0.*/,''):0;
-           if(tg===0x8769)ifd(b+v);else if(tg===0x110)r.cam=v;else if(tg===0x112)r.or=v;else if(tg===0x9003)r.dt=v;else if(tg===0x8827)r.iso=v;else if(tg===0x829a)r.exp=v;else if(tg===0x829d)r.f=v;else if(tg===0x920a)r.fl=v}};
-          ifd(b+u32(b+4));return r}catch(e){return{}}};
-         const jx=dv=>{let p=2;while(p<dv.byteLength-10&&dv.getUint8(p)===255){const m=dv.getUint8(p+1),L=dv.getUint16(p+2);if(m===0xE1&&dv.getUint32(p+4)===0x45786966)return tiff(dv,p+10);p+=2+L}return{}};
-         const exif=dv=>{try{const m=dv.getUint16(0);if(m===0xFFD8)return jx(dv);if(m===0x4949||m===0x4D4D)return tiff(dv,0);
-          const u=new Uint8Array(dv.buffer,dv.byteOffset,Math.min(dv.byteLength,1048576)),r={};let c=0;
-          for(let i=u.indexOf(73);i>=0&&c<4;i=u.indexOf(73,i+1))if(u[i+1]===73&&u[i+2]===42&&u[i+3]===0){c++;Object.assign(r,tiff(dv,i))}
-          return r}catch(e){return{}}};
-         const prevs=buf=>{const u=new Uint8Array(buf),n=u.length,out=[];
-          for(let i=u.indexOf(255);i>=0&&i<n-3;i=u.indexOf(255,i+1)){
-           if(u[i+1]!==216||u[i+2]!==255)continue;
-           let p=i+2,ok=true,area=0;
-           while(p+4<n){if(u[p]!==255){ok=false;break}const m=u[p+1];if(m===255){p++;continue}if(m===0xDA)break;
-            if(m===0xC3||m===0xC7||m===0xCB||m===0xCF){ok=false;break}
-            if(m>=0xC0&&m<=0xC2)area=((u[p+5]<<8)|u[p+6])*((u[p+7]<<8)|u[p+8]);
-            p+=2+((u[p+2]<<8)|u[p+3])}
-           if(!ok||u[p+1]!==0xDA||!area)continue;
-           p+=2+((u[p+2]<<8)|u[p+3]);
-           while(p<n-1){const q=u.indexOf(255,p);if(q<0||q>=n-1){p=n;break}if(u[q+1]===0xD9){p=q+2;break}p=q+2}
-           out.push([i,Math.min(p,n),area])}
-          return out.sort((a,b)=>b[2]-a[2]).slice(0,3).map(([s,e])=>new Blob([u.subarray(s,e)],{type:'image/jpeg'}))};
-         return async(file,big)=>{try{
-          let bmp,xf={};const raw=RAW.test(file.name);
-          if(raw){const buf=await file.arrayBuffer();xf=exif(new DataView(buf));
-           for(const c of prevs(buf)){try{bmp=await createImageBitmap(c,{resizeWidth:800,resizeQuality:'medium'});if(!xf.dt)xf=exif(new DataView(await c.arrayBuffer()));break}catch(e){}}
-           if(!bmp){try{bmp=await createImageBitmap(file,{resizeWidth:800,resizeQuality:'medium'})}catch(e){}}if(!bmp)throw 0;
-           if((xf.or===6||xf.or===8)&&bmp.width>bmp.height){const c=new OffscreenCanvas(bmp.height,bmp.width),g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(xf.or===6?Math.PI/2:-Math.PI/2);g.drawImage(bmp,-bmp.width/2,-bmp.height/2);bmp.close();bmp=await createImageBitmap(c)}}
-          else{try{xf=exif(new DataView(await file.slice(0,262144).arrayBuffer()))}catch(e){}bmp=await createImageBitmap(file,{resizeWidth:800,resizeQuality:'medium'})}
-          const w=480,h=Math.round(bmp.height*480/bmp.width),x=new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true});
-          x.drawImage(bmp,0,0,w,h);
-          const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);let sum=0,dk=0,br=0;
-          for(let i=0,j=0;i<d.length;i+=4,j++){const v=.299*d[i]+.587*d[i+1]+.114*d[i+2];g[j]=v;sum+=v;if(v<20)dk++;if(v>240)br++}
-          const n=w*h,mean=sum/n;dk/=n;br/=n;
-          const B=6,sm=new Float64Array(36),sq=new Float64Array(36),cn=new Float64Array(36);
-          for(let y=1;y<h-1;y++){const by=Math.min(B-1,(y*B/h)|0);for(let xx=1;xx<w-1;xx++){const i=y*w+xx,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w],k=by*B+Math.min(B-1,(xx*B/w)|0);sm[k]+=l;sq[k]+=l*l;cn[k]++}}
-          const v=[...sm].map((s,k)=>sq[k]/cn[k]-(s/cn[k])**2).sort((a,b)=>b-a),S=v.slice(0,9).reduce((a,b)=>a+b)/9;
-          const dh=cells(g,w,h,9,8),ah=cells(g,w,h,8,8),am=ah.reduce((a,b)=>a+b)/64,H=new Uint32Array(4);
-          for(let y=0;y<8;y++)for(let xx=0;xx<8;xx++){const k=y*8+xx;if(dh[y*9+xx]>dh[y*9+xx+1])H[k>>5]|=1<<(k&31);if(ah[k]>am)H[(64+k)>>5]|=1<<((64+k)&31)}
-          const sh=Math.min(1,Math.log(S+1)/Math.log(600)),ex=Math.max(0,1-Math.abs(mean-118)/130-Math.max(dk,br)*.5);
-          const t=new OffscreenCanvas(220,Math.round(220*h/w));t.getContext('2d').drawImage(bmp,0,0,t.width,t.height);
-          const th=await t.convertToBlob({type:'image/jpeg',quality:.72});
-          let pv=null;if(raw){const p=new OffscreenCanvas(bmp.width,bmp.height);p.getContext('2d').drawImage(bmp,0,0);pv=await p.convertToBlob({type:'image/jpeg',quality:.85})}
-          if(!big)bmp.close();
-          return{S,ar:w/h,xf,raw,pv,mean,bad:mean<40||mean>220||dk>.6||br>.35,H,sh,ex,th,bmp:big?bmp:null};
-         }catch(e){return{err:1}}}}
-        const P=core();let workers=[],q=[],fbBusy=0;
-        function mkPool(n){
-         workers.forEach(w=>w.terminate());workers=[];
-         try{
-          const u=URL.createObjectURL(new Blob(['const core='+core+';const P=core();onmessage=async e=>{const r=await P(e.data.file,e.data.big);postMessage({id:e.data.id,r},r.bmp?[r.bmp]:[])}'],{type:'text/javascript'}));
-          for(let i=0;i<n;i++){const w=new Worker(u);w.busy=0;
-           w.onmessage=e=>{w.busy=0;w.job.res(e.data.r);pump()};
-           w.onerror=()=>{const js=workers.filter(x=>x.busy).map(x=>x.job);workers.forEach(x=>x.terminate());workers=[];q.unshift(...js);$('#tn').textContent=isEnLang()?'Worker blocked → running on main thread.':'Worker bị chặn → chạy trên luồng chính.';pump()};
-           workers.push(w)}
-         }catch(e){workers=[]}
-        }
-        function pump(){
-         if(!workers.length){while(q.length&&fbBusy<4){const j=q.shift();fbBusy++;P(j.file,j.big).then(r=>{fbBusy--;j.res(r);pump()})}return}
-         for(const w of workers)if(!w.busy&&q.length){const j=q.shift();w.busy=1;w.job=j;w.postMessage({file:j.file,big:j.big})}
-        }
-        const runJob=(file,big)=>new Promise(res=>{q.push({file,big,res});pump()});
-
-        const FD={mode:0,lm:null,nd:null},V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-        async function initFace(){
-         const st=$('#fst');
-         try{
-          const m=await import(V+'/+esm'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
-          FD.lm=await m.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:10,outputFaceBlendshapes:true});
-          FD.mode=2;st.textContent=isEnLang()?'Face & eye-blink detection: Ready.':'Nhận diện khuôn mặt & nhắm mắt: Sẵn sàng.';
-         }catch(e){
-          if('FaceDetector' in window){try{FD.nd=new FaceDetector({fastMode:true,maxDetectedFaces:10});FD.mode=1}catch(_){}}
-          st.textContent=FD.mode?(isEnLang()?'Basic mode: Face count & sharpness.':'Chế độ cơ bản: Đếm mặt & đo độ nét khuôn mặt.'):(isEnLang()?'Could not load face model (check network).':'Không tải được mô hình khuôn mặt (kiểm tra kết nối mạng).');
-         }
-        }
-        const initP=initFace();
-        async function faces(bmp){
-         const W=bmp.width,H=bmp.height,o={boxes:[],closed:0,smile:0};
-         if(FD.mode===2){
-          const r=FD.lm.detect(bmp);
-          r.faceLandmarks.forEach((L,i)=>{let x0=1,y0=1,x1=0,y1=0;L.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)});
-           o.boxes.push([x0*W,y0*H,(x1-x0)*W,(y1-y0)*H]);const m={};((r.faceBlendshapes[i]||{}).categories||[]).forEach(k=>m[k.categoryName]=k.score);
-           if(((m.eyeBlinkLeft||0)+(m.eyeBlinkRight||0))/2>.5)o.closed++;o.smile+=((m.mouthSmileLeft||0)+(m.mouthSmileRight||0))/2});
-         }else if(FD.nd){(await FD.nd.detect(bmp)).forEach(f=>{const b=f.boundingBox;o.boxes.push([b.x,b.y,b.width,b.height])})}
-         return o}
-        const fcv=document.createElement('canvas');fcv.width=fcv.height=96;const fx=fcv.getContext('2d',{willReadFrequently:true});
-        function lapVar(bmp,b){
-         fx.drawImage(bmp,b[0],b[1],Math.max(8,b[2]),Math.max(8,b[3]),0,0,96,96);
-         const d=fx.getImageData(0,0,96,96).data,g=new Float32Array(9216);
-         for(let i=0,j=0;i<d.length;i+=4,j++)g[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];
-         let s=0,qq=0,n=0;for(let y=1;y<95;y++)for(let x=1;x<95;x++){const i=y*96+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-96]-g[i+96];s+=l;qq+=l*l;n++}
-         return qq/n-(s/n)**2}
-
-        async function analyze(file){
-         const it={file,name:file.webkitRelativePath||file.name,man:null,fc:0,closed:0},k=file.name+'|'+file.size+'|'+file.lastModified;
-         it.base=file.name.replace(/\.[^.]+$/,'');it.key=k;
-         const c=await idb('get',k);
-         if(c){Object.assign(it,c);it.th=URL.createObjectURL(c.thB);if(c.pvB)it.pv=URL.createObjectURL(c.pvB);const d=meta.dec[k];if(d){it.man=d.man;it.star=d.star}hit++;return it}
-         const r=await runJob(file,FD.mode>0);
-         if(r.err){it.err=true;it.S=999;it.score=0;it.th='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="#888"/></svg>');return it}
-         it.S=r.S;it.ar=r.ar;it.h=r.H;it.bad=r.bad;it.xf=r.xf;it.raw=r.raw;it.th=URL.createObjectURL(r.th);if(r.pv)it.pv=URL.createObjectURL(r.pv);
-         let base=.82*r.sh+.18*r.ex,f={boxes:[],closed:0,smile:0};
-         if(r.bmp){
-          try{f=await faces(r.bmp);
-           if(f.boxes.length){const fv=f.boxes.map(b=>Math.min(1,Math.log(lapVar(r.bmp,b)+1)/Math.log(600))),fa=fv.reduce((a,b)=>a+b)/fv.length;base=.45*r.sh+.15*r.ex+.4*fa;it.fc=f.boxes.length;it.closed=f.closed;it.mis=fa<.45&&r.sh-fa>.2}
-          }catch(e){}
-          r.bmp.close();
-         }
-         it.score=Math.max(0,Math.min(100,Math.round(100*base-35*it.closed+5*f.smile/(f.boxes.length||1))));
-         idb('put',k,{S:it.S,ar:it.ar,h:it.h,bad:it.bad,score:it.score,fc:it.fc,closed:it.closed,mis:it.mis,xf:it.xf,raw:it.raw,thB:r.th,pvB:r.pv});
-         return it}
-
-        const pc=x=>{x-=(x>>>1)&0x55555555;x=(x&0x33333333)+((x>>>2)&0x33333333);return Math.imul((x+(x>>>4))&0x0F0F0F0F,0x01010101)>>>24};
-        const dist=(a,b)=>pc(a[0]^b[0])+pc(a[1]^b[1])+pc(a[2]^b[2])+pc(a[3]^b[3]);
-        function evaluate(){
-         const n=items.length,p=[...Array(n).keys()],f=x=>{while(p[x]!==x)x=p[x]=p[p[x]];return x};
-         for(let i=0;i<n;i++){if(!items[i].h)continue;for(let j=i+1;j<Math.min(n,i+1+S.win);j++)if(items[j].h&&items[i].base!==items[j].base&&dist(items[i].h,items[j].h)<=S.sim&&near(items[i],items[j]))p[f(j)]=f(i)}
-         const g={};items.forEach((it,i)=>{if(it.h)(g[f(i)]??=[]).push(it)});groups=Object.values(g);
-         items.forEach(it=>{it.best=true;it.gs=1});
-         groups.forEach(m=>{const b=m.reduce((a,c)=>c.score>a.score?c:a);m.forEach(it=>{it.best=it===b;it.gs=m.length})});
-         items.forEach(it=>{let s='keep';
-          if(it.err)s='err';else if(it.S<S.blur)s='blur';else if(!it.best)s='dup';else if(S.eyes&&it.closed>0)s='eyes';else if(S.focus&&it.mis)s='focus';else if(S.exp&&it.bad)s='exp';
-          it.st=it.man==null||it.err?s:(it.man?'keep':'man')});
+      function getCrmExpiryMs() {
+            const raw = localStorage.getItem('admin_expiry');
+            if (!raw) return 0;
+            if (!isNaN(raw)) return Number(raw) || 0;
+            if (raw.includes('/')) {
+                const p = raw.split(/[\s/:]+/);
+                if (p.length >= 3) {
+                    return new Date(p[2], p[1] - 1, p[0], p[3] || 0, p[4] || 0, p[5] || 0).getTime();
+                }
+            }
+            return Date.parse(raw) || 0;
         }
 
-        const tile=(it,i)=>`<div class="t ${it.st}${sel.has(i)?' sel':''}" data-i="${i}" style="flex:${(it.ar||1).toFixed(3)} 1 ${Math.round((it.ar||1)*200)}px"><div class="im"><img src="${it.th}" alt="" data-v="${i}" style="aspect-ratio:${(it.ar||1).toFixed(3)}"><span class="b" style="background:var(${ST_COLOR[it.st]})">${stLabel(it.st)}</span><label class="ck"><input type="checkbox" data-c="${i}"${sel.has(i)?' checked':''}></label>${it.best&&it.gs>1?`<span class="s" title="${isEnLang()?'Best shot in group':'Ảnh tốt nhất nhóm'}">★ Best</span>`:''}</div><div class="m"><span>${isEnLang()?'Sharp':'Nét'} ${it.S>900?'–':it.S.toFixed(1)}${it.star?' · '+it.star+'★':''}${it.fc?` · ${it.fc} ${isEnLang()?'face':'mặt'}${it.closed?' ('+it.closed+(isEnLang()?' blink':' nhắm mắt')+')':''}`:''}</span><span>${it.raw?'RAW · ':''}${(it.file.size/1048576).toFixed(1)} MB</span></div><div class="n"><em>${esc(it.name)}</em>${it.err?'':`<button data-t="${i}">${rej(it)?'↩':'✕'}</button>`}</div></div>`;
-        const FLT={all:()=>1,keep:it=>!rej(it)&&!it.err,dup:it=>it.st==='dup',blur:it=>it.st==='blur',exp:it=>it.st==='exp',eyes:it=>it.st==='eyes',focus:it=>it.st==='focus'};
-        function render(){
-         const c=k=>items.filter(FLT[k]).length,kept=items.filter(FLT.keep).length,gs=groups.filter(m=>m.length>1),en=isEnLang();
-         $('#pills').innerHTML=[`${en?'Total':'Tổng'} ${items.length}`,`${en?'Keep':'Giữ'} ${kept}`,`${en?'Dup':'Trùng'} ${c('dup')}`,`${en?'Issue':'Lỗi'} ${c('blur')+c('exp')+c('eyes')+c('focus')}`].map(t=>`<span class="cull-metric-chip">${t}</span>`).join('');
-         const T=[['all',en?'All':'Tất cả',c('all')],['keep',en?'Keep':'Giữ lại',kept],['dup',en?'Duplicates':'Trùng góc',c('dup')],['blur',en?'Blurry':'Mờ nét',c('blur')],['exp',en?'Exposure':'Sáng/tối',c('exp')],['eyes',en?'Eyes closed':'Nhắm mắt',c('eyes')],['focus',en?'Soft focus':'Lệch nét',c('focus')],['grp',en?'Groups':'Theo nhóm',gs.length]];
-         $('#tabs').innerHTML=T.map(([k,l,n])=>`<button type="button" class="cull-tab-btn${view===k?' a':''}" data-k="${k}"><span>${l}</span><b>${n}</b></button>`).join('');
-         let h;
-         if(view==='grp')h=gs.length?gs.map(m=>`<div class="g"><h4>${en?`Burst group of ${m.length} photos · ★ = sharpest frame`:`Nhóm ${m.length} ảnh chụp liên tiếp · ★ = khung hình nét nhất`}</h4><div class="grid">${m.map(it=>tile(it,items.indexOf(it))).join('')}</div></div>`).join(''):`<p class="cull-hint py-4 text-center">${en?'No duplicate photo groups detected.':'Không phát hiện nhóm ảnh trùng nào.'}</p>`;
-         else{const l=vis();h=`<div class="grid">${l.map(i=>tile(items[i],i)).join('')}</div>`+(l.length?'':`<p class="cull-hint py-4 text-center">${en?'No photos in this tab.':'Không có tệp ảnh nào trong mục này.'}</p>`)}
-         $('#out').innerHTML=h;$('#sc').textContent=sel.size?`(${sel.size})`:'';
-        }
-        const vis=()=>items.map((it,i)=>i).filter(i=>(FLT[view]||FLT.all)(items[i])&&items[i].name.toLowerCase().includes(filt));
-        const toggle=i=>{const it=items[i];it.man=rej(it);evaluate();render();saveMeta();if(cur>=0)showLb()};
-        const bulk=v=>{if(!sel.size)return toast(isEnLang()?'Please check photos first (or click Select All).':'Vui lòng tick chọn ảnh trước (hoặc bấm Chọn tất cả).');const n=sel.size;sel.forEach(i=>{if(!items[i].err)items[i].man=v});evaluate();render();saveMeta();toast(isEnLang()?`${v?'Kept':'Rejected'} ${n} photos · Total kept: ${items.filter(it=>!rej(it)&&!it.err).length}`:`${v?'Đã giữ':'Đã loại'} ${n} ảnh · Tổng giữ lại: ${items.filter(it=>!rej(it)&&!it.err).length}`)};
+      function enforceCrmVisibility() {
+         const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+         const status = (localStorage.getItem('admin_status') || '').toLowerCase();
+         const expiry = getCrmExpiryMs();
+         const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
 
-        function showLb(){const it=items[cur],en=isEnLang();$('#lb').style.display='flex';$('#li').src=it.pv||URL.createObjectURL(it.file);$('#lt').innerHTML=`<b style="color:var(${ST_COLOR[it.st]})">${stLabel(it.st)}</b> · ${esc(it.name)} · ${en?'score':'điểm'} ${it.score} · ${en?'sharp':'nét'} ${Math.round(it.S)}${it.star?' · '+'★'.repeat(it.star):''}<br>${exifTxt(it.xf||{})} · ${cur+1}/${items.length}`}
-        const adv=()=>{if(cur<items.length-1)cur++;showLb()},decide=v=>{items[cur].man=v;dirty=1;evaluate();saveMeta();adv()};
-        const closeLb=()=>{cur=-1;$('#lb').style.display='none';if(dirty){dirty=0;render()}};
-        document.addEventListener('keydown',e=>{if(cur<0)return;const k=e.key.toLowerCase();
-         if(k==='escape')closeLb();else if(k==='arrowright'&&cur<items.length-1){cur++;showLb()}else if(k==='arrowleft'&&cur>0){cur--;showLb()}
-         else if(k==='p'||k==='k')decide(true);else if(k==='x')decide(false);else if(/^[1-5]$/.test(k)){items[cur].star=+k;dirty=1;saveMeta();adv()}});
-        $('#lb').onclick=e=>{if(e.target.id!=='li')closeLb()};
-
-        async function run(list){
-         const files=[...list].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|avif|gif|bmp|cr2|cr3|nef|nrw|arw|srf|sr2|dng|raf|orf|rw2|pef|3fr|erf|kdc|mrw|srw)$/i.test(f.name));
-         if(!files.length)return alert(isEnLang()?'No supported image files found.':'Không tìm thấy tệp ảnh phù hợp.');
-         await initP;meta=(await idb('get','__meta'))||{dec:{}};if(!meta.dec)meta.dec={};hit=0;
-         files.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,undefined,{numeric:true}));
-         items.forEach(it=>it.th&&it.th.startsWith('blob:')&&URL.revokeObjectURL(it.th));
-         items=new Array(files.length);sel.clear();let next=0,done=0;const t0=performance.now(),nT=+$('#sT').value;
-         mkPool(nT);$('#drop').style.display='none';$('#res').style.display='none';$('#prog').style.display='block';
-         await Promise.all(Array(nT+2).fill().map(async()=>{while(next<files.length){const i=next++;items[i]=await analyze(files[i]);done++;
-          $('#pb').style.width=(done/files.length*100)+'%';
-          const el=(performance.now()-t0)/1000,en=isEnLang();
-          $('#pt').textContent=en?`Analyzing ${done}/${files.length} photos (${nT} threads · ${(done/el).toFixed(1)} img/s${hit?` · ${hit} cached`:''} · ~${Math.round(el/done*(files.length-done))}s left)`:`Đang phân tích ${done}/${files.length} ảnh (${nT} luồng · ${(done/el).toFixed(1)} ảnh/s${hit?` · ${hit} từ bộ nhớ đệm`:''} · còn ~${Math.round(el/done*(files.length-done))}s)`}}));
-         workers.forEach(w=>w.terminate());workers=[];
-         $('#prog').style.display='none';$('#res').style.display='block';view='all';resort(true);
-        }
-
-        $('#sT').value=Math.min(8,navigator.hardwareConcurrency||4);$('#vT').textContent=$('#sT').value;
-        $('#tn').textContent=isEnLang()?`System has ${navigator.hardwareConcurrency||'?'} CPU threads.`:`Hệ thống có ${navigator.hardwareConcurrency||'?'} luồng CPU.`;
-        ['bF','bF2'].forEach(i=>$('#'+i).onclick=()=>$('#fF').click());['bD','bD2'].forEach(i=>$('#'+i).onclick=()=>$('#fD').click());
-        $('#fF').onchange=e=>run(e.target.files);$('#fD').onchange=e=>run(e.target.files);
-        const dr=document.body;
-        ['dragover','dragenter'].forEach(v=>dr.addEventListener(v,e=>{e.preventDefault();$('#drop').classList.add('on')}));
-        ['dragleave','drop'].forEach(v=>dr.addEventListener(v,e=>{e.preventDefault();$('#drop').classList.remove('on')}));
-        dr.addEventListener('drop',e=>run(e.dataTransfer.files));
-        [['sB','blur','vB'],['sS','sim','vS'],['sW','win','vW']].forEach(([id,k,v])=>$('#'+id).oninput=e=>{S[k]=+e.target.value;$('#'+v).textContent=S[k];if(items.length){evaluate();render()}});
-        $('#sT').oninput=e=>$('#vT').textContent=e.target.value;
-        $('#cE').onchange=e=>{S.exp=e.target.checked;if(items.length){evaluate();render()}};
-        $('#cY').onchange=e=>{S.eyes=e.target.checked;if(items.length){evaluate();render()}};
-        $('#q').oninput=e=>{filt=e.target.value.toLowerCase();render()};
-        $('#aA').onclick=()=>{vis().forEach(i=>sel.add(i));render()};$('#aN').onclick=()=>{sel.clear();render()};
-        $('#aK').onclick=()=>bulk(true);$('#aR').onclick=()=>bulk(false);
-        document.addEventListener('click',e=>{const t=e.target;
-         if(t.dataset.t!==undefined)toggle(+t.dataset.t);
-         else if(t.dataset.v!==undefined){cur=+t.dataset.v;showLb()}
-         else if(t.closest('[data-k]')){view=t.closest('[data-k]').dataset.k;render()}});
-        document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;
-         e.target.checked?sel.add(+c):sel.delete(+c);e.target.closest('.t').classList.toggle('sel',e.target.checked);$('#sc').textContent=sel.size?`(${sel.size})`:''});
-
-        let meta={dec:{}},hit=0,svT;
-        const db=new Promise(r=>{try{const q=indexedDB.open('cullpro',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
-        const idb=async(m,k,v)=>{const d=await db;if(!d)return;return new Promise(r=>{try{const s=d.transaction('a',m==='get'?'readonly':'readwrite').objectStore('a'),x=m==='get'?s.get(k):m==='put'?s.put(v,k):s.clear();x.onsuccess=()=>r(x.result);x.onerror=()=>r()}catch(e){r()}})};
-        function saveMeta(){clearTimeout(svT);svT=setTimeout(()=>{const dec={};items.forEach(it=>{if(it.key&&(it.man!=null||it.star))dec[it.key]={man:it.man,star:it.star}});meta={dec,S};idb('put','__meta',meta)},400)}
-
-        const hasT=it=>!!(it.xf&&it.xf.dt),tm=it=>{const m=(hasT(it)?it.xf.dt:'').match(/(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)/);return m?Date.UTC(m[1],m[2]-1,m[3],m[4],m[5],m[6]):it.file.lastModified};
-        const near=(a,b)=>!(hasT(a)&&hasT(b))||Math.abs(tm(a)-tm(b))<=S.gap*1000;
-        const exifTxt=x=>[x.cam,x.dt&&x.dt.replace(/^(\d+):(\d+):(\d+)/,'$3/$2/$1'),x.iso&&'ISO '+x.iso,x.f&&'f/'+x.f.toFixed(1),x.exp&&(x.exp<1?'1/'+Math.round(1/x.exp):x.exp)+'s',x.fl&&Math.round(x.fl)+'mm'].filter(Boolean).join(' · ')||(isEnLang()?'No EXIF':'Không có EXIF');
-        function resort(first){
-         if(first)$('#so').value=items.filter(hasT).length>items.length/2?'t':'n';
-         if($('#so').value==='t')items.sort((a,b)=>tm(a)-tm(b));else items.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-         sel.clear();evaluate();render()}
-        $('#so').onchange=()=>items.length&&resort();
-        const PR={wed:{blur:30,sim:22,win:30,gap:15,exp:true,eyes:true,focus:false},evt:{blur:28,sim:20,win:40,gap:10,exp:true,eyes:true,focus:false},spo:{blur:20,sim:12,win:60,gap:5,exp:true,eyes:false,focus:false},por:{blur:40,sim:25,win:25,gap:10,exp:true,eyes:true,focus:true},pro:{blur:45,sim:10,win:20,gap:30,exp:false,eyes:false,focus:false}};
-        function applyS(o){Object.assign(S,o);[['sB','blur','vB'],['sS','sim','vS'],['sW','win','vW'],['sM','gap','vM']].forEach(([i,k,v])=>{$('#'+i).value=S[k];$('#'+v).textContent=S[k]});$('#cE').checked=S.exp;$('#cY').checked=S.eyes;$('#cF').checked=S.focus;if(items.length){evaluate();render()}}
-        $('#pr').onchange=e=>{if(PR[e.target.value]){applyS(PR[e.target.value]);saveMeta()}};
-        $('#sM').oninput=e=>{S.gap=+e.target.value;$('#vM').textContent=S.gap;if(items.length){evaluate();render()}};
-        $('#cF').onchange=e=>{S.focus=e.target.checked;if(items.length){evaluate();render()}};
-        idb('get','__meta').then(m=>{if(m&&m.S)applyS(m.S)});
-
-        $('#aQ').onclick=()=>{const l=vis();if(!l.length)return;cur=l[0];showLb()};
-        let cmpFit=1;
-        function openCmp(){
-         const l=[...sel].sort((a,b)=>a-b),g=$('#cg'),en=isEnLang();g.style.gridTemplateColumns=`repeat(${l.length},1fr)`;g.className=cmpFit?'fit':'';
-         g.innerHTML=l.map(i=>{const it=items[i];return `<div class="cp"><div class="cv"><img src="${it.pv||URL.createObjectURL(it.file)}" alt=""></div><div class="cf"><span><b style="color:var(${ST_COLOR[it.st]})">${stLabel(it.st)}</b> ${esc(it.name)} · ${en?'score':'điểm'} ${it.score} · ${en?'sharp':'nét'} ${Math.round(it.S)}<br>${exifTxt(it.xf||{})}</span><button type="button" class="cull-btn" data-cd="1" data-i="${i}">${en?'Keep':'Giữ'}</button><button type="button" class="cull-btn" data-cd="0" data-i="${i}">${en?'Reject':'Loại'}</button></div></div>`}).join('');
-         g.querySelectorAll('.cv img').forEach(im=>im.onload=()=>{const v=im.parentNode;v.scrollLeft=(v.scrollWidth-v.clientWidth)/2;v.scrollTop=(v.scrollHeight-v.clientHeight)/2});
-         $('#cmp').style.display='flex'}
-        const closeCmp=()=>{$('#cmp').style.display='none';if(dirty){dirty=0;render()}};
-        $('#aC').onclick=()=>{if(sel.size<2||sel.size>4)return alert(isEnLang()?'Please select 2–4 photos to compare.':'Vui lòng tick chọn 2–4 ảnh để so sánh.');openCmp()};
-        $('#cx').onclick=closeCmp;$('#cz').onclick=()=>{cmpFit=!cmpFit;$('#cz').textContent=cmpFit?'Zoom 100%':(isEnLang()?'Fit':'Vừa khung');openCmp()};
-        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cmp').style.display==='flex')closeCmp()});
-        document.addEventListener('click',e=>{const t=e.target;if(t.dataset.cd===undefined)return;const it=items[+t.dataset.i];it.man=t.dataset.cd==='1';dirty=1;evaluate();saveMeta();const b=t.closest('.cp').querySelector('b');b.textContent=stLabel(it.st);b.style.color=`var(${ST_COLOR[it.st]})`});
-        let lk=0;$('#cg').addEventListener('scroll',e=>{const t=e.target;if(lk||!t.classList.contains('cv'))return;lk=1;const fx=t.scrollLeft/((t.scrollWidth-t.clientWidth)||1),fy=t.scrollTop/((t.scrollHeight-t.clientHeight)||1);$('#cg').querySelectorAll('.cv').forEach(o=>{if(o!==t){o.scrollLeft=fx*(o.scrollWidth-o.clientWidth);o.scrollTop=fy*(o.scrollHeight-o.clientHeight)}});requestAnimationFrame(()=>lk=0)},true);
-
-        function zip(files){
-         const T=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
-         const crc=d=>{let c=-1;for(let i=0;i<d.length;i++)c=T[(c^d[i])&255]^(c>>>8);return(~c)>>>0};
-         const parts=[],cd=[],enc=new TextEncoder();let off=0;
-         const w16=(a,v)=>a.push(v&255,(v>>8)&255),w32=(a,v)=>a.push(v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255);
-         for(const f of files){const nm=enc.encode(f.name),c=crc(f.data),L=f.data.length,h=[];
-          w32(h,0x04034b50);w16(h,20);w16(h,0x800);w16(h,0);w16(h,0);w16(h,0x21);w32(h,c);w32(h,L);w32(h,L);w16(h,nm.length);w16(h,0);
-          parts.push(new Uint8Array(h),nm,f.data);
-          const e=[];w32(e,0x02014b50);w16(e,20);w16(e,20);w16(e,0x800);w16(e,0);w16(e,0);w16(e,0x21);w32(e,c);w32(e,L);w32(e,L);w16(e,nm.length);w16(e,0);w16(e,0);w16(e,0);w16(e,0);w32(e,0);w32(e,off);cd.push(new Uint8Array(e),nm);
-          off+=h.length+nm.length+L}
-         let cs=0;cd.forEach(x=>cs+=x.length);const end=[];w32(end,0x06054b50);w16(end,0);w16(end,0);w16(end,files.length);w16(end,files.length);w32(end,cs);w32(end,off);w16(end,0);
-         return new Blob([...parts,...cd,new Uint8Array(end)],{type:'application/zip'})}
-        function xmp(it){
-         const R=it.kp===undefined?rej(it):!it.kp,r=R?-1:(it.star||(it.score>=85?5:it.score>=70?4:it.score>=55?3:2)),l=R?'Red':(it.best&&it.gs>1?'Green':'');
-         return `<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmp:Rating="${r}"${l?` xmp:Label="${l}"`:''}/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`}
-        $('#xX').onclick=()=>{const K=KP();items.forEach((it,i)=>it.kp=K[i]);const e=new TextEncoder(),seen=new Set(),fl=[];items.forEach(it=>{if(it.err||seen.has(it.base))return;seen.add(it.base);fl.push({name:it.base+'.xmp',data:e.encode(xmp(it))})});
-         const a=document.createElement('a');a.href=URL.createObjectURL(zip(fl));a.download='xmp_cullpro.zip';a.click()};
-        $('#xK').onclick=async()=>{await idb('clear');meta={dec:{}};alert(isEnLang()?'Session cache cleared.':'Đã xóa bộ nhớ phiên.')};
-
-        const KP=()=>items.map((it,i)=>$('#xs').value==='s'?sel.has(i):!rej(it));
-        function toast(m){let t=$('#ts');if(!t){t=document.createElement('div');t.id='ts';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:1095;font-weight:600;font-size:0.82rem;max-width:92vw';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',2800)}
-
-        const dl=(name,txt)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()};
-        $('#xT').onclick=()=>dl('anh_giu_lai.txt',(K=>items.filter((it,i)=>K[i]))(KP()).map(it=>it.file.name.replace(/\.[^.]+$/,'')).join(', '));
-        $('#xV').onclick=()=>dl('bao_cao_loc_anh.csv','\ufeffTen file,Trang thai,Diem,Do net,Nhom,Sao,Gio chup,ISO,Khau do,Toc do\n'+items.map(it=>[`"${it.name}"`,stLabel(it.st),it.score,Math.round(it.S),it.gs,it.star||'',(it.xf||{}).dt||'',(it.xf||{}).iso||'',(it.xf||{}).f||'',(it.xf||{}).exp||''].join(',')).join('\n'));
-        $('#xC').onclick=async()=>{
-         try{
-          const d=await showDirectoryPicker({mode:'readwrite'}),k=await d.getDirectoryHandle('Giu_lai',{create:true}),r=await d.getDirectoryHandle('Loai_bo',{create:true});
-          $('#xC').disabled=true;let n=0;
-          const K=KP();for(const [ix,it] of items.entries()){const fh=await(K[ix]?k:r).getFileHandle(it.file.name,{create:true}),w=await fh.createWritable();await w.write(it.file);await w.close();$('#xC').textContent=isEnLang()?`Copying ${++n}/${items.length}...`:`Đang copy ${++n}/${items.length}...`}
-          $('#xC').textContent=isEnLang()?'Folders sorted':'Đã chia thư mục xong';
-         }catch(e){$('#xC').disabled=false;$('#xC').textContent=isEnLang()?'Export to Giu_lai / Loai_bo':'Chia vào Giu_lai / Loai_bo';if(e.name!=='AbortError')alert(isEnLang()?'Direct write is not supported by this browser. Use Chrome/Edge on desktop or export the .txt list.':'Trình duyệt không hỗ trợ ghi trực tiếp. Vui lòng dùng Chrome/Edge trên máy tính hoặc xuất Danh sách .txt.')}
-        };
-
-        const _origChangeLangCull = window.changeLanguage;
-        if (typeof _origChangeLangCull === 'function') {
-            window.changeLanguage = async function(lang) {
-                await _origChangeLangCull(lang);
-                updateHeaderUI();
-                $('#tn').textContent = isEnLang()
-                    ? `System has ${navigator.hardwareConcurrency||'?'} CPU threads.`
-                    : `Hệ thống có ${navigator.hardwareConcurrency||'?'} luồng CPU.`;
-                if (items.length) render();
-            };
-        }
+         document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
+         document.documentElement.classList.toggle('is-vip', isActiveVip);
+     }
     </script>
 </body>
 </html>
