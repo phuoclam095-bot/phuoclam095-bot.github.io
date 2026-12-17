@@ -1,6 +1,29 @@
-const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT: '/api/export_filenames', SELECTED_PHOTOS: '/api/get-selected-photos', NOTES: '/api/get-album-notes', CLIENT: 'https://chonanhnhanh.vn/' };
+const PATHS = {
+    LIST: '/api/get-album-list',
+    DELETE: '/api/delete-album',
+    EXPORT: '/api/export_filenames',
+    SELECTED_PHOTOS: '/api/get-selected-photos',
+    NOTES: '/api/get-album-notes',
+    CLIENT: 'https://chonanhnhanh.vn/'
+};
 
-let adminEmail = localStorage.getItem('admin_email'), allAlbums = [];
+const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
+const pageSize = 20;
+
+let adminEmail = localStorage.getItem('admin_email');
+let allAlbums = [];
+window.allAlbums = allAlbums;
+
+let displayedCount = 0;
+let editStoredLogoBase64 = '';
+let currentLightboxPhotos = [];
+let currentIndex = 0;
+let currentCoverFolderId = '';
+
+function syncAlbumsState(nextAlbums) {
+    allAlbums = Array.isArray(nextAlbums) ? nextAlbums : [];
+    window.allAlbums = allAlbums;
+}
 
 function handleSessionExpired(msg) {
     alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
@@ -26,10 +49,30 @@ function getAlbumCacheKey() {
     return 'cache_albums_' + email;
 }
 
-function showToast(msg) { const t = document.getElementById('toastNotice'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2200); }
-function filterAlbums() { const kw = document.getElementById('albumSearch').value.toLowerCase(); renderAlbums(allAlbums.filter(a => (a.folderName || a.name || '').toLowerCase().includes(kw))); }
-let displayedCount = 0;
-const pageSize = 20;
+function showToast(msg) {
+    const t = document.getElementById('toastNotice');
+    if (!t) return;
+    t.innerText = msg;
+    t.style.display = 'block';
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+        t.style.display = 'none';
+    }, 2200);
+}
+
+function filterAlbums() {
+    const kw = (document.getElementById('albumSearch')?.value || '').toLowerCase();
+    renderAlbums(
+        allAlbums.filter(a => (a.folderName || a.name || '').toLowerCase().includes(kw))
+    );
+}
+
+function applyCurrentLang() {
+    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    if (typeof applyTranslations === 'function') {
+        applyTranslations(currentLang);
+    }
+}
 
 function renderAlbums(albums) {
     const grid = document.getElementById('albumGrid');
@@ -40,35 +83,30 @@ function renderAlbums(albums) {
     window._currentFilteredAlbums = albums;
     appendMoreAlbums();
 
-    document.getElementById('albumCount').innerText = albums.length;
+    const countEl = document.getElementById('albumCount');
+    if (countEl) countEl.innerText = albums.length;
 
-    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-    if (typeof applyTranslations === 'function') {
-        applyTranslations(currentLang);
-    }
+    applyCurrentLang();
 }
 
 function appendMoreAlbums() {
     const grid = document.getElementById('albumGrid');
     const albums = window._currentFilteredAlbums || [];
 
-    if (displayedCount >= albums.length) return;
+    if (!grid || displayedCount >= albums.length) return;
 
     const nextBatch = albums.slice(displayedCount, displayedCount + pageSize);
-    const fragment = document.createDocumentFragment(); // Viết gọn chuẩn DOM Fragment
+    const fragment = document.createDocumentFragment();
 
     nextBatch.forEach((a, idx) => {
-        const cardNode = createAlbumCard(a, displayedCount + idx);
-        fragment.appendChild(cardNode);
+        fragment.appendChild(createAlbumCard(a, displayedCount + idx));
     });
 
     grid.appendChild(fragment);
     displayedCount += nextBatch.length;
-    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-    if (typeof applyTranslations === 'function') {
-        applyTranslations(currentLang);
-    }
+    applyCurrentLang();
 }
+
 window.addEventListener('scroll', () => {
     if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 300) {
         appendMoreAlbums();
@@ -115,6 +153,26 @@ function getAlbumProgressInfo(album) {
     };
 }
 
+function createSlug(str) {
+    if (!str) return 'album';
+    return str.toString().toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .replace(/([^0-9a-z])/g, '')
+        .trim();
+}
+
+function toSlug(str) {
+    if (!str) return '';
+    return str.toString().toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .replace(/([^0-9a-z])/g, '')
+        .trim();
+}
+
 function createAlbumCard(album, index = 0) {
     const card = document.createElement('div');
     const id = album.folder_id || album.folderId || album.id;
@@ -135,9 +193,9 @@ function createAlbumCard(album, index = 0) {
     const commentCount = Number(album.comments || 0);
     const pct = totalCount > 0 ? Math.min(100, Math.round((selectedCount / totalCount) * 100)) : 0;
     const progress = getAlbumProgressInfo(album);
-    const localStudioSlug = localStorage.getItem('admin_studio_slug');
-    let rawStudio = localStudioSlug || album.studio_slug || album.studioSlug || album.studio || 'studio';
 
+    const localStudioSlug = localStorage.getItem('admin_studio_slug');
+    const rawStudio = localStudioSlug || album.studio_slug || album.studioSlug || album.studio || 'studio';
     const studioSlug = toSlug(rawStudio);
     const albumSlug = album.album_slug || album.albumSlug || createSlug(folderName);
 
@@ -148,7 +206,7 @@ function createAlbumCard(album, index = 0) {
         <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Bấm để đổi ảnh bìa">
             <img src="${img}" alt="${folderName}" ${isPriority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" width="450" height="300"
                  onerror="if(!this.dataset.t1 && '${coverId || ''}'){this.dataset.t1='1';this.src='/api/thumb?id=${encodeURIComponent(coverId || '')}&sz=w450-l78-rw';}">
-                <div class="cover-top-bar">
+            <div class="cover-top-bar">
                 <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
                     <i class="fas fa-heart me-1"></i>${pct}%
                 </span>
@@ -163,19 +221,15 @@ function createAlbumCard(album, index = 0) {
 
         <div class="album-card-body">
             <div class="d-flex align-items-center justify-content-between gap-2">
-                    <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
-                    <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
-                        <i class="fas fa-sliders-h"></i>
-                    </button>
-                </div>
-                <div class="album-progress-pill ${progress.statusClass}" style="margin: 6px 0 10px; font-size: 0.76rem; font-weight: 700;">
-                    ${progress.text}
-                </div>
+                <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
+                <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+            </div>
+            <div class="album-progress-pill ${progress.statusClass}" style="margin: 6px 0 10px; font-size: 0.76rem; font-weight: 700;">
+                ${progress.text}
+            </div>
 
-            
-
-                
-            <!-- 3 Khối chỉ số có màu sắc & hiệu ứng Hover -->
             <div class="stats-grid-colored">
                 <div class="stat-box-item box-selected" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')" title="Xem danh sách ảnh khách đã chọn">
                     <span class="stat-box-num">${selectedCount}</span>
@@ -191,7 +245,6 @@ function createAlbumCard(album, index = 0) {
                 </div>
             </div>
 
-            <!-- Hàng nút chức năng đầy đủ chữ, có màu sắc hài hòa -->
             <div class="vip-actions-row">
                 <button type="button" class="btn-act btn-act-zip" onclick="downloadSelectedZip('${id}', '${albumTitle}')" title="Tải toàn bộ ảnh đã chọn dạng file ZIP">
                     <i class="fas fa-download"></i> <span>Tải ZIP</span>
@@ -210,8 +263,6 @@ function createAlbumCard(album, index = 0) {
     return card;
 }
 
-const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
-
 async function downloadSelectedZip(folderId, albumName, buttonElement) {
     const fallbackBtn = document.querySelector(`#card-${folderId} .btn-act-zip`);
     const btn = buttonElement || fallbackBtn || (typeof event !== 'undefined' && event?.currentTarget ? event.currentTarget : null);
@@ -223,12 +274,7 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
     }
 
     const loadingModal = document.getElementById('zipLoadingModal');
-    const statusText = document.getElementById('zipStatusText');
     if (loadingModal) loadingModal.style.display = 'flex';
-
-    // if (statusText) {
-    //     statusText.innerHTML = `Đang đóng gói album <b>"${albumName}"</b>.<br>Tốc độ nhanh hay chậm phụ thuộc vào đường truyền mạng và dung lượng ảnh...`;
-    // }
 
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
@@ -245,8 +291,8 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
         if (!response.ok) {
             throw new Error(`Lỗi máy chủ: ${response.status}`);
         }
-        const blob = await response.blob();
 
+        const blob = await response.blob();
         if (blob.size < 100) {
             throw new Error("File ZIP trả về trống hoặc không có dữ liệu!");
         }
@@ -257,12 +303,10 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
         a.download = `${albumName || 'album'}_chon_anh.zip`;
         document.body.appendChild(a);
         a.click();
-
         a.remove();
         window.URL.revokeObjectURL(downloadUrl);
 
         showToast("Tải file ZIP thành công!");
-
     } catch (error) {
         console.error("Lỗi tải ZIP:", error);
         alert(`Không thể tải file ZIP: ${error.message}`);
@@ -284,12 +328,12 @@ function openAlbumLinksModal(albumName, clientUrl, driveUrl) {
     document.getElementById('linksModalAlbumName').innerText = `Album: ${albumName}`;
     document.getElementById('inputClientLink').value = clientUrl;
     document.getElementById('inputDriveLink').value = driveUrl;
-
     new bootstrap.Modal(document.getElementById('albumLinksModal')).show();
 }
 
 function copyLinkText(elementId) {
     const inputEl = document.getElementById(elementId);
+    if (!inputEl) return;
     inputEl.select();
     inputEl.setSelectionRange(0, 99999);
     navigator.clipboard.writeText(inputEl.value).then(() => {
@@ -298,16 +342,6 @@ function copyLinkText(elementId) {
         console.error("Lỗi khi sao chép: ", err);
         showToast("Không thể sao chép liên kết!");
     });
-}
-
-function createSlug(str) {
-    if (!str) return 'album';
-    return str.toString().toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[đĐ]/g, 'd')
-        .replace(/([^0-9a-z])/g, '')
-        .trim();
 }
 
 async function openSelectedPhotosModal(folderId, albumName) {
@@ -322,8 +356,8 @@ async function openSelectedPhotosModal(folderId, albumName) {
             handleSessionExpired();
             return;
         }
-        const data = await res.json();
 
+        const data = await res.json();
         currentLightboxPhotos = Array.isArray(data) ? data : (data.photos || data.data || data.items || []);
 
         const infoEl = document.getElementById('selectedModalInfo');
@@ -351,11 +385,14 @@ async function openNoteModal(folderId, albumName) {
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || '');
         const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-        const res = await fetch(`${PATHS.NOTES}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`);
+        const res = await fetch(
+            `${PATHS.NOTES}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
+        );
         if (res.status === 401 || res.status === 403) {
             handleSessionExpired();
             return;
         }
+
         const data = await res.json();
         const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
 
@@ -363,11 +400,9 @@ async function openNoteModal(folderId, albumName) {
         const container = document.getElementById('noteListContainer');
         container.innerHTML = '';
 
-        let hasNote = false;
         photos.forEach(p => {
             const contentNote = p.note;
             if (contentNote && String(contentNote).trim() !== '') {
-                hasNote = true;
                 const cleanPhotoId = p.id ? String(p.id).trim() : '';
                 const thumbSrc = cleanPhotoId ? `/api/thumb?id=${encodeURIComponent(cleanPhotoId)}&sz=w100` : '';
                 const thumbFallback = cleanPhotoId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(cleanPhotoId)}&sz=w100` : '';
@@ -408,6 +443,7 @@ async function handleExportClick(id, name) {
             handleSessionExpired();
             return;
         }
+
         const data = await res.json();
         const result = Array.isArray(data) ? data[0] : data;
 
@@ -427,18 +463,24 @@ async function handleExportClick(id, name) {
 }
 
 function getExpiryTimestamp() {
-    let raw = localStorage.getItem('admin_expiry');
+    const raw = localStorage.getItem('admin_expiry');
     if (!raw) return 0;
     if (raw.includes('/')) {
-        let parts = raw.split(/[\s/:]+/);
+        const parts = raw.split(/[\s/:]+/);
         if (parts.length >= 3) {
             return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
         }
     }
-    return parseInt(raw) || 0;
+    return parseInt(raw, 10) || 0;
 }
 
-function copyFileNames() { const txt = document.getElementById('fileNamesOutput').value; if (!txt) return; navigator.clipboard.writeText(txt.split('\n').join(',')).then(() => { showToast("Đã sao chép danh sách"); }); }
+function copyFileNames() {
+    const txt = document.getElementById('fileNamesOutput')?.value;
+    if (!txt) return;
+    navigator.clipboard.writeText(txt.split('\n').join(',')).then(() => {
+        showToast("Đã sao chép danh sách");
+    });
+}
 
 async function deleteAlbum(id, name) {
     if (!confirm(`Bạn có chắc chắn muốn xóa album: "${name}" không?`)) return;
@@ -479,10 +521,10 @@ async function deleteAlbum(id, name) {
             handleSessionExpired();
             return;
         }
-        const data = await res.json();
 
+        const data = await res.json();
         if (data.success) {
-            allAlbums = allAlbums.filter(a => (a.folder_id || a.folderId || a.id) !== id);
+            syncAlbumsState(allAlbums.filter(a => (a.folder_id || a.folderId || a.id) !== id));
             localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
             renderAlbums(allAlbums);
             showToast("Đã xóa album !");
@@ -578,6 +620,17 @@ function getAlbumPasswordFromRecord(album) {
     return String(val ?? '').trim();
 }
 
+function toggleEditAlbumPasswordInput() {
+    const chkPwd = document.getElementById('editAlbumPasswordEnabled');
+    const boxPwd = document.getElementById('editAlbumPasswordContainer');
+    const inpPwd = document.getElementById('editAlbumPasswordInput');
+    if (!chkPwd || !boxPwd) return;
+    boxPwd.style.display = chkPwd.checked ? 'block' : 'none';
+    if (chkPwd.checked && inpPwd) {
+        setTimeout(() => inpPwd.focus(), 50);
+    }
+}
+
 function openSettingsModal(folderId) {
     const album = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
     if (!album) return;
@@ -588,11 +641,10 @@ function openSettingsModal(folderId) {
     const watermarkEnabledVal = album.watermark_enabled ?? album.watermarkEnabled ?? false;
     const watermarkLogoVal = album.watermark_logo ?? album.watermarkLogo ?? '';
     const existingPwd = getAlbumPasswordFromRecord(album);
-    const hasExistingPwd = Boolean(existingPwd || album.has_password);
+    const hasExistingPwd = Boolean(existingPwd || album.has_password === true);
 
     document.getElementById('editFolderId').value = folderId;
     document.getElementById('editLimitPhotos').value = (limitVal && limitVal > 0) ? limitVal : '';
-
     document.getElementById('editAllowDownload').checked = Boolean(downloadVal);
     document.getElementById('editAllowComment').checked = Boolean(commentVal);
 
@@ -618,9 +670,15 @@ function openSettingsModal(folderId) {
     const chkPwd = document.getElementById('editAlbumPasswordEnabled');
     const boxPwd = document.getElementById('editAlbumPasswordContainer');
     const inpPwd = document.getElementById('editAlbumPasswordInput');
-    if (chkPwd && boxPwd && inpPwd) {
+    if (chkPwd) {
         chkPwd.checked = hasExistingPwd;
+        chkPwd.onchange = toggleEditAlbumPasswordInput;
+        chkPwd.dispatchEvent(new Event('change'));
+    }
+    if (boxPwd) {
         boxPwd.style.display = hasExistingPwd ? 'block' : 'none';
+    }
+    if (inpPwd) {
         inpPwd.value = existingPwd;
     }
 
@@ -628,58 +686,69 @@ function openSettingsModal(folderId) {
 }
 
 async function saveAlbumSettings() {
-    const folderId = document.getElementById('editFolderId').value;
-    const limitPhotos = parseInt(document.getElementById('editLimitPhotos').value) || 0;
-    const download = document.getElementById('editAllowDownload').checked;
-    const comment = document.getElementById('editAllowComment').checked;
-    const watermarkEnabled = document.getElementById('editWatermarkEnabled').checked;
-    const watermarkLogo = editStoredLogoBase64;
-
-    const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
-    const prevPwd = getAlbumPasswordFromRecord(targetAlbum);
-    const hadPwdBefore = Boolean(prevPwd || targetAlbum?.has_password);
-
-    const chkPwd = document.getElementById('editAlbumPasswordEnabled');
-    const inpPwd = document.getElementById('editAlbumPasswordInput');
-
-    // Nếu tắt công tắc -> xóa mật khẩu ('')
-    // Nếu bật công tắc: có nhập mật khẩu mới thì dùng mật khẩu mới; nếu để trống mà trước đó đang có mật khẩu thì giữ nguyên mật khẩu cũ
-    let albumPassword = '';
-    if (chkPwd && chkPwd.checked) {
-        const typedPwd = inpPwd ? String(inpPwd.value || '').trim() : '';
-        albumPassword = typedPwd || prevPwd;
-    }
-
-    const payload = {
-        folderId,
-        limitPhotos,
-        download,
-        comment,
-        watermarkEnabled,
-        watermarkLogo,
-        adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
-        sessionToken: localStorage.getItem('admin_session_token') || ''
-    };
-
-    // Chỉ gửi album_password khi có mật khẩu cụ thể hoặc khi người dùng chủ động tắt mật khẩu đã có
-    if (albumPassword || (chkPwd && !chkPwd.checked && hadPwdBefore)) {
-        payload.album_password = albumPassword;
-        payload.password = albumPassword;
-    }
-
-    showToast("Đang lưu cấu hình...");
     try {
+        const folderId = String(document.getElementById('editFolderId')?.value || '').trim();
+        if (!folderId) {
+            alert('Không xác định được album cần lưu!');
+            return;
+        }
+
+        const limitPhotos = parseInt(document.getElementById('editLimitPhotos')?.value, 10) || 0;
+        const download = Boolean(document.getElementById('editAllowDownload')?.checked);
+        const comment = Boolean(document.getElementById('editAllowComment')?.checked);
+        const watermarkEnabled = Boolean(document.getElementById('editWatermarkEnabled')?.checked);
+        const watermarkLogo = editStoredLogoBase64 || '';
+
+        const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === folderId);
+        const prevPwd = getAlbumPasswordFromRecord(targetAlbum);
+        const hadPwdBefore = Boolean(prevPwd || targetAlbum?.has_password === true);
+
+        const chkPwd = document.getElementById('editAlbumPasswordEnabled');
+        const inpPwd = document.getElementById('editAlbumPasswordInput');
+
+        let albumPassword = '';
+        if (chkPwd && chkPwd.checked) {
+            const typedPwd = inpPwd ? String(inpPwd.value || '').trim() : '';
+            albumPassword = typedPwd || prevPwd;
+        }
+
+        const payload = {
+            folderId,
+            limitPhotos,
+            download,
+            comment,
+            watermarkEnabled,
+            watermarkLogo,
+            adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
+            sessionToken: localStorage.getItem('admin_session_token') || ''
+        };
+
+        if (albumPassword || (chkPwd && !chkPwd.checked && hadPwdBefore)) {
+            payload.album_password = albumPassword;
+            payload.password = albumPassword;
+        }
+
+        showToast("Đang lưu cấu hình...");
         const res = await fetch('/api/update-album-settings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
+
         if (res.status === 401 || res.status === 403) {
             handleSessionExpired();
             return;
         }
-        const result = await res.json();
-        if (result.success) {
+
+        const textResult = await res.text();
+        let result = {};
+        try {
+            result = textResult ? JSON.parse(textResult) : {};
+        } catch (parseErr) {
+            console.error('[saveAlbumSettings] JSON parse lỗi:', textResult, parseErr);
+        }
+
+        if (res.ok && (result.success || result.ok)) {
             showToast("Cập nhật thành công!");
             if (targetAlbum) {
                 targetAlbum.limit_photos = limitPhotos;
@@ -702,24 +771,25 @@ async function saveAlbumSettings() {
                 }
             }
             localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
-            bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
+            const modalInstance = bootstrap.Modal.getInstance(document.getElementById('settingsModal'));
+            if (modalInstance) modalInstance.hide();
         } else {
-            alert("Lưu thất bại!");
+            alert(result.message || "Lưu thất bại!");
         }
     } catch (e) {
+        console.error('[saveAlbumSettings] Lỗi:', e);
         alert("Lỗi kết nối máy chủ!");
     }
 }
 
-let editStoredLogoBase64 = '';
-
 function toggleEditWatermarkInput() {
-    const isChecked = document.getElementById('editWatermarkEnabled').checked;
-    document.getElementById('editLogoUploadContainer').style.display = isChecked ? 'block' : 'none';
+    const isChecked = Boolean(document.getElementById('editWatermarkEnabled')?.checked);
+    const box = document.getElementById('editLogoUploadContainer');
+    if (box) box.style.display = isChecked ? 'block' : 'none';
 }
 
 function processEditLogoFile(event) {
-    const file = event.target.files[0];
+    const file = event.target.files?.[0];
     if (!file) return;
 
     if (file.size > 1024 * 1024) {
@@ -739,22 +809,15 @@ function processEditLogoFile(event) {
     reader.readAsDataURL(file);
 }
 
-let currentLightboxPhotos = [];
-let currentIndex = 0;
-
 function openClientLightbox(index) {
     currentIndex = index;
     renderLightboxCurrent();
 
-    let lightboxEl = document.getElementById('clientLightboxModal');
-    let modalInstance = bootstrap.Modal.getInstance(lightboxEl);
-    if (!modalInstance) {
-        modalInstance = new bootstrap.Modal(lightboxEl);
-    }
+    const lightboxEl = document.getElementById('clientLightboxModal');
+    if (!lightboxEl) return;
+    const modalInstance = bootstrap.Modal.getInstance(lightboxEl) || new bootstrap.Modal(lightboxEl);
     modalInstance.show();
 }
-
-let currentCoverFolderId = '';
 
 function extractPhotosList(data) {
     if (Array.isArray(data)) {
@@ -766,7 +829,6 @@ function extractPhotosList(data) {
     return data?.photos || data?.data || data?.items || [];
 }
 
-// Hàm dùng chung để xếp Masonry chuẩn như Client Gallery
 function renderClientMasonry(gridEl, photosList, mode) {
     gridEl.innerHTML = '';
     gridEl.className = 'client-masonry-grid';
@@ -806,7 +868,6 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
     photosList.forEach((p, idx) => {
         const cleanId = String(p.id).trim();
-        // Tải thẳng CDN Google cỡ nhỏ w400 cho lưới xem nhanh, fallback sang /api/thumb nếu bị lỗi hoặc treo
         const primaryUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=w400-l78-rw`;
         const fallbackUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w400`;
         const imgName = p.name || `Ảnh ${idx + 1}`;
@@ -823,7 +884,6 @@ function renderClientMasonry(gridEl, photosList, mode) {
             `;
             item.onclick = () => selectThisAsCover(cleanId);
         } else {
-            // Ảnh khách đã chọn: hiển thị sạch như Client, không có tên file đè lên
             item.innerHTML = `<img src="${primaryUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}">`;
             item.onclick = () => openClientLightbox(idx);
@@ -854,7 +914,6 @@ function renderClientMasonry(gridEl, photosList, mode) {
     });
 }
 
-// 1. Modal Đổi Ảnh Bìa
 async function openDirectCoverModal(folderId, albumName) {
     currentCoverFolderId = folderId;
     document.getElementById('directCoverModalInfo').innerText = `Album: ${albumName}`;
@@ -879,13 +938,13 @@ async function openDirectCoverModal(folderId, albumName) {
 
         const data = JSON.parse(textData);
         const photos = extractPhotosList(data);
-
         renderClientMasonry(grid, photos, 'cover');
     } catch (e) {
         console.error("Lỗi tải ảnh:", e);
         grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
     }
 }
+
 async function selectThisAsCover(photoId) {
     showToast("Đang cập nhật ảnh bìa mới...");
     try {
@@ -903,32 +962,34 @@ async function selectThisAsCover(photoId) {
             handleSessionExpired();
             return;
         }
-        const result = await res.json();
 
+        const result = await res.json();
         if (result.success || res.ok) {
             showToast("Đã đổi ảnh bìa thành công!");
 
-            const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(currentCoverFolderId));
+            const targetAlbum = allAlbums.find(
+                a => String(a.folder_id || a.folderId || a.id) === String(currentCoverFolderId)
+            );
             if (targetAlbum) {
                 targetAlbum.cover_image_id = photoId;
                 targetAlbum.thumbnailFileId = photoId;
 
                 const localStudioSlug = localStorage.getItem('admin_studio_slug');
-                let rawStudio = localStudioSlug || targetAlbum.studio_slug || targetAlbum.studioSlug || targetAlbum.studio || 'studio';
+                const rawStudio = localStudioSlug || targetAlbum.studio_slug || targetAlbum.studioSlug || targetAlbum.studio || 'studio';
                 const studioSlug = createSlug(rawStudio);
                 const folderName = targetAlbum.folderName || targetAlbum.name || 'album';
                 const albumSlug = targetAlbum.album_slug || targetAlbum.albumSlug || createSlug(folderName);
 
-                // === GỌI NGẨM SANG N8N ĐỂ LÀM NÓNG LẠI CACHE KHI ĐỔI ẢNH BÌA ===
                 fetch('/api/warmup-cache', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ studioSlug: studioSlug, albumSlug: albumSlug })
+                    body: JSON.stringify({ studioSlug, albumSlug })
                 }).catch(() => {});
             }
+
             localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
             renderAlbums(allAlbums);
-            bootstrap.Modal.getInstance(document.getElementById('directCoverModal')).hide();
+            bootstrap.Modal.getInstance(document.getElementById('directCoverModal'))?.hide();
         } else {
             alert("Lưu ảnh bìa thất bại!");
         }
@@ -968,18 +1029,19 @@ function renderLightboxCurrent() {
     if (!thumbBar) return;
 
     thumbBar.innerHTML = '';
-
     currentLightboxPhotos.forEach((item, idx) => {
         const tCleanId = item.id ? String(item.id).trim() : '';
         const tUrl = item.url || (tCleanId ? `https://lh3.googleusercontent.com/d/${tCleanId}=w200` : '');
         const tFallback = tCleanId ? `https://drive.google.com/thumbnail?id=${tCleanId}&sz=w200` : '';
-        const isActive = idx === currentIndex ? 'border: 2px solid var(--primary); transform: scale(1.1);' : 'border: 1px solid rgba(255,255,255,0.2); opacity: 0.6;';
+        const isActive = idx === currentIndex
+            ? 'border: 2px solid var(--primary); transform: scale(1.1);'
+            : 'border: 1px solid rgba(255,255,255,0.2); opacity: 0.6;';
 
         thumbBar.innerHTML += `
             <img src="${tUrl}" referrerpolicy="no-referrer" width="55" height="55"
                  onerror="if(!this.dataset.tried && '${tFallback}'){this.dataset.tried='1';this.src='${tFallback}';}"
-                 onclick="jumpToLightboxIndex(${idx})" 
-                 style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}" 
+                 onclick="jumpToLightboxIndex(${idx})"
+                 style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}"
                  title="${item.name || ''}" alt="${item.name || ''}">
         `;
     });
@@ -995,16 +1057,6 @@ function changeLightboxImage(direction) {
     renderLightboxCurrent();
 }
 
-function toSlug(str) {
-    if (!str) return '';
-    return str.toString().toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[đĐ]/g, 'd')
-        .replace(/([^0-9a-z])/g, '')
-        .trim();
-}
-
 function jumpToLightboxIndex(idx) {
     currentIndex = idx;
     renderLightboxCurrent();
@@ -1017,13 +1069,23 @@ function hideLoadOverlay() {
     }
 }
 
+function normalizeAlbumsResponse(parsed) {
+    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed?.albums)) return parsed.albums;
+    if (Array.isArray(parsed?.data)) return parsed.data;
+    if (parsed && (parsed.folder_id || parsed.folderId || parsed.id)) return [parsed];
+    return [];
+}
+
 async function init() {
     if (!hasValidSessionOrRedirect()) return;
     updateHeaderUI();
+
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const currentAdminEmail = localStorage.getItem('admin_email');
+    const mainWorkGrid = document.getElementById('mainWorkGrid');
 
-    if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
+    if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !mainWorkGrid || mainWorkGrid.innerHTML === '') {
         hideLoadOverlay();
         return;
     }
@@ -1032,8 +1094,7 @@ async function init() {
     const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem('cache_albums') || '';
     if (cachedRaw) {
         try {
-            const cachedParsed = JSON.parse(cachedRaw);
-            allAlbums = Array.isArray(cachedParsed) ? cachedParsed : (cachedParsed.albums || cachedParsed.data || (cachedParsed.folder_id || cachedParsed.folderId || cachedParsed.id ? [cachedParsed] : []));
+            syncAlbumsState(normalizeAlbumsResponse(JSON.parse(cachedRaw)));
             renderAlbums(allAlbums);
             hideLoadOverlay();
         } catch (err) {}
@@ -1042,6 +1103,7 @@ async function init() {
     try {
         const currentSessionToken = localStorage.getItem('admin_session_token') || '';
         let rawText = '';
+
         if (window.__earlyAlbumListPromise) {
             rawText = await window.__earlyAlbumListPromise;
         } else {
@@ -1060,12 +1122,7 @@ async function init() {
             return;
         }
 
-        const parsed = JSON.parse(rawText);
-        const list = Array.isArray(parsed)
-            ? parsed
-            : (parsed.albums || parsed.data || (parsed.folder_id || parsed.folderId || parsed.id ? [parsed] : []));
-
-        allAlbums = list;
+        syncAlbumsState(normalizeAlbumsResponse(JSON.parse(rawText)));
         localStorage.setItem(cacheKey, JSON.stringify(allAlbums));
         renderAlbums(allAlbums);
         hideLoadOverlay();
