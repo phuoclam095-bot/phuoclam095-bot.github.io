@@ -752,6 +752,11 @@ async function checkAccountStatusLive() {
         return;
     }
 
+    const oldStatus = localStorage.getItem('admin_status') || 'new';
+    const oldExpiry = localStorage.getItem('admin_expiry') || '0';
+    const oldName = localStorage.getItem('admin_name') || '';
+    const oldSlug = localStorage.getItem('admin_studio_slug') || '';
+
     try {
         const res = await fetch(`/api/check-account-status?email=${encodeURIComponent(email)}`);
         const data = await res.json();
@@ -761,8 +766,14 @@ async function checkAccountStatusLive() {
             logoutAdmin();
             return;
         }
-        localStorage.setItem('admin_status', user.status || 'new');
-        localStorage.setItem('admin_expiry', user.expiry_timestamp || '0');
+
+        const newStatus = user.status || 'new';
+        const newExpiry = String(user.expiry_timestamp || '0');
+        const newName = user.name || oldName;
+        const newSlug = user.studio_slug || oldSlug;
+
+        localStorage.setItem('admin_status', newStatus);
+        localStorage.setItem('admin_expiry', newExpiry);
         if (user.name) localStorage.setItem('admin_name', user.name);
         if (user.avatar) localStorage.setItem('admin_avatar', user.avatar);
         if (user.studio_slug) localStorage.setItem('admin_studio_slug', user.studio_slug);
@@ -770,13 +781,15 @@ async function checkAccountStatusLive() {
         if (user.studio_phone) localStorage.setItem('admin_studio_phone', user.studio_phone);
         if (user.studio_address) localStorage.setItem('admin_studio_address', user.studio_address);
         if (user.watermark_logo) localStorage.setItem('studio_watermark_logo', user.watermark_logo);
+
+        // Chỉ render lại giao diện khi có dữ liệu thay đổi
+        if (newStatus !== oldStatus || newExpiry !== oldExpiry || newName !== oldName || newSlug !== oldSlug) {
+            updateUI();
+        }
     } catch (e) {
         console.error("Lỗi kết nối kiểm tra tài khoản:", e);
-    } finally {
-        updateUI();
     }
 }
-
 let globalDeferredPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
