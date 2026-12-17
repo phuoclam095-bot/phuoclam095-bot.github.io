@@ -1,1101 +1,906 @@
-const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT: '/api/export_filenames', SELECTED_PHOTOS: '/api/get-selected-photos', NOTES: '/api/get-album-notes', CLIENT: 'https://chonanhnhanh.vn/' };
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ChonAnhNhanh.vn - Quản lý album chọn ảnh khách hàng, theo dõi ghi chú retouch và xuất file ZIP/RAW nhanh chóng cho Studio.">
+    <title data-i18n="page_title_tab">CHONANHNHANH.VN - QUẢN LÝ ALBUM</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
+    <link rel="canonical" href="https://chonanhnhanh.vn/managa">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=65&fm=webp">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    </noscript>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css?v=12.2">
+    <script>
+        (function(){
+            const t = localStorage.getItem('site_theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const adminEmail = localStorage.getItem('admin_email') || '';
+            if (!isLoggedIn) {
+                const st = document.createElement('style');
+                st.textContent = '#mainWorkGrid{display:none!important}#vipExpiredBlockNotice{display:block!important}';
+                document.head.appendChild(st);
+            } else if (adminEmail && adminEmail !== 'null') {
+                window.__earlyAlbumListPromise = fetch(`/api/get-album-list?adminEmail=${encodeURIComponent(adminEmail)}`)
+                    .then(r => r.ok ? r.text() : '')
+                    .catch(() => '');
+            }
+        })();
+    </script>
+    <script src="./assets/js/core.js?v=31.0" defer></script>
+</head>
+</head>
+<body>
+    <div id="toastNotice"></div>
 
-let adminEmail = localStorage.getItem('admin_email'), allAlbums = [];
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="app-navbar fixed-top">
+        <div class="container-fluid px-3 px-xl-4">
+            <div class="d-flex align-items-center justify-content-between gap-2" style="min-height: 66px;">
 
-function handleSessionExpired(msg) {
-    alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
-    localStorage.clear();
-    sessionStorage.clear();
-    window.location.href = '/';
-}
+                <a class="text-decoration-none d-flex align-items-center gap-2" href="./">
+                    <img src="/favicon-96x96.png" onerror="this.onerror=null; this.src='/favicon.svg';" alt="ChonAnhNhanh Logo" width="34" height="34" class="brand-logo-img">
+                    <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
+                </a>
 
-function hasValidSessionOrRedirect() {
-    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-    const token = localStorage.getItem('admin_session_token');
-    if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
-        localStorage.clear();
-        sessionStorage.clear();
-        window.location.href = '/';
-        return false;
-    }
-    return true;
-}
+                <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+                    <ul class="modern-nav-list" id="adminNavLinks">
+                        <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                        <li><a href="managa" class="modern-nav-link active" data-i18n="nav_manage">Quản Lý</a></li>
+                        <li><a href="crm" class="modern-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                        <li><a href="copy_local" class="modern-nav-link" onclick="handleCopyTabClick(event)" data-i18n="nav_copy">Sao Chép</a></li>
+                        <li><a href="cull" class="modern-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                        <li><a href="recovery" class="modern-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
+                        <li><a href="blog" class="modern-nav-link" data-i18n="nav_blog">Blog</a></li>
+                        <li><a href="payment" class="modern-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                        <li><a href="lienhe" class="modern-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                        <li><a href="guide" class="modern-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                        <li><a href="fedback" class="modern-nav-link" data-i18n="nav_feedback">Góp Ý</a></li>
+                        <li><a href="privacy" class="modern-nav-link" data-i18n="nav_privacy">Bảo Mật</a></li>
+                    </ul>
+                </div>
 
-function getAlbumCacheKey() {
-    const email = localStorage.getItem('admin_email') || adminEmail || 'default';
-    return 'cache_albums_' + email;
-}
+                <div class="d-flex align-items-center gap-1 gap-lg-2 flex-shrink-0">
+                    <button type="button" class="control-icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" data-i18n-title="theme_toggle" title="Chuyển đổi Sáng / Tối" aria-label="Chuyển đổi Sáng / Tối">
+                        <i id="themeIcon" class="fas fa-moon"></i>
+                    </button>
 
-function showToast(msg) { const t = document.getElementById('toastNotice'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2200); }
-function filterAlbums() { const kw = document.getElementById('albumSearch').value.toLowerCase(); renderAlbums(allAlbums.filter(a => (a.folderName || a.name || '').toLowerCase().includes(kw))); }
-let displayedCount = 0;
-const pageSize = 20;
+                    <div class="lang-switcher-group" role="group" aria-label="Chọn ngôn ngữ">
+                        <button type="button" id="btnVi" class="lang-btn active" onclick="changeLanguage('vi')">VN</button>
+                        <button type="button" id="btnEn" class="lang-btn" onclick="changeLanguage('en')">EN</button>
+                    </div>
 
-function renderAlbums(albums) {
-    const grid = document.getElementById('albumGrid');
-    if (!grid) return;
+                    <div id="loggedOutNav" style="display: none;">
+                        <button type="button" class="btn-vip-login" onclick="startGoogleLogin()">
+                            <i class="fab fa-google"></i>
+                            <span>Đăng nhập</span>
+                        </button>
+                    </div>
 
-    grid.innerHTML = '';
-    displayedCount = 0;
-    window._currentFilteredAlbums = albums;
-    appendMoreAlbums();
+                    <div id="loggedInNav" class="align-items-center gap-1 gap-lg-2" style="display: none;">
+                        <div class="user-profile-pill-single">
+                            <div id="avatarPlaceholder" class="user-avatar-box"></div>
+                            <span id="userNameDisplay" class="user-name-text"></span>
+                            <span class="user-divider">•</span>
+                            <span id="userStatusDisplay" class="status-tag-inline">...</span>
+                        </div>
+                        <button type="button" class="control-icon-btn d-none d-lg-inline-flex" onclick="logoutAdmin()" data-i18n-title="btn_logout" title="Đăng xuất" aria-label="Đăng xuất">
+                            <i class="fas fa-power-off"></i>
+                        </button>
+                    </div>
 
-    document.getElementById('albumCount').innerText = albums.length;
-
-    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-    if (typeof applyTranslations === 'function') {
-        applyTranslations(currentLang);
-    }
-}
-
-function appendMoreAlbums() {
-    const grid = document.getElementById('albumGrid');
-    const albums = window._currentFilteredAlbums || [];
-
-    if (displayedCount >= albums.length) return;
-
-    const nextBatch = albums.slice(displayedCount, displayedCount + pageSize);
-    const fragment = document.createDocumentFragment(); // Viết gọn chuẩn DOM Fragment
-
-    nextBatch.forEach((a, idx) => {
-        const cardNode = createAlbumCard(a, displayedCount + idx);
-        fragment.appendChild(cardNode);
-    });
-
-    grid.appendChild(fragment);
-    displayedCount += nextBatch.length;
-    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-    if (typeof applyTranslations === 'function') {
-        applyTranslations(currentLang);
-    }
-}
-window.addEventListener('scroll', () => {
-    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 300) {
-        appendMoreAlbums();
-    }
-});
-
-function getAlbumProgressInfo(album) {
-    const isEn = (
-        localStorage.getItem('preferred_lang') ||
-        localStorage.getItem('site_lang') ||
-        'vi'
-    ).toLowerCase().startsWith('en');
-
-    const selectedCount = Number(
-        album.selected_photos ??
-        album.selected_count ??
-        album.selectedCount ??
-        0
-    ) || 0;
-
-    const isCompleted =
-        album.selection_status === 'completed' ||
-        album.is_completed === true ||
-        (typeof album.progress_label === 'string' && album.progress_label.toLowerCase().includes('hoàn thành')) ||
-        (typeof album.progress_label === 'string' && album.progress_label.startsWith('Khách đã chọn xong'));
-
-    if (isCompleted) {
-        return {
-            text: isEn ? 'Completed' : 'Hoàn thành',
-            statusClass: 'is-completed'
-        };
-    }
-
-    if (selectedCount <= 0) {
-        return {
-            text: isEn ? 'Client viewing' : 'Khách đang xem',
-            statusClass: 'is-empty'
-        };
-    }
-
-    return {
-        text: isEn ? 'Client selecting photos' : 'Khách đang chọn ảnh',
-        statusClass: 'is-selecting'
-    };
-}
-
-function createAlbumCard(album, index = 0) {
-    const card = document.createElement('div');
-    const id = album.folder_id || album.folderId || album.id;
-    const isPriority = index < 8;
-    card.className = 'album-card-vip';
-    card.id = `card-${id}`;
-
-    const folderName = album.folderName || album.name || 'VIP Album';
-    const albumTitle = folderName.replace(/'/g, "\\'");
-
-    const coverId = album.cover_image_id || album.coverImageId || album.thumbnailFileId;
-    const img = coverId
-        ? `https://lh3.googleusercontent.com/d/${coverId}=w450-l78-rw`
-        : 'https://images.unsplash.com/photo-1542838132-e0c19b48b940?auto=format&fit=crop&w=450&q=70&fm=webp';
-
-    const selectedCount = Number(album.selected_photos || 0);
-    const totalCount = Number(album.total_photos || 0);
-    const commentCount = Number(album.comments || 0);
-    const pct = totalCount > 0 ? Math.min(100, Math.round((selectedCount / totalCount) * 100)) : 0;
-    const progress = getAlbumProgressInfo(album);
-    const localStudioSlug = localStorage.getItem('admin_studio_slug');
-    let rawStudio = localStudioSlug || album.studio_slug || album.studioSlug || album.studio || 'studio';
-
-    const studioSlug = toSlug(rawStudio);
-    const albumSlug = album.album_slug || album.albumSlug || createSlug(folderName);
-
-    const clientPageUrl = `${PATHS.CLIENT}${studioSlug}/${albumSlug}`;
-    const driveFolderUrl = `https://drive.google.com/drive/folders/${id}`;
-
-    card.innerHTML = `
-        <div class="card-img-wrapper" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Bấm để đổi ảnh bìa">
-            <img src="${img}" alt="${folderName}" ${isPriority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" referrerpolicy="no-referrer" width="450" height="300"
-                 onerror="if(!this.dataset.t1 && '${coverId || ''}'){this.dataset.t1='1';this.src='/api/thumb?id=${encodeURIComponent(coverId || '')}&sz=w450-l78-rw';}">
-                <div class="cover-top-bar">
-                <span class="cover-status-badge ${selectedCount > 0 ? 'has-selection' : ''}">
-                    <i class="fas fa-heart me-1"></i>${pct}%
-                </span>
-                <span class="cover-edit-badge">
-                    <i class="fas fa-camera me-1"></i>Đổi bìa
-                </span>
-            </div>
-            <div class="cover-progress-line">
-                <div class="cover-progress-fill" style="width: ${pct}%;"></div>
-            </div>
-        </div>
-
-        <div class="album-card-body">
-            <div class="d-flex align-items-center justify-content-between gap-2">
-                    <h3 class="album-vip-title" title="${folderName}">${folderName}</h3>
-                    <button type="button" class="btn-card-settings" onclick="openSettingsModal('${id}')" title="Cấu hình album">
-                        <i class="fas fa-sliders-h"></i>
+                    <button class="control-icon-btn d-lg-none" id="mobileMenuBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer" aria-label="Menu">
+                        <i class="fas fa-bars"></i>
                     </button>
                 </div>
-                <div class="album-progress-pill ${progress.statusClass}" style="margin: 6px 0 10px; font-size: 0.76rem; font-weight: 700;">
-                    ${progress.text}
-                </div>
 
-            
-
-                
-            <!-- 3 Khối chỉ số có màu sắc & hiệu ứng Hover -->
-            <div class="stats-grid-colored">
-                <div class="stat-box-item box-selected" onclick="openSelectedPhotosModal('${id}', '${albumTitle}')" title="Xem danh sách ảnh khách đã chọn">
-                    <span class="stat-box-num">${selectedCount}</span>
-                    <span class="stat-box-lbl" data-i18n="lbl_selected">CHỌN</span>
-                </div>
-                <div class="stat-box-item box-total" onclick="openDirectCoverModal('${id}', '${albumTitle}')" title="Xem toàn bộ ảnh trong album">
-                    <span class="stat-box-num">${totalCount}</span>
-                    <span class="stat-box-lbl" data-i18n="lbl_total">TỔNG</span>
-                </div>
-                <div class="stat-box-item box-note" onclick="openNoteModal('${id}', '${albumTitle}')" title="Xem ghi chú chỉnh sửa của khách">
-                    <span class="stat-box-num">${commentCount}</span>
-                    <span class="stat-box-lbl" data-i18n="lbl_note">GHI CHÚ</span>
-                </div>
             </div>
+        </div>
+    </nav>
 
-            <!-- Hàng nút chức năng đầy đủ chữ, có màu sắc hài hòa -->
-            <div class="vip-actions-row">
-                <button type="button" class="btn-act btn-act-zip" onclick="downloadSelectedZip('${id}', '${albumTitle}')" title="Tải toàn bộ ảnh đã chọn dạng file ZIP">
-                    <i class="fas fa-download"></i> <span>Tải ZIP</span>
-                </button>
-                <button type="button" class="btn-act btn-act-link" onclick="openAlbumLinksModal('${albumTitle}', '${clientPageUrl}', '${driveFolderUrl}')" title="Lấy link gửi khách & link Drive">
-                    <i class="fas fa-link"></i> <span>Link</span>
-                </button>
-                <button type="button" class="btn-act btn-act-copy v-export" onclick="handleExportClick('${id}', '${albumTitle}')" title="Sao chép danh sách tên file">
-                    <i class="far fa-copy"></i> <span>Copy</span>
-                </button>
-                <button type="button" class="btn-act-del v-delete" onclick="deleteAlbum('${id}', '${albumTitle}')" title="Xóa album">
-                    <i class="fas fa-trash-alt"></i>
-                </button>
-            </div>
-        </div>`;
-    return card;
-}
+    <!-- Mobile Offcanvas Drawer -->
+    <div class="offcanvas offcanvas-end modern-offcanvas" tabindex="-1" id="mobileNavDrawer">
+        <div class="offcanvas-header border-bottom border-subtle">
+            <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled d-flex flex-column gap-1">
+                <li><a href="./" class="mobile-nav-link" data-i18n="nav_create">Tạo Album</a></li>
+                <li><a href="managa" class="mobile-nav-link active" data-i18n="nav_manage">Quản Lý</a></li>
+                <li><a href="crm" class="mobile-nav-link" data-i18n="nav_calendar">Lịch</a></li>
+                <li><a href="copy_local" class="mobile-nav-link" onclick="handleCopyTabClick(event)" data-i18n="nav_copy">Sao Chép</a></li>
+                <li><a href="cull" class="mobile-nav-link" data-i18n="nav_cull">Lọc Ảnh</a></li>
+                <li><a href="recovery" class="mobile-nav-link" data-i18n="nav_recovery">Khôi Phục Thẻ</a></li>
+                <li><a href="blog" class="mobile-nav-link" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="payment" class="mobile-nav-link" data-i18n="nav_payment">Gia Hạn</a></li>
+                <li><a href="lienhe" class="mobile-nav-link" data-i18n="nav_contact">Liên Hệ</a></li>
+                <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
+                <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
+                <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
+                <li class="mt-2 pt-2 border-top border-subtle">
+                    <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
+                        <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
 
-const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container-fluid px-3 px-xl-5" style="padding-top: 90px; padding-bottom: 40px; flex: 1;">
 
-async function downloadSelectedZip(folderId, albumName, buttonElement) {
-    const fallbackBtn = document.querySelector(`#card-${folderId} .btn-act-zip`);
-    const btn = buttonElement || fallbackBtn || (typeof event !== 'undefined' && event?.currentTarget ? event.currentTarget : null);
-    const oldBtnContent = btn ? btn.innerHTML : '';
+       <!-- Khối PR tính năng khi tài khoản Mới / Hết hạn / Chưa đăng nhập -->
+        <div id="vipExpiredBlockNotice" style="display: none;">
+            <div class="pr-card p-4 p-xl-5 mb-3">
+                <div class="row align-items-center g-4">
+                    <div class="col-xl-5 col-lg-5">
+                        <span class="badge-pill-emerald mb-2" id="managaPrBadge">
+                            <i class="fas fa-images"></i>
+                            <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>
+                        </span>
+                        <h2 class="fw-bold mb-2" id="managaPrTitle" style="font-size: clamp(1.5rem, 2.4vw, 1.95rem); line-height: 1.25;">
+                            Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>
+                        </h2>
+                        <p class="text-muted-custom mb-3" id="managaPrDesc" style="font-size: 0.94rem; line-height: 1.65;">
+                            Xem số ảnh đã chọn, ghi chú chỉnh sửa từng tấm, tải gói <strong>ZIP</strong> hoặc <strong>Copy</strong> mã file để nhặt RAW trên ổ cứng cực nhanh.
+                        </p>
 
-    if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Đang nén ZIP...`;
-    }
-
-    const loadingModal = document.getElementById('zipLoadingModal');
-    const statusText = document.getElementById('zipStatusText');
-    if (loadingModal) loadingModal.style.display = 'flex';
-
-    // if (statusText) {
-    //     statusText.innerHTML = `Đang đóng gói album <b>"${albumName}"</b>.<br>Tốc độ nhanh hay chậm phụ thuộc vào đường truyền mạng và dung lượng ảnh...`;
-    // }
-
-    try {
-        const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
-        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-        const response = await fetch(
-            `${PATH_ZIP_DOWNLOAD}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
-        );
-
-        if (response.status === 401 || response.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-
-        if (!response.ok) {
-            throw new Error(`Lỗi máy chủ: ${response.status}`);
-        }
-        const blob = await response.blob();
-
-        if (blob.size < 100) {
-            throw new Error("File ZIP trả về trống hoặc không có dữ liệu!");
-        }
-
-        const downloadUrl = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = `${albumName || 'album'}_chon_anh.zip`;
-        document.body.appendChild(a);
-        a.click();
-
-        a.remove();
-        window.URL.revokeObjectURL(downloadUrl);
-
-        showToast("Tải file ZIP thành công!");
-
-    } catch (error) {
-        console.error("Lỗi tải ZIP:", error);
-        alert(`Không thể tải file ZIP: ${error.message}`);
-    } finally {
-        if (loadingModal) loadingModal.style.display = 'none';
-        if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = oldBtnContent;
-        }
-    }
-}
-
-function closeZipLoading() {
-    const loadingModal = document.getElementById('zipLoadingModal');
-    if (loadingModal) loadingModal.style.display = 'none';
-}
-
-function openAlbumLinksModal(albumName, clientUrl, driveUrl) {
-    document.getElementById('linksModalAlbumName').innerText = `Album: ${albumName}`;
-    document.getElementById('inputClientLink').value = clientUrl;
-    document.getElementById('inputDriveLink').value = driveUrl;
-
-    new bootstrap.Modal(document.getElementById('albumLinksModal')).show();
-}
-
-function copyLinkText(elementId) {
-    const inputEl = document.getElementById(elementId);
-    inputEl.select();
-    inputEl.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(inputEl.value).then(() => {
-        showToast("Đã sao chép liên kết vào bộ nhớ tạm!");
-    }).catch(err => {
-        console.error("Lỗi khi sao chép: ", err);
-        showToast("Không thể sao chép liên kết!");
-    });
-}
-
-function createSlug(str) {
-    if (!str) return 'album';
-    return str.toString().toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[đĐ]/g, 'd')
-        .replace(/([^0-9a-z])/g, '')
-        .trim();
-}
-
-async function openSelectedPhotosModal(folderId, albumName) {
-    showToast("Đang tải danh sách ảnh đã chọn...");
-    try {
-        const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
-        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-        const res = await fetch(
-            `${PATHS.SELECTED_PHOTOS}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
-        );
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        const data = await res.json();
-
-        currentLightboxPhotos = Array.isArray(data) ? data : (data.photos || data.data || data.items || []);
-
-        const infoEl = document.getElementById('selectedModalInfo');
-        if (infoEl) {
-            infoEl.innerText = `Album: ${albumName || 'Chi tiết'} (Đã chọn: ${currentLightboxPhotos.length} ảnh)`;
-        }
-
-        const grid = document.getElementById('selectedPhotosGrid');
-        if (grid) {
-            renderClientMasonry(grid, currentLightboxPhotos, 'selected');
-        }
-
-        const modalEl = document.getElementById('selectedPhotosModal');
-        if (modalEl) {
-            new bootstrap.Modal(modalEl).show();
-        }
-    } catch (e) {
-        console.error("Lỗi:", e);
-        showToast("Không thể tải danh sách ảnh đã chọn!");
-    }
-}
-
-async function openNoteModal(folderId, albumName) {
-    showToast("Đang tải ghi chú...");
-    try {
-        const email = encodeURIComponent(localStorage.getItem('admin_email') || '');
-        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-        const res = await fetch(`${PATHS.NOTES}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`);
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        const data = await res.json();
-        const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
-
-        document.getElementById('noteModalInfo').innerText = `Album: ${albumName}`;
-        const container = document.getElementById('noteListContainer');
-        container.innerHTML = '';
-
-        let hasNote = false;
-        photos.forEach(p => {
-            const contentNote = p.note;
-            if (contentNote && String(contentNote).trim() !== '') {
-                hasNote = true;
-                const cleanPhotoId = p.id ? String(p.id).trim() : '';
-                const thumbSrc = cleanPhotoId ? `/api/thumb?id=${encodeURIComponent(cleanPhotoId)}&sz=w100` : '';
-                const thumbFallback = cleanPhotoId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(cleanPhotoId)}&sz=w100` : '';
-                container.innerHTML += `
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); padding: 15px; border-radius: 15px; margin-bottom: 10px;">
-                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                            <img src="${thumbSrc}" onerror="if(!this.dataset.t1 && '${thumbFallback}'){this.dataset.t1='1';this.src='${thumbFallback}';}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary);" alt="${p.name || ''}">
-                            <div style="font-size: 0.8rem; color: var(--primary); font-weight: 800;">📷 Tên ảnh: ${p.name}</div>
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                            <a id="managaPrCtaBtn" href="payment" class="btn-primary-gradient px-4 py-2 text-decoration-none">
+                                <i class="fas fa-crown me-2"></i><span id="managaPrCtaText">Gia Hạn VIP Để Sử Dụng Ngay</span>
+                            </a>
+                            <a href="./" class="btn-outline-pill px-3 py-2" id="managaPrBackBtn">
+                                <i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>
+                            </a>
                         </div>
-                        <div style="font-size: 0.9rem; color: #fff; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; border-left: 3px solid var(--primary);">
-                            <b>Ghi chú:</b> ${contentNote}
+                        <div class="small text-muted-custom mt-2" id="managaPrNote" style="font-size: 0.82rem;">
+                            <i class="fas fa-sliders-h text-emerald me-1"></i>
+                            <span>Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.</span>
                         </div>
                     </div>
-                `;
-            }
-        });
 
-        new bootstrap.Modal(document.getElementById('noteModal')).show();
-    } catch (e) {
-        console.error(e);
-        showToast("Không thể tải ghi chú!");
-    }
-}
+                    <!-- 3 Card Album Demo đồng bộ -->
+                    <div class="col-xl-7 col-lg-7">
+                        <div class="p-3 p-md-4 rounded-4" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                            <div class="row g-3">
+                                <!-- Card 1 -->
+                                <div class="col-sm-4">
+                                    <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                        <div class="position-relative" style="height: 140px; overflow: hidden;">
+                                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=65&fm=webp" alt="Album Demo 1" class="w-100 h-100" width="400" height="140" fetchpriority="high" decoding="async" style="object-fit: cover;">
+                                            <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;">
+                                                <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 42/120
+                                            </span>
+                                        </div>
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
+                                            <div class="fw-bold text-truncate mb-1" style="font-size: 0.88rem;" id="managaDemoAlbumName">Pre-Wedding — A. Khanh</div>
+                                            <div class="mb-2">
+                                                <span class="badge-hint text-emerald" style="font-size: 0.68rem;" id="managaDemoStatus">Khách đang chọn</span>
+                                            </div>
+                                            <div class="row g-1.5 text-center mb-3">
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-emerald" style="font-size: 0.84rem;">42</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemoLblPick">CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold" style="font-size: 0.84rem;">420</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemoLblTotal">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-warning-custom" style="font-size: 0.84rem;">5</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemoLblNote">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-2 mt-auto">
+                                                <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.72rem;" id="managaDemoBtnZip">
+                                                    <i class="fas fa-file-archive me-1"></i>Tải ZIP
+                                                </span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemoBtnCopy">Copy</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
-async function handleExportClick(id, name) {
-    showToast("Đang trích xuất dữ liệu...");
-    try {
-        const res = await fetch(PATHS.EXPORT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                folderId: id,
-                adminEmail: localStorage.getItem('admin_email') || '',
-                sessionToken: localStorage.getItem('admin_session_token') || ''
-            })
-        });
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        const data = await res.json();
-        const result = Array.isArray(data) ? data[0] : data;
+                                <!-- Card 2 -->
+                                <div class="col-sm-4">
+                                    <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                        <div class="position-relative" style="height: 140px; overflow: hidden;">
+                                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=65&fm=webp" alt="Album Demo 2" class="w-100 h-100" width="400" height="140" decoding="async" style="object-fit: cover;">
+                                            <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;">
+                                                <i class="fas fa-check-circle me-1 text-emerald"></i> 80/80
+                                            </span>
+                                        </div>
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
+                                            <div class="fw-bold text-truncate mb-1" style="font-size: 0.88rem;" id="managaDemo2Name">Wedding Day — Minh & Lan</div>
+                                            <div class="mb-2">
+                                                <span class="badge-hint text-emerald" style="font-size: 0.68rem;" id="managaDemo2Status">Đã chốt danh sách</span>
+                                            </div>
+                                            <div class="row g-1.5 text-center mb-3">
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-emerald" style="font-size: 0.84rem;">80</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemo2LblPick">CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold" style="font-size: 0.84rem;">310</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemo2LblTotal">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-warning-custom" style="font-size: 0.84rem;">12</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemo2LblNote">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-2 mt-auto">
+                                                <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.72rem;" id="managaDemo2BtnZip">
+                                                    <i class="fas fa-file-archive me-1"></i>Tải ZIP
+                                                </span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo2BtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo2BtnCopy">Copy</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
-        if (result && result.fileNamesForCopy) {
-            const formattedNames = result.fileNamesForCopy.split(',').map(n => n.trim()).join('\n');
-            document.getElementById('modalInfo').innerText = `Album: ${name} (${result.selectedPhotos || 0} ảnh)`;
-            document.getElementById('fileNamesOutput').value = formattedNames;
-            new bootstrap.Modal(document.getElementById('exportModal')).show();
-            showToast("Dữ liệu đã sẵn sàng");
-        } else {
-            showToast("Chưa chọn ảnh nào");
-        }
-    } catch (e) {
-        console.error(e);
-        showToast("Khách chưa chọn ảnh");
-    }
-}
+                                <!-- Card 3 -->
+                                <div class="col-sm-4">
+                                    <div class="rounded-4 overflow-hidden h-100 d-flex flex-column" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                                        <div class="position-relative" style="height: 140px; overflow: hidden;">
+                                            <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=400&q=65&fm=webp" alt="Album Demo 3" class="w-100 h-100" width="400" height="140" decoding="async" style="object-fit: cover;">
+                                            <span style="position:absolute;top:8px;left:8px;background:rgba(15,17,23,0.78);color:#fff;padding:3px 9px;border-radius:999px;font-size:0.72rem;font-weight:700;">
+                                                <i class="fas fa-heart me-1" style="color:var(--heart)"></i> 18/60
+                                            </span>
+                                        </div>
+                                        <div class="p-3 d-flex flex-column flex-grow-1">
+                                            <div class="fw-bold text-truncate mb-1" style="font-size: 0.88rem;" id="managaDemo3Name">Gia Đình — Chị Thảo</div>
+                                            <div class="mb-2">
+                                                <span class="badge-hint" style="font-size: 0.68rem;" id="managaDemo3Status">Có ghi chú sửa ảnh</span>
+                                            </div>
+                                            <div class="row g-1.5 text-center mb-3">
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-emerald" style="font-size: 0.84rem;">18</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemo3LblPick">CHỌN</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold" style="font-size: 0.84rem;">195</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemo3LblTotal">TỔNG</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4">
+                                                    <div class="py-1.5 rounded-2" style="background: var(--bg-input); border: 1px solid var(--border-color);">
+                                                        <div class="fw-bold text-warning-custom" style="font-size: 0.84rem;">3</div>
+                                                        <div class="text-muted-custom" style="font-size: 0.6rem; font-weight: 700;" id="managaDemo3LblNote">GHI CHÚ</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-2 mt-auto">
+                                                <span class="btn-primary-gradient flex-grow-1 py-1.5 text-center fw-bold" style="pointer-events: none; font-size: 0.72rem;" id="managaDemo3BtnZip">
+                                                    <i class="fas fa-file-archive me-1"></i>Tải ZIP
+                                                </span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo3BtnLink">Link</span>
+                                                <span class="btn-vip-ghost px-2.5 py-1.5" style="pointer-events: none; font-size: 0.7rem;" id="managaDemo3BtnCopy">Copy</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-function getExpiryTimestamp() {
-    let raw = localStorage.getItem('admin_expiry');
-    if (!raw) return 0;
-    if (raw.includes('/')) {
-        let parts = raw.split(/[\s/:]+/);
-        if (parts.length >= 3) {
-            return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
-        }
-    }
-    return parseInt(raw) || 0;
-}
+            <!-- 3 thẻ lợi ích có khung nhẹ -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-xl-4 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon emerald flex-shrink-0"><i class="fas fa-file-archive"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="managaF1Title" style="font-size: 0.94rem;">Tải ZIP & Xuất Mã Nhanh</div>
+                            <div class="text-muted-custom text-truncate mt-0.5" id="managaF1Sub" style="font-size: 0.82rem;">Tải trọn bộ ZIP hoặc Copy danh sách file</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-xl-4 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon indigo flex-shrink-0"><i class="fas fa-comment-dots"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="managaF2Title" style="font-size: 0.94rem;">Xem Ghi Chú Từng Tấm</div>
+                            <div class="text-muted-custom text-truncate mt-0.5" id="managaF2Sub" style="font-size: 0.82rem;">Tổng hợp yêu cầu retouch của khách</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="h-100 p-3 p-xl-4 rounded-4 d-flex align-items-center gap-3" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                        <div class="tile-icon amber flex-shrink-0"><i class="fas fa-sliders-h"></i></div>
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate" id="managaF3Title" style="font-size: 0.94rem;">Tùy Biến Linh Hoạt</div>
+                            <div class="text-muted-custom text-truncate mt-0.5" id="managaF3Sub" style="font-size: 0.82rem;">Đổi bìa, watermark & định mức chọn ảnh</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-function copyFileNames() { const txt = document.getElementById('fileNamesOutput').value; if (!txt) return; navigator.clipboard.writeText(txt.split('\n').join(',')).then(() => { showToast("Đã sao chép danh sách"); }); }
+            <!-- Dải bước quy trình gọn gàng -->
+            <div class="p-3 p-xl-4 rounded-4" style="background: var(--bg-surface); border: 1px solid var(--border-color);">
+                <div class="row g-3 align-items-center text-center text-md-start">
+                    <div class="col-md-4">
+                        <span class="badge-hint text-emerald me-2">01</span>
+                        <span class="fw-semibold small" id="managaStep1">Gửi link album cho khách chọn & ghi chú</span>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="badge-hint text-emerald me-2">02</span>
+                        <span class="fw-semibold small" id="managaStep2">Xem danh sách chốt & bấm Copy mã file</span>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="badge-hint text-emerald me-2">03</span>
+                        <span class="fw-semibold small" id="managaStep3">Tải ZIP hoặc sang Sao Chép nhặt RAW ngay</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Khu vực danh sách Album -->
+        <div id="mainWorkGrid">
+            <div class="workspace-header-bar">
+                <div>
+                    <h1 class="supreme-title-clean" data-i18n="page_heading">Quản Lý Album</h1>
+                    <p class="mb-0 mt-1 small text-muted-custom" data-i18n="managa_page_sub">Theo dõi tiến độ chọn ảnh, xuất file gốc và tùy chỉnh hiển thị cho từng khách hàng.</p>
+                </div>
 
-async function deleteAlbum(id, name) {
-    if (!confirm(`Bạn có chắc chắn muốn xóa album: "${name}" không?`)) return;
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="search-box-clean">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="albumSearch" data-i18n-placeholder="search_placeholder" placeholder="Tìm kiếm tên album..." oninput="filterAlbums()">
+                        <span class="count-chip-clean" id="albumCount">0</span>
+                    </div>
+                    <a href="./" class="btn-create-toolbar">
+                        <i class="fas fa-plus"></i> <span data-i18n="nav_create">Tạo Album</span>
+                    </a>
+                </div>
+            </div>
 
-    const cardEl = document.getElementById(`card-${id}`);
-    const rowEl = cardEl ? cardEl.querySelector('.vip-actions-row') : null;
-    const deleteBtn = cardEl ? cardEl.querySelector('.v-delete') : null;
-    const oldBtnHtml = deleteBtn ? deleteBtn.innerHTML : '';
+            <div id="albumGrid"></div>
+        </div>
+    </main>
 
-    const restoreBtn = () => {
-        if (rowEl) rowEl.classList.remove('has-deleting-btn');
-        if (!deleteBtn) return;
-        deleteBtn.disabled = false;
-        deleteBtn.classList.remove('is-deleting');
-        deleteBtn.innerHTML = oldBtnHtml;
-    };
+    <!-- ==================== MODAL: ĐỔI ẢNH BÌA ==================== -->
+    <div class="modal fade" id="directCoverModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 1100px; width: 95%;">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_cover_title">ĐỔI ẢNH BÌA ALBUM</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-supreme text-center mb-3" id="directCoverModalInfo" data-i18n="album_placeholder">Album: ...</div>
+                    <div class="small text-muted-custom mb-2" data-i18n="modal_cover_desc">Chọn bức ảnh ưng ý nhất bên dưới để làm ảnh bìa cho khách:</div>
+                    <div id="directCoverGrid" class="cover-grid-box">
+                        <div class="text-center text-muted-custom py-4" style="grid-column: 1 / -1;" data-i18n="loading_photos">Đang tải danh sách ảnh...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    if (rowEl) rowEl.classList.add('has-deleting-btn');
-    if (deleteBtn) {
-        deleteBtn.disabled = true;
-        deleteBtn.classList.add('is-deleting');
-        deleteBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span>Đang xóa...</span>`;
-    }
+    <!-- ==================== MODAL: GHI CHÚ CỦA KHÁCH ==================== -->
+    <div class="modal fade" id="noteModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_note_title">GHI CHÚ / BÌNH LUẬN CỦA KHÁCH</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-supreme text-center mb-3" id="noteModalInfo" data-i18n="album_placeholder">Album: ...</div>
+                    <div id="noteListContainer" style="max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    showToast(`Đang tiến hành xóa album "${name}"...`);
+    <!-- ==================== MODAL: CẤU HÌNH ALBUM ==================== -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_config_title">CẤU HÌNH ALBUM</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="editFolderId">
+                    <div class="mb-3">
+                        <label class="modern-label small mb-1" data-i18n="lbl_limit_photos">Giới hạn số lượng ảnh tối đa</label>
+                        <input type="number" id="editLimitPhotos" class="modern-input" data-i18n-placeholder="plc_limit_photos" placeholder="Nhập 0 nếu không giới hạn">
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;" data-i18n="desc_limit_photos">Nhập 0 hoặc để trống nghĩa là khách được chọn thoải mái không giới hạn.</div>
+                    </div>
+                    <div class="settings-box mb-3">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="editAllowDownload">
+                            <label class="form-check-label fw-semibold small" for="editAllowDownload" data-i18n="lbl_allow_download">Cho phép khách tải ảnh gốc</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="editAllowComment">
+                            <label class="form-check-label fw-semibold small" for="editAllowComment" data-i18n="lbl_allow_comment">Cho phép khách viết ghi chú / bình luận</label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="editWatermarkEnabled" onchange="toggleEditWatermarkInput()">
+                            <label class="form-check-label fw-semibold small" for="editWatermarkEnabled" data-i18n="lbl_watermark">Đóng dấu bản quyền Logo</label>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="editAlbumPasswordEnabled" onchange="toggleEditAlbumPasswordInput()">
+                            <label class="form-check-label fw-semibold small" for="editAlbumPasswordEnabled" id="lblEditAlbumPwdName">Đặt mật khẩu Album</label>
+                        </div>
+                    </div>
+                    
+                    <div class="sub-panel-box mb-3" id="editAlbumPasswordContainer" style="display: none;">
+                        <label for="editAlbumPasswordInput" class="modern-label small mb-1" id="lblEditAlbumPwdSub">Mật khẩu mở Album (4 - 20 ký tự)</label>
+                        <div class="input-group">
+                            <input type="text" id="editAlbumPasswordInput" class="modern-input" placeholder="Nhập mật khẩu hoặc bỏ trống để gỡ khóa" maxlength="20" autocomplete="off">
+                            <button type="button" class="btn-vip-ghost px-3" onclick="generateRandomEditAlbumPin()" title="Tạo mã PIN ngẫu nhiên"><i class="fas fa-dice"></i></button>
+                        </div>
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;" id="descEditAlbumPwd">Tắt công tắc hoặc xóa trống mật khẩu rồi bấm Lưu để mở album tự do.</div>
+                    </div>
 
-    try {
-        const res = await fetch(PATHS.DELETE, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                folderId: id,
-                adminEmail: localStorage.getItem('admin_email') || '',
-                sessionToken: localStorage.getItem('admin_session_token') || ''
-            })
-        });
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        const data = await res.json();
+                    <div class="sub-panel-box mb-3" id="editLogoUploadContainer" style="display: none;">
+                        <label class="modern-label small mb-2" data-i18n="lbl_upload_logo">Tải ảnh Logo từ máy tính</label>
+                        <input type="file" id="editStudioLogoFile" class="form-control modern-file-input" accept="image/*" onchange="processEditLogoFile(event)">
+                        <div class="form-text text-muted-custom" style="font-size: 0.74rem;" data-i18n="desc_upload_logo">Khuyên dùng định dạng PNG nền trong suốt (Dung lượng &lt;1MB).</div>
+                        <div class="mt-2">
+                            <img id="editLogoPreview" src="" class="logo-preview-thumb" style="max-height: 44px; display: none;">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-primary-gradient w-100" onclick="saveAlbumSettings()" data-i18n="btn_save_changes">LƯU THAY ĐỔI</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        if (data.success) {
-            allAlbums = allAlbums.filter(a => (a.folder_id || a.folderId || a.id) !== id);
-            localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
-            renderAlbums(allAlbums);
-            showToast("Đã xóa album !");
-        } else {
-            alert("Xóa thất bại: " + (data.message || "Lỗi máy chủ"));
-            restoreBtn();
-        }
-    } catch (e) {
-        console.error(e);
-        showToast("Lỗi kết nối khi xóa album!");
-        restoreBtn();
-    }
-}
+    <!-- ==================== MODAL: XUẤT DANH SÁCH FILE ==================== -->
+    <div class="modal fade" id="exportModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_export_title">DANH SÁCH FILE ĐÃ LỌC</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-supreme text-center mb-3" id="modalInfo"></div>
+                    <textarea id="fileNamesOutput" class="form-control mb-3" rows="11" readonly></textarea>
+                    <button type="button" class="btn-primary-gradient w-100" onclick="copyFileNames()" data-i18n="btn_copy_list">SAO CHÉP DANH SÁCH</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-function updateHeaderUI() {
-    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-    const status = localStorage.getItem('admin_status') || 'new';
-    const expiry = getExpiryTimestamp();
-    const name = localStorage.getItem('admin_name') || 'Anh/Chị';
-    const isVIP = (status === 'active' && expiry > Date.now());
+    <!-- ==================== MODAL: ẢNH KHÁCH ĐÃ CHỌN ==================== -->
+    <div class="modal fade" id="selectedPhotosModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 1100px; width: 95%;">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_selected_title">DANH SÁCH ẢNH KHÁCH ĐÃ CHỌN</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-supreme text-center mb-3" id="selectedModalInfo" data-i18n="album_placeholder">Album: ...</div>
+                    <div id="selectedPhotosGrid" class="cover-grid-box" style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); max-height: 70vh;">
+                        <div class="text-center text-muted-custom py-4" style="grid-column: 1 / -1;" data-i18n="loading_photos">Đang tải danh sách ảnh...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    const navLinks = document.getElementById('adminNavLinks');
-    const loggedInNav = document.getElementById('loggedInNav');
-    const loggedOutNav = document.getElementById('loggedOutNav');
-    const mainWorkGrid = document.getElementById('mainWorkGrid');
-    const vipExpiredBlockNotice = document.getElementById('vipExpiredBlockNotice');
+    <!-- ==================== MODAL: LIGHTBOX TOÀN MÀN HÌNH ==================== -->
+    <div class="modal fade" id="clientLightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content bg-black text-white border-0 position-relative d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-center p-3 w-100" style="z-index: 10; background: rgba(15, 17, 23, 0.88);">
+                    <div id="lightboxPhotoName" class="fw-bold text-amber font-mono-code" style="font-size: 0.9rem;">TEN_ANH.JPG</div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="d-flex align-items-center justify-content-center flex-grow-1 position-relative p-2" style="overflow: hidden; padding-bottom: 90px !important;">
+                    <button type="button" class="btn btn-dark position-absolute start-0 ms-3 rounded-circle text-white" onclick="changeLightboxImage(-1)" aria-label="Ảnh trước" style="width: 45px; height: 45px; z-index: 5;"><i class="fas fa-chevron-left"></i></button>
+                    <img id="lightboxMainImage" src="" class="img-fluid" style="max-height: 78vh; max-width: 90vw; object-fit: contain; border-radius: 10px;" alt="Chi tiết ảnh">
+                    <button type="button" class="btn btn-dark position-absolute end-0 me-3 rounded-circle text-white" onclick="changeLightboxImage(1)" aria-label="Ảnh tiếp theo" style="width: 45px; height: 45px; z-index: 5;"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="position-absolute bottom-0 start-0 end-0 p-2" style="background: rgba(15, 17, 23, 0.95); z-index: 10;">
+                    <div id="lightboxThumbnailsBar" class="d-flex align-items-center gap-2 overflow-auto justify-content-center py-1" style="max-width: 100%; white-space: nowrap;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    if (isLoggedIn) {
-        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-        if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
-        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
+    <!-- ==================== MODAL: LIÊN KẾT TRUY CẬP ==================== -->
+    <div class="modal fade" id="albumLinksModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modern-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h2 class="modal-title fw-bold fs-6" data-i18n="modal_links_title">LIÊN KẾT TRUY CẬP ALBUM</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-supreme text-center mb-4" id="linksModalAlbumName" style="font-size: 0.85rem;" data-i18n="album_placeholder">Album: ...</div>
+                    <div class="mb-3">
+                        <label class="modern-label small mb-1 text-emerald" data-i18n="lbl_client_link">1. Link gửi khách chọn ảnh (Client)</label>
+                        <div class="input-group">
+                            <input type="text" id="inputClientLink" class="form-control modern-input font-mono-code" readonly style="font-size: 0.8rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                            <button class="btn-copy-action" type="button" onclick="copyLinkText('inputClientLink')"><i class="fas fa-copy me-1"></i><span data-i18n="btn_copy">Sao chép</span></button>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="modern-label small mb-1" data-i18n="lbl_drive_link">2. Link thư mục Google Drive gốc</label>
+                        <div class="input-group">
+                            <input type="text" id="inputDriveLink" class="form-control modern-input font-mono-code" readonly style="font-size: 0.8rem; border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                            <button class="btn-copy-action" type="button" onclick="copyLinkText('inputDriveLink')"><i class="fas fa-copy me-1"></i><span data-i18n="btn_copy">Sao chép</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        const nameDisplay = document.getElementById('userNameDisplay');
-        if (nameDisplay) nameDisplay.innerText = name;
+    <!-- ==================== MODAL: ĐÓNG GÓI ZIP ==================== -->
+    <div id="zipLoadingModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 17, 23, 0.82); backdrop-filter: blur(8px); z-index: 9999; justify-content: center; align-items: center;">
+        <div class="modern-modal p-4 text-center" style="border: 1.5px solid var(--brand); max-width: 420px; width: 92%;">
+            <div class="spinner-border text-emerald mb-3" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h2 class="fw-bold fs-5 mb-2" data-i18n="modal_zip_title">Đang chuẩn bị gói ZIP...</h2>
+            <p id="zipStatusText" class="text-muted-custom small mb-3" data-i18n="modal_zip_desc">Hệ thống đang tải ảnh từ máy chủ và đóng gói. Quá trình này phụ thuộc vào tốc độ mạng của bạn.</p>
 
-        const avatarPlaceholder = document.getElementById('avatarPlaceholder');
-        const av = localStorage.getItem('admin_avatar');
-        if (avatarPlaceholder) {
-            avatarPlaceholder.innerHTML = av && av !== 'null'
-                ? `<img src="${av}" alt="Avatar">`
-                : `<i class="fas fa-user-circle" style="font-size:26px; color:var(--primary)"></i>`;
-        }
+            <div class="zip-tip-box p-3 rounded-3 mb-3 text-start">
+                <div class="d-flex align-items-start gap-2">
+                    <div class="fs-5">💡</div>
+                    <div>
+                        <span class="text-emerald fw-bold small" data-i18n="zip_tip_title">Mẹo xử lý nhanh khi mạng chậm:</span>
+                        <p class="text-muted-custom small mb-0 mt-1" data-i18n="zip_tip_desc">
+                            Thay vì đợi hệ thống đóng gói và tải file ZIP nặng, nếu bạn còn file gốc trên máy tính, bạn hãy bấm vào <b>icon COPY Bên Phải</b> của album, sau đó chuyển sang tab <b>SAO CHÉP</b> để lấy danh sách tên file ảnh xuất ra, giúp bạn lọc và trích xuất file gốc trên máy tính một cách nhanh chóng hơn!
+                        </p>
+                    </div>
+                </div>
+            </div>
 
-        const badge = document.getElementById('badgeStatus');
-        const expText = document.getElementById('userExpiryText');
+            <button type="button" onclick="closeZipLoading()" class="btn-outline-pill w-100 justify-content-center" data-i18n="btn_hide_zip">Ẩn thông báo (chạy ngầm)</button>
+        </div>
+    </div>
 
-        if (isVIP) {
-            if (badge) {
-                badge.className = "status-tag-inline";
-                badge.innerText = "HSD: " + new Date(expiry).toLocaleDateString('vi-VN');
-            }
-            if (expText) expText.innerText = "";
-            if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'block', 'important');
-            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'none', 'important');
-        } else {
-            if (badge) {
-                badge.className = "status-tag-inline tag-expired";
-                badge.innerText = status === 'new' ? "MỚI" : "HẾT HẠN";
-            }
-            if (expText) expText.innerText = "";
-            if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-            if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-        }
-    } else {
-        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-        if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
-        if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-        if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
-        if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
-    }
-}
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="app-footer">
+        <div class="container text-center">
+            <p class="mb-1"><strong>ChonAnhNhanh.vn — nền tảng vận hành cho Studio</strong></p>
+            <p class="mb-0 footer-desc">
+                This platform is strictly designed for professional photography studios to manage schedules, CRM, and client photo selections via Google Drive integration.
+            </p>
+        </div>
+    </footer>
 
-function handleCopyTabClick(e) {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (window.innerWidth <= 991.98) {
-        alert("Xin lỗi tính năng này không thể sử dụng trên điện thoại");
-    } else {
-        window.location.href = 'copy_local';
-    }
-}
-
-function getAlbumPasswordFromRecord(album) {
-    if (!album) return '';
-    const val =
-        album.album_password ??
-        album.password ??
-        album.albumPassword ??
-        album.settings?.password ??
-        album.settings?.album_password ??
-        '';
-    return String(val ?? '').trim();
-}
-
-function openSettingsModal(folderId) {
-    const album = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
-    if (!album) return;
-
-    const limitVal = album.limit_photos ?? album.limitPhotos ?? 0;
-    const downloadVal = album.allow_download ?? album.allowDownload ?? false;
-    const commentVal = album.allow_comment ?? album.allowComment ?? false;
-    const watermarkEnabledVal = album.watermark_enabled ?? album.watermarkEnabled ?? false;
-    const watermarkLogoVal = album.watermark_logo ?? album.watermarkLogo ?? '';
-    const existingPwd = getAlbumPasswordFromRecord(album);
-    const hasExistingPwd = Boolean(existingPwd || album.has_password);
-
-    document.getElementById('editFolderId').value = folderId;
-    document.getElementById('editLimitPhotos').value = (limitVal && limitVal > 0) ? limitVal : '';
-
-    document.getElementById('editAllowDownload').checked = Boolean(downloadVal);
-    document.getElementById('editAllowComment').checked = Boolean(commentVal);
-
-    const isWatermarkOn = watermarkEnabledVal === true ||
-        String(watermarkEnabledVal).toLowerCase() === 'true' ||
-        watermarkEnabledVal === 1 ||
-        watermarkEnabledVal === '1';
-
-    document.getElementById('editWatermarkEnabled').checked = isWatermarkOn;
-    editStoredLogoBase64 = watermarkLogoVal || '';
-
-    const preview = document.getElementById('editLogoPreview');
-    if (editStoredLogoBase64 && editStoredLogoBase64 !== 'null' && editStoredLogoBase64 !== 'undefined') {
-        preview.src = editStoredLogoBase64;
-        preview.style.display = 'block';
-    } else {
-        editStoredLogoBase64 = '';
-        preview.src = '';
-        preview.style.display = 'none';
-    }
-    toggleEditWatermarkInput();
-
-    const chkPwd = document.getElementById('editAlbumPasswordEnabled');
-    const boxPwd = document.getElementById('editAlbumPasswordContainer');
-    const inpPwd = document.getElementById('editAlbumPasswordInput');
-    if (chkPwd && boxPwd && inpPwd) {
-        chkPwd.checked = hasExistingPwd;
-        boxPwd.style.display = hasExistingPwd ? 'block' : 'none';
-        inpPwd.value = existingPwd;
-    }
-
-    new bootstrap.Modal(document.getElementById('settingsModal')).show();
-}
-
-async function saveAlbumSettings() {
-    const folderId = document.getElementById('editFolderId').value;
-    const limitPhotos = parseInt(document.getElementById('editLimitPhotos').value) || 0;
-    const download = document.getElementById('editAllowDownload').checked;
-    const comment = document.getElementById('editAllowComment').checked;
-    const watermarkEnabled = document.getElementById('editWatermarkEnabled').checked;
-    const watermarkLogo = editStoredLogoBase64;
-
-    const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
-    const prevPwd = getAlbumPasswordFromRecord(targetAlbum);
-    const hadPwdBefore = Boolean(prevPwd || targetAlbum?.has_password);
-
-    const chkPwd = document.getElementById('editAlbumPasswordEnabled');
-    const inpPwd = document.getElementById('editAlbumPasswordInput');
-
-    // Nếu tắt công tắc -> xóa mật khẩu ('')
-    // Nếu bật công tắc: có nhập mật khẩu mới thì dùng mật khẩu mới; nếu để trống mà trước đó đang có mật khẩu thì giữ nguyên mật khẩu cũ
-    let albumPassword = '';
-    if (chkPwd && chkPwd.checked) {
-        const typedPwd = inpPwd ? String(inpPwd.value || '').trim() : '';
-        albumPassword = typedPwd || prevPwd;
-    }
-
-    const payload = {
-        folderId,
-        limitPhotos,
-        download,
-        comment,
-        watermarkEnabled,
-        watermarkLogo,
-        adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
-        sessionToken: localStorage.getItem('admin_session_token') || ''
-    };
-
-    // Chỉ gửi album_password khi có mật khẩu cụ thể hoặc khi người dùng chủ động tắt mật khẩu đã có
-    if (albumPassword || (chkPwd && !chkPwd.checked && hadPwdBefore)) {
-        payload.album_password = albumPassword;
-        payload.password = albumPassword;
-    }
-
-    showToast("Đang lưu cấu hình...");
-    try {
-        const res = await fetch('/api/update-album-settings', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        const result = await res.json();
-        if (result.success) {
-            showToast("Cập nhật thành công!");
-            if (targetAlbum) {
-                targetAlbum.limit_photos = limitPhotos;
-                targetAlbum.limitPhotos = limitPhotos;
-                targetAlbum.allow_download = download;
-                targetAlbum.allowDownload = download;
-                targetAlbum.allow_comment = comment;
-                targetAlbum.allowComment = comment;
-                targetAlbum.watermark_enabled = watermarkEnabled;
-                targetAlbum.watermarkEnabled = watermarkEnabled;
-                if ('album_password' in payload) {
-                    targetAlbum.album_password = albumPassword;
-                    targetAlbum.password = albumPassword;
-                    targetAlbum.albumPassword = albumPassword;
-                    targetAlbum.has_password = Boolean(albumPassword);
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/managa.js?v=10.8" defer></script>
+    <script>
+    (function syncManagaPrAndHeader() {
+        function getExpiryTs() {
+            let raw = localStorage.getItem('admin_expiry');
+            if (!raw || raw === '0' || raw === 'null' || raw === 'undefined') return 0;
+            if (raw.includes('/')) {
+                const parts = raw.split(/[\s/:]+/);
+                if (parts.length >= 3) {
+                    return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
                 }
-                if (watermarkLogo) {
-                    targetAlbum.watermark_logo = watermarkLogo;
-                    targetAlbum.watermarkLogo = watermarkLogo;
+            }
+            return parseInt(raw, 10) || 0;
+        }
+
+        function setText(id, html) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = html;
+        }
+
+        function isEnglishSelected() {
+            const lang = (
+                localStorage.getItem('preferred_lang') ||
+                localStorage.getItem('site_lang') ||
+                localStorage.getItem('lang') ||
+                document.documentElement.getAttribute('lang') ||
+                'vi'
+            ).toLowerCase();
+            return lang.startsWith('en');
+        }
+
+        function applyManagaPrLang(isEn) {
+            setText('managaPrBadge', isEn
+                ? '<i class="fas fa-images"></i> <span>ALBUM MANAGEMENT & EXPORT VIP</span>'
+                : '<i class="fas fa-images"></i> <span>QUẢN LÝ ALBUM & XUẤT FILE VIP</span>');
+            setText('managaPrTitle', isEn
+                ? 'Track client photo picks in real time & export <span class="text-emerald">in 1 click</span>'
+                : 'Theo dõi khách chọn ảnh realtime & xuất file <span class="text-emerald">chỉ 1 chạm</span>');
+            setText('managaPrDesc', isEn
+                ? 'See selected counts, per-photo retouch notes, download a <strong>ZIP</strong> archive or <strong>Copy</strong> filenames to pull RAW files fast.'
+                : 'Xem số ảnh đã chọn, ghi chú chỉnh sửa từng tấm, tải gói <strong>ZIP</strong> hoặc <strong>Copy</strong> mã file để nhặt RAW trên ổ cứng cực nhanh.');
+            setText('managaPrBackBtn', isEn
+                ? '<i class="fas fa-arrow-left me-1"></i> <span>Create Album</span>'
+                : '<i class="fas fa-arrow-left me-1"></i> <span>Tạo Album</span>');
+            setText('managaPrNote', isEn
+                ? '<i class="fas fa-sliders-h text-emerald me-1"></i><span>Change cover, toggle logo watermark & pick limits per album.</span>'
+                : '<i class="fas fa-sliders-h text-emerald me-1"></i><span>Đổi ảnh bìa, bật/tắt watermark logo và giới hạn số ảnh trực tiếp từng album.</span>');
+
+            setText('managaDemoAlbumName', isEn ? 'Pre-Wedding — Khanh' : 'Pre-Wedding — A. Khanh');
+            setText('managaDemoStatus', isEn ? 'Picking photos' : 'Khách đang chọn');
+            setText('managaDemoLblPick', isEn ? 'PICKED' : 'CHỌN');
+            setText('managaDemoLblTotal', isEn ? 'TOTAL' : 'TỔNG');
+            setText('managaDemoLblNote', isEn ? 'NOTES' : 'GHI CHÚ');
+            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
+            setText('managaDemoBtnLink', 'Link');
+            setText('managaDemoBtnCopy', 'Copy');
+
+            setText('managaDemo2Name', 'Wedding Day — Minh & Lan');
+            setText('managaDemo2Status', isEn ? 'Selection finalized' : 'Đã chốt danh sách');
+            setText('managaDemo2LblPick', isEn ? 'PICKED' : 'CHỌN');
+            setText('managaDemo2LblTotal', isEn ? 'TOTAL' : 'TỔNG');
+            setText('managaDemo2LblNote', isEn ? 'NOTES' : 'GHI CHÚ');
+            setText('managaDemo2BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
+            setText('managaDemo2BtnLink', 'Link');
+            setText('managaDemo2BtnCopy', 'Copy');
+
+            setText('managaDemo3Name', isEn ? 'Family — Thao' : 'Gia Đình — Chị Thảo');
+            setText('managaDemo3Status', isEn ? 'Has retouch notes' : 'Có ghi chú sửa ảnh');
+            setText('managaDemo3LblPick', isEn ? 'PICKED' : 'CHỌN');
+            setText('managaDemo3LblTotal', isEn ? 'TOTAL' : 'TỔNG');
+            setText('managaDemo3LblNote', isEn ? 'NOTES' : 'GHI CHÚ');
+            setText('managaDemo3BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>ZIP');
+            setText('managaDemo3BtnLink', 'Link');
+            setText('managaDemo3BtnCopy', 'Copy');
+            setText('managaDemoBtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>Tải ZIP');
+            setText('managaDemoBtnLink', isEn ? 'Link' : 'Link');
+            setText('managaDemoBtnCopy', isEn ? 'Copy' : 'Copy');
+
+            setText('managaDemo2BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>Tải ZIP');
+            setText('managaDemo2BtnLink', isEn ? 'Link' : 'Link');
+            setText('managaDemo2BtnCopy', isEn ? 'Copy' : 'Copy');
+
+            setText('managaDemo3BtnZip', isEn ? '<i class="fas fa-file-archive me-1"></i>ZIP' : '<i class="fas fa-file-archive me-1"></i>Tải ZIP');
+            setText('managaDemo3BtnLink', isEn ? 'Link' : 'Link');
+            setText('managaDemo3BtnCopy', isEn ? 'Copy' : 'Copy');
+            setText('managaF1Title', isEn ? 'Fast ZIP & File Export' : 'Tải ZIP & Xuất Mã Nhanh');
+            setText('managaF1Sub', isEn ? 'Download ZIP or Copy file list' : 'Tải trọn bộ ZIP hoặc Copy danh sách file');
+            setText('managaF2Title', isEn ? 'Per-Photo Retouch Notes' : 'Xem Ghi Chú Từng Tấm');
+            setText('managaF2Sub', isEn ? 'Collect client edit requests clearly' : 'Tổng hợp yêu cầu retouch của khách');
+            setText('managaF3Title', isEn ? 'Flexible Album Controls' : 'Tùy Biến Linh Hoạt');
+            setText('managaF3Sub', isEn ? 'Cover, watermark & selection cap' : 'Đổi bìa, watermark & định mức chọn ảnh');
+
+            setText('managaStep1', isEn ? 'Send album link for client picks & notes' : 'Gửi link album cho khách chọn & ghi chú');
+            setText('managaStep2', isEn ? 'Review selected photos & Copy filenames' : 'Xem danh sách chốt & bấm Copy mã file');
+            setText('managaStep3', isEn ? 'Download ZIP or pull RAW files in Copy tab' : 'Tải ZIP hoặc sang Sao Chép nhặt RAW ngay');
+
+            setText('lblEditAlbumPwdName', isEn ? 'Set Album Password' : 'Đặt mật khẩu Album');
+            setText('lblEditAlbumPwdSub', isEn ? 'Album Unlock Password (4 - 20 characters)' : 'Mật khẩu mở Album (4 - 20 ký tự)');
+            setText('descEditAlbumPwd', isEn
+                ? 'Turn off the switch or clear the password and click Save to make the album public.'
+                : 'Tắt công tắc hoặc xóa trống mật khẩu rồi bấm Lưu để mở album tự do.');
+
+            const editPwdInp = document.getElementById('editAlbumPasswordInput');
+            if (editPwdInp) {
+                editPwdInp.placeholder = isEn
+                    ? 'Enter password or leave blank to unlock'
+                    : 'Nhập mật khẩu hoặc bỏ trống để gỡ khóa';
+            }
+
+            if (typeof allAlbums !== 'undefined' && Array.isArray(allAlbums) && allAlbums.length > 0 && typeof renderAlbums === 'function') {
+                renderAlbums(allAlbums);
+            }
+        }
+
+        function updateStatus() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const statusEl = document.getElementById('userStatusDisplay');
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getExpiryTs();
+            const isVIP = (status === 'active' && expiry > Date.now());
+            const isEn = isEnglishSelected();
+
+            applyManagaPrLang(isEn);
+
+            if (isLoggedIn && statusEl) {
+                if (isVIP || (expiry > 0 && expiry > Date.now())) {
+                    statusEl.className = 'status-tag-inline';
+                    statusEl.innerText = `${isEn ? 'EXP' : 'HSD'}: ${new Date(expiry).toLocaleDateString('vi-VN')}`;
+                } else {
+                    statusEl.className = `status-tag-inline ${status === 'new' ? '' : 'tag-expired'}`;
+                    statusEl.innerText = status === 'new' ? (isEn ? 'NEW' : 'MỚI') : (isEn ? 'EXPIRED' : 'HẾT HẠN');
                 }
             }
-            localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
-            bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
-        } else {
-            alert("Lưu thất bại!");
-        }
-    } catch (e) {
-        alert("Lỗi kết nối máy chủ!");
-    }
-}
 
-let editStoredLogoBase64 = '';
-
-function toggleEditWatermarkInput() {
-    const isChecked = document.getElementById('editWatermarkEnabled').checked;
-    document.getElementById('editLogoUploadContainer').style.display = isChecked ? 'block' : 'none';
-}
-
-function processEditLogoFile(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    if (file.size > 1024 * 1024) {
-        alert("Dung lượng file logo quá lớn! Vui lòng chọn ảnh dưới 1MB.");
-        return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = function (e) {
-        editStoredLogoBase64 = e.target.result;
-        const preview = document.getElementById('editLogoPreview');
-        if (preview) {
-            preview.src = editStoredLogoBase64;
-            preview.style.display = 'block';
-        }
-    };
-    reader.readAsDataURL(file);
-}
-
-let currentLightboxPhotos = [];
-let currentIndex = 0;
-
-function openClientLightbox(index) {
-    currentIndex = index;
-    renderLightboxCurrent();
-
-    let lightboxEl = document.getElementById('clientLightboxModal');
-    let modalInstance = bootstrap.Modal.getInstance(lightboxEl);
-    if (!modalInstance) {
-        modalInstance = new bootstrap.Modal(lightboxEl);
-    }
-    modalInstance.show();
-}
-
-let currentCoverFolderId = '';
-
-function extractPhotosList(data) {
-    if (Array.isArray(data)) {
-        if (data.length > 0 && Array.isArray(data[0]?.photos)) return data[0].photos;
-        if (data.length > 0 && Array.isArray(data[0]?.data)) return data[0].data;
-        if (data.length > 0 && Array.isArray(data[0]?.items)) return data[0].items;
-        return data;
-    }
-    return data?.photos || data?.data || data?.items || [];
-}
-
-// Hàm dùng chung để xếp Masonry chuẩn như Client Gallery
-function renderClientMasonry(gridEl, photosList, mode) {
-    gridEl.innerHTML = '';
-    gridEl.className = 'client-masonry-grid';
-
-    if (!photosList || photosList.length === 0 || !photosList[0].id) {
-        gridEl.innerHTML = mode === 'cover'
-            ? `<div class="text-muted-custom text-center py-4 w-100">Album chưa có ảnh nào.</div>`
-            : `<div class="text-muted-custom text-center py-4 w-100">Khách hàng chưa chọn bức ảnh nào.</div>`;
-        return;
-    }
-
-    const colCount = window.innerWidth < 576 ? 2 : (window.innerWidth < 992 ? 3 : 4);
-    const cols = [];
-    for (let c = 0; c < colCount; c++) {
-        const colDiv = document.createElement('div');
-        colDiv.className = 'client-masonry-col';
-        cols.push(colDiv);
-        gridEl.appendChild(colDiv);
-    }
-
-    const items = [];
-
-    function rebalance() {
-        const colHeights = new Array(colCount).fill(0);
-        items.forEach(({ el, img }) => {
-            let minIdx = 0;
-            for (let c = 1; c < colCount; c++) {
-                if (colHeights[c] < colHeights[minIdx]) minIdx = c;
-            }
-            cols[minIdx].appendChild(el);
-            const ratio = (img && img.naturalWidth && img.naturalHeight)
-                ? (img.naturalHeight / img.naturalWidth)
-                : 1.15;
-            colHeights[minIdx] += ratio + 0.04;
-        });
-    }
-
-    photosList.forEach((p, idx) => {
-        const cleanId = String(p.id).trim();
-        // Tải thẳng CDN Google cỡ nhỏ w400 cho lưới xem nhanh, fallback sang /api/thumb nếu bị lỗi hoặc treo
-        const primaryUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=w400-l78-rw`;
-        const fallbackUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w400`;
-        const imgName = p.name || `Ảnh ${idx + 1}`;
-        const loadAttr = idx < 12 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-
-        const item = document.createElement('div');
-        item.className = 'client-masonry-item';
-
-        if (mode === 'cover') {
-            item.innerHTML = `
-                <img src="${primaryUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
-                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}">
-                <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
-            `;
-            item.onclick = () => selectThisAsCover(cleanId);
-        } else {
-            // Ảnh khách đã chọn: hiển thị sạch như Client, không có tên file đè lên
-            item.innerHTML = `<img src="${primaryUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
-                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}">`;
-            item.onclick = () => openClientLightbox(idx);
-        }
-
-        const imgEl = item.querySelector('img');
-        if (imgEl) {
-            const guardTimer = setTimeout(() => {
-                if (!imgEl.complete && !imgEl.dataset.fb) {
-                    imgEl.dataset.fb = '1';
-                    imgEl.src = fallbackUrl;
+            const ctaBtn = document.getElementById('managaPrCtaBtn');
+            const ctaText = document.getElementById('managaPrCtaText');
+            if (ctaBtn && ctaText) {
+                if (!isLoggedIn) {
+                    ctaBtn.removeAttribute('href');
+                    ctaBtn.style.cursor = 'pointer';
+                    ctaBtn.onclick = () => { if (typeof startGoogleLogin === 'function') startGoogleLogin(); };
+                    ctaText.innerText = isEn ? 'Sign in with Google — 30-Day Free Trial' : 'Đăng Nhập Google — Dùng Thử 30 Ngày';
+                } else if (status === 'new' && expiry <= 0) {
+                    ctaBtn.removeAttribute('href');
+                    ctaBtn.style.cursor = 'pointer';
+                    ctaBtn.onclick = activateManagaFreeTrial;
+                    ctaText.innerText = isEn ? 'Activate 30-Day Free Trial' : 'Kích Hoạt Dùng Thử 30 Ngày Miễn Phí';
+                } else {
+                    ctaBtn.href = 'payment';
+                    ctaBtn.onclick = null;
+                    ctaText.innerText = isEn ? 'Renew VIP Now' : 'Gia Hạn VIP Để Sử Dụng Ngay';
                 }
-            }, 3500);
-
-            imgEl.addEventListener('load', () => {
-                clearTimeout(guardTimer);
-                clearTimeout(gridEl._rebalanceTimer);
-                gridEl._rebalanceTimer = setTimeout(rebalance, 80);
-            }, { once: true });
-
-            imgEl.addEventListener('error', () => {
-                clearTimeout(guardTimer);
-            }, { once: true });
-        }
-
-        cols[idx % colCount].appendChild(item);
-        items.push({ el: item, img: imgEl });
-    });
-}
-
-// 1. Modal Đổi Ảnh Bìa
-async function openDirectCoverModal(folderId, albumName) {
-    currentCoverFolderId = folderId;
-    document.getElementById('directCoverModalInfo').innerText = `Album: ${albumName}`;
-
-    const grid = document.getElementById('directCoverGrid');
-    grid.innerHTML = `<div class="text-muted-custom text-center py-4 w-100">Đang tải ảnh từ Google Drive...</div>`;
-
-    new bootstrap.Modal(document.getElementById('directCoverModal')).show();
-
-    try {
-        const sessionToken = localStorage.getItem('admin_session_token') || '';
-        const tokParam = sessionToken ? `&sessionToken=${encodeURIComponent(sessionToken)}` : '';
-        const res = await fetch(`/api/get-photos?folderId=${encodeURIComponent(folderId)}${tokParam}`);
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        if (!res.ok) throw new Error(`Lỗi máy chủ: ${res.status}`);
-
-        const textData = await res.text();
-        if (!textData || textData.trim() === '') throw new Error("Dữ liệu trống.");
-
-        const data = JSON.parse(textData);
-        const photos = extractPhotosList(data);
-
-        renderClientMasonry(grid, photos, 'cover');
-    } catch (e) {
-        console.error("Lỗi tải ảnh:", e);
-        grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
-    }
-}
-async function selectThisAsCover(photoId) {
-    showToast("Đang cập nhật ảnh bìa mới...");
-    try {
-        const res = await fetch('/api/update-album-settings', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                folderId: currentCoverFolderId,
-                coverImageId: photoId,
-                adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
-                sessionToken: localStorage.getItem('admin_session_token') || ''
-            })
-        });
-        if (res.status === 401 || res.status === 403) {
-            handleSessionExpired();
-            return;
-        }
-        const result = await res.json();
-
-        if (result.success || res.ok) {
-            showToast("Đã đổi ảnh bìa thành công!");
-
-            const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(currentCoverFolderId));
-            if (targetAlbum) {
-                targetAlbum.cover_image_id = photoId;
-                targetAlbum.thumbnailFileId = photoId;
-
-                const localStudioSlug = localStorage.getItem('admin_studio_slug');
-                let rawStudio = localStudioSlug || targetAlbum.studio_slug || targetAlbum.studioSlug || targetAlbum.studio || 'studio';
-                const studioSlug = createSlug(rawStudio);
-                const folderName = targetAlbum.folderName || targetAlbum.name || 'album';
-                const albumSlug = targetAlbum.album_slug || targetAlbum.albumSlug || createSlug(folderName);
-
-                // === GỌI NGẨM SANG N8N ĐỂ LÀM NÓNG LẠI CACHE KHI ĐỔI ẢNH BÌA ===
-                fetch('/api/warmup-cache', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ studioSlug: studioSlug, albumSlug: albumSlug })
-                }).catch(() => {});
             }
-            localStorage.setItem(getAlbumCacheKey(), JSON.stringify(allAlbums));
-            renderAlbums(allAlbums);
-            bootstrap.Modal.getInstance(document.getElementById('directCoverModal')).hide();
-        } else {
-            alert("Lưu ảnh bìa thất bại!");
         }
-    } catch (e) {
-        console.error(e);
-        alert("Lỗi kết nối máy chủ khi lưu ảnh bìa!");
-    }
-}
 
-function renderLightboxCurrent() {
-    if (currentLightboxPhotos.length === 0) return;
-    const p = currentLightboxPhotos[currentIndex];
-    const cleanId = p.id ? String(p.id).trim() : '';
-    const imgUrl = p.url || (cleanId ? `https://lh3.googleusercontent.com/d/${cleanId}=w1600` : '');
-    const fallbackUrl = cleanId ? `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1600` : '';
-    const imgName = p.name || `Ảnh ${currentIndex + 1}`;
+        window.activateManagaFreeTrial = async function() {
+            const userEmail = localStorage.getItem('admin_email');
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = getExpiryTs();
 
-    const mainImg = document.getElementById('lightboxMainImage');
-    if (mainImg) {
-        mainImg.referrerPolicy = 'no-referrer';
-        mainImg.dataset.tried = '';
-        mainImg.onerror = function () {
-            if (!this.dataset.tried && fallbackUrl) {
-                this.dataset.tried = '1';
-                this.src = fallbackUrl;
-            }
-        };
-        mainImg.src = imgUrl;
-    }
-
-    const nameEl = document.getElementById('lightboxPhotoName');
-    if (nameEl) {
-        nameEl.innerText = `${imgName}  (${currentIndex + 1} / ${currentLightboxPhotos.length})`;
-    }
-
-    const thumbBar = document.getElementById('lightboxThumbnailsBar');
-    if (!thumbBar) return;
-
-    thumbBar.innerHTML = '';
-
-    currentLightboxPhotos.forEach((item, idx) => {
-        const tCleanId = item.id ? String(item.id).trim() : '';
-        const tUrl = item.url || (tCleanId ? `https://lh3.googleusercontent.com/d/${tCleanId}=w200` : '');
-        const tFallback = tCleanId ? `https://drive.google.com/thumbnail?id=${tCleanId}&sz=w200` : '';
-        const isActive = idx === currentIndex ? 'border: 2px solid var(--primary); transform: scale(1.1);' : 'border: 1px solid rgba(255,255,255,0.2); opacity: 0.6;';
-
-        thumbBar.innerHTML += `
-            <img src="${tUrl}" referrerpolicy="no-referrer" width="55" height="55"
-                 onerror="if(!this.dataset.tried && '${tFallback}'){this.dataset.tried='1';this.src='${tFallback}';}"
-                 onclick="jumpToLightboxIndex(${idx})" 
-                 style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}" 
-                 title="${item.name || ''}" alt="${item.name || ''}">
-        `;
-    });
-}
-
-function changeLightboxImage(direction) {
-    currentIndex += direction;
-    if (currentIndex < 0) {
-        currentIndex = currentLightboxPhotos.length - 1;
-    } else if (currentIndex >= currentLightboxPhotos.length) {
-        currentIndex = 0;
-    }
-    renderLightboxCurrent();
-}
-
-function toSlug(str) {
-    if (!str) return '';
-    return str.toString().toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[đĐ]/g, 'd')
-        .replace(/([^0-9a-z])/g, '')
-        .trim();
-}
-
-function jumpToLightboxIndex(idx) {
-    currentIndex = idx;
-    renderLightboxCurrent();
-}
-
-function hideLoadOverlay() {
-    const overlay = document.getElementById('loadOverlay');
-    if (overlay) {
-        overlay.style.display = 'none';
-    }
-}
-
-async function init() {
-    if (!hasValidSessionOrRedirect()) return;
-    updateHeaderUI();
-    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-    const currentAdminEmail = localStorage.getItem('admin_email');
-
-    if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
-        hideLoadOverlay();
-        return;
-    }
-
-    const cacheKey = getAlbumCacheKey();
-    const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem('cache_albums') || '';
-    if (cachedRaw) {
-        try {
-            const cachedParsed = JSON.parse(cachedRaw);
-            allAlbums = Array.isArray(cachedParsed) ? cachedParsed : (cachedParsed.albums || cachedParsed.data || (cachedParsed.folder_id || cachedParsed.folderId || cachedParsed.id ? [cachedParsed] : []));
-            renderAlbums(allAlbums);
-            hideLoadOverlay();
-        } catch (err) {}
-    }
-
-    try {
-        const currentSessionToken = localStorage.getItem('admin_session_token') || '';
-        let rawText = '';
-        if (window.__earlyAlbumListPromise) {
-            rawText = await window.__earlyAlbumListPromise;
-        } else {
-            const res = await fetch(
-                `${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}&sessionToken=${encodeURIComponent(currentSessionToken)}`
-            );
-            if (res.status === 401 || res.status === 403) {
-                handleSessionExpired();
+            if (!userEmail) {
+                alert("Không tìm thấy thông tin tài khoản, vui lòng đăng nhập lại!");
                 return;
             }
-            rawText = res.ok ? await res.text() : '';
-        }
+            if (status !== 'new' || expiry > 0) {
+                window.location.href = 'payment';
+                return;
+            }
 
-        if (!rawText || !rawText.trim()) {
-            hideLoadOverlay();
-            return;
-        }
+            const ctaBtn = document.getElementById('managaPrCtaBtn');
+            const ctaText = document.getElementById('managaPrCtaText');
+            if (ctaBtn) ctaBtn.style.pointerEvents = 'none';
+            if (ctaText) ctaText.innerText = 'ĐANG KÍCH HOẠT...';
 
-        const parsed = JSON.parse(rawText);
-        const list = Array.isArray(parsed)
-            ? parsed
-            : (parsed.albums || parsed.data || (parsed.folder_id || parsed.folderId || parsed.id ? [parsed] : []));
+            try {
+                const res = await fetch('/api/activate-free-trial', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail, days: 30 })
+                });
+                const data = await res.json();
 
-        allAlbums = list;
-        localStorage.setItem(cacheKey, JSON.stringify(allAlbums));
-        renderAlbums(allAlbums);
-        hideLoadOverlay();
-    } catch (e) {
-        hideLoadOverlay();
+                if (res.ok && (data.status === 'active' || data.success)) {
+                    const newExpiry = data.expiry_timestamp || (Date.now() + 30 * 24 * 60 * 60 * 1000);
+                    localStorage.setItem('admin_status', 'active');
+                    localStorage.setItem('admin_expiry', newExpiry);
+                    alert("Kích hoạt dùng thử 30 ngày thành công! Chào mừng bạn đến với ChonAnhNhanh.vn.");
+                    window.location.reload();
+                } else {
+                    alert(data.message || "Tài khoản đã từng dùng thử hoặc không đủ điều kiện. Vui lòng gia hạn VIP!");
+                    window.location.href = 'payment';
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối máy chủ khi kích hoạt dùng thử!");
+                if (ctaBtn) ctaBtn.style.pointerEvents = 'auto';
+                updateStatus();
+            }
+        };
+
+        document.addEventListener('click', function(e) {
+            const langBtn = e.target.closest('#btnVi, #btnEn');
+            if (!langBtn) return;
+            const nextLang = langBtn.id === 'btnEn' ? 'en' : 'vi';
+            localStorage.setItem('preferred_lang', nextLang);
+            localStorage.setItem('site_lang', nextLang);
+            setTimeout(updateStatus, 30);
+        });
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const origChangeLang = window.changeLanguage;
+            if (typeof origChangeLang === 'function') {
+                window.changeLanguage = async function(lang) {
+                    await origChangeLang(lang);
+                    updateStatus();
+                };
+            }
+
+            updateStatus();
+            setTimeout(updateStatus, 400);
+        });
+    })();
+        function toggleEditAlbumPasswordInput() {
+    const chk = document.getElementById('editAlbumPasswordEnabled');
+    const box = document.getElementById('editAlbumPasswordContainer');
+    const inp = document.getElementById('editAlbumPasswordInput');
+    if (box) box.style.display = chk && chk.checked ? 'block' : 'none';
+    if (chk && chk.checked && inp && !inp.value.trim()) {
+        inp.value = String(Math.floor(1000 + Math.random() * 9000));
     }
 }
 
-window.addEventListener('storage', (e) => {
-    if (e.key === null || e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
-        if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
-            window.location.href = '/';
-            return;
-        }
-        adminEmail = localStorage.getItem('admin_email');
-        init();
-    }
-});
-
-document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
-        if (!hasValidSessionOrRedirect()) return;
-        updateHeaderUI();
-    }
-});
-
-function logoutAdmin() {
-    localStorage.clear();
-    sessionStorage.clear();
-    window.location.href = '/';
+function generateRandomEditAlbumPin() {
+    const inp = document.getElementById('editAlbumPasswordInput');
+    if (inp) inp.value = String(Math.floor(1000 + Math.random() * 9000));
 }
 
-document.addEventListener('DOMContentLoaded', init);
+function getEditAlbumPasswordValue() {
+    const chk = document.getElementById('editAlbumPasswordEnabled');
+    const inp = document.getElementById('editAlbumPasswordInput');
+    if (!chk || !chk.checked) return '';
+    return String(inp ? inp.value : '').trim();
+}
+
+(function hookManageAlbumPassword() {
+    const settingsModalEl = document.getElementById('settingsModal');
+    if (settingsModalEl) {
+        settingsModalEl.addEventListener('show.bs.modal', () => {
+            const folderId = (document.getElementById('editFolderId')?.value || '').trim();
+            const chk = document.getElementById('editAlbumPasswordEnabled');
+            const box = document.getElementById('editAlbumPasswordContainer');
+            const inp = document.getElementById('editAlbumPasswordInput');
+            if (!chk || !box || !inp) return;
+
+            let existingPwd = '';
+            const listSource = window.albumsData || window.allAlbums || window.albumsList || [];
+            if (Array.isArray(listSource) && folderId) {
+                const found = listSource.find(
+                    a => String(a.folder_id || a.folderId || a.id || '').trim() === folderId
+                );
+                if (found) {
+                    existingPwd = String(found.album_password || found.password || '').trim();
+                }
+            }
+
+            chk.checked = Boolean(existingPwd);
+            box.style.display = existingPwd ? 'block' : 'none';
+            inp.value = existingPwd;
+        });
+    }
+
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function') {
+        window.fetch = function(input, init) {
+            try {
+                const urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+                const isUpdateSettings =
+                    urlStr.includes('update-album') ||
+                    urlStr.includes('save-album') ||
+                    urlStr.includes('album-settings') ||
+                    urlStr.includes('create-album-auto');
+
+                if (isUpdateSettings && init && typeof init.body === 'string') {
+                    const parsed = JSON.parse(init.body);
+                    if (parsed && typeof parsed === 'object') {
+                        const nextPwd = getEditAlbumPasswordValue();
+                        parsed.album_password = nextPwd;
+                        if (parsed.settings && typeof parsed.settings === 'object') {
+                            parsed.settings.password = nextPwd;
+                            parsed.settings.album_password = nextPwd;
+                        }
+                        init = { ...init, body: JSON.stringify(parsed) };
+                    }
+                }
+            } catch (e) {}
+            return origFetch.call(this, input, init);
+        };
+    }
+})();
+    </script>
+</body>
+</html>
