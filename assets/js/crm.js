@@ -190,6 +190,7 @@ function updateHeaderUI() {
             let totalDep = 0;
             let totalRem = 0;
             displayedContracts.forEach(c => {
+                const safeId = String(c.id ?? '').replace(/'/g, "\\'");
                 const total = parseFloat(c.total_amount) || 0;
                 const deposit = parseFloat(c.deposit_amount) || 0;
                 const extra = parseFloat(c.extra_fee) || 0;
@@ -242,7 +243,7 @@ function updateHeaderUI() {
                 } else {
                     actionButtons += `<button class="btn btn-sm btn-outline-secondary p-1 px-2 me-1" style="font-size:0.65rem;" onclick="toggleHideContract(${c.id}, true)" title="${tipHide}"><i class="fas fa-eye-slash"></i></button>`;
                 }
-                actionButtons += `<button class="btn btn-sm btn-outline-info p-1 px-2 me-1" style="font-size:0.65rem;" onclick='openEditModal(${JSON.stringify(c)})' title="${tipEdit}"><i class="fas fa-pen"></i></button>`;
+                actionButtons += `<button type="button" class="btn btn-sm btn-outline-info p-1 px-2 me-1" style="font-size:0.65rem;" onclick="openEditModalById('${safeId}')" title="${tipEdit}"><i class="fas fa-pen"></i></button>`;
                 actionButtons += `<button class="btn btn-sm btn-outline-warning p-1 px-2 me-1" style="font-size:0.65rem;" onclick='printContract(${JSON.stringify(c)})' title="${tipPrint}"><i class="fas fa-file-pdf"></i></button>`;
                 actionButtons += `<button class="btn btn-sm btn-outline-danger p-1 px-2" style="font-size:0.65rem;" onclick="deleteContract(${c.id})" title="${tipDelete}"><i class="fas fa-trash"></i></button>`;
         
@@ -386,7 +387,6 @@ async function printContract(c) {
         </button>
     </div>
 
-    <div class="invoice-box">
     <div class="invoice-box">
         <div id="loadingOverlay">
             <div class="spinner"></div>
@@ -618,6 +618,20 @@ async function printContract(c) {
                 });
             
                 renderTable(filtered);
+            }
+            function openEditModalById(id) {
+                if (!Array.isArray(allContractsGlobal) || allContractsGlobal.length === 0) {
+                    alert("Danh sách hợp đồng chưa sẵn sàng, vui lòng thử lại!");
+                    return;
+                }
+            
+                const found = allContractsGlobal.find(item => String(item.id) === String(id));
+                if (!found) {
+                    alert("Không tìm thấy dữ liệu hợp đồng #" + id);
+                    return;
+                }
+            
+                openEditModal(found);
             }
             function openEditModal(c) {
                 document.getElementById('editContractId').value = c.id || '';
@@ -1041,10 +1055,11 @@ function renderMobileDayDetailPanel(year, month, day) {
         listHtml = `<div class="text-muted-custom small py-2 text-center">${isEn ? 'No shoots scheduled on this day.' : 'Chưa có lịch chụp nào trong ngày này.'}</div>`;
     } else {
         matching.forEach(c => {
+            const safeId = String(c.id ?? '').replace(/'/g, "\\'");
             const cleanDt = c.event_date.replace('T', ' ');
             const timePart = cleanDt.split(' ')[1] ? cleanDt.split(' ')[1].substring(0, 5) : '00:00';
             listHtml += `
-                <div class="mobile-day-event-row" onclick='openEditModal(${JSON.stringify(c)})'>
+                    <div class="mobile-day-event-row" onclick="openEditModalById('${safeId}')">
                     <div class="d-flex align-items-center gap-2 min-width-0">
                         <span class="agenda-time-badge">${timePart}</span>
                         <div class="text-truncate">
@@ -1119,13 +1134,14 @@ function createModalDayCell(day, month, year, isOtherMonth = false, isToday = fa
 
     let eventsHtml = '';
     matchingContracts.forEach(c => {
+        const safeId = String(c.id ?? '').replace(/'/g, "\\'");
         let timePart = '00:00';
         if (c.event_date.includes('T')) timePart = c.event_date.split('T')[1].substring(0, 5);
         else if (c.event_date.includes(' ')) timePart = c.event_date.split(' ')[1].substring(0, 5);
         let displayName = c.customer_name || 'Khách';
 
         eventsHtml += `
-            <div class="customer-event-badge" onclick='event.stopPropagation(); openEditModal(${JSON.stringify(c)})' 
+            <div class="customer-event-badge" onclick="event.stopPropagation(); openEditModalById('${safeId}')"
                  title="${c.customer_name} - ${timePart} (${c.service_package || ''})">
                 <span class="ev-time">${timePart}</span>
                 <span class="ev-name">${displayName}</span>
@@ -1231,7 +1247,7 @@ function renderModalAgendaList(year, month) {
                     </div>
                 </div>
                 <div>
-                    <button type="button" class="btn-agenda-detail" onclick='openEditModal(${JSON.stringify(c)})'>
+                    <button type="button" class="btn-agenda-detail" onclick="openEditModalById('${c.id}')">
                         <span>${isEn ? 'Details' : 'Chi tiết'}</span>
                         <i class="fas fa-arrow-right"></i>
                     </button>
@@ -1241,17 +1257,6 @@ function renderModalAgendaList(year, month) {
     });
 }
 
-function jumpToMonthModal() {
-    modalCurrentMonth = parseInt(document.getElementById('modalSelectMonth').value);
-    modalCurrentYear = parseInt(document.getElementById('modalSelectYear').value);
-    renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-}
-
-function jumpToToday() {
-    modalCurrentYear = modalToday.getFullYear();
-    modalCurrentMonth = modalToday.getMonth();
-    renderModalCalendar(modalCurrentYear, modalCurrentMonth);
-}
 
 
     function changeMonthModal(direction) {
@@ -1287,7 +1292,7 @@ function jumpToToday() {
 }
 function redirectToGoogleAuth() {
     const clientId = '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com';
-    const redirectUri = '/api/save-calendar-token'; 
+    const redirectUri = 'https://chonanhnhanh.vn/api/save-calendar-token'; 
     const scope = 'https://www.googleapis.com/auth/calendar.events';
     const currentEmail = localStorage.getItem('admin_email') || '';
     
