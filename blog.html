@@ -250,6 +250,25 @@
             return fallback;
         };
 
+        function handleSessionExpired(msg) {
+            alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = '/';
+        }
+
+        function hasValidSessionOrRedirect() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const token = localStorage.getItem('admin_session_token');
+            if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = '/';
+                return false;
+            }
+            return true;
+        }
+
         const demoBlogs = [
             {
                 id: "DEMO1",
@@ -335,7 +354,7 @@
                     }
                 }
             } else {
-                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
                 if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
                 if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
             }
@@ -343,6 +362,7 @@
 
         function logoutAdmin() {
             localStorage.clear();
+            sessionStorage.clear();
             window.location.href = 'index';
         }
 
@@ -727,11 +747,16 @@
                         post_id: document.getElementById('commentPostId').value,
                         author: localStorage.getItem('admin_name'),
                         email: localStorage.getItem('admin_email'),
+                        sessionToken: localStorage.getItem('admin_session_token') || '',
                         content: document.getElementById('commentContent').value,
                         date: getVietnamTime(),
                         parent_comment_id: document.getElementById('commentParentId').value || null
                     })
                 });
+                if (response.status === 401 || response.status === 403) {
+                    handleSessionExpired();
+                    return;
+                }
                 if (response.ok) {
                     resetForm();
                     loadComments(document.getElementById('commentPostId').value);
@@ -770,6 +795,7 @@
                     body: JSON.stringify({
                         author: document.getElementById('postAuthor').value,
                         email: document.getElementById('postEmail').value,
+                        sessionToken: localStorage.getItem('admin_session_token') || '',
                         title: document.getElementById('postTitle').value,
                         content: document.getElementById('postContent').value,
                         image_data: document.getElementById('postImageBase64').value,
@@ -777,6 +803,14 @@
                         date: new Date().toISOString()
                     })
                 });
+                if (response.status === 401 || response.status === 403) {
+                    if (localStorage.getItem('admin_is_logged_in') === 'true') {
+                        handleSessionExpired();
+                    } else {
+                        alert(isEnLang() ? "Please sign in to submit an article." : "Vui lòng đăng nhập tài khoản để gửi bài viết!");
+                    }
+                    return;
+                }
                 if (response.ok) {
                     alert(isEnLang()
                         ? "Article submitted successfully! Admin will review and publish it soon."
@@ -812,7 +846,25 @@
             };
         }
 
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+                if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
+                    window.location.href = '/';
+                    return;
+                }
+                updateHeaderUI();
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
+                if (!hasValidSessionOrRedirect()) return;
+                updateHeaderUI();
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
+            if (!hasValidSessionOrRedirect()) return;
             updateHeaderUI();
             renderReviews();
             loadBlogs().then(() => {
