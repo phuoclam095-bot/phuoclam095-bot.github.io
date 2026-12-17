@@ -94,11 +94,13 @@ function updateUI() {
         }
 
         const statusEl = document.getElementById('userStatusDisplay');
-        if (statusEl) {
-            statusEl.style.display = 'inline-flex';
-            statusEl.style.alignItems = 'center';
-            statusEl.style.whiteSpace = 'nowrap';
-        }
+          if (statusEl) {
+              statusEl.style.display = 'inline-flex';
+              statusEl.style.alignItems = 'center';
+              statusEl.style.justifyContent = 'center';
+              statusEl.style.whiteSpace = 'nowrap';
+              statusEl.style.minWidth = '88px';
+          }
 
         const isEn = (localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi') === 'en';
 
@@ -240,18 +242,21 @@ function updateUI() {
         if (mobileMenuBtn) mobileMenuBtn.style.setProperty('display', 'none', 'important');
     }
 
-    setTimeout(() => {
-        const bubble = document.getElementById('aiSuggestion');
-        const chatPanel = document.getElementById('chatPanel');
-        if (bubble && chatPanel && chatPanel.style.display !== 'flex') {
-            const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-            const userName = localStorage.getItem('admin_name') || 'Anh/Chị';
-            bubble.innerHTML = currentLang === 'en'
-                ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
-                : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
-            bubble.style.display = 'block';
-        }
-    }, 1500);
+    if (!window._aiGreetingScheduled) {
+      window._aiGreetingScheduled = true;
+      setTimeout(() => {
+          const bubble = document.getElementById('aiSuggestion');
+          const chatPanel = document.getElementById('chatPanel');
+          if (bubble && (!chatPanel || chatPanel.style.display !== 'flex')) {
+              const currentLang = localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi';
+              const userName = localStorage.getItem('admin_name') || 'Anh/Chị';
+              bubble.innerHTML = currentLang.startsWith('en')
+                  ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
+                  : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
+              bubble.style.display = 'block';
+          }
+      }, 3500);
+  }
 }
 
 function togglePrPreviewMode(showPr) {
