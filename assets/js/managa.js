@@ -320,21 +320,16 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
     const cleanId = String(photo.id || photo.fileId || photo.file_id || '').trim();
     if (!cleanId) return { blob: null, source: 'missing_id' };
 
-    const customOriginalUrl =
-        photo.downloadUrl ||
-        photo.originalUrl ||
-        photo.webContentLink ||
-        photo.url ||
-        '';
-    const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(cleanId)}`;
+    const workerOriginalUrl = `/api/download?id=${encodeURIComponent(cleanId)}`;
+    const fieldOriginalUrl = photo.downloadUrl || photo.originalUrl || photo.rawUrl || '';
 
-    const originalCandidates = [customOriginalUrl, driveDownloadUrl].filter(Boolean);
-    for (const url of originalCandidates) {
+    const candidates = [workerOriginalUrl, fieldOriginalUrl].filter(Boolean);
+
+    for (const url of candidates) {
         try {
             const resp = await fetch(url);
             if (!resp.ok) continue;
             const b = await resp.blob();
-            // Chỉ nhận file thực sự, không nhận trang HTML xác nhận/lỗi
             if (b && b.size > 0 && !String(b.type || '').includes('text/html')) {
                 return { blob: b, source: 'original' };
             }
@@ -343,7 +338,6 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
 
     return { blob: null, source: 'failed', index };
 }
-
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
         const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
