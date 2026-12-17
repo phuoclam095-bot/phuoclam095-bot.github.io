@@ -191,13 +191,57 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
 }
     const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
 
-   async function downloadSelectedZip(folderId, albumName, buttonElement) {
-    const btn = event ? event.currentTarget : null;
+  async function downloadSelectedZip(folderId, albumName, buttonElement) {
+    const fallbackBtn = document.querySelector(`#card-${folderId} .btn-act-zip`);
+    const btn = buttonElement || fallbackBtn || (typeof event !== 'undefined' && event?.currentTarget ? event.currentTarget : null);
     const oldBtnContent = btn ? btn.innerHTML : '';
+
     if (btn) {
         btn.disabled = true;
         btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Đang nén ZIP...`;
     }
+
+    const loadingModal = document.getElementById('zipLoadingModal');
+    if (loadingModal) loadingModal.style.display = 'flex';
+
+    try {
+        const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
+        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
+        const response = await fetch(
+            `${PATH_ZIP_DOWNLOAD}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Lỗi máy chủ: ${response.status}`);
+        }
+
+        const blob = await response.blob();
+        if (blob.size < 100) {
+            throw new Error("File ZIP trả về trống hoặc không có dữ liệu!");
+        }
+
+        const downloadUrl = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${albumName || 'album'}_chon_anh.zip`;
+        document.body.appendChild(a);
+        a.click();
+
+        a.remove();
+        window.URL.revokeObjectURL(downloadUrl);
+
+        showToast("Tải file ZIP thành công!");
+    } catch (error) {
+        console.error("Lỗi tải ZIP:", error);
+        alert(`Không thể tải file ZIP: ${error.message}`);
+    } finally {
+        if (loadingModal) loadingModal.style.display = 'none';
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = oldBtnContent;
+        }
+    }
+}
 
     const loadingModal = document.getElementById('zipLoadingModal');
     const statusText = document.getElementById('zipStatusText');
