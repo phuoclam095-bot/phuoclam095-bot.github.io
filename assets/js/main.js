@@ -39,7 +39,16 @@ function getExpiryTimestamp() {
     }
     return parseInt(raw) || 0;
 }
-
+window.renderAiGreetingBubble = function (lang) {
+    const bubble = document.getElementById('aiSuggestion');
+    const chatPanel = document.getElementById('chatPanel');
+    if (!bubble || (chatPanel && chatPanel.style.display === 'flex')) return;
+    const activeLang = lang || localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi';
+    const userName = localStorage.getItem('admin_name') || (activeLang.startsWith('en') ? 'there' : 'Anh/Chị');
+    bubble.innerHTML = activeLang.startsWith('en')
+        ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
+        : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
+};
 function updateUI() {
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const status = localStorage.getItem('admin_status') || 'new';
@@ -243,20 +252,16 @@ function updateUI() {
     }
 
     if (!window._aiGreetingScheduled) {
-      window._aiGreetingScheduled = true;
-      setTimeout(() => {
-          const bubble = document.getElementById('aiSuggestion');
-          const chatPanel = document.getElementById('chatPanel');
-          if (bubble && (!chatPanel || chatPanel.style.display !== 'flex')) {
-              const currentLang = localStorage.getItem('preferred_lang') || localStorage.getItem('site_lang') || 'vi';
-              const userName = localStorage.getItem('admin_name') || 'Anh/Chị';
-              bubble.innerHTML = currentLang.startsWith('en')
-                  ? `Hello <strong id="userName">${userName}</strong>! 👋 How can I help you?`
-                  : `Dạ chào <strong id="userName">${userName}</strong>! 👋 Em hỗ trợ được gì không ạ?`;
-              bubble.style.display = 'block';
-          }
-      }, 3500);
-  }
+        window._aiGreetingScheduled = true;
+        setTimeout(() => {
+            const bubble = document.getElementById('aiSuggestion');
+            const chatPanel = document.getElementById('chatPanel');
+            if (bubble && (!chatPanel || chatPanel.style.display !== 'flex')) {
+                window.renderAiGreetingBubble();
+                bubble.style.display = 'block';
+            }
+        }, 3500);
+    }
 }
 
 function togglePrPreviewMode(showPr) {
@@ -536,7 +541,7 @@ function createSlug(str) {
 
 async function handleCreateAlbum() {
     const status = localStorage.getItem('admin_status');
-    const expiry = parseInt(localStorage.getItem('admin_expiry')) || 0;
+    const expiry = getExpiryTimestamp();
 
     if (status !== 'active' || expiry <= Date.now()) {
         showInlineMessage("Tài khoản của bạn chưa được kích hoạt hoặc đã hết hạn!", "error");
@@ -596,12 +601,14 @@ async function handleCreateAlbum() {
                 albumSlug: albumSlug,
                 folderName: folderTitle,
                 password: getConfiguredAlbumPassword(),
+                album_password: getConfiguredAlbumPassword(),
                 settings: {
                     download: document.getElementById('allowDownload').checked,
                     comment: document.getElementById('allowComment').checked,
                     limitPhotos: document.getElementById('limitPhotos').checked,
                     limitPhotosValue: document.getElementById('limitPhotos').checked ? (parseInt(document.getElementById('limitPhotosInput').value) || 0) : 0,
                     password: getConfiguredAlbumPassword(),
+                    album_password: getConfiguredAlbumPassword(),
                     watermarkEnabled: isWatermarkChecked,
                     watermarkLogo: currentLogo
                 }
@@ -675,8 +682,8 @@ function startGoogleLogin() {
 }
 
 function logoutAdmin() {
-    driveAccessToken = '';
-    driveTokenExpiresAt = 0;
+    if (typeof driveAccessToken !== 'undefined') driveAccessToken = '';
+    if (typeof driveTokenExpiresAt !== 'undefined') driveTokenExpiresAt = 0;
     window._driveConnectedFlag = false;
     localStorage.clear();
     sessionStorage.clear();
@@ -1224,7 +1231,9 @@ const _pickedThumbUrlMap = new WeakMap();
 
 function getPickedThumbUrl(file) {
     if (!_pickedThumbUrlMap.has(file)) {
-        _pickedThumbUrlMap.set(file, URL.createObjectURL(file));
+        const u = URL.createObjectURL(file);
+        _pickedThumbUrlMap.set(file, u);
+        _activePickedThumbUrls.push(u);
     }
     return _pickedThumbUrlMap.get(file);
 }
@@ -1251,7 +1260,11 @@ function updateCoverVisualOnly() {
     });
 }
 
+let _activePickedThumbUrls = [];
+
 function clearPickedDirectFiles() {
+    _activePickedThumbUrls.forEach(url => URL.revokeObjectURL(url));
+    _activePickedThumbUrls = [];
     pickedDirectFiles = [];
     selectedCoverIdx = 0;
     _pickedThumbUrlMap = new WeakMap();
