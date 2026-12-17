@@ -478,7 +478,7 @@ function closeZipLoading() {
             if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
         }
     } else {
-        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
         if (mainWorkGrid) mainWorkGrid.style.setProperty('display', 'none', 'important');
