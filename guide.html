@@ -31,38 +31,55 @@
         color: #052e16 !important;
     }
     .mock-cal-event {
-        background: #065f46 !important;
+        background: #047857 !important;
         color: #ecfdf5 !important;
+        font-size: 0.56rem;
+        font-weight: 700;
+        padding: 1px 4px;
+        border-radius: 4px;
+        margin-top: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
-@media (max-width: 575.98px) {
-    .mock-cal-grid {
-        gap: 2px !important;
+    .mock-lunar-sub {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.58rem;
+        line-height: 1.1;
+        color: var(--muted);
     }
-    .mock-cal-cell {
-        min-height: 44px !important;
-        padding: 3px 2px !important;
-        text-align: center;
+
+    @media (max-width: 575.98px) {
+        .mock-cal-grid {
+            gap: 3px !important;
+        }
+        .mock-cal-cell {
+            min-height: 46px !important;
+            padding: 4px 2px !important;
+            text-align: center !important;
+        }
+        .mock-cal-cell .mock-day-top {
+            display: block !important;
+            font-size: 0.68rem;
+            line-height: 1.1;
+        }
+        .mock-cal-cell .mock-lunar-sub {
+            margin-top: 4px !important;
+            font-size: 0.54rem !important;
+        }
+        .mock-cal-event {
+            font-size: 0 !important;
+            width: 6px !important;
+            height: 6px !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 4px auto 0 !important;
+            border-radius: 50% !important;
+            background: #10b981 !important;
+        }
     }
-    .mock-cal-cell > .d-flex {
-        flex-direction: column !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        line-height: 1.15;
-    }
-    .mock-cal-cell > .d-flex > span {
-        font-size: 0.54rem !important;
-    }
-    .mock-cal-event {
-        font-size: 0 !important;
-        width: 6px !important;
-        height: 6px !important;
-        min-height: 0 !important;
-        padding: 0 !important;
-        margin: 3px auto 0 !important;
-        border-radius: 50% !important;
-        background: #10b981 !important;
-    }
-}
+        
     </style>
     <script src="./assets/js/core.js?v=31.0" defer></script>
     <script>
@@ -540,18 +557,16 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex align-items-center flex-wrap gap-2">
-                                                <span class="btn-primary-gradient px-3 py-1 flex-grow-1 text-center fw-bold" style="font-size: 0.7rem; pointer-events: none; min-width: 165px;">
-                                                    <i class="fas fa-file-archive me-1"></i> Tải ZIP (80 ảnh từ Drive)
+                                            <div class="d-flex align-items-center flex-nowrap gap-1">
+                                                <span class="btn-primary-gradient px-2 py-1 flex-grow-1 text-center fw-bold text-nowrap" style="height: 28px; font-size: 0.68rem; pointer-events: none;">
+                                                    <i class="fas fa-file-archive me-1"></i> Tải ZIP
                                                 </span>
-                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                                                    <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
-                                                        <i class="fas fa-link"></i> Link
-                                                    </span>
-                                                    <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
-                                                        <i class="fas fa-pen"></i> Sửa
-                                                    </span>
-                                                </div>
+                                                <span class="btn-vip-ghost px-2 py-1 flex-shrink-0 text-nowrap" style="height: 28px; font-size: 0.68rem; pointer-events: none;">
+                                                    <i class="fas fa-link"></i> Link
+                                                </span>
+                                                <span class="btn-vip-ghost px-2 py-1 flex-shrink-0 text-nowrap" style="height: 28px; font-size: 0.68rem; pointer-events: none;">
+                                                    <i class="fas fa-pen"></i> Sửa
+                                                </span>
                                             </div>
                                         </div>
                                     </div>
@@ -742,124 +757,159 @@
 
                                                 <!-- Tuần 1: 30/11 - 06/12 -->
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">30/11</span><span class="text-muted-custom">22/10</span></div>
+                                                    <span class="mock-day-top"><span class="text-muted-custom">30/11</span></span>
+                                                    <span class="mock-lunar-sub">22/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>01</b><span class="text-muted-custom">23/10</span></div>
+                                                    <span class="mock-day-top"><b>01</b></span>
+                                                    <span class="mock-lunar-sub">23/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>02</b><span class="text-muted-custom">24/10</span></div>
+                                                    <span class="mock-day-top"><b>02</b></span>
+                                                    <span class="mock-lunar-sub">24/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>03</b><span class="text-muted-custom">25/10</span></div>
+                                                    <span class="mock-day-top"><b>03</b></span>
+                                                    <span class="mock-lunar-sub">25/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>04</b><span class="text-muted-custom">26/10</span></div>
+                                                    <span class="mock-day-top"><b>04</b></span>
+                                                    <span class="mock-lunar-sub">26/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>05</b><span class="text-muted-custom">27/10</span></div>
+                                                    <span class="mock-day-top"><b>05</b></span>
+                                                    <span class="mock-lunar-sub">27/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>06</b><span class="text-muted-custom">28/10</span></div>
+                                                    <span class="mock-day-top"><b>06</b></span>
+                                                    <span class="mock-lunar-sub">28/10</span>
                                                 </div>
 
                                                 <!-- Tuần 2: 07 - 13/12 -->
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>07</b><span class="text-muted-custom">29/10</span></div>
+                                                    <span class="mock-day-top"><b>07</b></span>
+                                                    <span class="mock-lunar-sub">29/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>08</b><span class="text-muted-custom">30/10</span></div>
+                                                    <span class="mock-day-top"><b>08</b></span>
+                                                    <span class="mock-lunar-sub">30/10</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>09</b><span class="text-emerald fw-bold">01/11</span></div>
+                                                    <span class="mock-day-top"><b>09</b></span>
+                                                    <span class="mock-lunar-sub text-emerald fw-bold">01/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>10</b><span class="text-muted-custom">02/11</span></div>
+                                                    <span class="mock-day-top"><b>10</b></span>
+                                                    <span class="mock-lunar-sub">02/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>11</b><span class="text-muted-custom">03/11</span></div>
+                                                    <span class="mock-day-top"><b>11</b></span>
+                                                    <span class="mock-lunar-sub">03/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell today">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>12</b><span class="text-emerald">04/11</span></div>
+                                                    <span class="mock-day-top"><b class="text-emerald">12</b></span>
+                                                    <span class="mock-lunar-sub" style="color: var(--brand);">04/11</span>
                                                     <div class="mock-cal-event">08:00 Khánh Trần</div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>13</b><span class="text-muted-custom">05/11</span></div>
+                                                    <span class="mock-day-top"><b>13</b></span>
+                                                    <span class="mock-lunar-sub">05/11</span>
                                                     <div class="mock-cal-event">08:30 Ken Nguyen</div>
                                                 </div>
 
                                                 <!-- Tuần 3: 14 - 20/12 -->
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>14</b><span class="text-muted-custom">06/11</span></div>
+                                                    <span class="mock-day-top"><b>14</b></span>
+                                                    <span class="mock-lunar-sub">06/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>15</b><span class="text-muted-custom">07/11</span></div>
+                                                    <span class="mock-day-top"><b>15</b></span>
+                                                    <span class="mock-lunar-sub">07/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>16</b><span class="text-muted-custom">08/11</span></div>
+                                                    <span class="mock-day-top"><b>16</b></span>
+                                                    <span class="mock-lunar-sub">08/11</span>
                                                     <div class="mock-cal-event">19:00 Giao Album</div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>17</b><span class="text-muted-custom">09/11</span></div>
+                                                    <span class="mock-day-top"><b>17</b></span>
+                                                    <span class="mock-lunar-sub">09/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>18</b><span class="text-muted-custom">10/11</span></div>
+                                                    <span class="mock-day-top"><b>18</b></span>
+                                                    <span class="mock-lunar-sub">10/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>19</b><span class="text-muted-custom">11/11</span></div>
+                                                    <span class="mock-day-top"><b>19</b></span>
+                                                    <span class="mock-lunar-sub">11/11</span>
                                                     <div class="mock-cal-event">07:30 Rước Dâu</div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>20</b><span class="text-muted-custom">12/11</span></div>
+                                                    <span class="mock-day-top"><b>20</b></span>
+                                                    <span class="mock-lunar-sub">12/11</span>
                                                     <div class="mock-cal-event">14:00 Minh &amp; Lan</div>
                                                 </div>
 
                                                 <!-- Tuần 4: 21 - 27/12 -->
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>21</b><span class="text-muted-custom">13/11</span></div>
+                                                    <span class="mock-day-top"><b>21</b></span>
+                                                    <span class="mock-lunar-sub">13/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>22</b><span class="text-muted-custom">14/11</span></div>
+                                                    <span class="mock-day-top"><b>22</b></span>
+                                                    <span class="mock-lunar-sub">14/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>23</b><span class="text-emerald fw-bold">15/11</span></div>
+                                                    <span class="mock-day-top"><b>23</b></span>
+                                                    <span class="mock-lunar-sub text-emerald fw-bold">15/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>24</b><span class="text-muted-custom">16/11</span></div>
+                                                    <span class="mock-day-top"><b>24</b></span>
+                                                    <span class="mock-lunar-sub">16/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>25</b><span class="text-muted-custom">17/11</span></div>
+                                                    <span class="mock-day-top"><b>25</b></span>
+                                                    <span class="mock-lunar-sub">17/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>26</b><span class="text-muted-custom">18/11</span></div>
+                                                    <span class="mock-day-top"><b>26</b></span>
+                                                    <span class="mock-lunar-sub">18/11</span>
                                                     <div class="mock-cal-event">09:00 Pre-Wedding</div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>27</b><span class="text-muted-custom">19/11</span></div>
+                                                    <span class="mock-day-top"><b>27</b></span>
+                                                    <span class="mock-lunar-sub">19/11</span>
                                                 </div>
 
                                                 <!-- Tuần 5: 28 - 31/12 & đầu tháng 01 -->
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>28</b><span class="text-muted-custom">20/11</span></div>
+                                                    <span class="mock-day-top"><b>28</b></span>
+                                                    <span class="mock-lunar-sub">20/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>29</b><span class="text-muted-custom">21/11</span></div>
+                                                    <span class="mock-day-top"><b>29</b></span>
+                                                    <span class="mock-lunar-sub">21/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>30</b><span class="text-muted-custom">22/11</span></div>
+                                                    <span class="mock-day-top"><b>30</b></span>
+                                                    <span class="mock-lunar-sub">22/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><b>31</b><span class="text-muted-custom">23/11</span></div>
+                                                    <span class="mock-day-top"><b>31</b></span>
+                                                    <span class="mock-lunar-sub">23/11</span>
                                                     <div class="mock-cal-event">16:00 Trả File Gốc</div>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">01/01</span><span class="text-muted-custom">24/11</span></div>
+                                                    <span class="mock-day-top"><span class="text-muted-custom">01/01</span></span>
+                                                    <span class="mock-lunar-sub">24/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">02/01</span><span class="text-muted-custom">25/11</span></div>
+                                                    <span class="mock-day-top"><span class="text-muted-custom">02/01</span></span>
+                                                    <span class="mock-lunar-sub">25/11</span>
                                                 </div>
                                                 <div class="mock-cal-cell">
-                                                    <div class="d-flex justify-content-between" style="font-size: 0.62rem;"><span class="text-muted-custom">03/01</span><span class="text-muted-custom">26/11</span></div>
+                                                    <span class="mock-day-top"><span class="text-muted-custom">03/01</span></span>
+                                                    <span class="mock-lunar-sub">26/11</span>
                                                 </div>
                                             </div>  
                                         </div>
