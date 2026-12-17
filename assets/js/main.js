@@ -1571,6 +1571,7 @@ async function executeDirectDriveUpload(customFilesList = null) {
                 coverImageId: coverPhoto ? coverPhoto.id : '',
                 totalPhotos: uploadedPhotos.length,
                 password: passwordVal,
+                album_password: passwordVal,
                 settings: {
                     download: Boolean(document.getElementById('allowDownload')?.checked),
                     comment: Boolean(document.getElementById('allowComment')?.checked),
@@ -1579,6 +1580,7 @@ async function executeDirectDriveUpload(customFilesList = null) {
                         ? (parseInt(document.getElementById('limitPhotosInput')?.value, 10) || 0)
                         : 0,
                     password: passwordVal,
+                    album_password: passwordVal,
                     watermarkEnabled: isWatermarkChecked,
                     watermarkLogo: currentLogo
                 },
@@ -1587,8 +1589,12 @@ async function executeDirectDriveUpload(customFilesList = null) {
         });
 
         if (!saveRes.ok) throw new Error(`Server error (${saveRes.status})`);
-        const resData = await saveRes.json();
+        const resData = await createRes.json().catch(() => ({}));
         const resultObj = Array.isArray(resData) ? resData[0] : resData;
+        
+        if (!createRes.ok || resultObj?.success === false) {
+            throw new Error(resultObj?.error || resultObj?.message || "Máy chủ từ chối lưu dữ liệu!");
+        }
         const finalSlug = resultObj?.albumSlug || resultObj?.album_slug || albumSlug;
         const clientLink = resultObj?.clientLink || `https://chonanhnhanh.vn/${studioSlug}/${finalSlug}`;
 
