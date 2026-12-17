@@ -332,6 +332,25 @@
         let pollingInterval = null;
         let currentPaymentCode = '';
 
+        function handleSessionExpired(msg) {
+            alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = '/';
+        }
+
+        function hasValidSessionOrRedirect() {
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const token = localStorage.getItem('admin_session_token');
+            if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = '/';
+                return false;
+            }
+            return true;
+        }
+
         const isEnLang = () => ((typeof getActiveLang === 'function') ? getActiveLang() : 'vi') === 'en';
         function getPkgDisplayName(data) {
             if (!isEnLang()) return data.name;
@@ -399,6 +418,7 @@
 
         async function processPayment() {
             const en = isEnLang();
+            userEmail = localStorage.getItem('admin_email');
             if (!userEmail) {
                 alert(en ? "Please sign in to your Studio account before renewing." : "Vui lòng đăng nhập tài khoản Studio trước khi gia hạn.");
                 window.location.href = '/';
@@ -424,12 +444,17 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         email: userEmail,
+                        sessionToken: localStorage.getItem('admin_session_token') || '',
                         paymentCode: code,
                         amount: selectedPkgData.price,
                         months: selectedPkgData.months,
                         timestamp: Date.now()
                     })
                 });
+                if (res.status === 401 || res.status === 403) {
+                    handleSessionExpired();
+                    return;
+                }
                 if (!res.ok) throw new Error('HTTP ' + res.status);
 
                 const data = await res.json();
@@ -450,6 +475,7 @@
         }
 
         async function verifyTransactionStatus(code, isManual = false) {
+            userEmail = localStorage.getItem('admin_email') || userEmail;
             if (!code || !userEmail) return;
             const en = isEnLang();
             try {
@@ -459,9 +485,15 @@
                     body: JSON.stringify({
                         action: 'check_status',
                         email: userEmail,
+                        sessionToken: localStorage.getItem('admin_session_token') || '',
                         paymentCode: code
                     })
                 });
+                if (res.status === 401 || res.status === 403) {
+                    if (pollingInterval) clearInterval(pollingInterval);
+                    handleSessionExpired();
+                    return;
+                }
                 const data = await res.json();
                 if (data.status === 'active') {
                     if (pollingInterval) clearInterval(pollingInterval);
@@ -565,15 +597,17 @@
                 const navLinks = document.getElementById('adminNavLinks');
                 const loggedInNav = document.getElementById('loggedInNav');
                 const loggedOutNav = document.getElementById('loggedOutNav');
-                if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
+                if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
                 if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
                 if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
             }
         }
 
         function logoutAdmin() {
+            if (pollingInterval) clearInterval(pollingInterval);
             localStorage.clear();
-            window.location.href = 'index';
+            sessionStorage.clear();
+            window.location.href = '/';
         }
 
         const _origChangeLangPay = window.changeLanguage;
@@ -585,7 +619,28 @@
             };
         }
 
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+                if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
+                    if (pollingInterval) clearInterval(pollingInterval);
+                    window.location.href = '/';
+                    return;
+                }
+                userEmail = localStorage.getItem('admin_email');
+                updateHeaderUI();
+                refreshDynamicPaymentLabels();
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
+                if (!hasValidSessionOrRedirect()) return;
+                updateHeaderUI();
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
+            if (!hasValidSessionOrRedirect()) return;
             updateHeaderUI();
             refreshDynamicPaymentLabels();
         });
