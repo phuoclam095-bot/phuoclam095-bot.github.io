@@ -1,62 +1,81 @@
-const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT: '/api/export_filenames',SELECTED_PHOTOS: '/api/get-selected-photos', NOTES: '/api/get-album-notes', CLIENT: 'https://chonanhnhanh.vn/' };
-        
-        let adminEmail = localStorage.getItem('admin_email'), allAlbums = [];
+const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT: '/api/export_filenames', SELECTED_PHOTOS: '/api/get-selected-photos', NOTES: '/api/get-album-notes', CLIENT: 'https://chonanhnhanh.vn/' };
 
-        function getAlbumCacheKey() {
-            const email = localStorage.getItem('admin_email') || adminEmail || 'default';
-            return 'cache_albums_' + email;
-        }
+let adminEmail = localStorage.getItem('admin_email'), allAlbums = [];
 
-        function showToast(msg) { const t = document.getElementById('toastNotice'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2200); }
-        function filterAlbums() { const kw = document.getElementById('albumSearch').value.toLowerCase(); renderAlbums(allAlbums.filter(a => (a.folderName || a.name || '').toLowerCase().includes(kw))); }
-        let displayedCount = 0;
-        const pageSize = 20; 
-        
-        function renderAlbums(albums) {
-                    const grid = document.getElementById('albumGrid');
-                    if (!grid) return;
-                    
-                    grid.innerHTML = '';
-                    displayedCount = 0;
-                    window._currentFilteredAlbums = albums;
-                    appendMoreAlbums();
-                    
-                    document.getElementById('albumCount').innerText = albums.length;
-                    
-                    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-                    if (typeof applyTranslations === 'function') {
-                        applyTranslations(currentLang); 
-                    }
-                }
-        
-        function appendMoreAlbums() {
-            const grid = document.getElementById('albumGrid');
-            const albums = window._currentFilteredAlbums || [];
-            
-            if (displayedCount >= albums.length) return;
-            
-            const nextBatch = albums.slice(displayedCount, displayedCount + pageSize);
-            const fragment = document.createDocumentFragment(); // Viết gọn chuẩn DOM Fragment
-            
-            nextBatch.forEach((a, idx) => {
-                const cardNode = createAlbumCard(a, displayedCount + idx);
-                fragment.appendChild(cardNode);
-            });
-            
-            grid.appendChild(fragment);
-            displayedCount += nextBatch.length; 
-            const currentLang = localStorage.getItem('preferred_lang') || 'vi';
-                    if (typeof applyTranslations === 'function') {
-                        applyTranslations(currentLang); 
-                    }
-        }
-        window.addEventListener('scroll', () => {
-            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 300) {
-                appendMoreAlbums();
-            }
-        });
+function handleSessionExpired(msg) {
+    alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = '/';
+}
 
-       function getAlbumProgressInfo(album) {
+function hasValidSessionOrRedirect() {
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+    const token = localStorage.getItem('admin_session_token');
+    if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = '/';
+        return false;
+    }
+    return true;
+}
+
+function getAlbumCacheKey() {
+    const email = localStorage.getItem('admin_email') || adminEmail || 'default';
+    return 'cache_albums_' + email;
+}
+
+function showToast(msg) { const t = document.getElementById('toastNotice'); t.innerText = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2200); }
+function filterAlbums() { const kw = document.getElementById('albumSearch').value.toLowerCase(); renderAlbums(allAlbums.filter(a => (a.folderName || a.name || '').toLowerCase().includes(kw))); }
+let displayedCount = 0;
+const pageSize = 20;
+
+function renderAlbums(albums) {
+    const grid = document.getElementById('albumGrid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+    displayedCount = 0;
+    window._currentFilteredAlbums = albums;
+    appendMoreAlbums();
+
+    document.getElementById('albumCount').innerText = albums.length;
+
+    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    if (typeof applyTranslations === 'function') {
+        applyTranslations(currentLang);
+    }
+}
+
+function appendMoreAlbums() {
+    const grid = document.getElementById('albumGrid');
+    const albums = window._currentFilteredAlbums || [];
+
+    if (displayedCount >= albums.length) return;
+
+    const nextBatch = albums.slice(displayedCount, displayedCount + pageSize);
+    const fragment = document.createDocumentFragment(); // Viết gọn chuẩn DOM Fragment
+
+    nextBatch.forEach((a, idx) => {
+        const cardNode = createAlbumCard(a, displayedCount + idx);
+        fragment.appendChild(cardNode);
+    });
+
+    grid.appendChild(fragment);
+    displayedCount += nextBatch.length;
+    const currentLang = localStorage.getItem('preferred_lang') || 'vi';
+    if (typeof applyTranslations === 'function') {
+        applyTranslations(currentLang);
+    }
+}
+window.addEventListener('scroll', () => {
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 300) {
+        appendMoreAlbums();
+    }
+});
+
+function getAlbumProgressInfo(album) {
     const isEn = (
         localStorage.getItem('preferred_lang') ||
         localStorage.getItem('site_lang') ||
@@ -95,7 +114,8 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
         statusClass: 'is-selecting'
     };
 }
-    function createAlbumCard(album, index = 0) {
+
+function createAlbumCard(album, index = 0) {
     const card = document.createElement('div');
     const id = album.folder_id || album.folderId || album.id;
     const isPriority = index < 8;
@@ -189,9 +209,10 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
         </div>`;
     return card;
 }
-    const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
 
-  async function downloadSelectedZip(folderId, albumName, buttonElement) {
+const PATH_ZIP_DOWNLOAD = '/api/download-selected-zip';
+
+async function downloadSelectedZip(folderId, albumName, buttonElement) {
     const fallbackBtn = document.querySelector(`#card-${folderId} .btn-act-zip`);
     const btn = buttonElement || fallbackBtn || (typeof event !== 'undefined' && event?.currentTarget ? event.currentTarget : null);
     const oldBtnContent = btn ? btn.innerHTML : '';
@@ -201,39 +222,47 @@ const PATHS = { LIST: '/api/get-album-list', DELETE: '/api/delete-album', EXPORT
         btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Đang nén ZIP...`;
     }
 
-    
     const loadingModal = document.getElementById('zipLoadingModal');
     const statusText = document.getElementById('zipStatusText');
     if (loadingModal) loadingModal.style.display = 'flex';
-    
+
     // if (statusText) {
     //     statusText.innerHTML = `Đang đóng gói album <b>"${albumName}"</b>.<br>Tốc độ nhanh hay chậm phụ thuộc vào đường truyền mạng và dung lượng ảnh...`;
     // }
 
     try {
-        const response = await fetch(`${PATH_ZIP_DOWNLOAD}?folderId=${folderId}`);
-        
+        const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
+        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
+        const response = await fetch(
+            `${PATH_ZIP_DOWNLOAD}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
+        );
+
+        if (response.status === 401 || response.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+
         if (!response.ok) {
             throw new Error(`Lỗi máy chủ: ${response.status}`);
         }
         const blob = await response.blob();
-        
+
         if (blob.size < 100) {
             throw new Error("File ZIP trả về trống hoặc không có dữ liệu!");
         }
-        
+
         const downloadUrl = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = downloadUrl;
         a.download = `${albumName || 'album'}_chon_anh.zip`;
         document.body.appendChild(a);
         a.click();
-        
+
         a.remove();
         window.URL.revokeObjectURL(downloadUrl);
-        
+
         showToast("Tải file ZIP thành công!");
-        
+
     } catch (error) {
         console.error("Lỗi tải ZIP:", error);
         alert(`Không thể tải file ZIP: ${error.message}`);
@@ -250,35 +279,38 @@ function closeZipLoading() {
     const loadingModal = document.getElementById('zipLoadingModal');
     if (loadingModal) loadingModal.style.display = 'none';
 }
-    function openAlbumLinksModal(albumName, clientUrl, driveUrl) {
-        document.getElementById('linksModalAlbumName').innerText = `Album: ${albumName}`;
-        document.getElementById('inputClientLink').value = clientUrl;
-        document.getElementById('inputDriveLink').value = driveUrl;
-        
-        new bootstrap.Modal(document.getElementById('albumLinksModal')).show();
-    }
-    function copyLinkText(elementId) {
-        const inputEl = document.getElementById(elementId);
-        inputEl.select();
-        inputEl.setSelectionRange(0, 99999); 
-        navigator.clipboard.writeText(inputEl.value).then(() => {
-            showToast("Đã sao chép liên kết vào bộ nhớ tạm!");
-        }).catch(err => {
-            console.error("Lỗi khi sao chép: ", err);
-            showToast("Không thể sao chép liên kết!");
-        });
-    }
 
-        function createSlug(str) {
-            if (!str) return 'album';
-            return str.toString().toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[đĐ]/g, 'd')
-                .replace(/([^0-9a-z])/g, '')
-                .trim();
-        }
-        async function openSelectedPhotosModal(folderId, albumName) {
+function openAlbumLinksModal(albumName, clientUrl, driveUrl) {
+    document.getElementById('linksModalAlbumName').innerText = `Album: ${albumName}`;
+    document.getElementById('inputClientLink').value = clientUrl;
+    document.getElementById('inputDriveLink').value = driveUrl;
+
+    new bootstrap.Modal(document.getElementById('albumLinksModal')).show();
+}
+
+function copyLinkText(elementId) {
+    const inputEl = document.getElementById(elementId);
+    inputEl.select();
+    inputEl.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(inputEl.value).then(() => {
+        showToast("Đã sao chép liên kết vào bộ nhớ tạm!");
+    }).catch(err => {
+        console.error("Lỗi khi sao chép: ", err);
+        showToast("Không thể sao chép liên kết!");
+    });
+}
+
+function createSlug(str) {
+    if (!str) return 'album';
+    return str.toString().toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .replace(/([^0-9a-z])/g, '')
+        .trim();
+}
+
+async function openSelectedPhotosModal(folderId, albumName) {
     showToast("Đang tải danh sách ảnh đã chọn...");
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
@@ -286,6 +318,10 @@ function closeZipLoading() {
         const res = await fetch(
             `${PATHS.SELECTED_PHOTOS}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
         );
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         const data = await res.json();
 
         currentLightboxPhotos = Array.isArray(data) ? data : (data.photos || data.data || data.items || []);
@@ -309,87 +345,99 @@ function closeZipLoading() {
         showToast("Không thể tải danh sách ảnh đã chọn!");
     }
 }
-       async function openNoteModal(folderId, albumName) {
-            showToast("Đang tải ghi chú...");
-            try {
-                const email = encodeURIComponent(localStorage.getItem('admin_email') || '');
-                const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-                const res = await fetch(`${PATHS.NOTES}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`);
-                const data = await res.json();
-                const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
-        
-                document.getElementById('noteModalInfo').innerText = `Album: ${albumName}`;
-                const container = document.getElementById('noteListContainer');
-                container.innerHTML = '';
-        
-                let hasNote = false;
-                photos.forEach(p => {
-                    const contentNote = p.note;
-                    if (contentNote && String(contentNote).trim() !== '') {
-                        hasNote = true;
-                        container.innerHTML += `
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); padding: 15px; border-radius: 15px; margin-bottom: 10px;">
-                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
-                                    <img src="https://drive.google.com/thumbnail?id=${p.id}&sz=w100" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary);">
-                                    <div style="font-size: 0.8rem; color: var(--primary); font-weight: 800;">📷 Tên ảnh: ${p.name}</div>
-                                </div>
-                                <div style="font-size: 0.9rem; color: #fff; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; border-left: 3px solid var(--primary);">
-                                    <b>Ghi chú:</b> ${contentNote}
-                                </div>
-                            </div>
-                        `;
-                    }
-                });
-        
-                new bootstrap.Modal(document.getElementById('noteModal')).show();
-            } catch(e) {
-                console.error(e);
-                showToast("Không thể tải ghi chú!");
-            }
-        }
-        async function handleExportClick(id, name) {
-            showToast("Đang trích xuất dữ liệu...");
-            try {
-                const res = await fetch(PATHS.EXPORT, { 
-                    method: 'POST', 
-                    headers: { 'Content-Type': 'application/json' }, 
-                    body: JSON.stringify({
-                            folderId: id,
-                            adminEmail: localStorage.getItem('admin_email') || '',
-                            sessionToken: localStorage.getItem('admin_session_token') || ''
-                        })
-                });
-                const data = await res.json(); 
-                const result = Array.isArray(data) ? data[0] : data;
 
-                if (result && result.fileNamesForCopy) {
-                    const formattedNames = result.fileNamesForCopy.split(',').map(n => n.trim()).join('\n');
-                    document.getElementById('modalInfo').innerText = `Album: ${name} (${result.selectedPhotos || 0} ảnh)`;
-                    document.getElementById('fileNamesOutput').value = formattedNames;
-                    new bootstrap.Modal(document.getElementById('exportModal')).show(); 
-                    showToast("Dữ liệu đã sẵn sàng");
-                } else { 
-                    showToast("Chưa chọn ảnh nào"); 
-                }
-            } catch (e) { 
-                console.error(e);
-                showToast("Khách chưa chọn ảnh"); 
-            }
+async function openNoteModal(folderId, albumName) {
+    showToast("Đang tải ghi chú...");
+    try {
+        const email = encodeURIComponent(localStorage.getItem('admin_email') || '');
+        const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
+        const res = await fetch(`${PATHS.NOTES}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`);
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
         }
-        function getExpiryTimestamp() {
-            let raw = localStorage.getItem('admin_expiry');
-            if (!raw) return 0;
-            if (raw.includes('/')) {
-                let parts = raw.split(/[\s/:]+/);
-                if (parts.length >= 3) {
-                    return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
-                }
-            }
-            return parseInt(raw) || 0;
-        }
-        function copyFileNames() { const txt = document.getElementById('fileNamesOutput').value; if(!txt) return; navigator.clipboard.writeText(txt.split('\n').join(',')).then(() => { showToast("Đã sao chép danh sách"); }); }
+        const data = await res.json();
+        const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
 
-       async function deleteAlbum(id, name) {
+        document.getElementById('noteModalInfo').innerText = `Album: ${albumName}`;
+        const container = document.getElementById('noteListContainer');
+        container.innerHTML = '';
+
+        let hasNote = false;
+        photos.forEach(p => {
+            const contentNote = p.note;
+            if (contentNote && String(contentNote).trim() !== '') {
+                hasNote = true;
+                container.innerHTML += `
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 235, 176, 0.2); padding: 15px; border-radius: 15px; margin-bottom: 10px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <img src="https://drive.google.com/thumbnail?id=${p.id}&sz=w100" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px; border: 1px solid var(--primary);">
+                            <div style="font-size: 0.8rem; color: var(--primary); font-weight: 800;">📷 Tên ảnh: ${p.name}</div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #fff; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; border-left: 3px solid var(--primary);">
+                            <b>Ghi chú:</b> ${contentNote}
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        new bootstrap.Modal(document.getElementById('noteModal')).show();
+    } catch (e) {
+        console.error(e);
+        showToast("Không thể tải ghi chú!");
+    }
+}
+
+async function handleExportClick(id, name) {
+    showToast("Đang trích xuất dữ liệu...");
+    try {
+        const res = await fetch(PATHS.EXPORT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                folderId: id,
+                adminEmail: localStorage.getItem('admin_email') || '',
+                sessionToken: localStorage.getItem('admin_session_token') || ''
+            })
+        });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+        const data = await res.json();
+        const result = Array.isArray(data) ? data[0] : data;
+
+        if (result && result.fileNamesForCopy) {
+            const formattedNames = result.fileNamesForCopy.split(',').map(n => n.trim()).join('\n');
+            document.getElementById('modalInfo').innerText = `Album: ${name} (${result.selectedPhotos || 0} ảnh)`;
+            document.getElementById('fileNamesOutput').value = formattedNames;
+            new bootstrap.Modal(document.getElementById('exportModal')).show();
+            showToast("Dữ liệu đã sẵn sàng");
+        } else {
+            showToast("Chưa chọn ảnh nào");
+        }
+    } catch (e) {
+        console.error(e);
+        showToast("Khách chưa chọn ảnh");
+    }
+}
+
+function getExpiryTimestamp() {
+    let raw = localStorage.getItem('admin_expiry');
+    if (!raw) return 0;
+    if (raw.includes('/')) {
+        let parts = raw.split(/[\s/:]+/);
+        if (parts.length >= 3) {
+            return new Date(parts[2], parts[1] - 1, parts[0], parts[3] || 0, parts[4] || 0, parts[5] || 0).getTime();
+        }
+    }
+    return parseInt(raw) || 0;
+}
+
+function copyFileNames() { const txt = document.getElementById('fileNamesOutput').value; if (!txt) return; navigator.clipboard.writeText(txt.split('\n').join(',')).then(() => { showToast("Đã sao chép danh sách"); }); }
+
+async function deleteAlbum(id, name) {
     if (!confirm(`Bạn có chắc chắn muốn xóa album: "${name}" không?`)) return;
 
     const cardEl = document.getElementById(`card-${id}`);
@@ -424,6 +472,10 @@ function closeZipLoading() {
                 sessionToken: localStorage.getItem('admin_session_token') || ''
             })
         });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         const data = await res.json();
 
         if (data.success) {
@@ -441,7 +493,8 @@ function closeZipLoading() {
         restoreBtn();
     }
 }
-        function updateHeaderUI() {
+
+function updateHeaderUI() {
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const status = localStorage.getItem('admin_status') || 'new';
     const expiry = getExpiryTimestamp();
@@ -498,17 +551,19 @@ function closeZipLoading() {
         if (vipExpiredBlockNotice) vipExpiredBlockNotice.style.setProperty('display', 'block', 'important');
     }
 }
-            function handleCopyTabClick(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                if (window.innerWidth <= 991.98) {
-                    alert("Xin lỗi tính năng này không thể sử dụng trên điện thoại");
-                } else {
-                    window.location.href = 'copy_local';
-                }
-            }
-          function openSettingsModal(folderId) {
+
+function handleCopyTabClick(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (window.innerWidth <= 991.98) {
+        alert("Xin lỗi tính năng này không thể sử dụng trên điện thoại");
+    } else {
+        window.location.href = 'copy_local';
+    }
+}
+
+function openSettingsModal(folderId) {
     const album = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
     if (!album) return;
 
@@ -589,6 +644,10 @@ async function saveAlbumSettings() {
                 sessionToken: localStorage.getItem('admin_session_token') || ''
             })
         });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         const result = await res.json();
         if (result.success) {
             showToast("Cập nhật thành công!");
@@ -618,41 +677,42 @@ async function saveAlbumSettings() {
         alert("Lỗi kết nối máy chủ!");
     }
 }
-        let editStoredLogoBase64 = ''; 
 
-        function toggleEditWatermarkInput() {
-            const isChecked = document.getElementById('editWatermarkEnabled').checked;
-            document.getElementById('editLogoUploadContainer').style.display = isChecked ? 'block' : 'none';
+let editStoredLogoBase64 = '';
+
+function toggleEditWatermarkInput() {
+    const isChecked = document.getElementById('editWatermarkEnabled').checked;
+    document.getElementById('editLogoUploadContainer').style.display = isChecked ? 'block' : 'none';
+}
+
+function processEditLogoFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.size > 1024 * 1024) {
+        alert("Dung lượng file logo quá lớn! Vui lòng chọn ảnh dưới 1MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        editStoredLogoBase64 = e.target.result;
+        const preview = document.getElementById('editLogoPreview');
+        if (preview) {
+            preview.src = editStoredLogoBase64;
+            preview.style.display = 'block';
         }
-        function processEditLogoFile(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+    };
+    reader.readAsDataURL(file);
+}
 
-            if (file.size > 1024 * 1024) {
-                alert("Dung lượng file logo quá lớn! Vui lòng chọn ảnh dưới 1MB.");
-                return;
-            }
+let currentLightboxPhotos = [];
+let currentIndex = 0;
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                editStoredLogoBase64 = e.target.result;
-                const preview = document.getElementById('editLogoPreview');
-                if (preview) {
-                    preview.src = editStoredLogoBase64;
-                    preview.style.display = 'block';
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-
-        let currentLightboxPhotos = [];
-        let currentIndex = 0;
-        
-        function openClientLightbox(index) {
+function openClientLightbox(index) {
     currentIndex = index;
     renderLightboxCurrent();
-    
+
     let lightboxEl = document.getElementById('clientLightboxModal');
     let modalInstance = bootstrap.Modal.getInstance(lightboxEl);
     if (!modalInstance) {
@@ -661,8 +721,7 @@ async function saveAlbumSettings() {
     modalInstance.show();
 }
 
-
-        let currentCoverFolderId = '';
+let currentCoverFolderId = '';
 
 // Hàm dùng chung để xếp Masonry chuẩn như Client Gallery
 function renderClientMasonry(gridEl, photosList, mode) {
@@ -734,6 +793,7 @@ function renderClientMasonry(gridEl, photosList, mode) {
         items.push({ el: item, img: imgEl });
     });
 }
+
 // 1. Modal Đổi Ảnh Bìa
 async function openDirectCoverModal(folderId, albumName) {
     currentCoverFolderId = folderId;
@@ -760,6 +820,7 @@ async function openDirectCoverModal(folderId, albumName) {
         grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
     }
 }
+
 async function selectThisAsCover(photoId) {
     showToast("Đang cập nhật ảnh bìa mới...");
     try {
@@ -773,22 +834,26 @@ async function selectThisAsCover(photoId) {
                 sessionToken: localStorage.getItem('admin_session_token') || ''
             })
         });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         const result = await res.json();
-        
+
         if (result.success || res.ok) {
             showToast("Đã đổi ảnh bìa thành công!");
-            
+
             const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(currentCoverFolderId));
             if (targetAlbum) {
                 targetAlbum.cover_image_id = photoId;
-                targetAlbum.thumbnailFileId = photoId; 
+                targetAlbum.thumbnailFileId = photoId;
 
                 const localStudioSlug = localStorage.getItem('admin_studio_slug');
                 let rawStudio = localStudioSlug || targetAlbum.studio_slug || targetAlbum.studioSlug || targetAlbum.studio || 'studio';
                 const studioSlug = createSlug(rawStudio);
                 const folderName = targetAlbum.folderName || targetAlbum.name || 'album';
                 const albumSlug = targetAlbum.album_slug || targetAlbum.albumSlug || createSlug(folderName);
-                
+
                 // === GỌI NGẨM SANG N8N ĐỂ LÀM NÓNG LẠI CACHE KHI ĐỔI ẢNH BÌA ===
                 fetch('/api/warmup-cache', {
                     method: 'POST',
@@ -807,127 +872,165 @@ async function selectThisAsCover(photoId) {
         alert("Lỗi kết nối máy chủ khi lưu ảnh bìa!");
     }
 }
-       function renderLightboxCurrent() {
-            if (currentLightboxPhotos.length === 0) return;
-            const p = currentLightboxPhotos[currentIndex];
-            const cleanId = p.id ? String(p.id).trim() : '';
-            const imgUrl = p.url || (cleanId ? `https://lh3.googleusercontent.com/d/${cleanId}=w1600` : '');
-            const fallbackUrl = cleanId ? `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1600` : '';
-            const imgName = p.name || `Ảnh ${currentIndex + 1}`;
-            
-            const mainImg = document.getElementById('lightboxMainImage');
-            if (mainImg) {
-                mainImg.referrerPolicy = 'no-referrer';
-                mainImg.dataset.tried = '';
-                mainImg.onerror = function() {
-                    if (!this.dataset.tried && fallbackUrl) {
-                        this.dataset.tried = '1';
-                        this.src = fallbackUrl;
-                    }
-                };
-                mainImg.src = imgUrl;
-            }
-        
-            const nameEl = document.getElementById('lightboxPhotoName');
-            if (nameEl) {
-                nameEl.innerText = `${imgName}  (${currentIndex + 1} / ${currentLightboxPhotos.length})`;
-            }
-            
-            const thumbBar = document.getElementById('lightboxThumbnailsBar');
-            if (!thumbBar) return;
-            
-            thumbBar.innerHTML = '';
-            
-            currentLightboxPhotos.forEach((item, idx) => {
-                const tCleanId = item.id ? String(item.id).trim() : '';
-                const tUrl = item.url || (tCleanId ? `https://lh3.googleusercontent.com/d/${tCleanId}=w200` : '');
-                const tFallback = tCleanId ? `https://drive.google.com/thumbnail?id=${tCleanId}&sz=w200` : '';
-                const isActive = idx === currentIndex ? 'border: 2px solid var(--primary); transform: scale(1.1);' : 'border: 1px solid rgba(255,255,255,0.2); opacity: 0.6;';
-        
-                thumbBar.innerHTML += `
-                    <img src="${tUrl}" referrerpolicy="no-referrer" width="55" height="55"
-                         onerror="if(!this.dataset.tried && '${tFallback}'){this.dataset.tried='1';this.src='${tFallback}';}"
-                         onclick="jumpToLightboxIndex(${idx})" 
-                         style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}" 
-                         title="${item.name || ''}" alt="${item.name || ''}">
-                `;
-            });
-        }
-        
-        function changeLightboxImage(direction) {
-            currentIndex += direction;
-            if (currentIndex < 0) {
-                currentIndex = currentLightboxPhotos.length - 1;
-            } else if (currentIndex >= currentLightboxPhotos.length) {
-                currentIndex = 0;
-            }
-            renderLightboxCurrent();
-        }
 
-        function toSlug(str) {
-            if (!str) return '';
-            return str.toString().toLowerCase()
-                .normalize('NFD') 
-                .replace(/[\u0300-\u036f]/g, '') 
-                .replace(/[đĐ]/g, 'd') 
-                .replace(/([^0-9a-z])/g, '') 
-                .trim();
-        }
-        
-        function jumpToLightboxIndex(idx) {
-            currentIndex = idx;
-            renderLightboxCurrent();
-        }
+function renderLightboxCurrent() {
+    if (currentLightboxPhotos.length === 0) return;
+    const p = currentLightboxPhotos[currentIndex];
+    const cleanId = p.id ? String(p.id).trim() : '';
+    const imgUrl = p.url || (cleanId ? `https://lh3.googleusercontent.com/d/${cleanId}=w1600` : '');
+    const fallbackUrl = cleanId ? `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1600` : '';
+    const imgName = p.name || `Ảnh ${currentIndex + 1}`;
 
-        
-        function hideLoadOverlay() {
-            const overlay = document.getElementById('loadOverlay');
-            if (overlay) {
-                overlay.style.display = 'none';
+    const mainImg = document.getElementById('lightboxMainImage');
+    if (mainImg) {
+        mainImg.referrerPolicy = 'no-referrer';
+        mainImg.dataset.tried = '';
+        mainImg.onerror = function () {
+            if (!this.dataset.tried && fallbackUrl) {
+                this.dataset.tried = '1';
+                this.src = fallbackUrl;
             }
-        }
-        async function init() {
-            updateHeaderUI();
-            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-            const currentAdminEmail = localStorage.getItem('admin_email');
+        };
+        mainImg.src = imgUrl;
+    }
 
-            if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
-                hideLoadOverlay();
+    const nameEl = document.getElementById('lightboxPhotoName');
+    if (nameEl) {
+        nameEl.innerText = `${imgName}  (${currentIndex + 1} / ${currentLightboxPhotos.length})`;
+    }
+
+    const thumbBar = document.getElementById('lightboxThumbnailsBar');
+    if (!thumbBar) return;
+
+    thumbBar.innerHTML = '';
+
+    currentLightboxPhotos.forEach((item, idx) => {
+        const tCleanId = item.id ? String(item.id).trim() : '';
+        const tUrl = item.url || (tCleanId ? `https://lh3.googleusercontent.com/d/${tCleanId}=w200` : '');
+        const tFallback = tCleanId ? `https://drive.google.com/thumbnail?id=${tCleanId}&sz=w200` : '';
+        const isActive = idx === currentIndex ? 'border: 2px solid var(--primary); transform: scale(1.1);' : 'border: 1px solid rgba(255,255,255,0.2); opacity: 0.6;';
+
+        thumbBar.innerHTML += `
+            <img src="${tUrl}" referrerpolicy="no-referrer" width="55" height="55"
+                 onerror="if(!this.dataset.tried && '${tFallback}'){this.dataset.tried='1';this.src='${tFallback}';}"
+                 onclick="jumpToLightboxIndex(${idx})" 
+                 style="width: 55px; height: 55px; object-fit: cover; border-radius: 6px; cursor: pointer; transition: 0.2s; ${isActive}" 
+                 title="${item.name || ''}" alt="${item.name || ''}">
+        `;
+    });
+}
+
+function changeLightboxImage(direction) {
+    currentIndex += direction;
+    if (currentIndex < 0) {
+        currentIndex = currentLightboxPhotos.length - 1;
+    } else if (currentIndex >= currentLightboxPhotos.length) {
+        currentIndex = 0;
+    }
+    renderLightboxCurrent();
+}
+
+function toSlug(str) {
+    if (!str) return '';
+    return str.toString().toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .replace(/([^0-9a-z])/g, '')
+        .trim();
+}
+
+function jumpToLightboxIndex(idx) {
+    currentIndex = idx;
+    renderLightboxCurrent();
+}
+
+function hideLoadOverlay() {
+    const overlay = document.getElementById('loadOverlay');
+    if (overlay) {
+        overlay.style.display = 'none';
+    }
+}
+
+async function init() {
+    if (!hasValidSessionOrRedirect()) return;
+    updateHeaderUI();
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+    const currentAdminEmail = localStorage.getItem('admin_email');
+
+    if (!isLoggedIn || !currentAdminEmail || currentAdminEmail === 'null' || !document.getElementById('mainWorkGrid') || document.getElementById('mainWorkGrid').innerHTML === '') {
+        hideLoadOverlay();
+        return;
+    }
+
+    const cacheKey = getAlbumCacheKey();
+    const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem('cache_albums') || '';
+    if (cachedRaw) {
+        try {
+            const cachedParsed = JSON.parse(cachedRaw);
+            allAlbums = Array.isArray(cachedParsed) ? cachedParsed : (cachedParsed.albums || cachedParsed.data || (cachedParsed.folder_id || cachedParsed.folderId || cachedParsed.id ? [cachedParsed] : []));
+            renderAlbums(allAlbums);
+            hideLoadOverlay();
+        } catch (err) {}
+    }
+
+    try {
+        const currentSessionToken = localStorage.getItem('admin_session_token') || '';
+        let rawText = '';
+        if (window.__earlyAlbumListPromise) {
+            rawText = await window.__earlyAlbumListPromise;
+        } else {
+            const res = await fetch(
+                `${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}&sessionToken=${encodeURIComponent(currentSessionToken)}`
+            );
+            if (res.status === 401 || res.status === 403) {
+                handleSessionExpired();
                 return;
             }
-
-            const cacheKey = getAlbumCacheKey();
-            const cachedRaw = localStorage.getItem(cacheKey) || sessionStorage.getItem('cache_albums') || '';
-            if (cachedRaw) {
-                try {
-                    allAlbums = JSON.parse(cachedRaw);
-                    renderAlbums(allAlbums);
-                    hideLoadOverlay();
-                } catch (err) {}
-            }
-
-            try {
-                const currentSessionToken = localStorage.getItem('admin_session_token') || '';
-                const rawText = window.__earlyAlbumListPromise
-                    ? await window.__earlyAlbumListPromise
-                    : await fetch(
-                        `${PATHS.LIST}?adminEmail=${encodeURIComponent(currentAdminEmail)}&sessionToken=${encodeURIComponent(currentSessionToken)}`
-                      ).then(r => r.ok ? r.text() : '');
-
-                if (!rawText || !rawText.trim()) {
-                    hideLoadOverlay();
-                    return;
-                }
-
-                if (rawText !== cachedRaw) {
-                    allAlbums = JSON.parse(rawText);
-                    localStorage.setItem(cacheKey, rawText);
-                    renderAlbums(allAlbums);
-                }
-                hideLoadOverlay();
-            } catch (e) {
-                hideLoadOverlay();
-            }
+            rawText = res.ok ? await res.text() : '';
         }
-        function logoutAdmin() { localStorage.clear(); window.location.href = '/'; }
-        document.addEventListener('DOMContentLoaded', init);
+
+        if (!rawText || !rawText.trim()) {
+            hideLoadOverlay();
+            return;
+        }
+
+        const parsed = JSON.parse(rawText);
+        const list = Array.isArray(parsed)
+            ? parsed
+            : (parsed.albums || parsed.data || (parsed.folder_id || parsed.folderId || parsed.id ? [parsed] : []));
+
+        allAlbums = list;
+        localStorage.setItem(cacheKey, JSON.stringify(allAlbums));
+        renderAlbums(allAlbums);
+        hideLoadOverlay();
+    } catch (e) {
+        hideLoadOverlay();
+    }
+}
+
+window.addEventListener('storage', (e) => {
+    if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+        if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
+            window.location.href = '/';
+            return;
+        }
+        adminEmail = localStorage.getItem('admin_email');
+        init();
+    }
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
+        if (!hasValidSessionOrRedirect()) return;
+        updateHeaderUI();
+    }
+});
+
+function logoutAdmin() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = '/';
+}
+
+document.addEventListener('DOMContentLoaded', init);
