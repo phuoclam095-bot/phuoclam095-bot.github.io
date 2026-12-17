@@ -1644,3 +1644,31 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
         overflow-x: hidden;
     }
 }
+/* Giữ khung mô phỏng, thẻ thông tin và cụm nút nằm gọn trên điện thoại */
+@media (max-width: 575.98px) {
+    .pr-card,
+    .pr-card .row,
+    .pr-card [class*="col-"],
+    .rounded-4,
+    .rounded-3 {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Hàng nút (Tải ZIP, Link, nút bên phải) cho phép xuống dòng gọn */
+    .d-flex.align-items-center.gap-2,
+    .d-flex.gap-2,
+    .d-flex.gap-3 {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    /* Chữ "Sao Chép" và văn bản mô tả tự ngắt dòng, không đẩy tràn lề */
+    p,
+    div,
+    span,
+    a {
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+}
