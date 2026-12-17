@@ -723,6 +723,16 @@ function openClientLightbox(index) {
 
 let currentCoverFolderId = '';
 
+function extractPhotosList(data) {
+    if (Array.isArray(data)) {
+        if (data.length > 0 && Array.isArray(data[0]?.photos)) return data[0].photos;
+        if (data.length > 0 && Array.isArray(data[0]?.data)) return data[0].data;
+        if (data.length > 0 && Array.isArray(data[0]?.items)) return data[0].items;
+        return data;
+    }
+    return data?.photos || data?.data || data?.items || [];
+}
+
 // Hàm dùng chung để xếp Masonry chuẩn như Client Gallery
 function renderClientMasonry(gridEl, photosList, mode) {
     gridEl.innerHTML = '';
@@ -763,21 +773,26 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
     photosList.forEach((p, idx) => {
         const cleanId = String(p.id).trim();
-        const imgUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w800`;
+        // Tải thẳng CDN Google cỡ nhỏ w400 cho lưới xem nhanh, fallback sang /api/thumb nếu lỗi
+        const imgUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=w400-l78-rw`;
+        const fallbackUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w400`;
         const imgName = p.name || `Ảnh ${idx + 1}`;
+        const loadAttr = idx < 12 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
 
         const item = document.createElement('div');
         item.className = 'client-masonry-item';
 
         if (mode === 'cover') {
             item.innerHTML = `
-                <img src="${imgUrl}" alt="${imgName}">
+                <img src="${imgUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
+                     onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='${fallbackUrl}';}">
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
             item.onclick = () => selectThisAsCover(cleanId);
         } else {
             // Ảnh khách đã chọn: hiển thị sạch như Client, không có tên file đè lên
-            item.innerHTML = `<img src="${imgUrl}" alt="${imgName}">`;
+            item.innerHTML = `<img src="${imgUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
+                     onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='${fallbackUrl}';}">`;
             item.onclick = () => openClientLightbox(idx);
         }
 
@@ -805,14 +820,20 @@ async function openDirectCoverModal(folderId, albumName) {
     new bootstrap.Modal(document.getElementById('directCoverModal')).show();
 
     try {
-        const res = await fetch(`/api/get-photos?folderId=${folderId}`);
+        const targetAlbum = allAlbums.find(
+            a => String(a.folder_id || a.folderId || a.id) === String(folderId)
+        );
+        const albumPwd = String(targetAlbum?.album_password ?? targetAlbum?.password ?? '').trim();
+        const pwdParam = albumPwd ? `&password=${encodeURIComponent(albumPwd)}` : '';
+
+        const res = await fetch(`/api/get-photos?folderId=${encodeURIComponent(folderId)}${pwdParam}`);
         if (!res.ok) throw new Error(`Lỗi máy chủ: ${res.status}`);
 
         const textData = await res.text();
         if (!textData || textData.trim() === '') throw new Error("Dữ liệu trống.");
 
         const data = JSON.parse(textData);
-        const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
+        const photos = extractPhotosList(data);
 
         renderClientMasonry(grid, photos, 'cover');
     } catch (e) {
@@ -820,7 +841,6 @@ async function openDirectCoverModal(folderId, albumName) {
         grid.innerHTML = `<div class="text-danger text-center py-4 w-100">Không thể tải danh sách ảnh (${e.message})</div>`;
     }
 }
-
 async function selectThisAsCover(photoId) {
     showToast("Đang cập nhật ảnh bìa mới...");
     try {
