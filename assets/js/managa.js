@@ -294,13 +294,63 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
     if (loadingModal) loadingModal.style.display = 'flex';
     setStatus(
         isEn
-            ? `Fetching selected photos list for <b>"${safeAlbumName}"</b>...`
+            ? `Loading selected photos list for <b>"${safeAlbumName}"</b>...`
             : `Đang lấy danh sách ảnh đã chọn của <b>"${safeAlbumName}"</b>...`
     );
 
     const startTime = Date.now();
     let totalBytes = 0;
-    let failedCount = 0;
+    let originalCount = 0;
+    let fallbackCount = 0;
+    let skippedCount = 0;
+
+    const usedNames = new Map();
+    function getUniqueFileName(rawName, fallbackIndex) {
+        const baseName = (rawName || `photo_${fallbackIndex + 1}.jpg`).trim() || `photo_${fallbackIndex + 1}.jpg`;
+        const dotIdx = baseName.lastIndexOf('.');
+        const stem = dotIdx > 0 ? baseName.slice(0, dotIdx) : baseName;
+        const ext = dotIdx > 0 ? baseName.slice(dotIdx) : '';
+        const key = baseName.toLowerCase();
+        const count = usedNames.get(key) || 0;
+        usedNames.set(key, count + 1);
+        return count === 0 ? baseName : `${stem} (${count + 1})${ext}`;
+    }
+
+    async function fetchOriginalBlobById(photo, index) {
+        const cleanId = String(photo.id || photo.fileId || photo.file_id || '').trim();
+        if (!cleanId) return { blob: null, source: 'missing_id' };
+
+        const customOriginalUrl = photo.downloadUrl || photo.originalUrl || '';
+        const driveDownloadUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(cleanId)}`;
+        const fallbackThumbUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w2000`;
+
+        // 1. Thử tải file gốc theo ID
+        const originalCandidates = [customOriginalUrl, driveDownloadUrl].filter(Boolean);
+        for (const url of originalCandidates) {
+            try {
+                const resp = await fetch(url);
+                if (!resp.ok) continue;
+                const b = await resp.blob();
+                // Tránh nhận nhầm trang HTML xác nhận/lỗi của Drive
+                if (b && b.size > 0 && !String(b.type || '').includes('text/html')) {
+                    return { blob: b, source: 'original' };
+                }
+            } catch (_) {}
+        }
+
+        // 2. Dự phòng nếu link gốc bị chặn CORS hoặc lỗi mạng tạm thời
+        try {
+            const rThumb = await fetch(fallbackThumbUrl);
+            if (rThumb.ok) {
+                const bThumb = await rThumb.blob();
+                if (bThumb && bThumb.size > 0 && !String(bThumb.type || '').includes('text/html')) {
+                    return { blob: bThumb, source: 'fallback' };
+                }
+            }
+        } catch (_) {}
+
+        return { blob: null, source: 'failed', index };
+    }
 
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
@@ -330,40 +380,22 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
         const zip = new JSZip();
         const total = photos.length;
         let done = 0;
-        const batchSize = 5;
+        const batchSize = 4; // Tải 4 ảnh gốc/lần để ổn định băng thông & RAM trình duyệt
 
         for (let i = 0; i < total; i += batchSize) {
             const batch = photos.slice(i, i + batchSize);
             await Promise.all(batch.map(async (p, idx) => {
-                const cleanId = String(p.id || '').trim();
-                if (!cleanId) {
-                    failedCount++;
-                    done++;
-                    return;
-                }
-
-                const fileName = p.name || `photo_${i + idx + 1}.jpg`;
-                const imgUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=s0`;
-                const fallbackUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w2000`;
-
-                let blob = null;
-                try {
-                    const r1 = await fetch(imgUrl);
-                    if (r1.ok) blob = await r1.blob();
-                } catch (_) {}
-
-                if (!blob) {
-                    try {
-                        const r2 = await fetch(fallbackUrl);
-                        if (r2.ok) blob = await r2.blob();
-                    } catch (_) {}
-                }
+                const globalIdx = i + idx;
+                const fileName = getUniqueFileName(p.name, globalIdx);
+                const { blob, source } = await fetchOriginalBlobById(p, globalIdx);
 
                 if (blob && blob.size > 0) {
                     zip.file(fileName, blob);
                     totalBytes += blob.size;
+                    if (source === 'original') originalCount++;
+                    else if (source === 'fallback') fallbackCount++;
                 } else {
-                    failedCount++;
+                    skippedCount++;
                 }
 
                 done++;
@@ -373,14 +405,22 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
 
                 setStatus(
                     isEn
-                        ? `Downloading & zipping <b>${done}/${total}</b> (${pct}%) • ${mb} MB${failedCount ? ` • <span style="color:#f59e0b">${failedCount} skipped</span>` : ''}<br>You can hide this notice; the file will download automatically when ready.`
-                        : `Đang tải & nén <b>${done}/${total}</b> ảnh (${pct}%) • ${mb} MB${failedCount ? ` • <span style="color:#f59e0b">${failedCount} lỗi/bỏ qua</span>` : ''}<br>Bạn có thể ẩn thông báo này, file sẽ tự tải khi xong.`
+                        ? `Fetching originals <b>${done}/${total}</b> (${pct}%) • <b>${mb} MB</b><br>` +
+                          `Original: <b>${originalCount}</b>` +
+                          (fallbackCount ? ` • Fallback: <span style="color:#38bdf8">${fallbackCount}</span>` : '') +
+                          (skippedCount ? ` • Skipped: <span style="color:#f59e0b">${skippedCount}</span>` : '') +
+                          `<br><span style="opacity:0.85">You can hide this notice; ZIP will download automatically when ready.</span>`
+                        : `Đang tải ảnh gốc <b>${done}/${total}</b> (${pct}%) • <b>${mb} MB</b><br>` +
+                          `Ảnh gốc: <b>${originalCount}</b>` +
+                          (fallbackCount ? ` • Dự phòng: <span style="color:#38bdf8">${fallbackCount}</span>` : '') +
+                          (skippedCount ? ` • Bỏ qua: <span style="color:#f59e0b">${skippedCount}</span>` : '') +
+                          `<br><span style="opacity:0.85">Bạn có thể ẩn thông báo này, file sẽ tự tải khi xong.</span>`
                 );
             }));
         }
 
-        const successCount = total - failedCount;
-        if (successCount <= 0) {
+        const packedCount = originalCount + fallbackCount;
+        if (packedCount <= 0) {
             throw new Error(
                 isEn
                     ? 'Could not download any photos from this album.'
@@ -390,36 +430,41 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
 
         setStatus(
             isEn
-                ? `Packaging ZIP file (${successCount} photos)...`
-                : `Đang đóng gói file ZIP (${successCount} ảnh)...`
+                ? `Creating ZIP archive (${packedCount} photos)...`
+                : `Đang tạo file ZIP (${packedCount} ảnh)...`
         );
         const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
 
         const downloadUrl = URL.createObjectURL(zipBlob);
         const a = document.createElement('a');
         a.href = downloadUrl;
-        a.download = `${safeAlbumName}_chon_anh.zip`;
+        a.download = `${safeAlbumName}_original.zip`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(downloadUrl);
 
-        const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
-        const finalMb = (zipBlob.size / (1024 * 1024)).toFixed(1);
+        const elapsedSec = Number(((Date.now() - startTime) / 1000).toFixed(1));
+        const finalMb = Number((zipBlob.size / (1024 * 1024)).toFixed(1));
+        const avgMbPerPhoto = Number((finalMb / packedCount).toFixed(2));
+
         console.info('[ZIP Insight]', {
             album: safeAlbumName,
-            totalPhotos: total,
-            packedPhotos: successCount,
-            skippedPhotos: failedCount,
-            sizeMB: Number(finalMb),
-            durationSec: Number(elapsedSec)
+            totalSelected: total,
+            packedTotal: packedCount,
+            originalCount,
+            fallbackCount,
+            skippedCount,
+            zipSizeMB: finalMb,
+            avgPhotoMB: avgMbPerPhoto,
+            durationSec: elapsedSec
         });
 
         if (loadingModal) loadingModal.style.display = 'none';
         showToast(
             isEn
-                ? `ZIP ready: ${successCount}/${total} photos (${finalMb} MB, ${elapsedSec}s)`
-                : `Đã tải ZIP: ${successCount}/${total} ảnh (${finalMb} MB, ${elapsedSec}s)`
+                ? `ZIP ready: ${packedCount}/${total} photos (${finalMb} MB in ${elapsedSec}s)`
+                : `Xong ZIP: ${packedCount}/${total} ảnh (${finalMb} MB trong ${elapsedSec}s)`
         );
     } catch (error) {
         console.error('[ZIP Insight] Error:', error);
@@ -436,7 +481,6 @@ async function downloadSelectedZip(folderId, albumName, buttonElement) {
         }
     }
 }
-
 function closeZipLoading() {
     const loadingModal = document.getElementById('zipLoadingModal');
     if (loadingModal) loadingModal.style.display = 'none';
