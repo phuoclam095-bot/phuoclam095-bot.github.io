@@ -773,8 +773,8 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
     photosList.forEach((p, idx) => {
         const cleanId = String(p.id).trim();
-        // Tải thẳng CDN Google cỡ nhỏ w400 cho lưới xem nhanh, fallback sang /api/thumb nếu lỗi
-        const imgUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=w400-l78-rw`;
+        // Tải thẳng CDN Google cỡ nhỏ w400 cho lưới xem nhanh, fallback sang /api/thumb nếu bị lỗi hoặc treo
+        const primaryUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=w400-l78-rw`;
         const fallbackUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w400`;
         const imgName = p.name || `Ảnh ${idx + 1}`;
         const loadAttr = idx < 12 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
@@ -784,23 +784,35 @@ function renderClientMasonry(gridEl, photosList, mode) {
 
         if (mode === 'cover') {
             item.innerHTML = `
-                <img src="${imgUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
-                     onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='${fallbackUrl}';}">
+                <img src="${primaryUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
+                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}">
                 <div class="cover-picker-overlay"><span>Chọn làm ảnh bìa</span></div>
             `;
             item.onclick = () => selectThisAsCover(cleanId);
         } else {
             // Ảnh khách đã chọn: hiển thị sạch như Client, không có tên file đè lên
-            item.innerHTML = `<img src="${imgUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
-                     onerror="if(!this.dataset.t1){this.dataset.t1='1';this.src='${fallbackUrl}';}">`;
+            item.innerHTML = `<img src="${primaryUrl}" alt="${imgName}" ${loadAttr} decoding="async" referrerpolicy="no-referrer"
+                     onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackUrl}';}">`;
             item.onclick = () => openClientLightbox(idx);
         }
 
         const imgEl = item.querySelector('img');
         if (imgEl) {
+            const guardTimer = setTimeout(() => {
+                if (!imgEl.complete && !imgEl.dataset.fb) {
+                    imgEl.dataset.fb = '1';
+                    imgEl.src = fallbackUrl;
+                }
+            }, 3500);
+
             imgEl.addEventListener('load', () => {
+                clearTimeout(guardTimer);
                 clearTimeout(gridEl._rebalanceTimer);
                 gridEl._rebalanceTimer = setTimeout(rebalance, 80);
+            }, { once: true });
+
+            imgEl.addEventListener('error', () => {
+                clearTimeout(guardTimer);
             }, { once: true });
         }
 
@@ -820,13 +832,13 @@ async function openDirectCoverModal(folderId, albumName) {
     new bootstrap.Modal(document.getElementById('directCoverModal')).show();
 
     try {
-        const targetAlbum = allAlbums.find(
-            a => String(a.folder_id || a.folderId || a.id) === String(folderId)
-        );
-        const albumPwd = String(targetAlbum?.album_password ?? targetAlbum?.password ?? '').trim();
-        const pwdParam = albumPwd ? `&password=${encodeURIComponent(albumPwd)}` : '';
-
-        const res = await fetch(`/api/get-photos?folderId=${encodeURIComponent(folderId)}${pwdParam}`);
+        const sessionToken = localStorage.getItem('admin_session_token') || '';
+        const tokParam = sessionToken ? `&sessionToken=${encodeURIComponent(sessionToken)}` : '';
+        const res = await fetch(`/api/get-photos?folderId=${encodeURIComponent(folderId)}${tokParam}`);
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         if (!res.ok) throw new Error(`Lỗi máy chủ: ${res.status}`);
 
         const textData = await res.text();
