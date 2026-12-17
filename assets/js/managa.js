@@ -264,54 +264,172 @@ function createAlbumCard(album, index = 0) {
 }
 
 async function downloadSelectedZip(folderId, albumName, buttonElement) {
+    const isEn = (
+        localStorage.getItem('preferred_lang') ||
+        localStorage.getItem('site_lang') ||
+        'vi'
+    ).toLowerCase().startsWith('en');
+
     const fallbackBtn = document.querySelector(`#card-${folderId} .btn-act-zip`);
     const btn = buttonElement || fallbackBtn || (typeof event !== 'undefined' && event?.currentTarget ? event.currentTarget : null);
     const oldBtnContent = btn ? btn.innerHTML : '';
 
-    if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Đang nén ZIP...`;
+    if (typeof JSZip === 'undefined') {
+        alert(isEn
+            ? 'JSZip library is missing. Please reload the page!'
+            : 'Thiếu thư viện JSZip. Vui lòng tải lại trang!');
+        return;
     }
 
     const loadingModal = document.getElementById('zipLoadingModal');
+    const statusText = document.getElementById('zipStatusText');
+    const setStatus = (html) => { if (statusText) statusText.innerHTML = html; };
+
+    const safeAlbumName = albumName || (isEn ? 'album' : 'album');
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> 0%`;
+    }
     if (loadingModal) loadingModal.style.display = 'flex';
+    setStatus(
+        isEn
+            ? `Fetching selected photos list for <b>"${safeAlbumName}"</b>...`
+            : `Đang lấy danh sách ảnh đã chọn của <b>"${safeAlbumName}"</b>...`
+    );
+
+    const startTime = Date.now();
+    let totalBytes = 0;
+    let failedCount = 0;
 
     try {
         const email = encodeURIComponent(localStorage.getItem('admin_email') || adminEmail || '');
         const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
-        const response = await fetch(
-            `${PATH_ZIP_DOWNLOAD}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
-        );
 
-        if (response.status === 401 || response.status === 403) {
+        const res = await fetch(
+            `${PATHS.SELECTED_PHOTOS}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`
+        );
+        if (res.status === 401 || res.status === 403) {
             handleSessionExpired();
             return;
         }
-
-        if (!response.ok) {
-            throw new Error(`Lỗi máy chủ: ${response.status}`);
+        if (!res.ok) {
+            throw new Error(isEn ? `Failed to fetch photo list (${res.status})` : `Không lấy được danh sách ảnh (${res.status})`);
         }
 
-        const blob = await response.blob();
-        if (blob.size < 100) {
-            throw new Error("File ZIP trả về trống hoặc không có dữ liệu!");
+        const data = await res.json();
+        const photos = Array.isArray(data) ? data : (data.photos || data.data || data.items || []);
+        if (!photos.length) {
+            throw new Error(
+                isEn
+                    ? 'No photos have been selected in this album yet!'
+                    : 'Khách hàng chưa chọn bức ảnh nào trong album này!'
+            );
         }
 
-        const downloadUrl = window.URL.createObjectURL(blob);
+        const zip = new JSZip();
+        const total = photos.length;
+        let done = 0;
+        const batchSize = 5;
+
+        for (let i = 0; i < total; i += batchSize) {
+            const batch = photos.slice(i, i + batchSize);
+            await Promise.all(batch.map(async (p, idx) => {
+                const cleanId = String(p.id || '').trim();
+                if (!cleanId) {
+                    failedCount++;
+                    done++;
+                    return;
+                }
+
+                const fileName = p.name || `photo_${i + idx + 1}.jpg`;
+                const imgUrl = `https://lh3.googleusercontent.com/d/${encodeURIComponent(cleanId)}=s0`;
+                const fallbackUrl = `/api/thumb?id=${encodeURIComponent(cleanId)}&sz=w2000`;
+
+                let blob = null;
+                try {
+                    const r1 = await fetch(imgUrl);
+                    if (r1.ok) blob = await r1.blob();
+                } catch (_) {}
+
+                if (!blob) {
+                    try {
+                        const r2 = await fetch(fallbackUrl);
+                        if (r2.ok) blob = await r2.blob();
+                    } catch (_) {}
+                }
+
+                if (blob && blob.size > 0) {
+                    zip.file(fileName, blob);
+                    totalBytes += blob.size;
+                } else {
+                    failedCount++;
+                }
+
+                done++;
+                const pct = Math.round((done / total) * 100);
+                const mb = (totalBytes / (1024 * 1024)).toFixed(1);
+                if (btn) btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> ${pct}%`;
+
+                setStatus(
+                    isEn
+                        ? `Downloading & zipping <b>${done}/${total}</b> (${pct}%) • ${mb} MB${failedCount ? ` • <span style="color:#f59e0b">${failedCount} skipped</span>` : ''}<br>You can hide this notice; the file will download automatically when ready.`
+                        : `Đang tải & nén <b>${done}/${total}</b> ảnh (${pct}%) • ${mb} MB${failedCount ? ` • <span style="color:#f59e0b">${failedCount} lỗi/bỏ qua</span>` : ''}<br>Bạn có thể ẩn thông báo này, file sẽ tự tải khi xong.`
+                );
+            }));
+        }
+
+        const successCount = total - failedCount;
+        if (successCount <= 0) {
+            throw new Error(
+                isEn
+                    ? 'Could not download any photos from this album.'
+                    : 'Không tải được ảnh nào từ album này.'
+            );
+        }
+
+        setStatus(
+            isEn
+                ? `Packaging ZIP file (${successCount} photos)...`
+                : `Đang đóng gói file ZIP (${successCount} ảnh)...`
+        );
+        const zipBlob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+
+        const downloadUrl = URL.createObjectURL(zipBlob);
         const a = document.createElement('a');
         a.href = downloadUrl;
-        a.download = `${albumName || 'album'}_chon_anh.zip`;
+        a.download = `${safeAlbumName}_chon_anh.zip`;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        window.URL.revokeObjectURL(downloadUrl);
+        URL.revokeObjectURL(downloadUrl);
 
-        showToast("Tải file ZIP thành công!");
-    } catch (error) {
-        console.error("Lỗi tải ZIP:", error);
-        alert(`Không thể tải file ZIP: ${error.message}`);
-    } finally {
+        const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
+        const finalMb = (zipBlob.size / (1024 * 1024)).toFixed(1);
+        console.info('[ZIP Insight]', {
+            album: safeAlbumName,
+            totalPhotos: total,
+            packedPhotos: successCount,
+            skippedPhotos: failedCount,
+            sizeMB: Number(finalMb),
+            durationSec: Number(elapsedSec)
+        });
+
         if (loadingModal) loadingModal.style.display = 'none';
+        showToast(
+            isEn
+                ? `ZIP ready: ${successCount}/${total} photos (${finalMb} MB, ${elapsedSec}s)`
+                : `Đã tải ZIP: ${successCount}/${total} ảnh (${finalMb} MB, ${elapsedSec}s)`
+        );
+    } catch (error) {
+        console.error('[ZIP Insight] Error:', error);
+        if (loadingModal) loadingModal.style.display = 'none';
+        alert(
+            isEn
+                ? `Cannot download ZIP: ${error.message}`
+                : `Không thể tải file ZIP: ${error.message}`
+        );
+    } finally {
         if (btn) {
             btn.disabled = false;
             btn.innerHTML = oldBtnContent;
