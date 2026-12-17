@@ -433,7 +433,7 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
 }
 .chat-trigger:hover{background:var(--brand);color:#fff;transform:scale(1.05)}
 .ai-suggestion-bubble{display:none;background:var(--bg);color:var(--ink);border:1px solid var(--border-primary);border-radius:14px 14px 4px 14px;padding:8px 14px;font-size:.78rem;box-shadow:0 10px 24px -10px rgba(24,24,27,.25);max-width:235px}
-.ai-suggestion-bubble:not(:empty){display:block}
+.ai-suggestion-bubble:not(:empty){display:none}
 
 .chat-panel{
   position:fixed;right:18px;bottom:84px;width:min(370px,calc(100vw - 24px));height:min(520px,72vh);
