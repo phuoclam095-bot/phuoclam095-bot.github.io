@@ -33,7 +33,7 @@
   --bg-navbar:rgba(255,255,255,.94);
   --border-color:var(--line);
   --border-primary:rgba(180,83,9,.38);
-  --transition:all .22s cubic-bezier(.4,0,.2,1);
+  --transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
 
   --heading:'Plus Jakarta Sans','Inter','Be Vietnam Pro',system-ui,sans-serif;
   --body:'Inter','Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -65,7 +65,6 @@ html{
   scroll-behavior:smooth;
   scroll-padding-top:72px;
   max-width:100%;
-  overflow-x:hidden;
   background-color:var(--bg);
   overscroll-behavior-y:none;
 }
@@ -74,7 +73,6 @@ body{
   font:400 15px/1.65 var(--body);-webkit-font-smoothing:antialiased;
   max-width:100%;overflow-x:hidden;
   min-height:100vh;display:flex;flex-direction:column;
-  transition:background-color .25s ease,color .25s ease;
 }
 h1,h2,h3,h4,h5{font-family:var(--heading);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
 a{color:var(--brand)}
@@ -133,8 +131,9 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
 
 /* ==================== NAVBAR ==================== */
 .app-navbar{
-  background:var(--bg-navbar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);z-index:1030;
+  background:var(--bg-navbar);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
 }
 .brand-text{font:800 1.12rem var(--heading);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
 .brand-dot{color:var(--brand)}
@@ -418,7 +417,6 @@ html.is-logged-in #adminNavLinks,html.is-logged-in #loggedInNav,html.is-logged-i
   padding:2.2rem 0;
   font-size:.78rem;
   margin-top:auto;
-  transition:background-color .25s ease,color .25s ease,border-color .25s ease;
 }
 .app-footer strong{color:var(--ink)}
 .footer-desc{max-width:70ch;margin:0 auto}
