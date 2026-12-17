@@ -5,8 +5,27 @@ const PATHS = {
     INFO: '/api/get-folder-info',
     CHAT: '/api/chat-admin'
 };
- 
+
 let isVIP = false;
+
+function handleSessionExpired(msg) {
+    alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = '/';
+}
+
+function hasValidSessionOrRedirect() {
+    const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+    const token = localStorage.getItem('admin_session_token');
+    if (isLoggedIn && (!token || token === 'null' || token.trim() === '')) {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = '/';
+        return false;
+    }
+    return true;
+}
 
 function getExpiryTimestamp() {
     let raw = localStorage.getItem('admin_expiry');
@@ -234,6 +253,7 @@ function updateUI() {
         }
     }, 1500);
 }
+
 function togglePrPreviewMode(showPr) {
     const landingPrSection = document.getElementById('landingPrSection');
     const studioWorkspaceSection = document.getElementById('studioWorkspaceSection');
@@ -291,6 +311,7 @@ const wmCheckbox = document.getElementById('enableWatermark');
 if (wmCheckbox) {
     localStorage.setItem('studio_watermark_enabled', wmCheckbox.checked);
 }
+
 function formatChatMarkdown(rawText) {
     let safe = String(rawText || '')
         .replace(/&/g, '&amp;')
@@ -298,9 +319,7 @@ function formatChatMarkdown(rawText) {
         .replace(/>/g, '&gt;');
 
     safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-
     safe = safe.replace(/^[\-\*]\s+/gm, '• ');
-
     return safe.replace(/\n/g, '<br>');
 }
 
@@ -327,12 +346,13 @@ async function sendChat() {
                 sessionId: sid,
                 message: msg,
                 adminEmail: localStorage.getItem('admin_email') || 'Guest',
+                sessionToken: localStorage.getItem('admin_session_token') || '',
                 userName: localStorage.getItem('admin_name') || ''
             })
         });
         const data = await response.json();
         const rawAiMsg = data.reply || data.output || "Dạ, em đang bận một chút ạ!";
-        const aiMsg = formatChatMarkdown(rawAiMsg); 
+        const aiMsg = formatChatMarkdown(rawAiMsg);
         statusText.style.display = 'none';
         body.innerHTML += `<div class="chat-row"><div class="chat-avatar"><img src="/favicon-96x96.png" alt="AI"></div><div class="msg-bubble msg-ai">${aiMsg}</div></div>`;
     } catch (e) {
@@ -418,8 +438,16 @@ async function activateFreeTrial() {
         const res = await fetch('/api/activate-free-trial', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: userEmail, days: 30 })
+            body: JSON.stringify({
+                email: userEmail,
+                sessionToken: localStorage.getItem('admin_session_token') || '',
+                days: 30
+            })
         });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         const data = await res.json();
 
         if (res.ok && (data.status === 'active' || data.success)) {
@@ -465,11 +493,12 @@ async function saveStudioConfig() {
     if (modalInstance) modalInstance.hide();
 
     try {
-        await fetch('/api/update-admin-studio', {
+        const res = await fetch('/api/update-admin-studio', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                adminEmail: localStorage.getItem('admin_email'),
+                adminEmail: localStorage.getItem('admin_email') || '',
+                sessionToken: localStorage.getItem('admin_session_token') || '',
                 studioSlug: studioSlug,
                 studioName: nameVal,
                 studioPhone: phoneVal,
@@ -477,8 +506,14 @@ async function saveStudioConfig() {
                 watermarkLogo: modalStudioLogoBase64
             })
         });
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         alert("Đã lưu thông tin Studio và Logo thành công lên hệ thống!");
-    } catch (e) {}
+    } catch (e) {
+        console.error(e);
+    }
 }
 
 function createSlug(str) {
@@ -550,7 +585,8 @@ async function handleCreateAlbum() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                adminEmail: localStorage.getItem('admin_email'),
+                adminEmail: localStorage.getItem('admin_email') || '',
+                sessionToken: localStorage.getItem('admin_session_token') || '',
                 studioSlug: studioSlug,
                 albumSlug: albumSlug,
                 folderName: folderTitle,
@@ -566,6 +602,11 @@ async function handleCreateAlbum() {
                 }
             })
         });
+
+        if (createRes.status === 401 || createRes.status === 403) {
+            handleSessionExpired();
+            return;
+        }
 
         if (!createRes.ok) {
             throw new Error("Máy chủ từ chối lưu dữ liệu. Vui lòng thử lại sau!");
@@ -644,9 +685,12 @@ function copyFinalLink() {
         setTimeout(() => { document.getElementById('btnCopyMain').innerText = "COPY LINK"; }, 2000);
     });
 }
+
 document.addEventListener('DOMContentLoaded', () => {
+    if (!hasValidSessionOrRedirect()) return;
     updateUI();
 });
+
 window.onload = () => {
     const params = new URLSearchParams(window.location.search);
     let dToken = '';
@@ -684,6 +728,8 @@ window.onload = () => {
 
         window.history.replaceState({}, document.title, window.location.pathname);
     }
+
+    if (!hasValidSessionOrRedirect()) return;
 
     if (!driveAccessToken) {
         const savedTok = sessionStorage.getItem('drive_access_token') || '';
@@ -749,6 +795,7 @@ window.onload = () => {
 async function checkAccountStatusLive() {
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const email = localStorage.getItem('admin_email');
+    const token = localStorage.getItem('admin_session_token') || '';
     if (!isLoggedIn || !email) {
         updateUI();
         return;
@@ -760,7 +807,13 @@ async function checkAccountStatusLive() {
     const oldSlug = localStorage.getItem('admin_studio_slug') || '';
 
     try {
-        const res = await fetch(`/api/check-account-status?email=${encodeURIComponent(email)}`);
+        const res = await fetch(
+            `/api/check-account-status?email=${encodeURIComponent(email)}&sessionToken=${encodeURIComponent(token)}`
+        );
+        if (res.status === 401 || res.status === 403) {
+            handleSessionExpired();
+            return;
+        }
         const data = await res.json();
         const user = Array.isArray(data) ? data[0] : (data.user || data);
 
@@ -784,7 +837,6 @@ async function checkAccountStatusLive() {
         if (user.studio_address) localStorage.setItem('admin_studio_address', user.studio_address);
         if (user.watermark_logo) localStorage.setItem('studio_watermark_logo', user.watermark_logo);
 
-        // Chỉ render lại giao diện khi có dữ liệu thay đổi
         if (newStatus !== oldStatus || newExpiry !== oldExpiry || newName !== oldName || newSlug !== oldSlug) {
             updateUI();
         }
@@ -792,6 +844,25 @@ async function checkAccountStatusLive() {
         console.error("Lỗi kết nối kiểm tra tài khoản:", e);
     }
 }
+
+window.addEventListener('storage', (e) => {
+    if (e.key === 'admin_session_token' || e.key === 'admin_is_logged_in') {
+        if (!localStorage.getItem('admin_session_token') || localStorage.getItem('admin_is_logged_in') !== 'true') {
+            window.location.href = '/';
+            return;
+        }
+        updateUI();
+        checkAccountStatusLive();
+    }
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
+        if (!hasValidSessionOrRedirect()) return;
+        checkAccountStatusLive();
+    }
+});
+
 let globalDeferredPrompt = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -1100,6 +1171,7 @@ function authorizeGoogleDriveUpload() {
     if (adminEmail) params.set('login_hint', adminEmail);
     window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
 }
+
 function triggerFilePicker(type) {
     if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
         const el = document.getElementById(type === 'folder' ? 'directFolderInput' : 'directMultiFilesInput');
@@ -1137,7 +1209,6 @@ function handleDirectFilesPicked(event) {
     renderPickedPreviewStrip();
 }
 
-
 const _pickedThumbUrlMap = new WeakMap();
 
 function getPickedThumbUrl(file) {
@@ -1168,6 +1239,7 @@ function updateCoverVisualOnly() {
         }
     });
 }
+
 function clearPickedDirectFiles() {
     pickedDirectFiles = [];
     selectedCoverIdx = 0;
@@ -1179,6 +1251,7 @@ function clearPickedDirectFiles() {
     if (f2) f2.value = '';
     if (summary) summary.style.display = 'none';
 }
+
 function renderPickedPreviewStrip() {
     const summary = document.getElementById('pickedFilesSummary');
     const badge = document.getElementById('pickedCountBadge');
@@ -1285,6 +1358,7 @@ async function prepareUploadBlob(file, shouldCompress) {
         return { blob: file, width: 800, height: 1200, fileName: file.name };
     }
 }
+
 async function createDriveFolderPublic(albumName) {
     const res = await fetch('https://www.googleapis.com/drive/v3/files', {
         method: 'POST',
@@ -1319,6 +1393,7 @@ function sleepMs(ms) {
 function isTokenExpiredOrNearExpiry() {
     return !driveAccessToken || Date.now() >= driveTokenExpiresAt;
 }
+
 async function refreshDriveTokenSilently() {
     if (_refreshTokenPromise) return _refreshTokenPromise;
 
@@ -1336,6 +1411,10 @@ async function refreshDriveTokenSilently() {
                     sessionToken: localStorage.getItem('admin_session_token') || ''
                 })
             });
+            if (res.status === 401 || res.status === 403) {
+                handleSessionExpired();
+                return false;
+            }
             if (!res.ok) return false;
             const data = await res.json();
             const newToken = data.access_token || data.drive_token || '';
@@ -1528,6 +1607,7 @@ async function executeDirectDriveUpload(customFilesList = null) {
                 }
             }
         }
+
         await Promise.all(
             Array.from({ length: Math.min(concurrency, sourceFiles.length) }, () => runWorker())
         );
@@ -1570,6 +1650,7 @@ async function executeDirectDriveUpload(customFilesList = null) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 adminEmail: adminEmail,
+                sessionToken: localStorage.getItem('admin_session_token') || '',
                 studioSlug: studioSlug,
                 albumSlug: albumSlug,
                 folderId: folderId,
@@ -1594,11 +1675,15 @@ async function executeDirectDriveUpload(customFilesList = null) {
             })
         });
 
-        if (!saveRes.ok) throw new Error(`Server error (${saveRes.status})`);
-        const resData = await createRes.json().catch(() => ({}));
+        if (saveRes.status === 401 || saveRes.status === 403) {
+            handleSessionExpired();
+            return;
+        }
+
+        const resData = await saveRes.json().catch(() => ({}));
         const resultObj = Array.isArray(resData) ? resData[0] : resData;
-        
-        if (!createRes.ok || resultObj?.success === false) {
+
+        if (!saveRes.ok || resultObj?.success === false) {
             throw new Error(resultObj?.error || resultObj?.message || "Máy chủ từ chối lưu dữ liệu!");
         }
         const finalSlug = resultObj?.albumSlug || resultObj?.album_slug || albumSlug;
@@ -1630,7 +1715,6 @@ async function executeDirectDriveUpload(customFilesList = null) {
                 'success'
             );
             clearPickedDirectFiles();
-            
             document.getElementById('directAlbumName').value = '';
         }
     } catch (err) {
