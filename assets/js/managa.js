@@ -563,6 +563,18 @@ function handleCopyTabClick(e) {
     }
 }
 
+function getAlbumPasswordFromRecord(album) {
+    if (!album) return '';
+    const val =
+        album.album_password ??
+        album.password ??
+        album.albumPassword ??
+        album.settings?.password ??
+        album.settings?.album_password ??
+        '';
+    return String(val ?? '').trim();
+}
+
 function openSettingsModal(folderId) {
     const album = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
     if (!album) return;
@@ -572,7 +584,8 @@ function openSettingsModal(folderId) {
     const commentVal = album.allow_comment ?? album.allowComment ?? false;
     const watermarkEnabledVal = album.watermark_enabled ?? album.watermarkEnabled ?? false;
     const watermarkLogoVal = album.watermark_logo ?? album.watermarkLogo ?? '';
-    const existingPwd = String(album.album_password ?? album.password ?? '').trim();
+    const existingPwd = getAlbumPasswordFromRecord(album);
+    const hasExistingPwd = Boolean(existingPwd || album.has_password);
 
     document.getElementById('editFolderId').value = folderId;
     document.getElementById('editLimitPhotos').value = (limitVal && limitVal > 0) ? limitVal : '';
@@ -599,13 +612,12 @@ function openSettingsModal(folderId) {
     }
     toggleEditWatermarkInput();
 
-    // Đổ mật khẩu hiện tại của album vào form
     const chkPwd = document.getElementById('editAlbumPasswordEnabled');
     const boxPwd = document.getElementById('editAlbumPasswordContainer');
     const inpPwd = document.getElementById('editAlbumPasswordInput');
     if (chkPwd && boxPwd && inpPwd) {
-        chkPwd.checked = Boolean(existingPwd);
-        boxPwd.style.display = existingPwd ? 'block' : 'none';
+        chkPwd.checked = hasExistingPwd;
+        boxPwd.style.display = hasExistingPwd ? 'block' : 'none';
         inpPwd.value = existingPwd;
     }
 
@@ -620,29 +632,44 @@ async function saveAlbumSettings() {
     const watermarkEnabled = document.getElementById('editWatermarkEnabled').checked;
     const watermarkLogo = editStoredLogoBase64;
 
+    const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
+    const prevPwd = getAlbumPasswordFromRecord(targetAlbum);
+    const hadPwdBefore = Boolean(prevPwd || targetAlbum?.has_password);
+
     const chkPwd = document.getElementById('editAlbumPasswordEnabled');
     const inpPwd = document.getElementById('editAlbumPasswordInput');
-    const albumPassword = (chkPwd && chkPwd.checked && inpPwd)
-        ? String(inpPwd.value || '').trim()
-        : '';
+
+    // Nếu tắt công tắc -> xóa mật khẩu ('')
+    // Nếu bật công tắc: có nhập mật khẩu mới thì dùng mật khẩu mới; nếu để trống mà trước đó đang có mật khẩu thì giữ nguyên mật khẩu cũ
+    let albumPassword = '';
+    if (chkPwd && chkPwd.checked) {
+        const typedPwd = inpPwd ? String(inpPwd.value || '').trim() : '';
+        albumPassword = typedPwd || prevPwd;
+    }
+
+    const payload = {
+        folderId,
+        limitPhotos,
+        download,
+        comment,
+        watermarkEnabled,
+        watermarkLogo,
+        adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
+        sessionToken: localStorage.getItem('admin_session_token') || ''
+    };
+
+    // Chỉ gửi album_password khi có mật khẩu cụ thể hoặc khi người dùng chủ động tắt mật khẩu đã có
+    if (albumPassword || (chkPwd && !chkPwd.checked && hadPwdBefore)) {
+        payload.album_password = albumPassword;
+        payload.password = albumPassword;
+    }
 
     showToast("Đang lưu cấu hình...");
     try {
         const res = await fetch('/api/update-album-settings', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                folderId,
-                limitPhotos,
-                download,
-                comment,
-                watermarkEnabled,
-                watermarkLogo,
-                album_password: albumPassword,
-                password: albumPassword,
-                adminEmail: localStorage.getItem('admin_email') || adminEmail || '',
-                sessionToken: localStorage.getItem('admin_session_token') || ''
-            })
+            body: JSON.stringify(payload)
         });
         if (res.status === 401 || res.status === 403) {
             handleSessionExpired();
@@ -651,7 +678,6 @@ async function saveAlbumSettings() {
         const result = await res.json();
         if (result.success) {
             showToast("Cập nhật thành công!");
-            const targetAlbum = allAlbums.find(a => String(a.folder_id || a.folderId || a.id) === String(folderId));
             if (targetAlbum) {
                 targetAlbum.limit_photos = limitPhotos;
                 targetAlbum.limitPhotos = limitPhotos;
@@ -661,8 +687,12 @@ async function saveAlbumSettings() {
                 targetAlbum.allowComment = comment;
                 targetAlbum.watermark_enabled = watermarkEnabled;
                 targetAlbum.watermarkEnabled = watermarkEnabled;
-                targetAlbum.album_password = albumPassword;
-                targetAlbum.password = albumPassword;
+                if ('album_password' in payload) {
+                    targetAlbum.album_password = albumPassword;
+                    targetAlbum.password = albumPassword;
+                    targetAlbum.albumPassword = albumPassword;
+                    targetAlbum.has_password = Boolean(albumPassword);
+                }
                 if (watermarkLogo) {
                     targetAlbum.watermark_logo = watermarkLogo;
                     targetAlbum.watermarkLogo = watermarkLogo;
