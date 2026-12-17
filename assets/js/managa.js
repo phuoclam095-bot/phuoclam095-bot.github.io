@@ -305,14 +305,16 @@ function closeZipLoading() {
        async function openNoteModal(folderId, albumName) {
             showToast("Đang tải ghi chú...");
             try {
-                const res = await fetch(`${PATHS.NOTES}?folderId=${folderId}`);
+                const email = encodeURIComponent(localStorage.getItem('admin_email') || '');
+                const sToken = encodeURIComponent(localStorage.getItem('admin_session_token') || '');
+                const res = await fetch(`${PATHS.NOTES}?folderId=${encodeURIComponent(folderId)}&adminEmail=${email}&sessionToken=${sToken}`);
                 const data = await res.json();
                 const photos = Array.isArray(data) ? data : (data.photos || data.data || []);
-                
+        
                 document.getElementById('noteModalInfo').innerText = `Album: ${albumName}`;
                 const container = document.getElementById('noteListContainer');
                 container.innerHTML = '';
-                
+        
                 let hasNote = false;
                 photos.forEach(p => {
                     const contentNote = p.note;
@@ -331,11 +333,7 @@ function closeZipLoading() {
                         `;
                     }
                 });
-                
-                // if (!hasNote) {
-                 //   container.innerHTML = `<div class="text-center text-secondary py-4">Chưa có ghi chú nào từ khách hàng cho album này.</div>`;
-               // }
-                
+        
                 new bootstrap.Modal(document.getElementById('noteModal')).show();
             } catch(e) {
                 console.error(e);
