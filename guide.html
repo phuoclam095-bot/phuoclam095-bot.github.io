@@ -34,6 +34,35 @@
         background: #065f46 !important;
         color: #ecfdf5 !important;
     }
+@media (max-width: 575.98px) {
+    .mock-cal-grid {
+        gap: 2px !important;
+    }
+    .mock-cal-cell {
+        min-height: 44px !important;
+        padding: 3px 2px !important;
+        text-align: center;
+    }
+    .mock-cal-cell > .d-flex {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        line-height: 1.15;
+    }
+    .mock-cal-cell > .d-flex > span {
+        font-size: 0.54rem !important;
+    }
+    .mock-cal-event {
+        font-size: 0 !important;
+        width: 6px !important;
+        height: 6px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 3px auto 0 !important;
+        border-radius: 50% !important;
+        background: #10b981 !important;
+    }
+}
     </style>
     <script src="./assets/js/core.js?v=31.0" defer></script>
     <script>
@@ -511,16 +540,18 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="d-flex align-items-center gap-2">
-                                                <span class="btn-primary-gradient px-3 py-1 flex-grow-1 text-center fw-bold" style="font-size: 0.7rem; pointer-events: none;">
+                                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                                <span class="btn-primary-gradient px-3 py-1 flex-grow-1 text-center fw-bold" style="font-size: 0.7rem; pointer-events: none; min-width: 165px;">
                                                     <i class="fas fa-file-archive me-1"></i> Tải ZIP (80 ảnh từ Drive)
                                                 </span>
-                                                <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
-                                                    <i class="fas fa-link"></i> Link
-                                                </span>
-                                                <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
-                                                    <i class="fas fa-pen"></i> Sửa
-                                                </span>
+                                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                    <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
+                                                        <i class="fas fa-link"></i> Link
+                                                    </span>
+                                                    <span class="btn-vip-ghost px-2 py-1" style="height: 28px; font-size: 0.7rem; pointer-events: none;">
+                                                        <i class="fas fa-pen"></i> Sửa
+                                                    </span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
