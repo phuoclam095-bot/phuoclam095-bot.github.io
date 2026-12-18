@@ -1,4 +1,34 @@
 // --- 1. KHÓA GIAO DIỆN SÁNG / TỐI NGAY LẬP TỨC TRONG <HEAD> ---
+if (typeof window.PATHS === 'undefined') {
+    window.PATHS = {
+        CLIENT_ID: '549408699768-0hhl7oc0sjhr1c9tsa1fo9ahv5apuecc.apps.googleusercontent.com',
+        OAUTH: 'https://chonanhnhanh.vn/api/google-oauth-callback',
+        CREATE: '/api/create-album-auto',
+        INFO: '/api/get-folder-info',
+        CHAT: '/api/chat-admin'
+    };
+}
+
+if (typeof window.startGoogleLogin !== 'function') {
+    window.startGoogleLogin = function startGoogleLogin() {
+        const paths = window.PATHS || {};
+        if (!paths.CLIENT_ID || !paths.OAUTH) {
+            console.error('[Auth] Missing CLIENT_ID or OAUTH');
+            return;
+        }
+
+        const scope = 'openid profile email https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/drive.file';
+        const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+        url.searchParams.set('client_id', paths.CLIENT_ID);
+        url.searchParams.set('redirect_uri', paths.OAUTH);
+        url.searchParams.set('response_type', 'code');
+        url.searchParams.set('scope', scope);
+        url.searchParams.set('access_type', 'offline');
+        url.searchParams.set('prompt', 'consent');
+
+        window.location.href = url.toString();
+    };
+}
 function syncMobileThemeColor(theme) {
     const color = theme === 'light' ? '#ffffff' : '#0f1117';
     let meta = document.querySelector('meta[name="theme-color"]');
