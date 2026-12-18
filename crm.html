@@ -115,7 +115,7 @@
                     <span class="brand-text">ChonAnhNhanh<span class="brand-dot">.vn</span></span>
                 </a>
 
-                <div class="flex-grow-1 mx-2 overflow-hidden d-none d-lg-flex justify-content-center" id="navCenterArea">
+                <div class="flex-grow-1 mx-2 d-none d-lg-flex justify-content-center" id="navCenterArea">
                     <ul class="modern-nav-list" id="adminNavLinks">
                         <li><a href="./" class="modern-nav-link" data-i18n="nav_create">Tạo Album</a></li>
                         <li><a href="managa" class="modern-nav-link" data-i18n="nav_manage">Quản Lý</a></li>
@@ -1037,8 +1037,6 @@
             syncCrmPrCta();
             setTimeout(syncCrmPrCta, 300);
             enforceCrmVisibility();
-            setTimeout(enforceCrmVisibility, 400);
-            setTimeout(enforceCrmVisibility, 1200);
 
             const origChangeLang = window.changeLanguage;
             if (typeof origChangeLang === 'function') {
@@ -1087,17 +1085,14 @@
         }
 
       function enforceCrmVisibility() {
-         const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
-         const status = (localStorage.getItem('admin_status') || '').toLowerCase();
-         const expiry = getCrmExpiryMs();
-         const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
-
-         document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
-         document.documentElement.classList.toggle('is-vip', isActiveVip);
-
-         const navLinks = document.getElementById('adminNavLinks');
-         if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
-     }
+            const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
+            const status = (localStorage.getItem('admin_status') || '').toLowerCase();
+            const expiry = getCrmExpiryMs();
+            const isActiveVip = isLoggedIn && status === 'active' && expiry > Date.now();
+        
+            document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
+            document.documentElement.classList.toggle('is-vip', isActiveVip);
+        }
     </script>
 </body>
 </html>
