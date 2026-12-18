@@ -29,10 +29,13 @@
     html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
     html.is-vip body #vipExpiredBlockNotice,
     html.is-vip #vipExpiredBlockNotice { display: none !important; }
-   [data-theme="light"] #vipExpiredBlockNotice .text-danger,
-    [data-theme="light"] .lunar-weekdays-row .text-danger {
-        color: #b91c1c !important;
-    }
+   html.is-logged-in #loggedOutNav { display: none !important; }
+    html.is-logged-in #loggedInNav { display: flex !important; }
+    html:not(.is-logged-in) #loggedOutNav { display: block !important; }
+       [data-theme="light"] #vipExpiredBlockNotice .text-danger,
+        [data-theme="light"] .lunar-weekdays-row .text-danger {
+            color: #b91c1c !important;
+        }
     
     [data-theme="dark"] #vipExpiredBlockNotice .text-danger,
     [data-theme="dark"] .lunar-weekdays-row .text-danger {
@@ -47,7 +50,26 @@
     [data-theme="dark"] #vipExpiredBlockNotice {
         --muted: #cbd5e1;
     }
-
+    @media (min-width: 992px) {
+        #adminNavLinks {
+            display: flex !important;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            max-width: 100%;
+        }
+        #adminNavLinks::-webkit-scrollbar {
+            display: none;
+        }
+        #navCenterArea {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+        #userStatusDisplay {
+            min-width: 72px;
+            justify-content: center;
+        }
+    }
     </style>
     <script>
     (function(){
