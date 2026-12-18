@@ -26,9 +26,17 @@
         (function(){
             const t = localStorage.getItem('site_theme') || 'dark';
             document.documentElement.setAttribute('data-theme', t);
+
             const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
             const adminEmail = localStorage.getItem('admin_email') || '';
-            if (!isLoggedIn) {
+            const status = localStorage.getItem('admin_status') || 'new';
+            const expiry = Number(localStorage.getItem('admin_expiry') || 0);
+            const isVIP = isLoggedIn && status === 'active' && expiry > Date.now();
+
+            document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
+            document.documentElement.classList.toggle('is-vip', isVIP);
+
+            if (!isLoggedIn || !isVIP) {
                 const st = document.createElement('style');
                 st.textContent = '#mainWorkGrid{display:none!important}#vipExpiredBlockNotice{display:block!important}';
                 document.head.appendChild(st);
@@ -40,7 +48,6 @@
         })();
     </script>
     <script src="./assets/js/core.js?v=31.0" defer></script>
-</head>
 </head>
 <body>
     <div id="toastNotice"></div>
