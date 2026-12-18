@@ -1606,3 +1606,7 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
 }
 
 
+.hero h1 {
+  max-width: 16ch;
+  text-wrap: balance;
+}
