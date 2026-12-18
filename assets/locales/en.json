@@ -285,8 +285,8 @@
   "idx_price_btn": "Get Unlimited VIP (500,000đ) — 30-Day Free Trial",
   "idx_faq_kicker": "Common questions",
   "idx_faq_title": "Frequently Asked Questions (FAQ)",
- "idx_q1": "Do I need an existing Drive link or can I upload directly from my PC?",
-"idx_a1": "Both methods are supported: you can paste an already-uploaded Google Drive folder link as usual, or select a local folder so the app creates a folder and uploads photos directly to your own Google Drive (zero server storage used)."
+  "idx_q1": "Do I need an existing Drive link or can I upload directly from my PC?",
+  "idx_a1": "Both methods are supported: you can paste an already-uploaded Google Drive folder link as usual, or select a local folder so the app creates a folder and uploads photos directly to your own Google Drive (zero server storage used).",
   "idx_q2": "2. Do clients need to log in to pick photos?",
   "idx_a2": "No. Clients simply tap the link you send via Zalo/Messenger to browse, pick favorites, and leave edit notes right away on mobile or desktop.",
   "idx_q3": "3. Is there a photo limit in CullPro?",
