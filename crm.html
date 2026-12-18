@@ -24,8 +24,10 @@
     <style>
     html:not(.is-logged-in) #mainWorkGrid,
     html:not(.is-vip) #mainWorkGrid { display: none !important; }
+    html:not(.is-logged-in) #mainWorkGrid,
+    html:not(.is-vip) #mainWorkGrid,
     html:not(.is-logged-in) .workspace-header-bar,
-    html:not(.is-vip) .workspace-header-bar
+    html:not(.is-vip) .workspace-header-bar { display: none !important; }
     html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
     html.is-vip #vipExpiredBlockNotice { display: none !important; }
     
