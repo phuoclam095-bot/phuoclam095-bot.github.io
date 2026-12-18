@@ -24,6 +24,8 @@
     <style>
     html:not(.is-logged-in) #mainWorkGrid,
     html:not(.is-vip) #mainWorkGrid { display: none !important; }
+    html:not(.is-logged-in) .workspace-header-bar,
+    html:not(.is-vip) .workspace-header-bar
     html:not(.is-vip) #vipExpiredBlockNotice { display: block !important; }
     html.is-vip #vipExpiredBlockNotice { display: none !important; }
     
@@ -170,7 +172,7 @@
                 <li><a href="guide" class="mobile-nav-link" data-i18n="nav_guide">Hướng Dẫn</a></li>
                 <li><a href="fedback" class="mobile-nav-link" data-i18n="nav_feedback">Góp Ý Và Báo Lỗi</a></li>
                 <li><a href="privacy" class="mobile-nav-link" data-i18n="nav_privacy">Chính Sách Bảo Mật</a></li>
-                <li class="mt-2 pt-2 border-top border-subtle">
+                <li id="mobileLogoutItem" class="mt-2 pt-2 border-top border-subtle">
                     <button type="button" onclick="logoutAdmin()" class="mobile-nav-link text-danger">
                         <i class="fas fa-power-off me-2"></i><span data-i18n="btn_logout">Đăng xuất</span>
                     </button>
