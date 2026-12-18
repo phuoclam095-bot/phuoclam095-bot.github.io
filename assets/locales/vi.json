@@ -775,7 +775,8 @@
   "bl_rev3_txt": "Giao diện sáng tối dễ nhìn, khách hàng mở link chọn ảnh khen chuyên nghiệp hơn hẳn việc gửi link Drive thô như trước.",
   "bl_rev4_role": "Sự kiện & Media",
   "bl_rev4_txt": "Dùng CullPro lọc ảnh sự kiện 1.500 tấm xong đẩy thẳng lên tạo album giao khách trong một buổi chiều, rất mượt.",
-
+  "v3_hero_title": "Khách thả tim, studio nhận danh sách",
+  "v3_hero_desc": "Dán link Google Drive có sẵn hoặc chọn thẳng thư mục từ máy tính để tải lên Drive của bạn. Gửi link qua Zalo kèm mật khẩu bảo vệ để khách chạm chọn, ghi chú sửa ảnh và tải ZIP / nhặt RAW nhanh chóng.",
   "studio_cfg_title": "Cấu hình Studio",
   "studio_cfg_heading": "Cấu Hình Thông Tin Studio",
   "studio_cfg_desc": "Nhập thông tin chi tiết của studio để làm hóa đơn và tự động tạo đường dẫn.",
@@ -789,5 +790,4 @@
   "studio_cfg_logo_hint": "Khuyên dùng PNG nền trong suốt (Dung lượng < 1MB).",
   "studio_cfg_save": "LƯU THÔNG TIN"
   }
-"v3_hero_title": "Khách thả tim, studio nhận danh sách",
-"v3_hero_desc": "Dán link Google Drive có sẵn hoặc chọn thẳng thư mục từ máy tính để tải lên Drive của bạn. Gửi link qua Zalo kèm mật khẩu bảo vệ để khách chạm chọn, ghi chú sửa ảnh và tải ZIP / nhặt RAW nhanh chóng.",
+
