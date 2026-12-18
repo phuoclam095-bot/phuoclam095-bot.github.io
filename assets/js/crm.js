@@ -1577,6 +1577,7 @@ function previewLunarSolarEventDate() {
 }
 
 function fixModalBackdrop() {
+    if (document.querySelector('.modal.show')) return;
     document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
@@ -1586,9 +1587,7 @@ function fixModalBackdrop() {
 document.addEventListener('DOMContentLoaded', () => {
     const calendarModalEl = document.getElementById('lunarCalendarModal');
     if (calendarModalEl) {
-        calendarModalEl.addEventListener('show.bs.modal', () => {
-            fixModalBackdrop();
-        });
+        calendarModalEl.addEventListener('hidden.bs.modal', fixModalBackdrop);
     }
 });
 
@@ -1598,14 +1597,14 @@ window.addEventListener('storage', (e) => {
             window.location.href = '/';
             return;
         }
-        updateHeaderUI();
-        loadContracts();
+        if (typeof updateHeaderUI === 'function') updateHeaderUI();
+        if (typeof loadContracts === 'function') loadContracts();
     }
 });
 
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && localStorage.getItem('admin_is_logged_in') === 'true') {
-        if (!hasValidSessionOrRedirect()) return;
-        updateHeaderUI();
+        if (typeof hasValidSessionOrRedirect === 'function' && !hasValidSessionOrRedirect()) return;
+        if (typeof updateHeaderUI === 'function') updateHeaderUI();
     }
 });
