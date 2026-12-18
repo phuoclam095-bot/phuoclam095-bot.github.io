@@ -777,6 +777,8 @@
   "bl_rev4_role": "Events & Media",
   "bl_rev4_txt": "Culling 1,500 event photos in CullPro and turning them into a client album in one afternoon runs smoothly.",
 
+  "v3_hero_title": "Clients pick favorites, studios get the list",
+"v3_hero_desc": "Paste an existing Google Drive link or upload folders straight from your PC to your Drive. Share via Zalo with password protection so clients can heart picks, leave edit notes, and let you download ZIPs or pull RAW files fast.",
   "studio_cfg_title": "Studio Settings",
   "studio_cfg_heading": "Studio Profile Settings",
   "studio_cfg_desc": "Enter your studio details for invoices and automatic custom gallery URLs.",
@@ -790,5 +792,4 @@
   "studio_cfg_logo_hint": "Transparent PNG recommended (Size < 1MB).",
   "studio_cfg_save": "SAVE SETTINGS"
   }
-"v3_hero_title": "Clients pick favorites, studios get the list",
-"v3_hero_desc": "Paste an existing Google Drive link or upload folders straight from your PC to your Drive. Share via Zalo with password protection so clients can heart picks, leave edit notes, and let you download ZIPs or pull RAW files fast.",
+
