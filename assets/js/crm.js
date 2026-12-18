@@ -36,6 +36,12 @@ function getExpiryTimestamp() {
 }
 
 function updateHeaderUI() {
+    console.log('[CRM HEADER]', {
+        isLoggedIn: localStorage.getItem('admin_is_logged_in'),
+        status: localStorage.getItem('admin_status'),
+        token: !!localStorage.getItem('admin_session_token'),
+        htmlClass: document.documentElement.className
+    });
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const status = localStorage.getItem('admin_status') || 'new';
     const expiry = getExpiryTimestamp();
