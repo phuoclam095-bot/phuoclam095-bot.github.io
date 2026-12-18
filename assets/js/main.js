@@ -9,7 +9,7 @@ const PATHS = {
 let isVIP = false;
 
 function handleSessionExpired(msg) {
-    alert(msg || 'Phiên đăng nhập đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại!');
+    alert(msg || 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại!');
     localStorage.clear();
     sessionStorage.clear();
     window.location.href = '/';
