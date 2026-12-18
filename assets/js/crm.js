@@ -36,12 +36,6 @@ function getExpiryTimestamp() {
 }
 
 function updateHeaderUI() {
-    console.log('[CRM HEADER]', {
-        isLoggedIn: localStorage.getItem('admin_is_logged_in'),
-        status: localStorage.getItem('admin_status'),
-        token: !!localStorage.getItem('admin_session_token'),
-        htmlClass: document.documentElement.className
-    });
     const isLoggedIn = localStorage.getItem('admin_is_logged_in') === 'true';
     const status = localStorage.getItem('admin_status') || 'new';
     const expiry = getExpiryTimestamp();
@@ -51,12 +45,10 @@ function updateHeaderUI() {
     document.documentElement.classList.toggle('is-logged-in', isLoggedIn);
     document.documentElement.classList.toggle('is-vip', isLoggedIn && isVIP);
 
-    const navLinks = document.getElementById('adminNavLinks');
     const loggedInNav = document.getElementById('loggedInNav');
     const loggedOutNav = document.getElementById('loggedOutNav');
 
     if (isLoggedIn) {
-        if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'flex', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'none', 'important');
 
@@ -82,12 +74,10 @@ function updateHeaderUI() {
             }
         }
     } else {
-        if (navLinks) navLinks.style.setProperty('display', 'none', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
     }
 }
-
 function logoutAdmin() {
     localStorage.clear();
     sessionStorage.clear();
