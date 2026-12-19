@@ -1610,3 +1610,11 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
   max-width: 16ch;
   text-wrap: balance;
 }
+html.is-logged-in #mobileLoginItem { display: none !important; }
+html:not(.is-logged-in) #mobileLoginItem { display: block !important; }
+
+html:not(.is-logged-in) #mobileLogoutItem,
+html:not(.is-logged-in) #mobileStudioCfgItem { display: none !important; }
+
+html.is-logged-in #mobileLogoutItem,
+html.is-logged-in #mobileStudioCfgItem { display: block !important; }
