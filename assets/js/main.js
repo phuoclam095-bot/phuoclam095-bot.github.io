@@ -248,7 +248,6 @@ function updateUI() {
         if (navLinks) navLinks.style.setProperty('display', 'flex', 'important');
         if (loggedInNav) loggedInNav.style.setProperty('display', 'none', 'important');
         if (loggedOutNav) loggedOutNav.style.setProperty('display', 'block', 'important');
-        if (mobileMenuBtn) mobileMenuBtn.style.setProperty('display', 'none', 'important');
     }
 
     if (!window._aiGreetingScheduled) {
