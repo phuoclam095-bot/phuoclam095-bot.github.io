@@ -1610,11 +1610,16 @@ main:has(.sla-metrics-row) .workspace-header-bar{background:linear-gradient(115d
   max-width: 16ch;
   text-wrap: balance;
 }
-html.is-logged-in #mobileLoginItem { display: none !important; }
-html:not(.is-logged-in) #mobileLoginItem { display: block !important; }
+/* Ẩn nút Đăng nhập khi đã login */
+html.is-logged-in #mobileLoginItem,
+html.is-logged-in #mobileNavDrawer li:has([onclick*="startGoogleLogin"]) {
+    display: none !important;
+}
 
+/* Ẩn nút Đăng xuất & Cấu Hình Studio khi chưa login */
 html:not(.is-logged-in) #mobileLogoutItem,
-html:not(.is-logged-in) #mobileStudioCfgItem { display: none !important; }
-
-html.is-logged-in #mobileLogoutItem,
-html.is-logged-in #mobileStudioCfgItem { display: block !important; }
+html:not(.is-logged-in) #mobileStudioCfgItem,
+html:not(.is-logged-in) #mobileNavDrawer li:has([onclick*="logoutAdmin"]),
+html:not(.is-logged-in) #mobileNavDrawer li:has([onclick*="openStudioConfigModal"]) {
+    display: none !important;
+}
