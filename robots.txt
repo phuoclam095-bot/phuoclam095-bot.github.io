@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /quan-ly.html
+Disallow: /cau-hinh.html
+Disallow: /gia-han.html
+Disallow: /demo/
+
+Sitemap: https://chonanhnhanh.vn/sitemap.xml
