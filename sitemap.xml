@@ -16,6 +16,11 @@
     <priority>0.9000</priority>
   </url>
   <url>
+    <loc>https://chonanhnhanh.vn/cull</loc>
+    <lastmod>2026-12-23T08:38:00+07:00</lastmod>
+    <priority>0.8500</priority>
+  </url>
+  <url>
     <loc>https://chonanhnhanh.vn/copy_local</loc>
     <lastmod>2026-12-23T08:38:00+07:00</lastmod>
     <priority>0.8500</priority>
