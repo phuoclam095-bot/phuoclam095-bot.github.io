@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 
-Disallow: /quan-ly.html
-Disallow: /cau-hinh.html
-Disallow: /gia-han.html
+Disallow: /payment
+Disallow: /guide
+Disallow: /lienhe
+Disallow: /fedback
+Disallow: /privacy
 Disallow: /demo/
 
 Sitemap: https://chonanhnhanh.vn/sitemap.xml
