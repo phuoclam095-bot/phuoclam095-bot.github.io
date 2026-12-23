@@ -18,8 +18,13 @@
         }
       })();
       </script>
-<meta name="description" content="Chonanhnhanh.vn - Hệ thống quản lý khách hàng và chọn ảnh nhanh chóng qua link Google Drive dành cho Studio và Photographer.">
-<title>Chonanhnhanh.vn - Chọn ảnh nhanh chóng từ link Drive - Lên Lịch - Studio - Chụp Ảnh</title>
+
+<title>ChonAnhNhanh.vn - Web Chọn Ảnh Online Từ Google Drive Cho Studio</title>
+<meta name="description" content="Tạo link chọn ảnh online từ Google Drive có mật khẩu và watermark. Khách thả tim trên điện thoại, tải ZIP, nhặt file RAW và quản lý lịch Studio.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="ChonAnhNhanh.vn - Web Chọn Ảnh Online Cho Studio">
+<meta property="og:description" content="Tạo link chọn ảnh Google Drive nhanh chóng, hỗ trợ lọc RAW và quản lý lịch Studio.">
+
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="shortcut icon" href="/favicon.ico" />
@@ -27,8 +32,7 @@
 <link rel="manifest" href="/site.webmanifest?v=2" />
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chonanhnhanh.vn/">
-<meta property="og:title" content="Chonanhnhanh.vn - Hệ Thống Chọn Ảnh Nhanh">
-<meta property="og:description" content="Hệ thống quản lý khách hàng và chọn ảnh nhanh chóng qua link Google Drive.">
+
 <meta property="og:image" content="https://chonanhnhanh.vn/default-cover.jpg">
 <link rel="canonical" href="https://chonanhnhanh.vn/">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -104,6 +108,46 @@
 html.is-logged-in #loggedInNav { display: flex !important; }           
 </style>
 <script src="./assets/js/core.js?v=31.3" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ChonAnhNhanh",
+      "url": "https://chonanhnhanh.vn",
+      "applicationCategory": "PhotographyApplication",
+      "operatingSystem": "Web, Windows",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Tôi phải dùng link Drive có sẵn hay có thể tải thẳng ảnh từ máy?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hỗ trợ song song 2 cách: dán link Google Drive có sẵn hoặc chọn thư mục từ máy để web tự đẩy ảnh lên Drive của bạn." }
+        },
+        {
+          "@type": "Question",
+          "name": "Khách hàng có cần đăng nhập để chọn ảnh không?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Không. Khách mở link qua Zalo hoặc Messenger là có thể xem ảnh, thả tim và ghi chú ngay trên điện thoại." }
+        },
+        {
+          "@type": "Question",
+          "name": "Công cụ Lọc Ảnh CullPro có giới hạn số lượng ảnh không?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Không giới hạn. Công cụ chạy trực tiếp trên trình duyệt từ ổ cứng, lọc hàng nghìn file RAW/JPG miễn phí và không tải ảnh lên mạng." }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm sao để nhận 30 ngày dùng thử miễn phí?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Bấm Đăng nhập bằng tài khoản Google ở góc trên bên phải để nhận ngay 30 ngày dùng thử đầy đủ tính năng VIP, không cần thẻ thanh toán." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 </head>
 <body>
@@ -193,7 +237,10 @@ html.is-logged-in #loggedInNav { display: flex !important; }
      alt="Cô dâu chú rể trong buổi chụp ảnh cưới">
   <div class="wrap"><div class="row align-items-center g-4 g-lg-5">
    <div class="col-lg-7">
-       <h1 data-i18n="v3_hero_title">Khách thả tim, studio nhận danh sách</h1>
+       <h1>
+         <span data-i18n="v3_hero_seo_title">Phần mềm chọn ảnh online từ Google Drive cho Studio</span>
+         <span class="d-block fs-4 fw-semibold mt-2 opacity-75" data-i18n="v3_hero_title">Khách thả tim, studio nhận danh sách</span>
+       </h1>
        <p class="lead2" data-i18n="v3_hero_desc">Dán link Google Drive có sẵn hoặc chọn thẳng thư mục từ máy tính để tải lên Drive của bạn. Gửi link qua Zalo kèm mật khẩu bảo vệ để khách chạm chọn, ghi chú sửa ảnh và tải ZIP / nhặt RAW nhanh chóng.</p>
        <div class="d-flex flex-wrap gap-2">
         <button type="button" class="btn-primary-gradient" onclick="startGoogleLogin()"><i class="fab fa-google"></i><span data-i18n="idx_hero_btn_trial">Dùng Thử Miễn Phí 30 Ngày</span></button>
@@ -201,6 +248,7 @@ html.is-logged-in #loggedInNav { display: flex !important; }
        </div>
       </div>
    <div class="col-lg-5"><div class="phone-wrap">
+
     <div class="phone">
      <div class="phone-top"><b data-i18n="idx_mock_title">Pre-wedding Đà Lạt — Hoàng & Linh</b><small data-i18n="idx_mock_sub">Đã chọn 42/120 ảnh • 5 ghi chú</small></div>
     <div class="phone-grid">
@@ -776,10 +824,10 @@ html.is-logged-in #loggedInNav { display: flex !important; }
     <div class="col-lg-7">
      <h2 class="h2s mb-3" data-i18n="idx_faq_title">Câu hỏi thường gặp</h2>
      <div class="faq-shell mt-3">
-      <div class="faq-item-box open"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q1">Tôi phải dùng link Drive có sẵn hay có thể tải thẳng ảnh từ máy?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a1">Hệ thống hỗ trợ song song cả 2 cách: bạn có thể dán link thư mục Google Drive đã upload sẵn như mọi khi, hoặc chọn thư mục ngay trên máy tính để web tự tạo thư mục và đẩy ảnh trực tiếp vào chính Google Drive của bạn (không tốn dung lượng máy chủ).</div></div>
-      <div class="faq-item-box"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q2">Khách hàng có cần đăng nhập để chọn ảnh không?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a2">Không. Khách bấm vào link bạn gửi qua Zalo/Messenger là xem ảnh, chạm chọn và ghi chú chỉnh sửa được ngay trên điện thoại lẫn máy tính.</div></div>
-      <div class="faq-item-box"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q3">Công cụ Lọc Ảnh CullPro có giới hạn số lượng ảnh không?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a3">Không giới hạn. Công cụ chạy hoàn toàn trên trình duyệt từ ổ cứng của bạn, lọc hàng nghìn file RAW/JPG miễn phí và ảnh không bị tải lên mạng.</div></div>
-      <div class="faq-item-box"><button type="button" class="faq-question-btn" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="idx_q4">Làm sao để nhận 30 ngày dùng thử miễn phí?</span><i class="fas fa-chevron-down faq-chevron"></i></button><div class="faq-answer-body" data-i18n="idx_a4">Bấm <strong>Đăng nhập</strong> bằng tài khoản Google ở góc trên bên phải. Hệ thống tự tặng 30 ngày dùng đầy đủ tính năng VIP, không yêu cầu thẻ thanh toán.</div></div>
+      <div class="faq-item-box open"><h3 class="m-0 fs-6"><button type="button" class="faq-question-btn" onclick="this.closest('.faq-item-box').classList.toggle('open')"><span data-i18n="idx_q1">Tôi phải dùng link Drive có sẵn hay có thể tải thẳng ảnh từ máy?</span><i class="fas fa-chevron-down faq-chevron"></i></button></h3><div class="faq-answer-body" data-i18n="idx_a1">Hệ thống hỗ trợ song song cả 2 cách: bạn có thể dán link thư mục Google Drive đã upload sẵn như mọi khi, hoặc chọn thư mục ngay trên máy tính để web tự tạo thư mục và đẩy ảnh trực tiếp vào chính Google Drive của bạn (không tốn dung lượng máy chủ).</div></div>
+      <div class="faq-item-box"><h3 class="m-0 fs-6"><button type="button" class="faq-question-btn" onclick="this.closest('.faq-item-box').classList.toggle('open')"><span data-i18n="idx_q2">Khách hàng có cần đăng nhập để chọn ảnh không?</span><i class="fas fa-chevron-down faq-chevron"></i></button></h3><div class="faq-answer-body" data-i18n="idx_a2">Không. Khách bấm vào link bạn gửi qua Zalo/Messenger là xem ảnh, chạm chọn và ghi chú chỉnh sửa được ngay trên điện thoại lẫn máy tính.</div></div>
+      <div class="faq-item-box"><h3 class="m-0 fs-6"><button type="button" class="faq-question-btn" onclick="this.closest('.faq-item-box').classList.toggle('open')"><span data-i18n="idx_q3">Công cụ Lọc Ảnh CullPro có giới hạn số lượng ảnh không?</span><i class="fas fa-chevron-down faq-chevron"></i></button></h3><div class="faq-answer-body" data-i18n="idx_a3">Không giới hạn. Công cụ chạy hoàn toàn trên trình duyệt từ ổ cứng của bạn, lọc hàng nghìn file RAW/JPG miễn phí và ảnh không bị tải lên mạng.</div></div>
+      <div class="faq-item-box"><h3 class="m-0 fs-6"><button type="button" class="faq-question-btn" onclick="this.closest('.faq-item-box').classList.toggle('open')"><span data-i18n="idx_q4">Làm sao để nhận 30 ngày dùng thử miễn phí?</span><i class="fas fa-chevron-down faq-chevron"></i></button></h3><div class="faq-answer-body" data-i18n="idx_a4">Bấm <strong>Đăng nhập</strong> bằng tài khoản Google ở góc trên bên phải. Hệ thống tự tặng 30 ngày dùng đầy đủ tính năng VIP, không yêu cầu thẻ thanh toán.</div></div>
      </div>
     </div>
    </div>
@@ -793,7 +841,7 @@ html.is-logged-in #loggedInNav { display: flex !important; }
   <div class="studio-card">
    <div class="text-center mb-4">
     <div class="badge-pill-emerald mb-2"><i class="fas fa-bolt"></i><span data-i18n="speed_notice">Tốc độ cực nhanh - Chính xác 100%</span></div>
-    <h1 class="studio-card-title" data-i18n="luxury_title">Thiết Lập Album VIP</h1>
+    <h2 class="studio-card-title" data-i18n="luxury_title">Thiết Lập Album VIP</h2>
     <p class="studio-card-subtitle mt-2" data-i18n="idx_ws_sub">Kết nối thư mục Google Drive có sẵn hoặc tải ảnh trực tiếp từ máy tính lên Drive để tạo link gửi khách.</p>
    </div>
    <div id="accountStatusBanner" style="display:none" class="mb-4"></div>
@@ -1063,6 +1111,7 @@ function applyIndexMissingLang() {
     };
 
     setEl('#idxLoginBtnText', isEn ? 'Sign in' : 'Đăng nhập');
+    setEl('v3_hero_seo_title', isEn ? 'Online Photo Selection Software via Google Drive' : 'Phần mềm chọn ảnh online từ Google Drive cho Studio');
     setEl('v3_hero_title', isEn ? 'Clients pick favorites, studios get the list' : 'Khách thả tim, studio nhận danh sách');
     setEl('v3_hero_desc', isEn
         ? 'Paste an existing Google Drive link or upload folders straight from your PC to your Drive. Share via Zalo with password protection so clients can heart picks, leave edit notes, and let you download ZIPs or pull RAW files fast.'
@@ -1070,7 +1119,7 @@ function applyIndexMissingLang() {
     setEl('#idxPhoneBarBtn', isEn
         ? '<i class="fas fa-paper-plane me-1"></i> Submit selection to studio'
         : '<i class="fas fa-paper-plane me-1"></i> Gửi lựa chọn cho studio', true);
-
+      
     setEl('#lblTabLink', isEn ? 'Paste existing Drive link' : 'Dán link Drive có sẵn');
     setEl('#lblTabUpload', isEn ? 'Upload PC photos to Drive' : 'Tải ảnh từ máy lên Drive');
     setEl('#lblDirectAlbumName', isEn ? '<i class="fas fa-folder-plus me-1 text-emerald"></i> Client Album Name' : '<i class="fas fa-folder-plus me-1 text-emerald"></i> Tên Album Khách Hàng', true);
