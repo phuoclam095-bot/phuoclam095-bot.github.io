@@ -189,7 +189,28 @@
     lockPinInput: $('lockPinInput'),
     lockScreenError: $('lockScreenError'),
     lockUnlockBtn: $('lockUnlockBtn'),
-    lockBioUnlock: $('lockBioUnlock')
+    lockBioUnlock: $('lockBioUnlock'),
+
+    // Thông báo nhắc hẹn (OneSignal) & xuất lịch .ics
+    agendaExportIcs: $('agendaExportIcs'),
+    notifyStatus: $('notifyStatus'),
+    notifyEnableBtn: $('notifyEnableBtn'),
+    notifyDisableBtn: $('notifyDisableBtn'),
+    notifyError: $('notifyError'),
+    notifyHint: $('notifyHint'),
+
+    // Giờ gửi thông báo nhắc hẹn (lưu máy chủ qua webhook n8n)
+    remindCfgStatus: $('remindCfgStatus'),
+    remind1Row: $('remind1Row'),
+    remind1On: $('remind1On'),
+    remind1Num: $('remind1Num'),
+    remind1Unit: $('remind1Unit'),
+    remind2Row: $('remind2Row'),
+    remind2On: $('remind2On'),
+    remind2Num: $('remind2Num'),
+    remind2Unit: $('remind2Unit'),
+    remindSaveBtn: $('remindSaveBtn'),
+    remindError: $('remindError')
   };
 
   var state = {
@@ -588,7 +609,7 @@
     if (els.installState) {
       els.installState.textContent = state.standalone
         ? 'Đang chạy như ứng dụng đã cài đặt'
-        : 'Phiên bản 4.0';
+        : 'Phiên bản 4.1';
     }
     updateIosHint();
   }
@@ -906,7 +927,7 @@
   function normalizeContract(raw) {
     if (!raw || typeof raw !== 'object') return null;
     var hidden = raw.is_hidden;
-    if (hidden === true || hidden === 1 || hidden === 'true' || hidden === '1') return null;
+    if (hidden === true || hidden === 1 || /^(true|1)$/i.test(cleanStr(hidden))) return null;
     var ev = parseEventDate(raw.event_date || raw.eventDate || raw.date || raw.start);
     if (!ev) return null;
     return {
@@ -1012,6 +1033,7 @@
       crm.error = '';
       crm.errorDetail = '';
       updateScheduleUI();
+      linkOneSignalEmail();
       if (manual) showToast('Chưa có tài khoản CRM. Hãy đăng nhập tại chonanhnhanh.vn.');
       return;
     }
@@ -1038,6 +1060,7 @@
       buildCalendar();
       updateScheduleUI();
       updateReminder();
+      linkOneSignalEmail();
       if (manual) {
         showToast(items.length
           ? 'Đã đồng bộ ' + items.length + ' lịch hẹn từ CRM.'
@@ -1176,27 +1199,78 @@
     return { gcal: gcal, start: start, end: end, title: title, details: details };
   }
 
-  function icsText(it) {
+  // Một VEVENT kèm 2 nhắc: trước 1 ngày (-P1D) và trước 2 giờ (-PT2H)
+  function icsEventLines(it, nowStamp) {
     var cal = eventCalendarLinks(it);
     var uid = (it.id || 'evt') + '-' + it.dateKey + '-' + (it.time || '').replace(':', '') + '@chonanhnhanh.vn';
     var lines = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Am Duong Lich//Studio//VI',
-      'CALSCALE:GREGORIAN',
-      'METHOD:PUBLISH',
       'BEGIN:VEVENT',
       'UID:' + icsEscape(uid),
-      'DTSTAMP:' + icsStamp(new Date()),
+      'DTSTAMP:' + nowStamp,
       'DTSTART:' + icsStamp(cal.start),
       'DTEND:' + icsStamp(cal.end),
       'SUMMARY:' + icsEscape(cal.title)
     ];
     if (it.location) lines.push('LOCATION:' + icsEscape(it.location));
     if (cal.details.length) lines.push('DESCRIPTION:' + icsEscape(cal.details.join('\n')));
-    lines.push('BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape(cal.title), 'END:VALARM');
-    lines.push('END:VEVENT', 'END:VCALENDAR');
+    lines.push(
+      'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape('Nhắc trước 1 ngày: ' + cal.title), 'END:VALARM',
+      'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEscape('Nhắc trước 2 giờ: ' + cal.title), 'END:VALARM'
+    );
+    lines.push('END:VEVENT');
+    return lines;
+  }
+
+  function icsText(it) {
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Am Duong Lich//Studio//VI',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH'
+    ];
+    lines = lines.concat(icsEventLines(it, icsStamp(new Date())));
+    lines.push('END:VCALENDAR');
     return lines.join('\r\n') + '\r\n';
+  }
+
+  // Lịch .ics gộp tất cả lịch hẹn từ hôm nay trở đi (tối đa 300 lịch, mỗi lịch có 2 nhắc)
+  function upcomingEventsForIcs() {
+    var out = [];
+    var today = state.todayKey || '';
+    for (var i = 0; i < crm.items.length; i++) {
+      if (!today || crm.items[i].dateKey >= today) out.push(crm.items[i]);
+      if (out.length >= 300) break;
+    }
+    return out;
+  }
+
+  function upcomingIcsText() {
+    var items = upcomingEventsForIcs();
+    var nowStamp = icsStamp(new Date());
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Am Duong Lich//Studio//VI',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:Am Duong Lich - Lich lam viec'
+    ];
+    for (var i = 0; i < items.length; i++) lines = lines.concat(icsEventLines(items[i], nowStamp));
+    lines.push('END:VCALENDAR');
+    return { text: lines.join('\r\n') + '\r\n', count: items.length };
+  }
+
+  function downloadUpcomingIcs() {
+    var up = upcomingIcsText();
+    if (!up.count) {
+      showToast('Chưa có lịch hẹn nào từ hôm nay trở đi để xuất .ics.');
+      return;
+    }
+    var ok = downloadBlob(new Blob([up.text], { type: 'text/calendar;charset=utf-8' }), 'lich-sap-toi.ics');
+    showToast(ok
+      ? ('Đã tạo file .ics cho ' + up.count + ' lịch hẹn (nhắc trước 1 ngày & 2 giờ). Mở file để thêm vào lịch điện thoại.')
+      : 'Trình duyệt không cho tải file .ics.');
   }
 
   function safeFileSlug(text) {
@@ -3575,7 +3649,11 @@
     if (els.lockPin1) els.lockPin1.value = '';
     if (els.lockPin2) els.lockPin2.value = '';
     setLockSettingsMsg('');
+    setNotifyError('');
+    setRemindError('');
     refreshLockSettingsUI();
+    refreshNotifyUI();
+    loadRemindSettings();
     openDialog(els.settingsDialog);
     checkBioSupport().then(function () {
       if (els.settingsDialog && els.settingsDialog.open) refreshLockSettingsUI();
@@ -3738,6 +3816,462 @@
     unlockWithBio().then(function (ok) {
       if (ok) { hideLockScreen(); updateReminder(); }
       else setLockScreenError('Không mở khoá được bằng Face ID / Touch ID. Hãy dùng mã PIN.');
+    });
+  }
+
+  /* ------------------------------ Thông báo nhắc hẹn (OneSignal Web Push) ------------------------------ */
+
+  var ONESIGNAL_SDK_URL = './vendor/onesignal/OneSignalSDK.page.es6.js?v=160902';
+  var notify = {
+    appId: '',
+    os: null,
+    sdkRequested: false,
+    ready: false,
+    initError: '',
+    permission: false,
+    permissionNative: '',
+    subscribed: false,
+    busy: false,
+    linkedEmail: ''
+  };
+
+  function getOneSignalAppId() {
+    try {
+      var meta = document.querySelector('meta[name="onesignal-app-id"]');
+      return meta ? cleanStr(meta.getAttribute('content')) : '';
+    } catch (e) { return ''; }
+  }
+
+  function notifySupported() {
+    var secure = false;
+    try { secure = window.isSecureContext === true; } catch (e) { secure = false; }
+    if (!secure) {
+      secure = window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    }
+    return secure && typeof window.Notification === 'function' && 'serviceWorker' in navigator && 'PushManager' in window;
+  }
+
+  function ensureOneSignalSdk() {
+    if (window.OneSignal || notify.sdkRequested) return;
+    notify.sdkRequested = true;
+    var s = document.createElement('script');
+    s.src = ONESIGNAL_SDK_URL;
+    s.async = true;
+    s.setAttribute('data-onesignal-sdk', '1');
+    s.onerror = function () {
+      notify.initError = 'load';
+      notify.ready = false;
+      refreshNotifyUI();
+    };
+    document.head.appendChild(s);
+  }
+
+  function setNotifyError(msg) {
+    if (!els.notifyError) return;
+    if (msg) {
+      els.notifyError.textContent = msg;
+      els.notifyError.hidden = false;
+    } else {
+      els.notifyError.textContent = '';
+      els.notifyError.hidden = true;
+    }
+  }
+
+  function syncNotifyState() {
+    var os = notify.os;
+    if (!os) return;
+    try {
+      notify.permission = !!os.Notifications.permission;
+      notify.permissionNative = cleanStr(os.Notifications.permissionNative);
+      var ps = os.User && os.User.PushSubscription;
+      notify.subscribed = !!(ps && ps.optedIn === true && notify.permission);
+    } catch (e) { /* bỏ qua */ }
+  }
+
+  function notifyHostname() {
+    try { return String(window.location.hostname || '').toLowerCase(); } catch (e) { return ''; }
+  }
+
+  function notifyIsLocalhost() {
+    var h = notifyHostname();
+    return h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
+  }
+
+  // Chỉ bật push trên đúng tên miền chính (hoặc localhost khi thử máy); tránh tạo subscription lạ ở bản xem trước github.io
+  function notifyOriginAllowed() {
+    var h = notifyHostname();
+    return h === 'chonanhnhanh.vn' || h === 'www.chonanhnhanh.vn' || notifyIsLocalhost();
+  }
+
+  // Gắn thiết bị với đúng tài khoản CRM (OneSignal External ID = admin_email) để n8n gửi đúng người
+  function linkOneSignalEmail() {
+    if (!notify.ready || !notify.os) return;
+    var email = cleanStr(storeGet('admin_email')).toLowerCase();
+    if (!email) {
+      if (notify.linkedEmail) {
+        notify.linkedEmail = '';
+        try {
+          var p0 = notify.os.logout();
+          if (p0 && typeof p0.catch === 'function') p0.catch(function () { /* bỏ qua */ });
+        } catch (e) { /* bỏ qua */ }
+      }
+      return;
+    }
+    if (notify.linkedEmail === email) return;
+    notify.linkedEmail = email;
+    try {
+      var p = notify.os.login(email);
+      if (p && typeof p.catch === 'function') p.catch(function () { /* bỏ qua */ });
+    } catch (e) { /* bỏ qua */ }
+  }
+
+  function initOneSignal() {
+    notify.appId = getOneSignalAppId();
+    if (!notify.appId) { notify.initError = 'no-app-id'; refreshNotifyUI(); return; }
+    if (!notifyOriginAllowed()) { notify.initError = 'origin'; refreshNotifyUI(); return; }
+    if (!notifySupported()) { notify.initError = 'unsupported'; refreshNotifyUI(); return; }
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(function (OneSignal) {
+      var swPath = new URL('./lich-sw.js', window.location.href).pathname;
+      var swScope = new URL('./', window.location.href).pathname;
+      var initOpts = {
+        appId: notify.appId,
+        path: '/',
+        serviceWorkerPath: swPath,
+        serviceWorkerParam: { scope: swScope },
+        serviceWorkerOverrideForTypical: true,
+        welcomeNotification: { disable: true }
+      };
+      if (notifyIsLocalhost()) initOpts.allowLocalhostAsSecureOrigin = true;
+      return Promise.resolve(OneSignal.init(initOpts)).then(function () {
+        notify.ready = true;
+        notify.os = OneSignal;
+        notify.initError = '';
+        linkOneSignalEmail();
+        syncNotifyState();
+        try {
+          OneSignal.Notifications.addEventListener('permissionChange', function () { syncNotifyState(); refreshNotifyUI(); });
+          OneSignal.User.PushSubscription.addEventListener('change', function () { syncNotifyState(); refreshNotifyUI(); });
+          OneSignal.Notifications.addEventListener('foregroundWillDisplay', function (event) {
+            try {
+              if (event && typeof event.preventDefault === 'function') {
+                event.preventDefault();
+                if (event.notification && typeof event.notification.display === 'function') event.notification.display();
+              }
+            } catch (e) { /* bỏ qua */ }
+          });
+        } catch (e) { /* bỏ qua */ }
+        refreshNotifyUI();
+      }, function () {
+        notify.ready = false;
+        notify.initError = 'init';
+        refreshNotifyUI();
+      });
+    });
+    ensureOneSignalSdk();
+    // Nếu SDK bị chặn (CSP/mạng) khiến init không bao giờ trả về, báo lỗi thay vì treo ở "Đang khởi tạo…"
+    setTimeout(function () {
+      if (!notify.ready && !notify.initError) {
+        notify.initError = 'init';
+        refreshNotifyUI();
+      }
+    }, 15000);
+  }
+
+  function notifyIsIOSNonStandalone() {
+    return isIOS() && !state.standalone;
+  }
+
+  function refreshNotifyUI() {
+    if (!els.notifyStatus) return;
+    if (notify.os) syncNotifyState();
+    var status = '';
+    var showEnable = false;
+    var showDisable = false;
+    var enableLabel = 'Bật thông báo nhắc hẹn';
+    if (!notify.appId) {
+      status = 'Chưa cấu hình OneSignal App ID — tính năng thông báo đẩy đang tắt.';
+    } else if (!notifyOriginAllowed()) {
+      status = 'Thông báo đẩy chỉ hoạt động trên https://chonanhnhanh.vn (bản chạy chính thức).';
+    } else if (!notifySupported()) {
+      status = notifyIsIOSNonStandalone()
+        ? 'Trên iPhone/iPad hãy Thêm ứng dụng vào MH chính rồi mở từ đó để bật thông báo (cần iOS 16.4+).'
+        : 'Thiết bị/trình duyệt này không hỗ trợ thông báo đẩy (cần HTTPS và trình duyệt có Web Push).';
+    } else if (notifyIsIOSNonStandalone() && !notify.permission) {
+      status = 'Để nhận thông báo trên iPhone/iPad: Thêm ứng dụng vào MH chính, mở từ màn hình chính rồi bật thông báo tại đây.';
+    } else if (notify.initError === 'load' || notify.initError === 'init') {
+      status = 'Không khởi tạo được OneSignal. Kiểm tra kết nối mạng / CSP rồi tải lại trang.';
+    } else if (!notify.ready) {
+      status = 'Đang khởi tạo OneSignal…';
+    } else if (notify.permission && notify.subscribed) {
+      status = 'Đang nhận thông báo nhắc hẹn trên thiết bị này (trước 1 ngày & trước 2 giờ).';
+      showDisable = true;
+    } else if (notify.permissionNative === 'denied' || (typeof Notification !== 'undefined' && Notification.permission === 'denied')) {
+      status = 'Trình duyệt đang chặn quyền thông báo. Hãy mở cài đặt trang/ứng dụng và cho phép Thông báo.';
+    } else if (notify.permission) {
+      status = 'Đã cho phép thông báo nhưng thiết bị này đang tắt nhận push.';
+      showEnable = true;
+      enableLabel = 'Bật lại thông báo';
+    } else {
+      status = 'Chưa bật thông báo trên thiết bị này.';
+      showEnable = true;
+    }
+    els.notifyStatus.textContent = status;
+    if (els.notifyEnableBtn) {
+      els.notifyEnableBtn.hidden = !showEnable;
+      els.notifyEnableBtn.disabled = !!notify.busy;
+      els.notifyEnableBtn.textContent = enableLabel;
+    }
+    if (els.notifyDisableBtn) {
+      els.notifyDisableBtn.hidden = !showDisable;
+      els.notifyDisableBtn.disabled = !!notify.busy;
+    }
+  }
+
+  function enableNotifications() {
+    if (!notify.appId || !notifySupported()) { refreshNotifyUI(); return; }
+    if (!notify.ready || !notify.os) {
+      setNotifyError('OneSignal chưa sẵn sàng. Đợi vài giây rồi bấm lại (kiểm tra mạng / CSP nếu vẫn lỗi).');
+      refreshNotifyUI();
+      return;
+    }
+    setNotifyError('');
+    notify.busy = true;
+    refreshNotifyUI();
+    var os = notify.os;
+    Promise.resolve().then(function () {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted' &&
+          os.User && os.User.PushSubscription && os.User.PushSubscription.optedIn === false) {
+        return os.User.PushSubscription.optIn();
+      }
+      return os.Notifications.requestPermission();
+    }).then(function () {
+      notify.busy = false;
+      linkOneSignalEmail();
+      syncNotifyState();
+      refreshNotifyUI();
+      if (notify.permission && notify.subscribed) showToast('Đã bật thông báo nhắc hẹn trên thiết bị này.');
+      else if (notify.permissionNative === 'denied') setNotifyError('Trình duyệt đang chặn quyền thông báo — hãy cho phép trong cài đặt trang web/ứng dụng.');
+      else if (!notify.subscribed) setNotifyError('Chưa đăng ký được thiết bị nhận thông báo. Hãy thử lại.');
+    }, function () {
+      notify.busy = false;
+      refreshNotifyUI();
+      setNotifyError('Không xin được quyền thông báo. Hãy thử lại và chọn “Cho phép”.');
+    });
+  }
+
+  function disableNotifications() {
+    if (!notify.ready || !notify.os) return;
+    setNotifyError('');
+    notify.busy = true;
+    refreshNotifyUI();
+    var os = notify.os;
+    Promise.resolve().then(function () {
+      if (os.User && os.User.PushSubscription && typeof os.User.PushSubscription.optOut === 'function') {
+        return os.User.PushSubscription.optOut();
+      }
+    }).then(function () {
+      notify.busy = false;
+      if (notify.os && notify.os.User && notify.os.User.PushSubscription) {
+        try { notify.subscribed = !!notify.os.User.PushSubscription.optedIn; } catch (e) { notify.subscribed = false; }
+      }
+      if (!notify.subscribed) notify.subscribed = false;
+      refreshNotifyUI();
+      showToast('Đã tắt thông báo trên thiết bị này (các thiết bị khác không đổi).');
+    }, function () {
+      notify.busy = false;
+      refreshNotifyUI();
+      setNotifyError('Không tắt được thông báo. Thử lại nhé.');
+    });
+  }
+
+  /* --- Giờ gửi thông báo nhắc hẹn (lưu trên máy chủ qua webhook n8n /api/push-settings-*) --- */
+
+  var PUSH_SETTINGS_CACHE_KEY = 'adtl-push-settings-v1';
+  var remindCfg = { loading: false, saving: false };
+  var REMIND_DEFAULTS = { first_enabled: true, first_minutes: 1440, second_enabled: true, second_minutes: 120 };
+
+  function remindGetEmail() { return cleanStr(storeGet('admin_email')).toLowerCase(); }
+
+  function remindBool(v, d) {
+    if (v === true || v === 'true' || v === 1 || v === '1') return true;
+    if (v === false || v === 'false' || v === 0 || v === '0') return false;
+    return d;
+  }
+
+  function remindMinutes(v, d) {
+    var n = Math.round(Number(v));
+    return (isFinite(n) && n >= 5 && n <= 20160) ? n : d;
+  }
+
+  function normalizeRemind(data) {
+    data = data || {};
+    return {
+      first_enabled: remindBool(data.first_enabled, true),
+      first_minutes: remindMinutes(data.first_minutes, 1440),
+      second_enabled: remindBool(data.second_enabled, true),
+      second_minutes: remindMinutes(data.second_minutes, 120)
+    };
+  }
+
+  function fmtRemindMinutes(m) {
+    m = Math.max(1, Math.round(Number(m) || 0));
+    var d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+    var parts = [];
+    if (d) parts.push(d + ' ngày');
+    if (h) parts.push(h + ' giờ');
+    if (mi) parts.push(mi + ' phút');
+    return parts.join(' ') || (m + ' phút');
+  }
+
+  function describeRemind(cfg) {
+    var parts = [];
+    if (cfg.first_enabled) parts.push('trước ' + fmtRemindMinutes(cfg.first_minutes));
+    if (cfg.second_enabled) parts.push('trước ' + fmtRemindMinutes(cfg.second_minutes));
+    return parts.length ? parts.join(' & ') : 'không gửi nhắc';
+  }
+
+  function setRemindError(msg) {
+    if (!els.remindError) return;
+    if (msg) { els.remindError.textContent = msg; els.remindError.hidden = false; }
+    else { els.remindError.textContent = ''; els.remindError.hidden = true; }
+  }
+
+  function setRemindCfgStatus(text) {
+    if (els.remindCfgStatus) els.remindCfgStatus.textContent = text;
+  }
+
+  function setRemindRowState() {
+    if (els.remind1Row) els.remind1Row.classList.toggle('is-off', !(els.remind1On && els.remind1On.checked));
+    if (els.remind2Row) els.remind2Row.classList.toggle('is-off', !(els.remind2On && els.remind2On.checked));
+  }
+
+  function fillRemindRow(onEl, numEl, unitEl, enabled, minutes) {
+    if (!onEl || !numEl || !unitEl) return;
+    onEl.checked = !!enabled;
+    var m = Math.max(5, Math.min(20160, Math.round(Number(minutes) || 0)));
+    var unit = 1, num = m;
+    if (m % 1440 === 0) { unit = 1440; num = m / 1440; }
+    else if (m % 60 === 0) { unit = 60; num = m / 60; }
+    unitEl.value = String(unit);
+    numEl.value = String(num);
+  }
+
+  function fillRemindForm(cfg) {
+    fillRemindRow(els.remind1On, els.remind1Num, els.remind1Unit, cfg.first_enabled, cfg.first_minutes);
+    fillRemindRow(els.remind2On, els.remind2Num, els.remind2Unit, cfg.second_enabled, cfg.second_minutes);
+    setRemindRowState();
+  }
+
+  function readRemindRow(onEl, numEl, unitEl) {
+    var enabled = !!(onEl && onEl.checked);
+    var raw = cleanStr(numEl && numEl.value);
+    var num = raw === '' ? NaN : Number(raw);
+    var unit = Number(unitEl && unitEl.value) || 1;
+    var okNum = isFinite(num) && Math.floor(num) === num && num >= 1;
+    return { enabled: enabled, minutes: okNum ? num * unit : NaN };
+  }
+
+  function validateRemindForm() {
+    var a = readRemindRow(els.remind1On, els.remind1Num, els.remind1Unit);
+    var b = readRemindRow(els.remind2On, els.remind2Num, els.remind2Unit);
+    if (!a.enabled && !b.enabled) return { error: 'Hãy bật ít nhất 1 mốc nhắc (hoặc tắt thông báo trên thiết bị này nếu không muốn nhận).' };
+    if (a.enabled && (!isFinite(a.minutes) || a.minutes < 5 || a.minutes > 20160)) return { error: 'Mốc nhắc lần 1 phải từ 5 phút đến 14 ngày.' };
+    if (b.enabled && (!isFinite(b.minutes) || b.minutes < 5 || b.minutes > 20160)) return { error: 'Mốc nhắc lần 2 phải từ 5 phút đến 14 ngày.' };
+    if (a.enabled && b.enabled && a.minutes === b.minutes) return { error: 'Hai mốc nhắc đang trùng nhau — hãy chọn 2 mốc khác nhau.' };
+    var first = a.enabled ? a.minutes : (isFinite(a.minutes) && a.minutes >= 5 && a.minutes <= 20160 ? a.minutes : REMIND_DEFAULTS.first_minutes);
+    var second = b.enabled ? b.minutes : (isFinite(b.minutes) && b.minutes >= 5 && b.minutes <= 20160 ? b.minutes : REMIND_DEFAULTS.second_minutes);
+    return {
+      ok: true,
+      payload: { first_enabled: a.enabled, first_minutes: first, second_enabled: b.enabled, second_minutes: second }
+    };
+  }
+
+  function loadRemindCache() {
+    try {
+      var raw = storeGet(PUSH_SETTINGS_CACHE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || data.email !== remindGetEmail()) return null;
+      return normalizeRemind(data);
+    } catch (e) { return null; }
+  }
+
+  function saveRemindCache(cfg) {
+    try {
+      window.localStorage.setItem(PUSH_SETTINGS_CACHE_KEY, JSON.stringify({
+        email: remindGetEmail(),
+        first_enabled: cfg.first_enabled, first_minutes: cfg.first_minutes,
+        second_enabled: cfg.second_enabled, second_minutes: cfg.second_minutes
+      }));
+    } catch (e) { /* bỏ qua */ }
+  }
+
+  function loadRemindSettings() {
+    if (!els.remind1Num) return;
+    var email = remindGetEmail();
+    if (!email) {
+      fillRemindForm(REMIND_DEFAULTS);
+      setRemindCfgStatus('Chưa đăng nhập CRM — đang hiển thị giờ mặc định (1 ngày & 2 giờ).');
+      return;
+    }
+    var cached = loadRemindCache();
+    fillRemindForm(cached || REMIND_DEFAULTS);
+    setRemindCfgStatus(cached ? ('Đang dùng: ' + describeRemind(cached) + ' (giờ đã lưu trên máy).') : 'Mặc định: trước 1 ngày và trước 2 giờ.');
+    if (remindCfg.loading || typeof window.fetch !== 'function') return;
+    remindCfg.loading = true;
+    window.fetch('/api/push-settings-get?email=' + encodeURIComponent(email), { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+      .then(function (data) {
+        remindCfg.loading = false;
+        if (!data || data.ok === false) throw new Error('bad');
+        var cfg = normalizeRemind(data);
+        fillRemindForm(cfg);
+        saveRemindCache(cfg);
+        setRemindCfgStatus('Đang dùng: ' + describeRemind(cfg) + ' (đã tải từ máy chủ).');
+      })
+      .catch(function () {
+        remindCfg.loading = false;
+        setRemindCfgStatus(cached
+          ? ('Chưa tải được giờ nhắc từ máy chủ — đang hiển thị giờ đã lưu trên máy: ' + describeRemind(cached) + '.')
+          : 'Chưa tải được giờ nhắc từ máy chủ — đang hiển thị mặc định 1 ngày & 2 giờ.');
+      });
+  }
+
+  function saveRemindSettings() {
+    if (remindCfg.saving) return;
+    setRemindError('');
+    var v = validateRemindForm();
+    if (v.error) { setRemindError(v.error); return; }
+    var email = remindGetEmail();
+    if (!email) { setRemindError('Chưa đăng nhập CRM — không lưu được giờ nhắc.'); return; }
+    if (typeof window.fetch !== 'function') { setRemindError('Trình duyệt không hỗ trợ lưu giờ nhắc.'); return; }
+    remindCfg.saving = true;
+    if (els.remindSaveBtn) { els.remindSaveBtn.disabled = true; els.remindSaveBtn.textContent = 'Đang lưu…'; }
+    var payload = {
+      email: email,
+      first_enabled: v.payload.first_enabled, first_minutes: v.payload.first_minutes,
+      second_enabled: v.payload.second_enabled, second_minutes: v.payload.second_minutes
+    };
+    window.fetch('/api/push-settings-save', {
+      method: 'POST', cache: 'no-store', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      remindCfg.saving = false;
+      if (els.remindSaveBtn) { els.remindSaveBtn.disabled = false; els.remindSaveBtn.textContent = 'Lưu giờ nhắc'; }
+      if (!data || data.ok === false) throw new Error('bad');
+      var saved = normalizeRemind(data);
+      fillRemindForm(saved);
+      saveRemindCache(saved);
+      setRemindCfgStatus('Đang dùng: ' + describeRemind(saved) + ' (đã lưu lên máy chủ).');
+      showToast('Đã lưu giờ gửi thông báo nhắc hẹn.');
+    }).catch(function () {
+      remindCfg.saving = false;
+      if (els.remindSaveBtn) { els.remindSaveBtn.disabled = false; els.remindSaveBtn.textContent = 'Lưu giờ nhắc'; }
+      setRemindError('Không lưu được giờ nhắc. Kiểm tra workflow n8n đã Active (webhook push-settings-save) và mạng rồi thử lại.');
     });
   }
 
@@ -3967,6 +4501,17 @@
     if (els.lockPin1) els.lockPin1.addEventListener('input', function () { els.lockPin1.value = els.lockPin1.value.replace(/\D+/g, '').slice(0, 8); });
     if (els.lockPin2) els.lockPin2.addEventListener('input', function () { els.lockPin2.value = els.lockPin2.value.replace(/\D+/g, '').slice(0, 8); });
     if (els.lockOldPin) els.lockOldPin.addEventListener('input', function () { els.lockOldPin.value = els.lockOldPin.value.replace(/\D+/g, '').slice(0, 8); });
+
+    // Xuất lịch .ics & thông báo nhắc hẹn (OneSignal)
+    if (els.agendaExportIcs) els.agendaExportIcs.addEventListener('click', downloadUpcomingIcs);
+    if (els.notifyEnableBtn) els.notifyEnableBtn.addEventListener('click', enableNotifications);
+    if (els.notifyDisableBtn) els.notifyDisableBtn.addEventListener('click', disableNotifications);
+
+    // Giờ gửi thông báo nhắc hẹn
+    [els.remind1On, els.remind2On].forEach(function (el) {
+      if (el) el.addEventListener('change', function () { setRemindRowState(); setRemindError(''); });
+    });
+    if (els.remindSaveBtn) els.remindSaveBtn.addEventListener('click', saveRemindSettings);
   }
 
   function bindAlbumEvents() {
@@ -4199,6 +4744,9 @@
 
     // Khoá ứng dụng (nếu đã bật mã PIN): che toàn bộ nội dung cho tới khi mở khoá
     if (loadLockCfg()) showLockScreen();
+
+    // Thông báo nhắc hẹn OneSignal (chỉ khởi động khi có App ID trong meta onesignal-app-id)
+    initOneSignal();
 
     if (document.readyState === 'complete') registerServiceWorker();
     else window.addEventListener('load', registerServiceWorker);

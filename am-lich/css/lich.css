@@ -3398,12 +3398,32 @@ textarea.input {
   box-shadow: var(--tab-active-shadow);
 }
 
-.agenda__count {
+.agenda__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 10px 18px 0;
+}
+
+.agenda__count {
+  margin: 0;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--muted);
+}
+
+.agenda__bar .btn {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 0.74rem;
+}
+
+.setting__lock--bell {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
 }
 
 .agenda__results {
@@ -3735,6 +3755,64 @@ textarea.input {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.remind-cfg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.remind-cfg__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.remind-cfg__on {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 96px;
+  cursor: pointer;
+}
+
+.remind-cfg__on input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.remind-cfg__before {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.remind-cfg__row .input {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 11px;
+}
+
+.remind-cfg__num {
+  width: 72px !important;
+  text-align: center;
+}
+
+.remind-cfg__unit {
+  width: 88px !important;
+}
+
+.remind-cfg__row.is-off .remind-cfg__num,
+.remind-cfg__row.is-off .remind-cfg__unit {
+  opacity: 0.45;
 }
 
 .setting__bio {

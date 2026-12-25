@@ -1,12 +1,16 @@
 /* Âm Dương Lịch – Service Worker (lưu tài nguyên để chạy ngoại tuyến) */
 
-const CACHE_NAME = 'am-duong-lich-v8';
+// OneSignal Web Push SDK (tự host trong ./vendor/onesignal để không cần mở CSP cho CDN)
+importScripts('./vendor/onesignal/OneSignalSDK.sw.js');
+
+const CACHE_NAME = 'am-duong-lich-v9';
 
 const ASSETS = [
   './lich.html',
-  './css/lich.css?v=5',
-  './js/lunar.js?v=5',
-  './js/lich.js?v=5',
+  './css/lich.css?v=6',
+  './js/lunar.js?v=6',
+  './js/lich.js?v=6',
+  './vendor/onesignal/OneSignalSDK.page.es6.js?v=160902',
   './lich.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
