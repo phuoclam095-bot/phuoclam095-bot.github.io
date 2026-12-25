@@ -1,0 +1,57 @@
+{
+  "id": "./",
+  "name": "Âm Dương Lịch – Lịch & Album Studio",
+  "short_name": "Âm Dương Lịch",
+  "description": "Lịch âm dương Việt Nam, sổ hẹn làm việc và album khách hàng từ CRM chonanhnhanh.vn. Thêm lịch hẹn, tạo album, xem ảnh khách đã chọn ngay trên ứng dụng.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./lich.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1ebdd",
+  "theme_color": "#1c1915",
+  "categories": ["utilities", "productivity", "business"],
+  "shortcuts": [
+    {
+      "name": "Album khách hàng",
+      "short_name": "Album",
+      "description": "Xem album khách đang chọn ảnh",
+      "url": "./lich.html#album",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Thêm lịch hẹn",
+      "short_name": "Thêm lịch",
+      "description": "Thêm lịch hẹn mới vào CRM",
+      "url": "./lich.html#them-lich",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
