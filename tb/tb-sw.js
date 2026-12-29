@@ -3,21 +3,21 @@
 // OneSignal Web Push SDK (tự host trong ./vendor/onesignal)
 importScripts('./vendor/onesignal/OneSignalSDK.sw.js');
 
-const CACHE_NAME = 'tb-app-v2';
+const CACHE_NAME = 'tb-app-v3';
 
 const ASSETS = [
   './index.html',
-  './css/tb.css?v=2',
-  './js/tb-parser.js?v=2',
-  './js/tb.js?v=2',
+  './css/tb.css?v=3',
+  './js/tb-parser.js?v=3',
+  './js/tb.js?v=3',
   './vendor/onesignal/OneSignalSDK.page.es6.js?v=160902',
   './tb.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-64.png'
+  './icons/icon-192.png?v=3',
+  './icons/icon-512.png?v=3',
+  './icons/icon-maskable-192.png?v=3',
+  './icons/icon-maskable-512.png?v=3',
+  './icons/apple-touch-icon.png?v=3',
+  './icons/favicon-64.png?v=3'
 ];
 
 self.addEventListener('install', (event) => {
