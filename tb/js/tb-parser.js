@@ -271,10 +271,27 @@
         timeCandidates.push({ h: h, m: mi, s: s, e: e });
       }
       // 5a) giờ:phút (24h)
-      allMatches(/(?:^|[^\d])(\d{1,2})\s*:\s*(\d{2})(?!\d)/g).forEach(function (m) {
+      allMatches(/(?:^|[^\d])(\d{1,2})\s*:\s*(\d{1,2})(?!\d)/g).forEach(function (m) {
         var s = m.index;
         if (!/\d/.test(norm.charAt(s))) s++;
         pushTime(parseInt(m[1], 10), parseInt(m[2], 10), s, m.index + m[0].length);
+      });
+      // 5a2) dạng 7.30 / 7,30 / 19.00 (một số bộ nhận diện giọng nói trả về dấu chấm)
+      allMatches(/(?:^|[^\d])(\d{1,2})\s*[.,]\s*(\d{2})(?!\d)/g).forEach(function (m) {
+        var s = m.index;
+        if (!/\d/.test(norm.charAt(s))) s++;
+        pushTime(parseInt(m[1], 10), parseInt(m[2], 10), s, m.index + m[0].length);
+      });
+      // 5a3) dạng 7g30 / 7 g 30 / 7g (viết tắt "g" cho giờ, không nhầm với chữ "giờ")
+      allMatches(/(?:^|[^\d])(\d{1,2})\s*g\s*(\d{2})(?!\d)/g).forEach(function (m) {
+        var s = m.index;
+        if (!/\d/.test(norm.charAt(s))) s++;
+        pushTime(parseInt(m[1], 10), parseInt(m[2], 10), s, m.index + m[0].length);
+      });
+      allMatches(/(?:^|[^\d])(\d{1,2})\s*g(?![a-z0-9])/g).forEach(function (m) {
+        var s = m.index;
+        if (!/\d/.test(norm.charAt(s))) s++;
+        pushTime(parseInt(m[1], 10), 0, s, m.index + m[0].length);
       });
       // 5b) 7h / 7h30
       allMatches(/(?:^|[^\d])(\d{1,2})\s*h\s*(\d{2})?(?!\d)/g).forEach(function (m) {
@@ -285,7 +302,7 @@
         pushTime(parseInt(m[1], 10), mi, s, m.index + m[0].length);
       });
       // 5c) số + giờ [phút | rưỡi | kém X]
-      var reGioNum = new RegExp('(?:^|[^\\d])(\\d{1,2})\\s*gio\\b\\s*(?:(\\d{1,2})\\s*(?:phut|p)?\\b|(ruoi)\\b|kem\\s+(' + NUM + ')\\b)?', 'g');
+      var reGioNum = new RegExp('(?:^|[^\\d])(\\d{1,2})\\s*gio\\b\\s*(?:(\\d{1,2})\\s*(?:phut|p)?\\b|(ruoi)\\b|kem\\s+(' + NUM + ')\\b(?:\\s*(?:phut|p))?)?', 'g');
       allMatches(reGioNum).forEach(function (m) {
         var s = m.index;
         if (!/\d/.test(norm.charAt(s))) s++;
@@ -296,7 +313,7 @@
         pushTime(h, mi, s, m.index + m[0].length);
       });
       // 5d) số bằng chữ + giờ [phút | rưỡi | kém X]
-      var reGioWord = new RegExp('(?:^|[^a-z0-9])(' + NUM + ')\\s*gio\\b\\s*(?:(' + NUM + ')\\s*(?:phut|p)?\\b|(ruoi)\\b|kem\\s+(' + NUM + ')\\b)?', 'g');
+      var reGioWord = new RegExp('(?:^|[^a-z0-9])(' + NUM + ')\\s*gio\\b\\s*(?:(' + NUM + ')\\s*(?:phut|p)?\\b|(ruoi)\\b|kem\\s+(' + NUM + ')\\b(?:\\s*(?:phut|p))?)?', 'g');
       allMatches(reGioWord).forEach(function (m) {
         var s = m.index;
         if (!/[a-z0-9]/.test(norm.charAt(s))) s++;
@@ -306,8 +323,50 @@
         else if (m[4] != null) { var k = parseNum(m[4]); if (isFinite(k)) { h -= 1; mi = 60 - k; } }
         pushTime(h, mi, s, m.index + m[0].length);
       });
+      // 5e) "7 tiếng sáng / 7 tiếng tối" — cách nói miền Bắc: "tiếng" = "giờ" (chỉ nhận khi có buổi đi kèm)
+      function overlapsMarked(s, e) {
+        for (var i = 0; i < spans.length; i++) {
+          if (spans[i][0] < e && spans[i][1] > s) return true;
+        }
+        return false;
+      }
+      allMatches(/(?:^|[^\d])(\d{1,2})\s*tieng\s+(sang|trua|chieu|toi|dem|khuya)(?=$|[^a-z])/g).forEach(function (m) {
+        var s = m.index;
+        if (!/\d/.test(norm.charAt(s))) s++;
+        if (overlapsMarked(s, m.index + m[0].length)) return;
+        pushTime(parseInt(m[1], 10), 0, s, m.index + m[0].length);
+      });
+      // 5f) "7 tiếng" đứng một mình (không có "giờ" nào khác, không phải "nhắc trước 1 tiếng")
+      if (!timeCandidates.length) {
+        allMatches(/(?:^|[^\d])(\d{1,2})\s*tieng(?![a-z0-9])/g).forEach(function (m) {
+          var s = m.index;
+          if (!/\d/.test(norm.charAt(s))) s++;
+          if (overlapsMarked(s, m.index + m[0].length)) return;
+          var prevWord = (norm.slice(0, s).match(/([a-z0-9]+)\s*$/) || [])[1] || '';
+          if (/^(truoc|sau|moi|hon|nua|ruoi|may)$/.test(prevWord)) return;
+          pushTime(parseInt(m[1], 10), 0, s, m.index + m[0].length);
+        });
+      }
       // chọn match xuất hiện sớm nhất (tránh trùng nhau giữa 5b/5c/5d)
       timeCandidates.sort(function (a, b) { return a.s - b.s || (b.e - b.s) - (a.e - a.s); });
+      // gộp luôn từ đệm đứng ngay trước giờ ("lúc 7 giờ", "vào lúc 7 giờ", "khoảng/tầm/đúng 7 giờ",
+      // "từ 7 giờ đến 8 giờ") vào vùng thời gian để không lọt vào tên công việc
+      function extendTimeStart(s) {
+        for (var guard = 0; guard < 5; guard++) {
+          var pre = norm.slice(0, s);
+          var hm = pre.match(/(^|\s)(vao\s+luc|bat\s+dau\s+tu|khoang\s+chung|khoang|tam|chung|dung|tu|den|toi|luc)\s*$/);
+          if (!hm) break;
+          var wordStart = hm.index + hm[1].length;
+          var wordNorm = hm[2];
+          var accented = low.charAt(wordStart);
+          // không nhầm "tôi" (đại từ) / "dùng" với từ đệm "tới" / "đúng"
+          if (wordNorm === 'toi' && /[ôồộ]/.test(low.charAt(wordStart + 1))) break;
+          if (wordNorm === 'dung' && accented === 'd' && /[ùụũ]/.test(low.charAt(wordStart + 1))) break;
+          if (wordNorm === 'tu' && accented === 't' && low.charAt(wordStart + 1) === 'ủ') break;
+          s = wordStart;
+        }
+        return s;
+      }
       if (timeCandidates.length) {
         var tc = timeCandidates[0];
         // 24h: nếu h==24 -> 0 ngày hôm sau? đơn giản bỏ
@@ -315,7 +374,13 @@
         timeHour = tc.h;
         timeMin = tc.m;
         timeFound = true;
-        mark(tc.s, tc.e);
+        mark(extendTimeStart(tc.s), tc.e);
+        // đánh dấu luôn các mốc giờ khác (vd "7 giờ 30 đến 8 giờ") để không lọt vào tên công việc
+        for (var ci = 1; ci < timeCandidates.length; ci++) {
+          var oc = timeCandidates[ci];
+          if (oc.s >= tc.s && oc.e <= tc.e) continue;
+          mark(extendTimeStart(oc.s), oc.e);
+        }
       }
 
       if (periodSpan) {
@@ -414,21 +479,32 @@
     });
     var t = arr.join('').replace(/\s+/g, ' ').replace(/^[\s,.;:!?\-–—]+/, '').trim();
     // bỏ từ đệm ở đầu (không dấu)
-    var fillerHead = /^(?:(?:lam on|vui long|giup toi|giup minh|giup|nho|nhac toi|nhac minh|nhac|cho toi|cho minh|toi can|can|hay)\b[\s,.;:!-]*)+/;
+    var hadBaoThuc = /\bbao\s+thuc\b/.test(norm);
+    var fillerHead = /^(?:(?:lam on|vui long|giup toi|giup minh|giup|nho|nhac cho toi|nhac cho minh|nhac toi|nhac minh|nhac|bao cho toi|bao cho minh|bao toi|bao minh|bao gio|bao thuc|bao(?!\s+thuc)|cho toi|cho minh|toi can|can|hay)\b[\s,.;:!-]*)+/;
+    // bỏ "lúc / vào / tại / là / và / khoảng / tầm / đúng / từ ..." ở đầu còn sót
+    var head2 = /^(?:vao luc|bat dau tu|khoang chung|khoang|tam|chung|dung|tu|vao|tai|la|va|thi|de|luc)\b[\s,.;:!-]*/;
     var tn = normKeepLen(t);
-    var hm = tn.match(fillerHead);
-    if (hm) { t = t.slice(hm[0].length); tn = tn.slice(hm[0].length); }
-    // bỏ "lúc / vào / tại / là / và" ở đầu còn sót
-    var head2 = /^(?:luc|vao|tai|la|va|thi|de)\s+/;
-    hm = tn.match(head2);
-    while (hm) { t = t.slice(hm[0].length); tn = tn.slice(hm[0].length); hm = tn.match(head2); }
+    for (var hg = 0; hg < 8; hg++) {
+      var tBefore = t;
+      var hm = tn.match(fillerHead) || tn.match(head2);
+      if (hm && hm[0].length) { t = t.slice(hm[0].length); tn = tn.slice(hm[0].length); }
+      t = t.replace(/^[\s,.;:!?\-–—]+/, ''); tn = tn.replace(/^[\s,.;:!?\-–—]+/, '');
+      if (t === tBefore) break;
+    }
     // bỏ đuôi "nhé / nha / nhỉ / giúp tôi / với" và dấu câu
-    var tailRe = /[\s,.;:!?-]*(?:nhe|nha|nhi|nhe nha|voi|giup toi|giup minh|lam on|day|do)\s*$/;
+    var tailRe = /[\s,.;:!?-]*(?:(?:nhe nha|nhe|nha|nhi)(?:\s+(?:ban|a|anh|chi|em))?|voi|giup toi|giup minh|lam on|day|do|dung|luc|vao|tai|thi|den)\s*$/;
     var tm2 = tn.match(tailRe);
     while (tm2 && tm2[0].length) { t = t.slice(0, t.length - tm2[0].length); tn = tn.slice(0, tn.length - tm2[0].length); tm2 = tn.match(tailRe); }
     t = t.replace(/^[\s,.;:!?\-–—]+|[\s,.;:!?\-–—]+$/g, '').replace(/\s+/g, ' ').trim();
-    if (!t) { t = 'Công việc'; warnings.push('Chưa nghe rõ tên công việc — bạn có thể sửa lại.'); }
+    if (!t) {
+      if (hadBaoThuc) { t = 'Báo thức'; }
+      else { t = 'Công việc'; warnings.push('Chưa nghe rõ tên công việc — bạn có thể sửa lại.'); }
+    }
     title = t;
+    // lưới an toàn: nếu giờ bị bỏ sót và còn dính chữ số trong tên công việc → cảnh báo rõ
+    if (!timeFound && relMinutes == null && !periodSpan && /\d/.test(tn)) {
+      warnings.push('Có thể bạn đã nói giờ nhưng chưa nhận diện được — hãy kiểm tra lại ô Giờ bên dưới.');
+    }
 
     /* ---------- 8) Kết quả ---------- */
     var notifyAt = null;
