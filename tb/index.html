@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e4" id="themeColorMeta">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <title>Trợ lý Nhắc việc – Nói để nhắc, đọc to khi đến giờ</title>
+  <meta name="description" content="Trợ lý nhắc việc bằng giọng nói tiếng Việt: nói giờ và công việc, app tự phân tích ngày giờ, đọc to khi đến giờ và gửi thông báo OneSignal.">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Nhắc việc">
+  <!-- OneSignal App ID (dùng chung app OneSignal với am-lich; thiết bị tb được gắn External ID = tb:<email>). Để trống = tắt push. -->
+  <meta name="onesignal-app-id" content="f93a3c5e-2526-4f22-a4e6-e1c69b24e217">
+
+  <link rel="manifest" href="./tb.webmanifest">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/tb.css?v=1">
+
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('tb-settings-v1');
+        var t = raw ? (JSON.parse(raw).theme || 'auto') : 'auto';
+        if (t !== 'dark' && t !== 'light') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', t === 'dark' ? '#120f14' : '#f7f1e4');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="top">
+      <div class="brand">
+        <img class="brand__logo" src="./icons/icon-192.png" alt="" width="42" height="42">
+        <div>
+          <p class="brand__eyebrow">Trợ lý giọng nói</p>
+          <h1 class="brand__name">Nhắc việc</h1>
+        </div>
+      </div>
+      <div class="top__right">
+        <div class="clock-mini" aria-hidden="true">
+          <span id="clockTime">--:--</span>
+          <span id="clockDate">--</span>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Cài đặt" title="Cài đặt">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.37.42.68.77.88"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="ios-hint" id="iosHint" hidden>
+      <span class="ios-hint__text">Cài lên iPhone: bấm <b>Chia sẻ</b> → <b>Thêm vào MH chính</b> để dùng như app thật và nhận thông báo.</span>
+      <button id="iosHintOk" type="button">Đã hiểu</button>
+    </div>
+
+    <div class="status-row" aria-label="Trạng thái nhanh">
+      <button class="pill" id="pushPill" type="button" title="Mở cài đặt thông báo">
+        <span class="dot" id="pushDot"></span>Thông báo <span class="pill__state" id="pushPillText">…</span>
+      </button>
+      <button class="pill" id="voicePill" type="button" title="Nghe thử giọng đọc">
+        <span class="dot" id="voiceDot"></span>Giọng đọc <span class="pill__state" id="voicePillText">…</span>
+      </button>
+      <button class="pill" id="syncPill" type="button" title="Mở cài đặt đồng bộ">
+        <span class="dot" id="syncDot"></span>Đồng bộ <span class="pill__state" id="syncPillText">…</span>
+      </button>
+    </div>
+
+    <section class="hero-card" aria-label="Tạo nhắc việc bằng giọng nói">
+      <div class="hero-status"><span class="dot" id="netDot"></span><span id="heroStatusText">Sẵn sàng nghe bạn nói</span></div>
+
+      <button class="mic" id="micBtn" type="button" aria-label="Nhấn để nói tạo nhắc việc">
+        <span class="mic__ring"></span>
+        <span class="mic__ring mic__ring--2"></span>
+        <span class="mic__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5v3.5"/><path d="M8.5 21h7"/></svg>
+        </span>
+      </button>
+
+      <p class="hero-title" id="micTitle">Nhấn để nói</p>
+      <p class="hero-sub" id="micSub">Ví dụ: “7 giờ sáng mai đi chụp ảnh cưới”</p>
+
+      <div class="transcript" id="transcriptBox" hidden>
+        <span class="transcript__label">Đã nghe</span>
+        <p id="transcriptText"></p>
+      </div>
+      <p class="form__error" id="voiceError" role="alert" hidden></p>
+
+      <div class="chips" aria-label="Câu ví dụ">
+        <button type="button" class="chip" data-text="7 giờ sáng mai đi chụp ảnh cưới">7 giờ sáng mai đi chụp ảnh cưới</button>
+        <button type="button" class="chip" data-text="3 giờ chiều nay gọi khách">3 giờ chiều nay gọi khách</button>
+        <button type="button" class="chip" data-text="tối nay 8 giờ uống thuốc">tối nay 8 giờ uống thuốc</button>
+        <button type="button" class="chip" data-text="nhắc trước 15 phút 9 giờ sáng mai họp">nhắc trước 15 phút 9 giờ sáng mai họp</button>
+      </div>
+
+      <form class="quick-add" id="manualForm" autocomplete="off">
+        <label class="sr-only" for="manualInput">Nhập câu nhắc việc</label>
+        <input class="input" id="manualInput" type="text" placeholder="Hoặc gõ: 7 giờ sáng mai đi chụp ảnh cưới" maxlength="200" enterkeyhint="done">
+        <button class="btn btn--icon" id="parseBtn" type="submit" aria-label="Phân tích câu" title="Phân tích">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="parse-card" id="parseCard" hidden aria-label="Kiểm tra nhắc việc">
+      <div class="parse-card__head">
+        <div>
+          <p class="eyebrow">Kiểm tra &amp; sửa trước khi lưu</p>
+          <h2 id="parseHeading">Nhắc việc mới</h2>
+        </div>
+        <button class="icon-btn icon-btn--sm" id="parseClose" type="button" aria-label="Đóng khung kiểm tra">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="field">
+        <span class="field__label">Công việc</span>
+        <input class="input" id="pvTitle" type="text" maxlength="160" placeholder="Ví dụ: đi chụp ảnh cưới">
+      </label>
+      <div class="row-2">
+        <label class="field">
+          <span class="field__label">Ngày</span>
+          <input class="input" id="pvDate" type="date">
+        </label>
+        <label class="field">
+          <span class="field__label">Giờ</span>
+          <input class="input" id="pvTime" type="time">
+        </label>
+      </div>
+      <div class="field">
+        <span class="field__label">Nhắc trước</span>
+        <div class="remind-row">
+          <select class="input" id="pvRemind" aria-label="Nhắc trước bao lâu">
+            <option value="0">Đúng giờ</option>
+            <option value="5">5 phút</option>
+            <option value="10">10 phút</option>
+            <option value="15">15 phút</option>
+            <option value="30">30 phút</option>
+            <option value="60">1 giờ</option>
+            <option value="120">2 giờ</option>
+            <option value="1440">1 ngày</option>
+            <option value="custom">Tùy chỉnh…</option>
+          </select>
+          <span class="remind-custom" id="pvCustomWrap" hidden>
+            <input class="input" id="pvCustomNum" type="number" min="1" max="20160" step="1" inputmode="numeric" value="45" aria-label="Số lượng nhắc trước">
+            <select class="input" id="pvCustomUnit" aria-label="Đơn vị nhắc trước">
+              <option value="1">phút</option>
+              <option value="60" selected>giờ</option>
+              <option value="1440">ngày</option>
+            </select>
+          </span>
+        </div>
+      </div>
+      <p class="parse-preview" id="pvSummary"></p>
+      <ul class="parse-warnings" id="pvWarnings" hidden></ul>
+      <p class="form__error" id="pvError" role="alert" hidden></p>
+      <div class="parse-actions">
+        <button class="btn btn--ghost" id="pvCancel" type="button">Huỷ</button>
+        <button class="btn btn--accent" id="pvSave" type="button">Lưu nhắc</button>
+      </div>
+    </section>
+
+    <section class="tasks" aria-label="Danh sách nhắc việc">
+      <div class="tasks__head">
+        <h2>Nhắc việc của bạn</h2>
+        <div class="tabs" role="tablist" aria-label="Lọc nhắc việc">
+          <button class="tab is-active" id="tabToday" data-tab="today" role="tab" aria-selected="true">Hôm nay <b id="cntToday">0</b></button>
+          <button class="tab" id="tabUpcoming" data-tab="upcoming" role="tab" aria-selected="false">Sắp tới <b id="cntUpcoming">0</b></button>
+          <button class="tab" id="tabDone" data-tab="done" role="tab" aria-selected="false">Đã xong <b id="cntDone">0</b></button>
+        </div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+      <div class="empty" id="taskEmpty" hidden>
+        <span class="empty__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 5-2 6.5-2 6.5h16S18 14 18 9a6 6 0 0 0-6-6Z"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>
+        </span>
+        <p class="empty__title" id="emptyTitle">Chưa có nhắc việc nào</p>
+        <p class="empty__text" id="emptyText">Nhấn nút micro và nói, ví dụ: “7 giờ sáng mai đi chụp ảnh cưới”.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Hoạt động ngoại tuyến · Giọng đọc tiếng Việt · Thông báo đẩy OneSignal</p>
+    </footer>
+  </main>
+
+  <!-- Hộp thoại báo giờ -->
+  <dialog class="sheet alarm" id="alarmDialog" aria-labelledby="alarmTitle">
+    <p class="alarm__eyebrow" id="alarmEyebrow">Đến giờ làm việc</p>
+    <p class="alarm__time" id="alarmTime">08:00</p>
+    <p class="alarm__date" id="alarmDate"></p>
+    <h2 class="alarm__task" id="alarmTitle">…</h2>
+    <p class="alarm__note" id="alarmNote">Đang đọc to…</p>
+    <div class="alarm__actions">
+      <button class="btn btn--accent btn--lg" id="alarmDone" type="button">Đã xong</button>
+      <button class="btn btn--soft" id="alarmSnooze5" type="button">Nhắc lại 5 phút</button>
+      <button class="btn btn--soft" id="alarmSnooze10" type="button">Nhắc lại 10 phút</button>
+      <button class="btn btn--ghost btn--sm" id="alarmSpeak" type="button">Đọc lại</button>
+      <button class="btn btn--ghost btn--sm" id="alarmClose" type="button">Đóng</button>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại cài đặt -->
+  <dialog class="sheet settings" id="settingsDialog" aria-labelledby="settingsHeading">
+    <div class="sheet__head">
+      <h2 id="settingsHeading">Cài đặt</h2>
+      <button class="icon-btn icon-btn--sm" id="settingsClose" type="button" aria-label="Đóng cài đặt">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet__body">
+      <section class="setting">
+        <div class="setting__head">
+          <div>
+            <p class="setting__title">Giọng đọc thông báo</p>
+            <p class="field__hint" id="voiceStatus">Đang kiểm tra…</p>
+          </div>
+          <span class="setting__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setTts" checked>
+          <span>Đọc to khi đến giờ &amp; đọc xác nhận khi lưu</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Giọng tiếng Việt</span>
+          <select class="input" id="setVoice" aria-label="Chọn giọng đọc">
+            <option value="">Tự động (ưu tiên tiếng Việt)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">Tốc độ đọc: <b id="setRateVal">0.95</b></span>
+          <input type="range" id="setRate" min="0.6" max="1.4" step="0.05" value="0.95" aria-label="Tốc độ đọc">
+        </label>
+        <div class="setting__actions">
+          <button class="btn btn--soft btn--sm" id="voiceTestBtn" type="button">Nghe thử</button>
+        </div>
+        <p class="field__hint">Trên iPhone hãy bấm “Nghe thử” một lần để mở khoá âm thanh. Khi app đã đóng hẳn, iOS không cho phép tự đọc to — máy sẽ nhận thông báo đẩy OneSignal (có âm thanh); bấm vào thông báo để app mở và đọc to công việc.</p>
+      </section>
+
+      <section class="setting">
+        <div class="setting__head">
+          <div>
+            <p class="setting__title">Thông báo đẩy (OneSignal)</p>
+            <p class="field__hint" id="pushStatus">Đang kiểm tra…</p>
+          </div>
+          <span class="setting__icon setting__icon--bell" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.6 8-2.6 8h17.2s-2.6-1.5-2.6-8Z"/><path d="M10.3 20.2a2 2 0 0 0 3.4 0"/></svg>
+          </span>
+        </div>
+        <div class="setting__actions">
+          <button class="btn btn--accent btn--sm" id="pushEnableBtn" type="button" hidden>Bật thông báo trên thiết bị này</button>
+          <button class="btn btn--soft btn--sm" id="pushDisableBtn" type="button" hidden>Tắt trên thiết bị này</button>
+        </div>
+        <p class="form__error" id="pushError" role="alert" hidden></p>
+        <p class="field__hint">Thiết bị được gắn với tài khoản: <b id="pushOwner">…</b>. Trên iPhone/iPad cần iOS 16.4+ và đã Thêm ứng dụng vào MH chính.</p>
+      </section>
+
+      <section class="setting">
+        <div class="setting__head">
+          <div>
+            <p class="setting__title">Đồng bộ &amp; nhắc khi đóng app</p>
+            <p class="field__hint" id="syncStatus">…</p>
+          </div>
+          <span class="setting__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .9-7.9A6 6 0 0 0 6.2 9.3 4.4 4.4 0 0 0 7 18Z"/></svg>
+          </span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="setSync" checked>
+          <span>Tự đồng bộ nhắc việc lên máy chủ (n8n + Supabase)</span>
+        </label>
+        <div class="setting__actions">
+          <button class="btn btn--soft btn--sm" id="syncNowBtn" type="button">Đồng bộ ngay</button>
+        </div>
+        <p class="field__hint">Máy chủ sẽ gửi thông báo OneSignal đúng giờ đã hẹn kể cả khi bạn đóng app. Cần import workflow <code>integrations/n8n-tb-reminder-workflow.json</code> và chạy <code>integrations/supabase-tb-tasks.sql</code>.</p>
+      </section>
+
+      <section class="setting">
+        <div class="setting__head">
+          <div>
+            <p class="setting__title">Cài lên iPhone / máy tính</p>
+            <p class="field__hint" id="installSteps">iPhone: mở bằng Safari → bấm Chia sẻ → Thêm vào MH chính. Chrome/Edge trên máy tính: bấm biểu tượng cài trên thanh địa chỉ hoặc menu ⋮ → Cài trang này thành ứng dụng.</p>
+          </div>
+          <span class="setting__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>
+          </span>
+        </div>
+      </section>
+
+      <p class="field__hint setting__foot">Trợ lý Nhắc việc · phiên bản 1.0 · <span id="settingsOwner"></span></p>
+    </div>
+    <footer class="sheet__foot">
+      <button class="btn btn--ink" id="settingsDone" type="button">Xong</button>
+    </footer>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/tb-parser.js?v=1"></script>
+  <script src="./js/tb.js?v=1"></script>
+</body>
+</html>

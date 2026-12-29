@@ -1,0 +1,20 @@
+{
+  "name": "Trợ lý Nhắc việc – Nói để nhắc, đọc to khi đến giờ",
+  "short_name": "Nhắc việc",
+  "description": "Trợ lý nhắc việc bằng giọng nói tiếng Việt: nói giờ và công việc, app tự phân tích ngày giờ, đọc to khi đến giờ và gửi thông báo OneSignal.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f1e4",
+  "theme_color": "#1f1217",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
