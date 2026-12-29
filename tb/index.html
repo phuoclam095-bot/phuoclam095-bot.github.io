@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./css/tb.css?v=1">
+  <link rel="stylesheet" href="./css/tb.css?v=2">
 
   <script>
     (function () {
@@ -235,9 +235,19 @@
           <span>Đọc to khi đến giờ &amp; đọc xác nhận khi lưu</span>
         </label>
         <label class="field">
-          <span class="field__label">Giọng tiếng Việt</span>
+          <span class="field__label">Giọng tiếng Việt trên máy</span>
           <select class="input" id="setVoice" aria-label="Chọn giọng đọc">
             <option value="">Tự động (ưu tiên tiếng Việt)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">Kiểu giọng đọc</span>
+          <select class="input" id="setPitch" aria-label="Chọn kiểu giọng đọc">
+            <option value="1" selected>Tự nhiên</option>
+            <option value="0.8">Trầm ấm</option>
+            <option value="1.2">Trong trẻo (nữ)</option>
+            <option value="1.4">Cao, rõ</option>
+            <option value="0.7">Rất trầm, chậm</option>
           </select>
         </label>
         <label class="field">
@@ -247,6 +257,7 @@
         <div class="setting__actions">
           <button class="btn btn--soft btn--sm" id="voiceTestBtn" type="button">Nghe thử</button>
         </div>
+        <p class="field__hint">App tự liệt kê mọi giọng tiếng Việt có trên máy; nếu máy chỉ có 1 giọng, đổi <b>Kiểu giọng đọc</b> + tốc độ để có nhiều biến thể. Muốn cài thêm giọng tiếng Việt: <b>iPhone</b> → Cài đặt → Trợ năng → Nội dung đọc → Giọng đọc → Tiếng Việt → tải thêm; <b>Android</b> → Cài đặt → Ngôn ngữ &amp; nhập liệu → Chuyển văn bản thành giọng nói → Google TTS → cài giọng Việt.</p>
         <p class="field__hint">Trên iPhone hãy bấm “Nghe thử” một lần để mở khoá âm thanh. Khi app đã đóng hẳn, iOS không cho phép tự đọc to — máy sẽ nhận thông báo đẩy OneSignal (có âm thanh); bấm vào thông báo để app mở và đọc to công việc.</p>
       </section>
 
@@ -309,7 +320,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/tb-parser.js?v=1"></script>
-  <script src="./js/tb.js?v=1"></script>
+  <script src="./js/tb-parser.js?v=2"></script>
+  <script src="./js/tb.js?v=2"></script>
 </body>
 </html>

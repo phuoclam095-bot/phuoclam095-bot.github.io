@@ -330,7 +330,7 @@
         mark(periodSpan[0], periodSpan[1]);
         // "chiều nay", "tối nay", "sáng mai", "trưa kia"... -> từ chỉ ngày đi kèm buổi
         var afterP = norm.slice(periodSpan[1]);
-        var am = afterP.match(/^\s+(nay|mai|kia)\b/);
+        var am = afterP.match(/^\s+(nay|mai|kia|mot)\b/);
         if (am) {
           var ws = periodSpan[1] + (am[0].length - am[1].length);
           var we = periodSpan[1] + am[0].length;

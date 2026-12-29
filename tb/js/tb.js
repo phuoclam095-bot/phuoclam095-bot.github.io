@@ -108,7 +108,7 @@
   var IOS_HINT_KEY = 'tb-ios-hint-dismissed';
   var REMIND_MAX = 20160;
 
-  var DEFAULT_SETTINGS = { theme: 'auto', ttsEnabled: true, voiceURI: '', rate: 0.95, serverSync: true, syncAt: 0, syncError: '' };
+  var DEFAULT_SETTINGS = { theme: 'auto', ttsEnabled: true, voiceURI: '', rate: 0.95, pitch: 1, serverSync: true, syncAt: 0, syncError: '' };
   var settings = Object.assign({}, DEFAULT_SETTINGS);
   var tasks = [];
   var fired = {};
@@ -141,6 +141,7 @@
       if (o && typeof o === 'object') settings = Object.assign({}, DEFAULT_SETTINGS, o);
     } catch (e) { settings = Object.assign({}, DEFAULT_SETTINGS); }
     settings.rate = Math.max(0.6, Math.min(1.4, Number(settings.rate) || 0.95));
+    settings.pitch = Math.max(0.5, Math.min(1.6, Number(settings.pitch) || 1));
   }
   function saveSettings() {
     store.set(SETTINGS_KEY, JSON.stringify(settings));
@@ -215,7 +216,7 @@
     alarmTitle: $('alarmTitle'), alarmNote: $('alarmNote'), alarmDone: $('alarmDone'),
     alarmSnooze5: $('alarmSnooze5'), alarmSnooze10: $('alarmSnooze10'), alarmSpeak: $('alarmSpeak'), alarmClose: $('alarmClose'),
     settingsDialog: $('settingsDialog'), settingsClose: $('settingsClose'), settingsDone: $('settingsDone'),
-    setTts: $('setTts'), setVoice: $('setVoice'), setRate: $('setRate'), setRateVal: $('setRateVal'),
+    setTts: $('setTts'), setVoice: $('setVoice'), setPitch: $('setPitch'), setRate: $('setRate'), setRateVal: $('setRateVal'),
     voiceStatus: $('voiceStatus'), voiceTestBtn: $('voiceTestBtn'),
     pushStatus: $('pushStatus'), pushEnableBtn: $('pushEnableBtn'), pushDisableBtn: $('pushDisableBtn'),
     pushError: $('pushError'), pushOwner: $('pushOwner'),
@@ -302,6 +303,14 @@
     return vis.length ? vis[0] : null;
   }
   function speechAvailable() { return !!getSynth() && (typeof window.SpeechSynthesisUtterance === 'function'); }
+  function pitchLabel(v) {
+    v = Number(v) || 1;
+    if (v <= 0.78) return 'Rất trầm / chậm';
+    if (v < 0.95) return 'Trầm ấm';
+    if (v <= 1.05) return 'Tự nhiên';
+    if (v < 1.3) return 'Trong trẻo';
+    return 'Cao, rõ';
+  }
   function refreshVoiceStatus() {
     var synthOk = speechAvailable();
     var vis = viVoices();
@@ -309,8 +318,10 @@
     var status;
     if (!synthOk) status = 'Thiết bị/trình duyệt không hỗ trợ đọc to (Web Speech).';
     else if (!enabled) status = 'Đang tắt giọng đọc.';
-    else if (vis.length) status = 'Có ' + vis.length + ' giọng tiếng Việt — ' + vis[0].name + '.';
-    else status = 'Sẵn sàng (dùng giọng tiếng Việt mặc định của máy khi đọc).';
+    else if (vis.length) {
+      var chosen = pickVoice();
+      status = 'Có ' + vis.length + ' giọng tiếng Việt trên máy — dùng: ' + (chosen ? chosen.name : vis[0].name) + ' · kiểu ' + pitchLabel(settings.pitch) + '.';
+    } else status = 'Sẵn sàng (dùng giọng tiếng Việt mặc định của máy khi đọc; có thể thêm giọng trong Cài đặt máy).';
     if (els.voiceStatus) els.voiceStatus.textContent = status;
     if (els.voiceDot) els.voiceDot.classList.toggle('is-off', !enabled || !synthOk);
     if (els.voicePillText) els.voicePillText.textContent = !synthOk ? 'Không hỗ trợ' : (!enabled ? 'Tắt' : (vis.length ? 'Tiếng Việt' : 'Sẵn sàng'));
@@ -329,7 +340,7 @@
       var v = pickVoice();
       if (v) { u.voice = v; u.lang = v.lang || 'vi-VN'; }
       u.rate = Math.max(0.6, Math.min(1.4, Number(opts.rate) || settings.rate || 0.95));
-      u.pitch = 1;
+      u.pitch = Math.max(0.5, Math.min(1.6, Number(opts.pitch) || settings.pitch || 1));
       u.volume = 1;
       u.onstart = function () { if (opts.onstart) opts.onstart(); };
       u.onend = function () { if (opts.onend) opts.onend(); };
@@ -1104,7 +1115,14 @@
   /* ============================== Cài đặt & sự kiện ============================== */
 
   function syncSettingsForm() {
+    loadVoices();
     if (els.setTts) els.setTts.checked = !!settings.ttsEnabled;
+    if (els.setPitch) {
+      var pv = String(settings.pitch);
+      var okP = false;
+      for (var i = 0; i < els.setPitch.options.length; i++) if (els.setPitch.options[i].value === pv) { okP = true; break; }
+      els.setPitch.value = okP ? pv : '1';
+    }
     if (els.setRate) els.setRate.value = String(settings.rate);
     if (els.setRateVal) els.setRateVal.textContent = Number(settings.rate).toFixed(2).replace(/0$/, '').replace(/\.$/, '.0');
     if (els.setVoice) els.setVoice.value = settings.voiceURI || '';
@@ -1116,10 +1134,12 @@
   function openSettings() {
     if (!els.settingsDialog) return;
     setPushError('');
+    loadVoices();
     syncSettingsForm();
     updateSyncUI();
     refreshPushUI();
     linkOneSignal();
+    setTimeout(function () { if (els.settingsDialog && els.settingsDialog.open) { loadVoices(); syncSettingsForm(); } }, 500);
     if (!els.settingsDialog.open) {
       try { els.settingsDialog.showModal(); } catch (e) { els.settingsDialog.setAttribute('open', 'open'); }
     }
@@ -1254,6 +1274,13 @@
       if (settings.ttsEnabled) { unlockSpeechOnce(); speak('Đã bật giọng đọc thông báo.'); }
     });
     if (els.setVoice) els.setVoice.addEventListener('change', applyVoiceChoice);
+    if (els.setPitch) els.setPitch.addEventListener('change', function () {
+      settings.pitch = Math.max(0.5, Math.min(1.6, Number(els.setPitch.value) || 1));
+      saveSettings();
+      refreshVoiceStatus();
+      unlockSpeechOnce();
+      if (settings.ttsEnabled) speak('Đã đổi kiểu giọng đọc: ' + pitchLabel(settings.pitch) + '.');
+    });
     if (els.setRate) els.setRate.addEventListener('input', function () {
       settings.rate = Math.max(0.6, Math.min(1.4, Number(els.setRate.value) || 0.95));
       if (els.setRateVal) els.setRateVal.textContent = settings.rate.toFixed(2);
