@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /payment
-Disallow: /guide
 Disallow: /lienhe
 Disallow: /fedback
 Disallow: /privacy
