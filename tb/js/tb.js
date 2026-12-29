@@ -258,13 +258,18 @@
     populateVoiceSelect();
     refreshVoiceStatus();
   }
+  var ONLINE_VOICE_ID = 'online:vi';
+  function isOnlineVoice() { return settings.voiceURI === ONLINE_VOICE_ID; }
   function viVoiceScore(v) {
     var s = 0;
     var lang = String(v.lang || '').toLowerCase();
     var name = String(v.name || '').toLowerCase();
+    var isViName = /vietnam|tiếng việt|tieng viet|vietnamese/.test(name);
+    // Tránh nhận nhầm giọng tiếng Anh (vd Microsoft David - English) là giọng Việt
+    if (!isViName && /english|united states|french|german|spanish|japanese|korean|chinese|portuguese|russian|italian/.test(name)) return 0;
     if (/^vi[-_]vn/.test(lang)) s += 10;
     else if (/^vi\b/.test(lang)) s += 8;
-    if (/vietnam|tiếng việt|vietnamese/.test(name)) s += 5;
+    if (isViName) s += 5;
     if (v.localService) s += 1;
     return s;
   }
@@ -277,10 +282,13 @@
     var sel = els.setVoice;
     var prev = settings.voiceURI || sel.value || '';
     var html = '<option value="">Tự động (ưu tiên tiếng Việt)</option>';
+    html += '<optgroup label="Giọng online (cần mạng)">' +
+      '<option value="' + ONLINE_VOICE_ID + '">Giọng online tiếng Việt – Google (nữ, rõ, cần mạng)</option>' +
+      '</optgroup>';
     var vis = viVoices();
     var others = voices.filter(function (v) { return viVoiceScore(v) === 0; });
     if (vis.length) {
-      html += '<optgroup label="Tiếng Việt">';
+      html += '<optgroup label="Tiếng Việt (giọng máy)">';
       vis.forEach(function (v) { html += '<option value="' + escHtml(v.voiceURI) + '">' + escHtml(v.name + ' (' + v.lang + ')') + '</option>'; });
       html += '</optgroup>';
     }
@@ -316,7 +324,14 @@
     var vis = viVoices();
     var enabled = !!settings.ttsEnabled;
     var status;
-    if (!synthOk) status = 'Thiết bị/trình duyệt không hỗ trợ đọc to (Web Speech).';
+    if (enabled && isOnlineVoice()) {
+      status = 'Đang dùng giọng online tiếng Việt (Google) — cần mạng; khi offline tự chuyển giọng máy nếu có.';
+      if (els.voiceStatus) els.voiceStatus.textContent = status;
+      if (els.voiceDot) els.voiceDot.classList.toggle('is-off', navigator.onLine === false);
+      if (els.voicePillText) els.voicePillText.textContent = navigator.onLine === false ? 'Online (off)' : 'Online';
+      return;
+    }
+    if (!synthOk && !isOnlineVoice()) status = 'Thiết bị/trình duyệt không hỗ trợ đọc to (Web Speech).';
     else if (!enabled) status = 'Đang tắt giọng đọc.';
     else if (vis.length) {
       var chosen = pickVoice();
@@ -326,7 +341,65 @@
     if (els.voiceDot) els.voiceDot.classList.toggle('is-off', !enabled || !synthOk);
     if (els.voicePillText) els.voicePillText.textContent = !synthOk ? 'Không hỗ trợ' : (!enabled ? 'Tắt' : (vis.length ? 'Tiếng Việt' : 'Sẵn sàng'));
   }
+  var ttsAudio = null;
+  function getTtsAudio() {
+    if (!ttsAudio) {
+      try { ttsAudio = new Audio(); ttsAudio.preload = 'auto'; } catch (e) { ttsAudio = null; }
+    }
+    return ttsAudio;
+  }
+  function unlockTtsAudio() {
+    var a = getTtsAudio();
+    if (!a || a.getAttribute('data-unlocked') === '1') return;
+    try {
+      a.setAttribute('data-unlocked', '1');
+      a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
+      a.volume = 0.01;
+      var p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    } catch (e) {}
+  }
+  function speakOnline(text, opts) {
+    var a = getTtsAudio();
+    if (!a || typeof window.Audio !== 'function') return false;
+    opts = opts || {};
+    var phrase = String(text == null ? '' : text).slice(0, 190);
+    if (!phrase) { if (opts.onend) opts.onend(); return false; }
+    var done = false;
+    function finish(ok) {
+      if (done) return;
+      done = true;
+      if (ok) { if (opts.onstart) opts.onstart(); if (opts.onend) opts.onend(); }
+    }
+    function fallback() {
+      if (done) return;
+      done = true;
+      speakSystem(text, opts);
+    }
+    try { a.pause(); } catch (e) {}
+    a.onended = function () { finish(true); };
+    a.onerror = fallback;
+    try { a.volume = 1; a.playbackRate = Math.max(0.6, Math.min(1.4, Number(opts.rate) || settings.rate || 0.95)); a.preservesPitch = true; } catch (e) {}
+    try {
+      a.src = '/api/tts?text=' + encodeURIComponent(phrase);
+      var p = a.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () { if (opts.onstart) opts.onstart(); }).catch(function () { fallback(); });
+      } else if (opts.onstart) opts.onstart();
+      return true;
+    } catch (e) {
+      fallback();
+      return false;
+    }
+  }
   function speak(text, opts) {
+    opts = opts || {};
+    if (isOnlineVoice() && navigator.onLine !== false) {
+      if (speakOnline(text, opts)) return true;
+    }
+    return speakSystem(text, opts);
+  }
+  function speakSystem(text, opts) {
     opts = opts || {};
     var synth = getSynth();
     if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') {
@@ -1310,6 +1383,7 @@
     // mở khoá âm thanh ở lần chạm đầu tiên
     var unlockHandler = function () {
       unlockSpeechOnce();
+      unlockTtsAudio();
       document.removeEventListener('pointerdown', unlockHandler);
       document.removeEventListener('touchstart', unlockHandler);
     };

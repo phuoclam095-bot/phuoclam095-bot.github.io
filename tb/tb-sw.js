@@ -3,13 +3,13 @@
 // OneSignal Web Push SDK (tự host trong ./vendor/onesignal)
 importScripts('./vendor/onesignal/OneSignalSDK.sw.js');
 
-const CACHE_NAME = 'tb-app-v3';
+const CACHE_NAME = 'tb-app-v4';
 
 const ASSETS = [
   './index.html',
-  './css/tb.css?v=3',
-  './js/tb-parser.js?v=3',
-  './js/tb.js?v=3',
+  './css/tb.css?v=4',
+  './js/tb-parser.js?v=4',
+  './js/tb.js?v=4',
   './vendor/onesignal/OneSignalSDK.page.es6.js?v=160902',
   './tb.webmanifest',
   './icons/icon-192.png?v=3',
